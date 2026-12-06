@@ -19,3 +19,8 @@ Notable changes to this repo are recorded here. The format is based on
   update without a GitHub login.
 - The governance lint checks that README.md has Installation, Usage and
   License headings, and that CHANGELOG.md has an Unreleased heading.
+- Principle 15, boundaries around decisions that change: eight
+  architecture rules, each with a test, that projects follow from their
+  first commit. The field guide carries a short version, review lens B
+  checks the tests, and the Planning board's Spec step records each
+  project's mechanisms in `§spec:architecture`.
