@@ -1,0 +1,5 @@
+HOST TOOLING — a hook for what the operator's machine provides: tools, browsers, skills, and services. Maintained in the agent-field-guide repo (src/prompts/host-tooling.md) and synced into Kandev as a saved prompt; never copy it into product repos. This shared default assumes nothing about the machine; a personal overlay may replace it with that machine's specifics.
+- Tools: use the toolchain the repo declares (mise.toml, .tool-versions, package.json, pyproject.toml, and similar). Ask the operator before installing anything else, including browser builds.
+- Display: assume none. Render with headless browsers and test harnesses.
+- Skills and plugins: use one only where it is installed. Without it, do the same check by hand and say so. Where one is missing, recommend it to the operator once and never install it yourself: for design work, frontend-design on Claude agents and ui-ux-pro-max on any other agent; for security review or audit work, security-audit (https://github.com/cloudflare/security-audit-skill).
+- Leaving the machine: nothing does, except through the tools a step names (such as git, gh, and the workflow tools the step uses).

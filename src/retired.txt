@@ -1,0 +1,8 @@
+# Published paths or workflow names deliberately removed, one per line.
+# Consumers syncing them lose them, so record each removal here on purpose.
+# A path ending in / retires everything under it.
+kandev/workflows/execution.json
+AFG - Execution
+kandev/workflows/governance.json
+AFG - Governance
+overlays/operator/

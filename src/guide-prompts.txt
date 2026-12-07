@@ -1,0 +1,8 @@
+# Shared prompts that src/agents-md/field-guide.md condenses, one name per
+# line (a file in src/prompts/ without .md). A pull request that changes one
+# must change the guide too, or say why not in its description; see
+# scripts/check_guide_lockstep.py.
+principles
+judgement
+ui-rules
+security-skill

@@ -1,0 +1,30 @@
+name: Governance lint
+on:
+  pull_request:
+    paths:
+      - "**/REQUIREMENTS.md"
+      - "**/SPEC.md"
+      - "**/ROADMAP.md"
+      - "**/README.md"
+      - "CHANGELOG.md"
+      - ".markdownlint.json"
+      - ".markdownlint-cli2.jsonc"
+      - "tools/governance-lint.sh"
+      - ".github/workflows/governance-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  governance-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+      - name: Install markdownlint-cli2
+        run: npm install --global markdownlint-cli2@0.24.2
+      - name: Run the governance lint
+        run: sh tools/governance-lint.sh

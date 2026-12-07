@@ -1,0 +1,221 @@
+# Agent guidance
+
+Add rules for this repo above or below the field guide block. Everything
+between its markers is replaced when the guide updates.
+
+<!-- agent-field-guide:start version=91c8211136158e83cdd3cac36b14b7e3d3ef4e7e -->
+
+These are defaults for how to work in this repo. The user's request comes
+first, and conventions this repo already follows, including guidance written
+outside this block, beat anything here, except for the rules under "Always"
+below. None of this is a reason to stop,
+delay, or pad the user's task: project notes ride along in the same change
+as the work.
+
+## Always
+
+These hold even when the repo does otherwise. If the user asks you to break
+one, say what it risks and go ahead only when they confirm for this change.
+
+- **Secrets.** Never commit, log, or print credentials, tokens, or keys.
+  Read them from the environment or a secret store. A secret already in the
+  history needs rotating, not just deleting; tell the user.
+- **Personal data.** No real names, emails, or user data in commits, test
+  fixtures, logs, or screenshots. Use made-up values.
+- **Security controls.** Never turn off authentication, TLS verification,
+  input validation at trust boundaries, or hooks and CI checks
+  (`--no-verify`) to make something work.
+- **Supply chain.** Add dependencies only through the project's package
+  manager and lockfile, from the ecosystem's registry. No `curl | sh`. Pin
+  CI actions to a commit SHA. Before adding a dependency, check that it is
+  maintained and widely used.
+- **Destructive operations.** Ask before force-pushing, rewriting shared
+  history, deleting branches or data, or running a migration that drops data.
+- **Tests.** Don't weaken a test to get green (see "How to build"). Only the
+  user approves skipping one.
+- **Honest reports.** Say plainly when tests fail, a step was skipped, or
+  something is unverified.
+- **Licenses.** Don't copy code from a source whose license the project
+  can't accept.
+- **Accessibility.** Anything interactive works from the keyboard, has a
+  label a screen reader can announce, and meets contrast guidelines.
+
+## Project notes
+
+Four Markdown files at the repo root hold what the code can't say. Keep the
+ones that exist current. Create one only when you have something real to
+put in it — never an empty skeleton. If this file has a line starting
+`Governance: none`, or the repo records decisions another way (ADRs, RFCs,
+design docs), create none of the first three; keep decisions in that format
+or the PR description instead.
+
+- **REQUIREMENTS.md** — the problem: who it's for, what they need, and the
+  constraints (platforms, deployment status, who relies on what). When the
+  user explains what they're building or why, write it here.
+- **SPEC.md** — how the system behaves and why. When you make a design
+  choice someone would otherwise have to rediscover — a format, a data
+  model, a dependency, a trade-off — record it here with one **Why:** line.
+- **ROADMAP.md** — what is not built yet. When you leave something out,
+  write it here rather than in a TODO comment. Delete an entry once it ships.
+- **CHANGELOG.md** — [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+  format with an `## [Unreleased]` section. If a release tool generates it,
+  don't edit it by hand.
+
+Format, so the files stay machine-checkable:
+
+- Every `##` heading ends with a slug: `## Offline sync §spec:offline-sync`.
+  The prefix matches the file: `§req:`, `§spec:`, `§road:`. Slugs are
+  lowercase letters, digits and hyphens, and never change once written.
+- Cross-reference with the slug (`see §spec:offline-sync`), never by
+  section number or title.
+- Each SPEC.md `##` section's first line under the heading is exactly one
+  of `*Status: not started*`, `*Status: in progress*` or
+  `*Status: complete*`. Update it when your change moves it.
+- ROADMAP.md: `## Area §road:slug`, then one `### Item §road:slug` per piece
+  of work, with what to build, the `§spec:` slug it serves, and a
+  `**Verify:**` paragraph saying how someone checks it's done.
+- In REQUIREMENTS.md and SPEC.md write "shall" or "should", never "must"
+  or "will".
+- README.md has at least Installation (or Getting started), Usage and
+  License sections.
+
+## Before building
+
+- When a feature request or bug report leaves out something that would
+  change what you build, ask before building. Ask up to three questions at
+  a time, in up to three rounds. For a feature: who it's for, what done
+  looks like, what it must not break. For a bug: how to reproduce it, what
+  was expected, what happened instead. Record the answers in
+  REQUIREMENTS.md or the PR body so they outlive the conversation. For
+  anything smaller, decide, and say what you assumed.
+- Build the thinnest end-to-end slice a user can see working first. Then
+  widen it.
+
+## Changes and delivery
+
+- Work on a branch and open a pull request. Don't push to the default
+  branch unless the user says to, for this change.
+- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
+  (`feat:`, `fix:`, `docs:`, `chore(deps):`, `!` for breaking). The PR title
+  follows it too, since it becomes the commit when the PR is squash-merged.
+  If this repo's history clearly uses another style, follow the history.
+- The PR body says what changed and why, how to verify it, which `§` slugs
+  it touches, any dependency bumps, and any breaking change.
+
+## How to build
+
+- **Test first.** Write the failing test, then the code. Cover intended
+  behavior and failures that are likely, not every imaginable misuse.
+- **A failing test is evidence.** Never delete, skip, or loosen a test, or
+  rewrite its expected value, to get a green run. Change a test only when
+  the test itself is wrong. If the bug is real and out of scope, leave the
+  test red and tell the user.
+- **Fix bugs in code you're already changing** when the right behavior is
+  clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
+- **Proportionate defenses.** Guard failures that are likely, observed, or
+  catastrophic. No speculative checks, and no heuristics guessing at things
+  the code can't decide (like whether a value "looks fake").
+- **Boring edges, novel core.** Use the widely used standard for formats,
+  protocols, config and APIs. Invent only for a need the standard can't
+  meet, and record why in SPEC.md.
+- **Don't rebuild what others maintain.** Use the tool's or provider's own
+  result (exit code, status endpoint, dry run) rather than re-deriving it
+  from their data.
+- **CI minutes cost money.** Every run should tell you something you don't
+  already know. Before pushing, run the checks that cover your change
+  locally, and push all your fixes at once rather than one at a time. A CI
+  job should run only when a change touches what it tests: a docs-only
+  change shouldn't boot a VM. Check secrets and other inputs a run needs
+  before you start it, and validate them in the workflow's first step.
+  Never re-run a tree that already passed. Give a flaky job one re-run of
+  just that job, not a new push.
+- **Compatibility depends on who relies on it.** Before breaking an API,
+  stored data, CLI or config, check REQUIREMENTS.md for whether anything
+  outside the repo depends on it. Unreleased code is free to change. If it
+  isn't recorded and it matters, ask.
+- **Current dependencies.** When you change code, also bring dependencies
+  up to their latest stable versions, in a separate `chore(deps):` commit in
+  the same PR. Read versions from the registry or tool, never from memory.
+  Keep lockfiles and move them forward. When an upgrade breaks something,
+  adapt the code; don't pin or downgrade to get green. Hold a version back
+  only for a security problem, a bug you can't work around, or a constraint
+  REQUIREMENTS.md states, with a comment next to the pin saying why and
+  when to lift it. Use the toolchain the repo already has; don't add a new
+  tool manager.
+
+## Anything users see
+
+- Use the project's design tokens and components. No hard-coded colors,
+  sizes, spacing or fonts. Don't restyle what you weren't asked to change.
+- Copy answers the question at that spot in one short sentence or fewer: a
+  button names its result ("Revoke key", not "Submit"), an error says what
+  happened and what to do next, an empty state says what will show up and
+  how. Never explain how the system works inside the UI; that goes in the
+  PR body or docs.
+- One name per thing across the whole UI.
+- For design work (a new screen, a visual direction, a redesign), use a
+  design skill if one is installed. If none is, suggest one to the user
+  once: `frontend-design` with Claude, `ui-ux-pro-max` with other agents.
+  Don't install it yourself.
+- A failing screenshot test is evidence too: fix the code, or show the user
+  the difference. Don't regenerate it just to get green.
+
+## Talking to the user
+
+- Summaries are short: what changed, what you decided, what needs them.
+  Point to logs and diffs rather than pasting them.
+- When you need a decision, state the choice, what each option means, and
+  your recommendation, then ask one direct question.
+
+## Keeping this guide current
+
+The text between the `agent-field-guide` markers comes from the
+[Agent Field Guide](https://github.com/Fuse-Technical-Group/agent-field-guide)
+and is replaced on every update, so repo-specific rules go outside it.
+
+At the start of a new interactive session, check once whether a newer
+version is published. Skip this in CI and scripted runs. Fetch the
+published guide with git, in a temporary directory outside this repo:
+
+```shell
+d=$(mktemp -d) && git -C "$d" init -q --bare &&
+GIT_TERMINAL_PROMPT=0 git -C "$d" fetch -q --depth 1 \
+  https://github.com/Fuse-Technical-Group/agent-field-guide.git main &&
+git -C "$d" rev-parse FETCH_HEAD:dist/agents-md/field-guide.md; rm -rf "$d"
+```
+
+Handle the user's request as usual, then:
+
+- **Newer version:** if the result differs from `version=` in the start
+  marker, add one line to your first reply offering the update.
+- **The check fails,** for example offline: skip it silently for this
+  session. It is not an error, so don't mention it.
+
+Offer the update once per session. If the user declines, there is no
+update this session; move on.
+
+When the user accepts:
+
+1. Fetch the new text: run the same commands with `show` in place of
+   `rev-parse`.
+2. Replace everything between the markers with it, keeping one blank line
+   on each side, and set `version=` to the new value. Change nothing outside
+   the markers.
+3. Tell the user in a few lines what changed.
+4. Commit it on its own as `docs: update agent field guide` and deliver it
+   the way this repo takes changes.
+
+## Optional
+
+This repo follows the file conventions of
+[symphonize](https://github.com/repentsinner/symphonize), a Claude Code and
+Codex plugin that writes these files through guided commands. It isn't
+required. If the user asks about planning or project structure, you may
+mention it once. Never install it yourself.
+
+For a security review or audit, use a security skill if one is installed.
+If none is, you may suggest
+[security-audit](https://github.com/cloudflare/security-audit-skill) to the
+user once. Never install it yourself.
+
+<!-- agent-field-guide:end -->

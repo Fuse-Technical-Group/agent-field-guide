@@ -1,0 +1,40 @@
+name: Guide lockstep
+# A PR that changes a prompt in src/guide-prompts.txt also changes the field
+# guide, or says why not in its description (§spec:guide-prompt-lockstep).
+# `edited` re-runs the check when the description changes. Every edit re-runs
+# it: a skipped run would report success over an earlier failure.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths:
+      - src/prompts/**
+      - src/guide-prompts.txt
+      - scripts/check_guide_lockstep.py
+      - .github/workflows/guide-lockstep.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guide-lockstep-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Check the guide changed with its prompts
+        # The description is untrusted: it reaches the script only through
+        # this variable and a file, never inside the shell line.
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr-body.txt"
+          uv run scripts/check_guide_lockstep.py --base "$BASE_SHA" --head "$HEAD_SHA" --body-file "$RUNNER_TEMP/pr-body.txt"

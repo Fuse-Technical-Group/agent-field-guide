@@ -1,0 +1,18 @@
+# The repo's Python toolchain: what scripts/ need, and the tests in tests/.
+# Not a package; uv runs the scripts in this project's environment.
+[project]
+name = "agent-field-guide"
+# Required by the format; the repo has no versions (§spec:release-docs).
+version = "0"
+requires-python = ">=3.12"
+dependencies = ["pyyaml==6.0.4"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,41 @@
+{
+  "files": {
+    "kandev/workflows/batches.json": [
+      "AFG - Batches"
+    ],
+    "kandev/workflows/design.json": [
+      "AFG - Design"
+    ],
+    "kandev/workflows/planning.json": [
+      "AFG - Planning"
+    ],
+    "kandev/workflows/pr-review.json": [
+      "AFG - PR Review"
+    ],
+    "kandev/workflows/review.json": [
+      "AFG - Review"
+    ],
+    "kandev/workflows/security-audit.json": [
+      "AFG - Security Audit"
+    ],
+    "kandev/workflows/triage.json": [
+      "AFG - Triage"
+    ],
+    "agents-md/AGENTS.md": [],
+    "agents-md/CLAUDE.md": [],
+    "agents-md/field-guide.md": [],
+    "agents-md/sync.sh": [],
+    "kandev/prompts/governance-check.md": [],
+    "kandev/prompts/governance-scaffold.md": [],
+    "kandev/prompts/host-tooling.md": [],
+    "kandev/prompts/judgement.md": [],
+    "kandev/prompts/operator-voice.md": [],
+    "kandev/prompts/post-pr-review.md": [],
+    "kandev/prompts/pr-ready.md": [],
+    "kandev/prompts/pr-review-lenses.md": [],
+    "kandev/prompts/principles.md": [],
+    "kandev/prompts/security-skill.md": [],
+    "kandev/prompts/ui-loop.md": [],
+    "kandev/prompts/ui-rules.md": []
+  }
+}

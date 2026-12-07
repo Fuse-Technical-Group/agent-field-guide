@@ -1,0 +1,60 @@
+name: Build
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The retired-path check reads dist/manifest.json on the base branch.
+          fetch-depth: 0
+          persist-credentials: false
+      # The root AGENTS.md carries the field guide block generated from
+      # src/agents-md (§spec:repo-agent-guidance). sync.sh skips a block whose
+      # version= is current, so blank it first: then a hand edit inside the
+      # block fails the check too.
+      - name: Check AGENTS.md matches the field guide
+        run: |
+          sed -i 's/^\(<!-- agent-field-guide:start version=\)[0-9a-f]*/\1/' AGENTS.md
+          AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
+          if [ -n "$(git status --porcelain -- AGENTS.md CLAUDE.md)" ]; then
+            git diff -- AGENTS.md CLAUDE.md
+            echo "::error file=AGENTS.md::AGENTS.md is out of date with src/agents-md. Run 'AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh' and commit AGENTS.md."
+            exit 1
+          fi
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: "**/*.md"
+      - name: Test the governance lint
+        run: AWK=mawk sh tools/governance-lint.test.sh
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Build Kandev workflow files
+        run: uv run --locked scripts/build.py
+      # dist/ is committed on main for consumers to sync (§spec:publish-on-main).
+      # The build rewrites it from scratch, so a stale build, a hand edit, and a
+      # leftover or missing file all show up here.
+      - name: Check dist/ matches the build
+        run: |
+          if [ -n "$(git status --porcelain -- dist/)" ]; then
+            git status --porcelain -- dist/
+            echo "::error file=dist/manifest.json::dist/ is out of date with src/ and overlays/. Run 'uv run scripts/build.py' and commit dist/."
+            exit 1
+          fi
+      # Consumers sync published paths and workflow names (§spec:publish-on-main).
+      - name: Check no published path was removed
+        if: github.event_name == 'pull_request'
+        run: uv run --locked scripts/check_published_paths.py --base "origin/$GITHUB_BASE_REF"
+      - name: Test the scripts
+        run: uv run --locked pytest
