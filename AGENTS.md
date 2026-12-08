@@ -60,7 +60,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=91c8211136158e83cdd3cac36b14b7e3d3ef4e7e -->
+<!-- agent-field-guide:start version=851abd985f5984766be03264f27ff29e2ce17087 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -175,6 +175,35 @@ Format, so the files stay machine-checkable:
 - **Boring edges, novel core.** Use the widely used standard for formats,
   protocols, config and APIs. Invent only for a need the standard can't
   meet, and record why in SPEC.md.
+- **Boundaries around what changes.** Put each decision likely to change
+  (a vendor, a device protocol, storage, a domain rule) behind its own
+  module, from the first commit, whatever size the project is expected to
+  reach. Each rule below has a test the code passes. How it passes is the
+  project's choice, recorded in SPEC.md's `## Architecture
+  §spec:architecture` section; without one, use the default in brackets.
+  - Domain code imports no I/O, framework or SDK module [core and adapter
+    packages].
+  - Nothing in the core imports outward, checked in CI where the language
+    has a checker [import-linter, dependency-cruiser].
+  - Each external system sits behind one interface a test can fake [a
+    port, an adapter, a fake].
+  - Domain logic runs in tests on plain values: no fake clock, network or
+    filesystem [functional core, imperative shell].
+  - Domain values cross module boundaries as named types, never untyped
+    dicts or raw strings [immutable records validated at construction].
+  - No derived value is stored beside its source [computed or memoized].
+  - A change to one domain concept touches one module group [a package
+    per concept].
+  - No mutable state at module level, and no singletons reached through
+    an import [constructor injection from one composition root].
+
+  An interface in front of an external system, a domain type and a
+  composition root aren't speculative; an interface with one
+  implementation and nothing external behind it is. Bounded contexts,
+  CQRS and event sourcing need a constraint recorded in REQUIREMENTS.md or
+  SPEC.md. In existing code, extend a pattern that passes the test. Where
+  it fails, new code passes anyway, and the gap goes in
+  §spec:architecture.
 - **Don't rebuild what others maintain.** Use the tool's or provider's own
   result (exit code, status endpoint, dry run) rather than re-deriving it
   from their data.
