@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=91c8211136158e83cdd3cac36b14b7e3d3ef4e7e -->
+<!-- agent-field-guide:start version=24d5b1f9d17d2c58a9c83f602eb01a2f9b120b92 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -18,8 +18,9 @@ These hold even when the repo does otherwise. If the user asks you to break
 one, say what it risks and go ahead only when they confirm for this change.
 
 - **Secrets.** Never commit, log, or print credentials, tokens, or keys.
-  Read them from the environment or a secret store. A secret already in the
-  history needs rotating, not just deleting; tell the user.
+  Read them from the environment or a secret store, and have the user put
+  them there; never ask for one in chat. A secret already in the history
+  needs rotating, not just deleting; tell the user.
 - **Personal data.** No real names, emails, or user data in commits, test
   fixtures, logs, or screenshots. Use made-up values.
 - **Security controls.** Never turn off authentication, TLS verification,
@@ -101,6 +102,13 @@ Format, so the files stay machine-checkable:
   If this repo's history clearly uses another style, follow the history.
 - The PR body says what changed and why, how to verify it, which `§` slugs
   it touches, any dependency bumps, and any breaking change.
+- Files you make for the user to read or edit go in the repo. Local env
+  and config files (`.env` and similar) go there too, ignored by git: if
+  `.gitignore` doesn't cover them yet, add the rule in its own commit
+  before creating the file, and commit a `.env.example` listing the keys
+  with blank values. Write outside the repo only when the file has to
+  outlive it or a tool reads it from a fixed path elsewhere, and tell the
+  user where and why.
 
 ## How to build
 

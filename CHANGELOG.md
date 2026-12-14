@@ -15,6 +15,9 @@ Notable changes to this repo are recorded here. The format is based on
 
 ### Added
 
+- The field guide keeps files made for the user, including local `.env`
+  files, inside the repo and ignored by git, and has the user put secrets
+  in the environment or a secret store instead of pasting them in chat.
 - Public release under the MIT license. The starter files install and
   update without a GitHub login.
 - The governance lint checks that README.md has Installation, Usage and
