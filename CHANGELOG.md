@@ -15,7 +15,7 @@ Notable changes to this repo are recorded here. The format is based on
 
 ### Added
 
-- Principle 16, fast feedback at equal quality, and a matching field guide
+- Principle 15, fast feedback at equal quality, and a matching field guide
   rule. Agents diagnose slow runs, run VMs hardware-accelerated, run
   independent work in parallel, target tests while iterating, wait on
   conditions instead of fixed timers, and tell the operator when a small
