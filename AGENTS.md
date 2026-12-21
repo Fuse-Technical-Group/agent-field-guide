@@ -60,7 +60,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=142b2ed905ac23935635e8f2bc2d09f69fb57656 -->
+<!-- agent-field-guide:start version=3348dce0c9cc4bf3a2f8dddf2674877fa3bd3495 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -191,8 +191,8 @@ Format, so the files stay machine-checkable:
   VMs and emulators with hardware acceleration (`/dev/kvm`) when the
   machine has it and the guest shares its CPU architecture. Run
   independent tests and proofs in parallel, run only the tests covering
-  your change while iterating, and wait for a condition rather than a
-  fixed time. If a small change on the user's side, like enabling
+  your change while iterating, and wait for a condition when one is easy
+  to watch rather than a fixed time. If a small change on the user's side, like enabling
   hardware virtualization or adding disk, would make a long wait much
   shorter, tell them right away. Never buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
