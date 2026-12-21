@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=c1c8b9d478d2711942752ba5ea82ed52abcf02cb -->
+<!-- agent-field-guide:start version=142b2ed905ac23935635e8f2bc2d09f69fb57656 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -129,18 +129,15 @@ Format, so the files stay machine-checkable:
   before you start it, and validate them in the workflow's first step.
   Never re-run a tree that already passed. Give a flaky job one re-run of
   just that job, not a new push.
-- **Fast feedback at equal quality.** When a build, test or proof takes
-  more than a few minutes, find out where the time goes before running it
-  again. VMs and emulators are fine; run them with the machine's hardware
-  acceleration (`/dev/kvm`) rather than software CPU emulation when it's
-  available and the guest uses the host's CPU architecture. Use the
-  machine's cores to run independent tests and proofs in parallel, and
-  while iterating run only the tests that cover your change. Wait for
-  a condition, not a fixed time, and size timeouts from how long things
-  actually take. If a small change on the user's side, like enabling
-  hardware virtualization or adding disk space, would make a long wait
-  much shorter, tell them right away, with the time it would save. Never
-  buy speed by dropping a check.
+- **Fast feedback at equal quality.** When something takes more than a
+  few minutes, find out where the time goes before running it again. Run
+  VMs and emulators with hardware acceleration (`/dev/kvm`) when the
+  machine has it and the guest shares its CPU architecture. Run
+  independent tests and proofs in parallel, run only the tests covering
+  your change while iterating, and wait for a condition rather than a
+  fixed time. If a small change on the user's side, like enabling
+  hardware virtualization or adding disk, would make a long wait much
+  shorter, tell them right away. Never buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
