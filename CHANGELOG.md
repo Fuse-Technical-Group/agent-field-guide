@@ -21,9 +21,7 @@ Notable changes to this repo are recorded here. The format is based on
   conditions instead of fixed timers, and tell the operator when a small
   change on their side would save a lot of time. Batches and Triage run
   the full CI command once per step instead of after every workstream or
-  fix, and skip it on a commit that already passed; Triage's Open PR
-  leaves the post-rebase check to the PR's own CI, like Planning and
-  Design. Fan-out rules for sharing the machine queue only for resources
+  fix, and skip it on a commit that already passed. Fan-out rules for sharing the machine queue only for resources
   that cannot be shared.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
