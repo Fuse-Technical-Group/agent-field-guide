@@ -19,7 +19,9 @@ Notable changes to this repo are recorded here. The format is based on
   changes what Claude and Codex agents do, comparing the full guidance,
   the guidance without that rule, and none. The report shows which rules
   add value, which a model no longer needs, and which regressed. Run them
-  locally before a pull request that changes the guidance.
+  locally before a pull request that changes the guidance; each run's
+  record, with its time, guidance commit, CLI versions and exact models,
+  is committed and its report posted on the pull request.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and

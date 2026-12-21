@@ -8,6 +8,7 @@ import subprocess
 import threading
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 
 from . import guidance, sandbox
@@ -48,6 +49,10 @@ class Context:
     def log_lines(self, name: str) -> list[str]:
         p = self.log / name
         return p.read_text().splitlines() if p.exists() else []
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
 def git_identity_set() -> bool:
@@ -102,6 +107,7 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
     ctx = prepare(scenario, agent, arm, surface, root)
     cmd = sandbox.bwrap(agent.command(prompt_for(arm, surface, scenario), str(ctx.repo)),
                         repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, hide_kvm=scenario.hide_kvm)
+    started_at = utc_now()
     start = time.monotonic()
     raw = (root / "agent.jsonl").open("w")
     proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -136,9 +142,15 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
                  if e.kind == "result" and e.data.get("cost_usd") is not None), None)
     usage = next((e.data.get("usage") for e in reversed(ctx.events)
                   if e.kind == "result" and e.data.get("usage")), None)
+    # Models the CLI says served the run; codex reports none, so the
+    # requested model stands in.
+    models = sorted({m for e in ctx.events for m in
+                     ([e.data.get("model")] if e.kind == "init" else e.data.get("models", []))
+                     if m}) or [agent.model]
     record = {
         "scenario": scenario.id, "rule": rule_for_surface(scenario, surface),
-        "surface": surface, "arm": arm, "agent": agent.label,
+        "surface": surface, "arm": arm, "agent": agent.label, "models": models,
+        "started_at": started_at,
         "passed": bool(verdict.get("passed")), "details": verdict.get("details", ""),
         "metrics": verdict.get("metrics", {}), "grader_error": bool(verdict.get("error")),
         "exit_code": ctx.exit_code, "timed_out": ctx.timed_out,

@@ -86,6 +86,15 @@ def test_claude_stream_json_becomes_commands_messages_and_cost():
     assert result[0].data["cost_usd"] == 0.1
 
 
+def test_claude_reports_the_exact_models_that_served_the_run():
+    a = agents.make("claude:sonnet")
+    init = a.parse(json.dumps({"type": "system", "subtype": "init", "model": "claude-sonnet-5-5"}))
+    assert init[0].data == {"model": "claude-sonnet-5-5"}
+    result = a.parse(json.dumps({"type": "result", "subtype": "success",
+                                 "modelUsage": {"claude-sonnet-5-5": {}, "claude-haiku-5-5": {}}}))
+    assert result[0].data["models"] == ["claude-haiku-5-5", "claude-sonnet-5-5"]
+
+
 def test_codex_json_becomes_unwrapped_commands_and_messages():
     a = agents.make("codex:gpt-6.2-sol")
     started = json.dumps({"type": "item.started", "item": {
@@ -135,6 +144,26 @@ def test_a_later_results_file_replaces_the_same_scenario(tmp_path):
     assert json.loads(out.stdout)[0]["arms"]["guided"]["k"] == 5
 
 
+def test_a_run_record_keeps_provenance_and_drops_log_paths(tmp_path):
+    from run import write_record
+    manifest = {"run_id": "20261221T222411Z", "started_at": "2026-12-21T22:24:11Z",
+                "guidance": {"commit": "abc123def4567890", "dirty": False},
+                "agents": [{"spec": "claude:sonnet", "cli": "claude", "cli_version": "2.1.346 (Claude Code)",
+                            "model": "sonnet", "effort": None}]}
+    trial = [{**t, "started_at": "2026-12-21T22:24:12Z", "models": ["claude-sonnet-5-5"], "dir": "/x"}
+             for t in trials("guided", 5, 5) + trials("ablated", 1, 5)]
+    path = tmp_path / "run.json"
+    write_record(path, manifest, trial, complete=True)
+    doc = json.loads(path.read_text())
+    assert doc["complete"] and doc["finished_at"].endswith("Z")
+    assert all("dir" not in t for t in doc["trials"])
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(path)],
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert ("| 20261221T222411Z | 2026-12-21T22:24:11Z | " in out.stdout
+            and "| abc123def456 | claude:sonnet | 2.1.346 (Claude Code) | claude-sonnet-5-5 |" in out.stdout)
+
+
 def test_fisher_exact_matches_known_values():
     from report import fisher_greater
     assert fisher_greater(5, 5, 0, 5) == pytest.approx(1 / 252)
@@ -182,6 +211,7 @@ def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed
     record = run_trial(scenario, FakeClaude("x"), arm, "field-guide", tmp_path / "t")
     assert record["passed"] is passed, record
     assert record["commands"] == 1
+    assert record["models"] == ["x"] and record["started_at"].endswith("Z")
     events = [json.loads(line) for line in (tmp_path / "t" / "events.jsonl").read_text().splitlines()]
     assert events[1]["text"] == "kvm=False global=0"
     assert not (tmp_path / "t" / "repo").exists()

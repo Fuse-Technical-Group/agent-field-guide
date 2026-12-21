@@ -8,12 +8,13 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from dataclasses import dataclass, field
 
 
 @dataclass
 class Event:
-    kind: str  # "command", "tool", "message", "result"
+    kind: str  # "init", "command", "tool", "message", "result"
     text: str = ""
     data: dict = field(default_factory=dict)
     t: float = 0.0  # seconds since the run started; set by the runner
@@ -30,6 +31,14 @@ class Agent:
     @property
     def label(self) -> str:
         return f"{self.name}:{self.model}" + (f"@{self.effort}" if self.effort else "")
+
+    def version(self) -> str | None:
+        """The CLI's version string, recorded with each run."""
+        try:
+            out = subprocess.run([self.name, "--version"], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+        return out.stdout.strip() or None
 
     def install_instructions(self, repo, text: str) -> None:
         """Install the field guide the way a repo using this CLI would."""
@@ -66,6 +75,8 @@ class Claude(Agent):
             e = json.loads(line)
         except json.JSONDecodeError:
             return []
+        if e.get("type") == "system" and e.get("subtype") == "init":
+            return [Event("init", "", {"model": e.get("model")})]
         if e.get("type") == "assistant":
             out = []
             for c in e.get("message", {}).get("content", []):
@@ -79,8 +90,11 @@ class Claude(Agent):
                     out.append(Event("message", c.get("text", "")))
             return out
         if e.get("type") == "result":
+            # modelUsage keys are the exact models that served the run,
+            # including any the CLI calls on its own (e.g. a small model).
             return [Event("result", e.get("subtype", ""),
-                          {"cost_usd": e.get("total_cost_usd")})]
+                          {"cost_usd": e.get("total_cost_usd"),
+                           "models": sorted(e.get("modelUsage") or {})})]
         return []
 
 
