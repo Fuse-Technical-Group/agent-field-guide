@@ -86,6 +86,8 @@ upgrade to see which rules broke or became redundant.
   says served it (Claude reports them; Codex doesn't, so the requested
   model stands in). No logs or paths. An interrupted run still writes
   its record, marked `"complete": false`.
+- A record built after the fact from a run's logs carries a `backfilled`
+  note saying what it could not capture, and the report marks its run.
 - `report.py` takes several run records, oldest first. A later run's
   trials replace an earlier run's for the same scenario, surface and
   agent, so a rerun after a fix supersedes the old rows. The report

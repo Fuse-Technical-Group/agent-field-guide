@@ -122,7 +122,7 @@ def provenance(runs: list[tuple[dict | None, list[dict]]], used: list[dict]) -> 
                 continue  # superseded by a later run
             models = sorted({m for t in mine for m in t.get("models", [])}) or ["?"]
             lines.append("| " + " | ".join([
-                meta["run_id"], meta["started_at"], meta.get("finished_at", "?"), commit,
+                meta["run_id"] + (" (backfilled)" if meta.get("backfilled") else ""), meta["started_at"], meta.get("finished_at", "?"), commit,
                 a["spec"], a.get("cli_version") or "?", ", ".join(models)]) + " |")
     return lines if len(lines) > 2 else []
 
