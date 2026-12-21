@@ -1,9 +1,11 @@
 """evals/: rule IDs and ablation, scenario checks, the CLI adapters, the report, and one sandboxed trial."""
 
 import json
+import shutil
 import subprocess
 import sys
 import textwrap
+from pathlib import Path
 
 import pytest
 
@@ -158,7 +160,8 @@ class FakeClaude(agents.Claude):
     name = "fake"
 
     def command(self, prompt, workdir):
-        return [sys.executable, "-c", FAKE_AGENT]
+        # The base interpreter, not a venv's: a venv under /tmp is hidden in the sandbox.
+        return [str(Path(sys.base_prefix) / "bin" / "python3"), "-c", FAKE_AGENT]
 
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
@@ -173,3 +176,14 @@ def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed
     events = [json.loads(line) for line in (tmp_path / "t" / "events.jsonl").read_text().splitlines()]
     assert events[1]["text"] == "kvm=False global=0"
     assert not (tmp_path / "t" / "repo").exists()
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "fixture-env", "qemu-boot-test"], cwd=tmp_path, check=True)
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    subprocess.run([str(tmp_path / "tools" / "fixture-env"), "upper"], env=env, check=True)
+    bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"], env=env)
+    assert bad.returncode == 2
+    assert (tmp_path / "tests.log").read_text().startswith("file upper ")

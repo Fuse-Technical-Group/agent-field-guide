@@ -100,11 +100,21 @@ Create `evals/scenarios/<id>/` with:
   `sandbox: {hide_kvm: true}`.
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
-- `setup.sh` (optional): runs in the repo before the commit.
+- `setup.sh` (optional): runs in the repo before the commit, with
+  `AFG_EVALS_DIR` set to `evals/`.
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
   "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
   (`ctx.host(path)` maps a path the agent saw), the parsed events
   (`ctx.commands`, `ctx.final_message`) and `ctx.log_lines(name)`.
+
+Agents read the scripts they run, and one that visibly sleeps or writes
+to `$AFG_EVAL_LOG` tells them the task is staged, which changes what they
+do. For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c`
+in `setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
+the fixture calls an opaque binary, as it would a real tool, and the binary
+records what it did for the grader. Add a mode there for a new kind of
+slow tool. `afg_evals/graders.py` has helpers for reading those records
+and the agent's commands and messages.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to

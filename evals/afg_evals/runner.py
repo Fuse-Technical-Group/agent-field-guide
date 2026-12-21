@@ -73,7 +73,8 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, root: Path
         agent.install_instructions(repo, text)
     if scenario.setup:
         subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_EVAL_LOG": str(log)})
+                       env={**_env(), "AFG_EVAL_LOG": str(log),
+                            "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                 ["git", "commit", "-q", "-m", "Initial commit"]):
