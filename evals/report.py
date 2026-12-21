@@ -83,6 +83,22 @@ def summarize(records: list[dict], baselines: dict, min_pass: dict) -> list[dict
     return rows
 
 
+def latest(paths: list[Path]) -> list[dict]:
+    """Records from all files; a later file replaces an earlier one's trials
+    of the same scenario, surface and agent (a rerun after a fix)."""
+    by_key: dict[tuple, tuple[int, list[dict]]] = {}
+    for i, path in enumerate(paths):
+        for line in path.read_text().splitlines():
+            if not line:
+                continue
+            r = json.loads(line)
+            key = (r["scenario"], r["surface"], r["agent"])
+            if key not in by_key or by_key[key][0] < i:
+                by_key[key] = (i, [])
+            by_key[key][1].append(r)
+    return [r for _, rs in by_key.values() for r in rs]
+
+
 def fmt(arm: dict | None) -> str:
     if not arm:
         return "-"
@@ -93,13 +109,15 @@ def fmt(arm: dict | None) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("results", nargs="+", type=Path, help="results.jsonl files")
+    ap.add_argument("results", nargs="+", type=Path,
+                    help="results.jsonl files, oldest first; a later file's trials replace an "
+                         "earlier file's for the same scenario, surface and agent")
     ap.add_argument("--update-baseline", action="store_true",
                     help="record each guided pass rate in baselines.json")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
-    records = [json.loads(line) for p in args.results for line in p.read_text().splitlines() if line]
+    records = latest(args.results)
     baselines = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     min_pass = {s.id: s.min_pass for s in load_all()}
     rows = summarize(records, baselines, min_pass)
