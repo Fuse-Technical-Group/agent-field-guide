@@ -122,6 +122,16 @@ Format, so the files stay machine-checkable:
   before you start it, and validate them in the workflow's first step.
   Never re-run a tree that already passed. Give a flaky job one re-run of
   just that job, not a new push.
+- **Fast feedback at equal quality.** When a build, test or proof takes
+  more than a few minutes, find out where the time goes before running it
+  again. Use the hardware the machine has (`/dev/kvm`, cores, memory)
+  rather than emulating it, run independent tests and proofs in parallel,
+  and while iterating run only the tests that cover your change. Wait for
+  a condition, not a fixed time, and size timeouts from how long things
+  actually take. If a small change on the user's side, like enabling
+  hardware virtualization or adding disk space, would make a long wait
+  much shorter, tell them right away, with the time it would save. Never
+  buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
