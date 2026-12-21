@@ -15,6 +15,11 @@ Notable changes to this repo are recorded here. The format is based on
 
 ### Added
 
+- Behavior evals for the guidance (`evals/`): scenarios that check a rule
+  changes what Claude and Codex agents do, comparing the full guidance,
+  the guidance without that rule, and none. The report shows which rules
+  add value, which a model no longer needs, and which regressed. Run them
+  locally before a pull request that changes the guidance.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and

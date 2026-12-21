@@ -405,6 +405,64 @@ passes.
 
 Requirements: §req:success-criteria, §req:problem-statement.
 
+## Behavior evals for the guidance §spec:guidance-evals
+
+*Status: in progress*
+
+**Behavior.** `evals/run.py` gives an agent CLI a small task in which one
+rule of the guidance matters, then a grader checks what the agent did. A
+scenario names its rule by an ID built from the rule's text, so
+renumbering doesn't break it. Each scenario runs in three arms: the full
+guidance, the guidance without that rule, and none. Several trials per arm
+give pass rates. `evals/report.py` tests whether the full guidance beats
+the guidance without the rule (one-sided Fisher exact test), and flags per
+rule and agent: value (it does), droppable (the guidance without the rule
+already meets the scenario's bar), native (no guidance meets it), and
+below-bar or regression (the full guidance misses the bar, or falls
+significantly below the recorded baseline). It exits non-zero on the last
+two. Adapters run `claude` and `codex` headless with
+any model and effort; each trial runs in a bubblewrap sandbox with a
+private `/tmp` and the operator's own instruction files hidden.
+`--changed-since REF` runs only the scenarios whose rule text changed and
+lists changed rules that no scenario covers. A pull request that changes
+the field guide or the principles runs them locally and pastes the report.
+
+**Decision.** Local, on-demand runs against real models, graded on
+outcomes, with ablation as the control. Why: the guidance exists to change
+agent behavior, which only a real agent run shows; ablation separates what
+a rule adds from what the rest of the guidance already produces, and the
+bare arm shows what the model does unprompted. Ablated, not bare, decides
+whether a rule stays, because it is what agents get once the rule is
+deleted. Fisher's exact test suits the few trials a run can afford. Outcome graders
+(files left behind, commands run, the order of events) are cheap and
+repeatable where a model judge would add a second source of noise. CI
+doesn't run them: it has no agent credentials, and each run costs money.
+
+**Alternatives rejected.**
+
+- An LLM judge reading the transcript: costlier, and its verdicts drift
+  with the judge model.
+- Matching the agent's wording: agents follow a rule without quoting it,
+  and quote rules they then break.
+- Running in CI on every pull request: no agent access there today, and
+  most pull requests don't touch the guidance.
+- Docker per trial: heavier than bubblewrap, and the agent CLIs' login
+  state would have to be copied in.
+
+**Tradeoffs.** A few trials per arm can only detect large effects; small
+ones need more trials and money. A scenario tests one situation, so a pass
+shows the rule works there, not everywhere. Short tasks can make a rule
+look redundant when the failures it targets appear in long tasks.
+
+**Test path.** `tests/test_evals.py` covers rule IDs and ablation, that
+every scenario's rule exists, the adapters' parsing, the report's signals
+and exit code, and one sandboxed trial per arm with a scripted fake agent.
+Remove the masking of global instruction files from
+`evals/afg_evals/sandbox.py`: the sandboxed trial test fails. Restore it:
+it passes.
+
+Requirements: §req:success-criteria.
+
 ## License, README and changelog for launch §spec:release-docs
 
 *Status: complete*
