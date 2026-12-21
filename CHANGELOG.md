@@ -23,8 +23,8 @@ Notable changes to this repo are recorded here. The format is based on
   the full CI command once per step instead of after every workstream or
   fix, and skip it on a commit that already passed. After a rebase onto a
   base that moved, every Open PR step runs the local checks covering the
-  incoming changes, including expensive or hardware checks, before
-  publishing. Fan-out rules for sharing the machine queue only for resources
+  incoming changes before publishing: those that run on every change, and
+  any local once-per-PR check whose paths they touch. Fan-out rules for sharing the machine queue only for resources
   that cannot be shared.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
