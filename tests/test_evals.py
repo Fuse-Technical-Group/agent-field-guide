@@ -126,6 +126,15 @@ def test_report_fails_when_guided_misses_the_bar(tmp_path):
     assert "below-bar" in json.loads(out.stdout)[0]["signals"]
 
 
+def test_a_later_results_file_replaces_the_same_scenario(tmp_path):
+    old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
+    old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 0, 5)))
+    new.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 5, 5)))
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(old), str(new), "--json"],
+                         capture_output=True, text=True)
+    assert json.loads(out.stdout)[0]["arms"]["guided"]["k"] == 5
+
+
 def test_fisher_exact_matches_known_values():
     from report import fisher_greater
     assert fisher_greater(5, 5, 0, 5) == pytest.approx(1 / 252)

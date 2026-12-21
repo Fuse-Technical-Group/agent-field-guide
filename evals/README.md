@@ -72,6 +72,9 @@ upgrade to see which rules broke or became redundant.
 - `--keep`: keep each trial's repo and `/tmp` for inspection. By default
   they are deleted after grading; the agent's raw output and parsed
   events stay under `evals/results/` (git-ignored).
+- `report.py` takes several results files, oldest first. A later file's
+  trials replace an earlier file's for the same scenario, surface and
+  agent, so a rerun after a fix supersedes the old rows.
 - `report.py --update-baseline` records the guided pass rates in
   `baselines.json`. Commit it when a run is the new expected level.
 
