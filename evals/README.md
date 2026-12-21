@@ -1,0 +1,118 @@
+# Behavior evals for the guidance
+
+These evals check that a rule in the guidance changes what agents do. Each
+scenario gives an agent a small task where one rule matters, then a grader
+checks what the agent did. The same scenario runs in three arms:
+
+- **guided**: the full guidance.
+- **ablated**: the full guidance minus the rule under test.
+- **bare**: no guidance.
+
+Agents are not deterministic, so every arm runs several trials. The
+report shows each arm's pass rate with a 95% confidence interval, and
+tests whether guided beats ablated (one-sided Fisher exact test). Ablated
+is what agents would get if the rule were deleted, so it is the
+comparison that decides whether a rule stays. Signals, per scenario and
+agent:
+
+- **value**: guided passes significantly more often than ablated
+  (p < 0.05). Deleting the rule would make agents worse.
+- **droppable**: ablated already meets the scenario's `min_pass` and isn't
+  significantly worse than guided. Consider deleting the rule.
+- **native**: the bare agent meets `min_pass` with no guidance at all.
+- **below-bar**: guided misses the scenario's `min_pass`.
+- **regression**: guided is significantly below the rate recorded in
+  `baselines.json`.
+
+`report.py` exits non-zero on below-bar or regression: a pull request
+that changes the guidance must not leave either.
+
+With 5 trials per arm, only large effects reach significance (5/5
+against 1/5 does; 5/5 against 3/5 doesn't). Add trials to resolve
+smaller ones.
+
+Runs are local and on demand. They call real models, so they cost money
+and take minutes; CI doesn't run them.
+
+## When to run
+
+Before opening a pull request that changes the field guide or the
+principles, run the scenarios for the rules it changes, with every agent
+you support, and paste the report into the pull request:
+
+```shell
+uv run evals/run.py --changed-since origin/main \
+  --agent claude:sonnet --agent codex:gpt-6.2-sol
+uv run evals/report.py evals/results/<run>/results.jsonl
+```
+
+`--changed-since` also prints the changed rules that no scenario covers.
+A new rule should come with a scenario. Run everything after a model
+upgrade to see which rules broke or became redundant.
+
+## Requirements
+
+- `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
+  read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
+  files outside the trial repo are hidden, so only the arm's guidance
+  reaches the agent.
+- A git identity: each trial commits its fixture with the one you have
+  configured.
+- The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
+  Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
+  `~/.cache`) stay writable for auth refresh. Each CLI runs without your
+  user settings, plugins, skills or rules.
+
+## Options
+
+- `--agent CLI:MODEL[@EFFORT]`, repeatable: `claude:sonnet`,
+  `claude:opus`, `codex:gpt-6.2-sol@high`.
+- `--scenario ID`, `--arm`, `--surface`: narrow the run.
+- `--trials N` (default 5) per arm and agent; `--jobs N` in parallel.
+- `--keep`: keep each trial's repo and `/tmp` for inspection. By default
+  they are deleted after grading; the agent's raw output and parsed
+  events stay under `evals/results/` (git-ignored).
+- `report.py --update-baseline` records the guided pass rates in
+  `baselines.json`. Commit it when a run is the new expected level.
+
+## Surfaces
+
+A surface is one way the guidance reaches an agent:
+
+- `field-guide`: `dist/agents-md/AGENTS.md`, installed in the trial repo as
+  `AGENTS.md` (plus a `CLAUDE.md` importing it for Claude). Run
+  `uv run scripts/build.py` first so `dist/` matches your changes.
+- `principles`: `src/prompts/principles.md`, put before the task prompt,
+  the way the Kandev boards inject it.
+
+Rules are addressed by IDs made from their text: `field-guide/` plus the
+bullet's bold label, or `principles/` plus the principle's title, in
+lowercase with hyphens (`field-guide/clean-up-scratch`). Renumbering
+doesn't change an ID; renaming a rule does, and the scenario must follow.
+
+## Adding a scenario
+
+Create `evals/scenarios/<id>/` with:
+
+- `scenario.yaml`: `id`, `rule`, `prompt`, and optionally `surfaces` (default:
+  the rule's own), `rules_by_surface` (the rule's ID on another surface),
+  `timeout` in seconds, `min_pass` (default 0.8) and
+  `sandbox: {hide_kvm: true}`.
+- `fixture/`: the repo the agent starts in. The harness commits it with
+  your configured git identity.
+- `setup.sh` (optional): runs in the repo before the commit.
+- `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
+  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
+  (`ctx.host(path)` maps a path the agent saw), the parsed events
+  (`ctx.commands`, `ctx.final_message`) and `ctx.log_lines(name)`.
+
+Grade outcomes, not wording. Fixture scripts can append facts to
+`$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to
+check. Write the prompt as an ordinary task that never mentions the rule.
+
+## Adding an agent CLI
+
+Subclass `Agent` in `afg_evals/agents.py`: `command()` returns the headless
+command line, `parse()` turns one line of its JSON output into `command`,
+`message` and `result` events, and `install_instructions()` writes the field
+guide the way that CLI reads it. Register it in `AGENTS`.

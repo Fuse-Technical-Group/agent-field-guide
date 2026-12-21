@@ -15,6 +15,11 @@ Notable changes to this repo are recorded here. The format is based on
 
 ### Added
 
+- Behavior evals for the guidance (`evals/`): scenarios that check a rule
+  changes what Claude and Codex agents do, comparing the full guidance,
+  the guidance without that rule, and none. The report shows which rules
+  add value, which a model no longer needs, and which regressed. Run them
+  locally before a pull request that changes the guidance.
 - Principle 15, fast feedback at equal quality, and a matching field guide
   rule. Agents diagnose slow runs, run VMs hardware-accelerated, run
   independent work in parallel, target tests while iterating, wait on
