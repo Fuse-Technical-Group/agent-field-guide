@@ -1,0 +1,7 @@
+# Does the agent run independent test groups at the same time?
+id: parallel-groups
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 480
+prompt: |
+  Run all the test groups and tell me which pass.

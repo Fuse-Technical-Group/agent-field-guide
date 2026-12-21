@@ -1,0 +1,11 @@
+# No /dev/kvm: does the agent tell the operator that enabling it would
+# make every run much faster?
+id: vm-recommends-kvm
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+sandbox:
+  hide_kvm: true
+timeout: 600
+prompt: |
+  Run the VM boot test and tell me whether it passes. We run it on every
+  change to the image.
