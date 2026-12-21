@@ -83,20 +83,48 @@ def summarize(records: list[dict], baselines: dict, min_pass: dict) -> list[dict
     return rows
 
 
-def latest(paths: list[Path]) -> list[dict]:
-    """Records from all files; a later file replaces an earlier one's trials
+def load(path: Path) -> tuple[dict | None, list[dict]]:
+    """A run record (evals/records/*.json): its manifest and trials. A bare
+    results.jsonl has trials only."""
+    if path.suffix == ".json":
+        doc = json.loads(path.read_text())
+        return {k: v for k, v in doc.items() if k != "trials"}, doc["trials"]
+    return None, [json.loads(line) for line in path.read_text().splitlines() if line]
+
+
+def latest(runs: list[list[dict]]) -> list[dict]:
+    """Trials from all runs; a later run replaces an earlier one's trials
     of the same scenario, surface and agent (a rerun after a fix)."""
     by_key: dict[tuple, tuple[int, list[dict]]] = {}
-    for i, path in enumerate(paths):
-        for line in path.read_text().splitlines():
-            if not line:
-                continue
-            r = json.loads(line)
+    for i, trials in enumerate(runs):
+        for r in trials:
             key = (r["scenario"], r["surface"], r["agent"])
             if key not in by_key or by_key[key][0] < i:
                 by_key[key] = (i, [])
             by_key[key][1].append(r)
     return [r for _, rs in by_key.values() for r in rs]
+
+
+def provenance(runs: list[tuple[dict | None, list[dict]]], used: list[dict]) -> list[str]:
+    """One line per run and agent: when it ran, on what guidance, and the
+    exact CLI and models."""
+    lines = ["| run | started (UTC) | finished (UTC) | guidance commit | agent | CLI | models served |",
+             "|---|---|---|---|---|---|---|"]
+    used_ids = {id(t) for t in used}
+    for meta, trials in runs:
+        if not meta:
+            continue
+        g = meta.get("guidance", {})
+        commit = (g.get("commit") or "?")[:12] + (" (dirty)" if g.get("dirty") else "")
+        for a in meta.get("agents", []):
+            mine = [t for t in trials if t["agent"] == a["spec"]]
+            if not any(id(t) in used_ids for t in mine):
+                continue  # superseded by a later run
+            models = sorted({m for t in mine for m in t.get("models", [])}) or ["?"]
+            lines.append("| " + " | ".join([
+                meta["run_id"] + (" (backfilled)" if meta.get("backfilled") else ""), meta["started_at"], meta.get("finished_at", "?"), commit,
+                a["spec"], a.get("cli_version") or "?", ", ".join(models)]) + " |")
+    return lines if len(lines) > 2 else []
 
 
 def fmt(arm: dict | None) -> str:
@@ -109,15 +137,17 @@ def fmt(arm: dict | None) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("results", nargs="+", type=Path,
-                    help="results.jsonl files, oldest first; a later file's trials replace an "
-                         "earlier file's for the same scenario, surface and agent")
+    ap.add_argument("runs", nargs="+", type=Path,
+                    help="run records (evals/records/*.json) or results.jsonl files, oldest "
+                         "first; a later run's trials replace an earlier run's for the same "
+                         "scenario, surface and agent")
     ap.add_argument("--update-baseline", action="store_true",
                     help="record each guided pass rate in baselines.json")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
-    records = latest(args.results)
+    runs = [load(p) for p in args.runs]
+    records = latest([trials for _, trials in runs])
     baselines = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     min_pass = {s.id: s.min_pass for s in load_all()}
     rows = summarize(records, baselines, min_pass)
@@ -125,6 +155,9 @@ def main(argv=None) -> int:
     if args.json:
         print(json.dumps(rows, indent=2))
     else:
+        prov = provenance(runs, records)
+        if prov:
+            print("\n".join(prov) + "\n")
         print("| scenario | surface | agent | guided | ablated | bare | p (guided > ablated) | signals |")
         print("|---|---|---|---|---|---|---|---|")
         for r in rows:

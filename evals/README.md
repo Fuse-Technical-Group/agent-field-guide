@@ -38,13 +38,19 @@ and take minutes; CI doesn't run them.
 
 Before opening a pull request that changes the field guide or the
 principles, run the scenarios for the rules it changes, with every agent
-you support, and paste the report into the pull request:
+you support. Commit the run's record, and post the report as a comment on
+the pull request:
 
 ```shell
 uv run evals/run.py --changed-since origin/main \
   --agent claude:sonnet --agent codex:gpt-6.2-sol
-uv run evals/report.py evals/results/<run>/results.jsonl
+uv run evals/report.py evals/records/<run-id>.json > report.md
+git add evals/records/<run-id>.json
+gh pr comment <number> --body-file report.md
 ```
+
+A comment rather than an edit to the description, so each run's report
+stays in the pull request's history next to the commit it tested.
 
 `--changed-since` also prints the changed rules that no scenario covers.
 A new rule should come with a scenario. Run everything after a model
@@ -72,9 +78,20 @@ upgrade to see which rules broke or became redundant.
 - `--keep`: keep each trial's repo and `/tmp` for inspection. By default
   they are deleted after grading; the agent's raw output and parsed
   events stay under `evals/results/` (git-ignored).
-- `report.py` takes several results files, oldest first. A later file's
-  trials replace an earlier file's for the same scenario, surface and
-  agent, so a rerun after a fix supersedes the old rows.
+- Each run writes `evals/records/<run-id>.json`, which is committed: the
+  run's UTC start and finish (the run ID is its start), the guidance
+  commit and whether the guidance had uncommitted changes, each agent's
+  CLI version, requested model and effort, and per trial its outcome,
+  grader details, duration, cost, tokens, and the exact models the CLI
+  says served it (Claude reports them; Codex doesn't, so the requested
+  model stands in). No logs or paths. An interrupted run still writes
+  its record, marked `"complete": false`.
+- A record built after the fact from a run's logs carries a `backfilled`
+  note saying what it could not capture, and the report marks its run.
+- `report.py` takes several run records, oldest first. A later run's
+  trials replace an earlier run's for the same scenario, surface and
+  agent, so a rerun after a fix supersedes the old rows. The report
+  starts with a table of the runs it used and their provenance.
 - `report.py --update-baseline` records the guided pass rates in
   `baselines.json`. Commit it when a run is the new expected level.
 

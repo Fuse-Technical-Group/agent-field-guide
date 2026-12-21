@@ -45,8 +45,9 @@ start from `dist/agents-md/AGENTS.md`.
   - `uv run pytest`, which runs every test in `tests/`;
   - the field guide check below.
 - When a change edits the field guide or the principles, run the behavior
-  evals for the rules it changes before opening the pull request, and paste
-  the report into its description. Add a scenario for a new rule. See
+  evals for the rules it changes before opening the pull request, commit
+  the run's record, and post the report as a comment on the pull request.
+  Add a scenario for a new rule. See
   `evals/README.md`. They call real models, so CI doesn't run them.
 
 ## The field guide in this file

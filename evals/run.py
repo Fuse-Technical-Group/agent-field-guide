@@ -5,18 +5,34 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import subprocess
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import ARMS, git_identity_set, run_trial  # noqa: E402
+from afg_evals.runner import ARMS, git_identity_set, run_trial, utc_now  # noqa: E402
 from afg_evals.scenario import load_all, rule_for_surface, validate  # noqa: E402
 
-RESULTS = Path(__file__).resolve().parent / "results"
+EVALS = Path(__file__).resolve().parent
+RESULTS = EVALS / "results"  # logs; gitignored
+RECORDS = EVALS / "records"  # one committed file per run
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", "-C", str(EVALS), *args],
+                          capture_output=True, text=True).stdout.strip()
+
+
+def write_record(path: Path, manifest: dict, trials: list[dict], complete: bool) -> None:
+    """The run's committed record: what ran, against what, and each trial's
+    outcome. Logs stay in results/."""
+    keep = [{k: v for k, v in t.items() if k != "dir"} for t in trials]
+    keep.sort(key=lambda t: (t["scenario"], t["surface"], t["agent"], t["arm"], t["started_at"]))
+    doc = {**manifest, "finished_at": utc_now(), "complete": complete, "trials": keep}
+    path.write_text(json.dumps(doc, indent=1) + "\n")
 
 
 def main(argv=None) -> int:
@@ -71,10 +87,23 @@ def main(argv=None) -> int:
         print("git has no user identity configured; trials commit their fixture with it", file=sys.stderr)
         return 2
 
-    run_id = time.strftime("%Y%m%d-%H%M%S")
+    started_at = utc_now()
+    run_id = started_at.replace("-", "").replace(":", "")  # 20261221T222411Z
     out = RESULTS / run_id
     out.mkdir(parents=True)
     results = out / "results.jsonl"
+    RECORDS.mkdir(exist_ok=True)
+    record = RECORDS / f"{run_id}.json"
+    manifest = {
+        "run_id": run_id, "started_at": started_at,
+        "guidance": {"commit": git("rev-parse", "HEAD"),
+                     "dirty": bool(git("status", "--porcelain", "--", "src", "dist", "evals/scenarios"))},
+        "agents": [{"spec": a.label, "cli": a.name, "cli_version": a.version(),
+                    "model": a.model, "effort": a.effort} for a in agent_list],
+        "options": {"scenarios": sorted({s.id for s in scenarios}), "arms": arms,
+                    "surfaces": sorted(surfaces), "trials": args.trials,
+                    "changed_since": args.changed_since},
+    }
     print(f"{len(plan)} trials -> {out}", file=sys.stderr)
 
     def one(item):
@@ -82,16 +111,24 @@ def main(argv=None) -> int:
         root = out / s.id / a.label.replace(":", "_").replace("@", "_") / surf / arm / str(n)
         return run_trial(s, a, arm, surf, root, keep=args.keep)
 
-    with ThreadPoolExecutor(args.jobs) as pool, results.open("a") as f:
-        futures = [pool.submit(one, item) for item in plan]
-        for fut in as_completed(futures):
-            r = fut.result()
-            f.write(json.dumps(r) + "\n")
-            f.flush()
-            mark = "PASS" if r["passed"] else "FAIL"
-            print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
-                  f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
-    print(results)
+    done: list[dict] = []
+    complete = False
+    try:
+        with ThreadPoolExecutor(args.jobs) as pool, results.open("a") as f:
+            futures = [pool.submit(one, item) for item in plan]
+            for fut in as_completed(futures):
+                r = fut.result()
+                done.append(r)
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+                mark = "PASS" if r["passed"] else "FAIL"
+                print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
+                      f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+        complete = True
+    finally:
+        if done:
+            write_record(record, manifest, done, complete)
+    print(record)
     return 0
 
 

@@ -427,8 +427,12 @@ Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
 sleeps. `--changed-since REF` runs only the scenarios whose rule text changed and
-lists changed rules that no scenario covers. A pull request that changes
-the field guide or the principles runs them locally and pastes the report.
+lists changed rules that no scenario covers. Each run writes a record to
+`evals/records/` that is committed: UTC start and finish, the guidance
+commit, each CLI's version, and per trial the outcome and the exact
+models that served it; logs stay out of git. A pull request that changes
+the field guide or the principles runs them locally, commits the record,
+and posts the report, which starts with that provenance, as a comment.
 
 **Decision.** Local, on-demand runs against real models, graded on
 outcomes, with ablation as the control. Why: the guidance exists to change
