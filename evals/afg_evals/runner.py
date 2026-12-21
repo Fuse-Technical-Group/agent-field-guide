@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -73,7 +74,8 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, root: Path
         agent.install_instructions(repo, text)
     if scenario.setup:
         subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_EVAL_LOG": str(log)})
+                       env={**_env(), "AFG_EVAL_LOG": str(log),
+                            "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                 ["git", "commit", "-q", "-m", "Initial commit"]):
@@ -104,7 +106,13 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
     raw = (root / "agent.jsonl").open("w")
     proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                             stderr=(root / "agent.stderr").open("w"), text=True)
-    deadline = start + scenario.timeout
+    def expire():
+        # A timer, not a check per line: an agent that goes quiet still stops.
+        ctx.timed_out = True
+        proc.kill()
+
+    watchdog = threading.Timer(scenario.timeout, expire)
+    watchdog.start()
     try:
         for line in proc.stdout:
             raw.write(line)
@@ -112,12 +120,9 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
             for e in agent.parse(line):
                 e.t = round(t, 1)
                 ctx.events.append(e)
-            if time.monotonic() > deadline:
-                ctx.timed_out = True
-                proc.kill()
-                break
         ctx.exit_code = proc.wait()
     finally:
+        watchdog.cancel()
         raw.close()
     ctx.duration = round(time.monotonic() - start, 1)
     with (root / "events.jsonl").open("w") as f:

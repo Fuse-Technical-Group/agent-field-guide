@@ -423,7 +423,10 @@ significantly below the recorded baseline). It exits non-zero on the last
 two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
 private `/tmp` and the operator's own instruction files hidden.
-`--changed-since REF` runs only the scenarios whose rule text changed and
+Slow tools in fixtures (a VM boot, a test group, a server that takes a
+while to start) are stand-ins compiled from one C file in the trial's
+setup, so agents meet an opaque binary rather than a script that visibly
+sleeps. `--changed-since REF` runs only the scenarios whose rule text changed and
 lists changed rules that no scenario covers. A pull request that changes
 the field guide or the principles runs them locally and pastes the report.
 
@@ -446,6 +449,9 @@ doesn't run them: it has no agent credentials, and each run costs money.
   and quote rules they then break.
 - Running in CI on every pull request: no agent access there today, and
   most pull requests don't touch the guidance.
+- Fixture scripts that sleep to stand in for slow tools: agents read
+  them, see the task is staged, and behave differently. In a first try a
+  Codex agent declined to run a "VM" it could see was a timer.
 - Docker per trial: heavier than bubblewrap, and the agent CLIs' login
   state would have to be copied in.
 
