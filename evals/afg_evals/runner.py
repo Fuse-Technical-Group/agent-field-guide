@@ -49,6 +49,11 @@ class Context:
         return p.read_text().splitlines() if p.exists() else []
 
 
+def git_identity_set() -> bool:
+    """Trials commit their fixture with the configured identity; there is no fallback."""
+    return subprocess.run(["git", "var", "GIT_COMMITTER_IDENT"], capture_output=True).returncode == 0
+
+
 def guidance_for(arm: str, surface: str, scenario: Scenario) -> str | None:
     if arm == "bare":
         return None

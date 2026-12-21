@@ -12,7 +12,7 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import run_trial  # noqa: E402
+from afg_evals.runner import git_identity_set, run_trial  # noqa: E402
 from afg_evals.scenario import load, load_all, validate  # noqa: E402
 
 GUIDE = textwrap.dedent("""\
@@ -162,6 +162,7 @@ class FakeClaude(agents.Claude):
 
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
 @pytest.mark.parametrize("arm,passed", [("guided", True), ("ablated", False), ("bare", False)])
 def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed):
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")

@@ -56,6 +56,8 @@ upgrade to see which rules broke or became redundant.
   read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
   files outside the trial repo are hidden, so only the arm's guidance
   reaches the agent.
+- A git identity: each trial commits its fixture with the one you have
+  configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
   `~/.cache`) stay writable for auth refresh. Each CLI runs without your

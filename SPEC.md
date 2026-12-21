@@ -456,7 +456,9 @@ look redundant when the failures it targets appear in long tasks.
 
 **Test path.** `tests/test_evals.py` covers rule IDs and ablation, that
 every scenario's rule exists, the adapters' parsing, the report's signals
-and exit code, and one sandboxed trial per arm with a scripted fake agent.
+and exit code, and one sandboxed trial per arm with a scripted fake agent. That test
+skips where bwrap can't create namespaces or git has no identity, as in
+CI.
 Remove the masking of global instruction files from
 `evals/afg_evals/sandbox.py`: the sandboxed trial test fails. Restore it:
 it passes.

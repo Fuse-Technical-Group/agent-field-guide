@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import ARMS, run_trial  # noqa: E402
+from afg_evals.runner import ARMS, git_identity_set, run_trial  # noqa: E402
 from afg_evals.scenario import load_all, rule_for_surface, validate  # noqa: E402
 
 RESULTS = Path(__file__).resolve().parent / "results"
@@ -66,6 +66,9 @@ def main(argv=None) -> int:
         return 0
     if not sandbox.available():
         print("bwrap (bubblewrap) is required", file=sys.stderr)
+        return 2
+    if not git_identity_set():
+        print("git has no user identity configured; trials commit their fixture with it", file=sys.stderr)
         return 2
 
     run_id = time.strftime("%Y%m%d-%H%M%S")
