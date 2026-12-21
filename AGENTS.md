@@ -60,7 +60,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=24d5b1f9d17d2c58a9c83f602eb01a2f9b120b92 -->
+<!-- agent-field-guide:start version=10908fe3e802735c9776abab10eedea74b68f2d4 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -207,6 +207,12 @@ Format, so the files stay machine-checkable:
   REQUIREMENTS.md states, with a comment next to the pin saying why and
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
+- **Clean up scratch.** Build outputs, disk images, test folders and logs
+  that don't belong in the repo go under `/tmp/<task-slug>/`. When your
+  work is done, delete them and stop the servers, VMs and containers you
+  started, once you're confident nobody will use them again. Keep what an
+  open question, a check you may rerun, or a later step still needs, and
+  tell the user what you kept and where.
 
 ## Anything users see
 

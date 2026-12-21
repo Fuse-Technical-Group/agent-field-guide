@@ -23,6 +23,10 @@ Notable changes to this repo are recorded here. The format is based on
   credentials come from a Workspace secret bound to the repository, shared
   settings sit in one `.env` that new worktrees link to, and scratch goes
   under `/tmp/<task-slug>/`.
+- Agents clean up their scratch when their work is done: the field guide
+  says so, batches delete theirs before handing off, and the Open PR steps
+  delete what is left. Each keeps only what someone may still use, and
+  says what it kept.
 - Public release under the MIT license. The starter files install and
   update without a GitHub login.
 - The governance lint checks that README.md has Installation, Usage and
