@@ -60,7 +60,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=da60a794f57691ae1ec6a53c909baec0711c9b53 -->
+<!-- agent-field-guide:start version=c1c8b9d478d2711942752ba5ea82ed52abcf02cb -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -188,9 +188,11 @@ Format, so the files stay machine-checkable:
   just that job, not a new push.
 - **Fast feedback at equal quality.** When a build, test or proof takes
   more than a few minutes, find out where the time goes before running it
-  again. Use the hardware the machine has (`/dev/kvm`, cores, memory)
-  rather than emulating it, run independent tests and proofs in parallel,
-  and while iterating run only the tests that cover your change. Wait for
+  again. VMs and emulators are fine; run them with the machine's hardware
+  acceleration (`/dev/kvm`) rather than software CPU emulation when it's
+  available and the guest uses the host's CPU architecture. Use the
+  machine's cores to run independent tests and proofs in parallel, and
+  while iterating run only the tests that cover your change. Wait for
   a condition, not a fixed time, and size timeouts from how long things
   actually take. If a small change on the user's side, like enabling
   hardware virtualization or adding disk space, would make a long wait
