@@ -187,3 +187,19 @@ def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
     bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"], env=env)
     assert bad.returncode == 2
     assert (tmp_path / "tests.log").read_text().startswith("file upper ")
+
+
+class QuietAgent(agents.Claude):
+    name = "quiet"
+
+    def command(self, prompt, workdir):
+        return ["sleep", "30"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_silent_agent_is_stopped_at_the_timeout(tmp_path):
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    scenario.timeout = 2
+    record = run_trial(scenario, QuietAgent("x"), "bare", "field-guide", tmp_path / "t")
+    assert record["timed_out"] and record["duration_s"] < 10
