@@ -629,7 +629,8 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   process instead of the code, such as a label or a line in the pull
   request body. Each is allowed only with a reason recorded in SPEC.md
   or in a comment in the workflow file. None is an absolute ban.
-- A check decides only from repo contents.
+- A check on a change decides only from repo contents. Pre-flight checks
+  a run's inputs, such as secrets, not the change.
 
 The existing rules stay: pre-flight the inputs a run needs, and never
 re-run a proven tree. "Local first" now points at the local check
@@ -844,7 +845,10 @@ The line is written once, and changes only if the command changes. With
 no argument, the command runs every local check. With one argument, a git
 ref, it runs only the checks the files changed since that ref need. A
 runner that needs `--` before arguments carries it in the line, as in
-`Local check: npm run check --`. Which checks a change needs lives inside
+`Local check: npm run check --`. The check plan's tiers apply: a run with
+a ref leaves out the checks the plan runs once per pull request, and
+nightly and before-release checks run on their own schedule, outside both
+(§spec:check-plan). Which checks a change needs lives inside
 the command, never in the agent guidance file (operator, 2026-12-22).
 
 When a repo has no `Local check:` line and already has one command that
