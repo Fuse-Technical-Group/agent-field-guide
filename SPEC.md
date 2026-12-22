@@ -469,8 +469,9 @@ look redundant when the failures it targets appear in long tasks.
 - rule IDs and ablation, that every scenario's rule exists, and the rules
   `--changed-since` reports;
 - the adapters' parsing, including the exact models Claude reports;
-- the report's signals, its exit code, a later run superseding an earlier
-  one, and a run record that keeps provenance and drops log paths;
+- the report's signals, its exit code, a later run replacing only the
+  arms it reran, and a run record that keeps provenance and drops log
+  paths;
 - the slow-tool stand-ins, including a database another run holds;
 - one sandboxed trial per arm with a scripted fake agent, and a silent
   agent stopped at the timeout.
