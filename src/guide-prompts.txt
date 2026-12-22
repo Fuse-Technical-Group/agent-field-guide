@@ -1,7 +1,8 @@
 # Shared prompts that src/agents-md/field-guide.md condenses, one name per
-# line (a file in src/prompts/ without .md). A pull request that changes one
-# must change the guide too, or say why not in its description; see
-# scripts/check_guide_lockstep.py.
+# line (a file in src/prompts/ without .md). src/guide-map.yml says which
+# guide items condense each of their rules, and
+# scripts/check_guide_lockstep.py fails a change to a rule that leaves those
+# items alone.
 principles
 judgement
 ui-rules

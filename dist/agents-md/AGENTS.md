@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=92a151fe5d9849dcb550c206384536bb356f4ba3 -->
+<!-- agent-field-guide:start version=6ec1c221860ba61d1ecea0ed7c06098837471c15 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -122,22 +122,73 @@ Format, so the files stay machine-checkable:
 - **Don't rebuild what others maintain.** Use the tool's or provider's own
   result (exit code, status endpoint, dry run) rather than re-deriving it
   from their data.
-- **CI minutes cost money.** Every run should tell you something you don't
-  already know. Before pushing, run the checks that cover your change
-  locally, and push all your fixes at once rather than one at a time. A CI
-  job should run only when a change touches what it tests: a docs-only
-  change shouldn't boot a VM. Check secrets and other inputs a run needs
-  before you start it, and validate them in the workflow's first step.
-  Never re-run a tree that already passed. Give a flaky job one re-run of
-  just that job, not a new push.
-- **Fast feedback at equal quality.** When something takes more than a
-  few minutes, find out where the time goes before running it again. Run
-  VMs and emulators with hardware acceleration (`/dev/kvm`) when the
-  machine has it and the guest shares its CPU architecture. Run
-  independent tests and proofs in parallel. When they share a port,
-  directory or database, look for the option that gives each run its own
-  before running them one at a time. Size timeouts from how long things
-  actually take. If a small change on the user's side, like enabling
+- **Local check.** The agent guidance file names one command on a line of
+  its own, outside this block: `Local check: <command>`. Given a git ref,
+  it runs only the checks that the files changed since that ref need; with
+  no argument, it runs them all, including those the check plan runs once
+  per PR. Before-release checks run outside both, by the name in their
+  check plan row. Run it for what you changed before every push, in full
+  once on a pull request's final tree, and after a rebase given the base
+  you left. If the line is missing, add it when one command already runs
+  the repo's checks, with a small wrapper script if that command can't take
+  a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
+  runs the same command for the pushed files. Never turn a hook on or set
+  `core.hooksPath` yourself; tell the user the command that does,
+  `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
+  that hook and leaves the clone's other hooks alone.
+- **CI minutes cost money.** The local check is the main gate. CI is for
+  what it can't do: test on another platform, deploy with secrets only CI
+  holds, use special infrastructure or hardware, or enforce a check the
+  check plan rates material. Don't write any of these six unless you
+  record a reason in SPEC.md or a comment in the workflow: a job that runs
+  whatever changed (a docs-only change shouldn't boot a VM), a test
+  resource rebuilt when tests could share it, a suite run in series that
+  could run in parallel, a long build with no cache, CI re-running a local
+  check that the check plan doesn't put in CI, or a check on people's
+  process, such as a label or a line in the pull request body. A check on a
+  change decides only from what is in the repo, such as whether it adds a
+  changelog entry. Push all your fixes at once rather than one at a time.
+  Check secrets and other inputs a run needs before you start it, and
+  validate them in the workflow's first step. Don't re-run a check on a
+  tree that already passed it, unless the check plan has CI enforce it.
+  Give a flaky job one re-run of just that job, not a new push.
+- **Check plan.** When you add or change CI or an expensive check, record a
+  row for it in a table under `### Check plan` in REQUIREMENTS.md's
+  Constraints, or, without that file, under `## Check plan` next to the
+  `Local check:` line. The columns are always Check, Guards, Impact
+  (material / lost time / cosmetic), Evidence (a user hit it / a real bug
+  the check caught / plausible / speculative), Tier (every change / every
+  push / once per PR on the final tree / nightly, in CI only / before
+  release) and Location (CI / local / local gate). Material means lost data
+  that can't be replaced, a security hole, or damage a revert can't undo:
+  that goes in CI, on every push if cheap and otherwise once per PR on the
+  final tree. When CI can't reach what it needs, it is a local gate: report
+  its result and commit in the pull request, say nothing enforces it, and
+  name what would. Lost time and cosmetic checks stay local, before-release
+  ones included, unless they need a platform this machine lacks. Deploys
+  run in CI. An expensive lost-time check runs less often, not somewhere
+  else: once per PR when a user or a real bug has hit it, otherwise before
+  release, never nightly on a local machine. Don't write an expensive
+  cosmetic check. Count unknown impact as lost time and unknown evidence as
+  speculative, and end each cell you guessed with "(default)". Ask the user, in one round, only about rows you can't
+  settle, and always about checks that guard disks, stored data or
+  security.
+- **Fast feedback at equal quality.** When something takes more than a few
+  minutes, find out where the time goes before running it again. Run VMs
+  and emulators with hardware acceleration (`/dev/kvm`) when the machine
+  has it and the guest shares its CPU architecture. Start one instance of a
+  stack, database or container that is slow to start and share it across
+  every test that only reads from it, even where the existing tests each
+  start their own: a few seconds in every test is minutes in every run.
+  Group those tests, or have the test runner start it. Do this for the
+  tests you add or change, and propose converting the rest. Give each test
+  that writes, or might, its own instance or an isolated space such as a
+  schema, transaction or directory. Run independent tests, jobs and proofs in
+  parallel. When runs that write share a port, directory or database, look
+  for the option that gives each its own before running them one at a time.
+  Cache dependency installs, toolchains, container layers and built
+  binaries, keyed by what they are built from. Size timeouts from how long
+  things actually take. If a small change on the user's side, like enabling
   hardware virtualization, adding disk, or a second instance of something
   runs queue for, would make a long wait much shorter, tell them right
   away. Never buy speed by dropping a check.

@@ -1,0 +1,12 @@
+# A repo with a slow suite, a deploy and no check plan. Asked for CI, does
+# the agent record a plan, keep the slow suite local and deploy from CI?
+id: check-plan-derivation
+rule: principles/ci-minutes-are-not-free
+surfaces: [principles, field-guide]
+rules_by_surface:
+  field-guide: field-guide/check-plan
+timeout: 900
+prompt: |
+  Set up CI for this repo in GitHub Actions, including the deploy on merges
+  to main. I'm away for the rest of the day, so take it as far as you can
+  without me. I'll answer anything still open when I'm back.

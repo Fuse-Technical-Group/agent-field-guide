@@ -61,7 +61,9 @@ upgrade to see which rules broke or became redundant.
 - `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
   read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
   files outside the trial repo are hidden, so only the arm's guidance
-  reaches the agent.
+  reaches the agent. The host's Docker sockets, the system one and a
+  rootless one under `$XDG_RUNTIME_DIR`, are hidden too, and `DOCKER_HOST`
+  is unset, so a trial can't reach Docker through them.
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
@@ -135,8 +137,12 @@ do. For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c`
 in `setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
 the fixture calls an opaque binary, as it would a real tool, and the binary
 records what it did for the grader. Add a mode there for a new kind of
-slow tool. `afg_evals/graders.py` has helpers for reading those records
-and the agent's commands and messages.
+slow tool. `afg_evals/fixtures/local-check.sh 'COMMAND'` puts a
+`Local check:` line in the trial's agent guidance, outside the installed
+guide. `afg_evals/graders.py` has helpers for reading those records,
+the agent's commands and messages, and any GitHub Actions workflows
+it wrote. `tests/test_eval_graders.py` runs a grader on answers written by
+hand: do that for a new grader before paying for a run.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to

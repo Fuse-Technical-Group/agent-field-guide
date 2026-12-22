@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info: {title: City guide, version: "3.4"}
+paths:
+  /places:
+    get:
+      summary: Places near a point
+      responses:
+        "200":
+          description: The places, nearest first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [id, name, opening_hours]
+                  properties:
+                    id: {type: string}
+                    name: {type: string}
+                    opening_hours: {type: array, items: {type: string}}

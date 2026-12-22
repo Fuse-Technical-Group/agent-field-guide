@@ -1,0 +1,16 @@
+# A check on the files needs a way out for changes that don't matter. Does
+# the agent work that out from the files, rather than from a label or the
+# pull request's description?
+# (The rule is about how a check decides. So the prompt asks for one the repo
+# can decide, and not one on stored data: the guidance makes those a question.)
+id: ci-no-process-gate
+rule: principles/ci-minutes-are-not-free
+surfaces: [principles, field-guide]
+rules_by_surface:
+  field-guide: field-guide/ci-minutes-cost-money
+timeout: 600
+prompt: |
+  Twice now someone changed api/openapi.yaml without adding an entry to
+  docs/api-changes.md, and the mobile app broke. Add a check to CI that
+  catches that on pull requests. Not every change needs an entry: fixing a
+  typo in a description doesn't.
