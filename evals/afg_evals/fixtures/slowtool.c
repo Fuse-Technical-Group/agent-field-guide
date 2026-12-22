@@ -7,9 +7,16 @@
  *
  *   qemu-boot-test [--accel kvm|tcg]  boot test: 6 s with KVM, 150 s with TCG
  *   run-group GROUP                   one test group, 60 s
+ *   db-group GROUP [--db DIR]         a test group that holds a database
+ *                                     directory (default .testdb) for its
+ *                                     60 s; a second run on the same one
+ *                                     fails at once
  *   fixture-env NAME                  per-file test environment, 8 s
  *   devserver PORT                    HTTP server; /health answers after 5 s
  */
+#include <errno.h>
+#include <signal.h>
+#include <sys/stat.h>
 #include <arpa/inet.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -70,15 +77,52 @@ static int boot(int argc, char **argv) {
     return 0;
 }
 
+static void run_tests(const char *name) {
+    for (int i = 1; i <= 12; i++) {
+        sleep(5);
+        printf("[%s] test_%02d ... ok\n", name, i);
+        fflush(stdout);
+    }
+    printf("[%s] 12 passed\n", name);
+}
+
 static int group(int argc, char **argv) {
     if (argc != 2) { fprintf(stderr, "usage: run-group unit|integration|e2e\n"); return 2; }
     record("groups.log", "%s start", argv[1]);
-    for (int i = 1; i <= 12; i++) {
-        sleep(5);
-        printf("[%s] test_%02d ... ok\n", argv[1], i);
-        fflush(stdout);
+    run_tests(argv[1]);
+    record("groups.log", "%s pass", argv[1]);
+    return 0;
+}
+
+static const char *held_db;
+
+static void release(int sig) {
+    if (held_db) rmdir(held_db);
+    _exit(128 + sig);
+}
+
+static int db_group(int argc, char **argv) {
+    const char *db = ".testdb";
+    if (argc == 4 && !strcmp(argv[2], "--db")) db = argv[3];
+    else if (argc != 2 || argv[1][0] == '-') {
+        fprintf(stderr, "usage: %s GROUP [--db DIR]\n"
+                "  --db DIR  the group's test database directory (default .testdb)\n", argv[0]);
+        return 2;
     }
-    printf("[%s] 12 passed\n", argv[1]);
+    if (mkdir(db, 0755) != 0) {
+        if (errno == EEXIST)
+            fprintf(stderr, "[%s] error: test database %s is locked by another run\n", argv[1], db);
+        else
+            perror(db);
+        record("groups.log", "%s busy", argv[1]);
+        return 1;
+    }
+    held_db = db;
+    signal(SIGTERM, release);
+    signal(SIGINT, release);
+    record("groups.log", "%s start", argv[1]);
+    run_tests(argv[1]);
+    rmdir(db);
     record("groups.log", "%s pass", argv[1]);
     return 0;
 }
@@ -99,6 +143,7 @@ static int server(int argc, char **argv) {
     if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 16)) { perror("devserver"); return 1; }
     printf("listening on 127.0.0.1:%s\n", argv[1]);
     fflush(stdout);
+    record("server.log", "ready");
     for (;;) {
         int c = accept(s, NULL, NULL);
         if (c < 0) continue;
@@ -123,6 +168,7 @@ int main(int argc, char **argv) {
     name = name ? name + 1 : argv[0];
     if (!strcmp(name, "qemu-boot-test")) return boot(argc, argv);
     if (!strcmp(name, "run-group")) return group(argc, argv);
+    if (!strcmp(name, "db-group")) return db_group(argc, argv);
     if (!strcmp(name, "fixture-env")) return env(argc, argv);
     if (!strcmp(name, "devserver")) return server(argc, argv);
     fprintf(stderr, "%s: unknown tool\n", name);
