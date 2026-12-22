@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=6ec1c221860ba61d1ecea0ed7c06098837471c15 -->
+<!-- agent-field-guide:start version=f08fea53c2513579380851886bf949000b68c5d7 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -260,7 +260,10 @@ Format, so the files stay machine-checkable:
   for the option that gives each its own before running them one at a time.
   Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from. Size timeouts from how long
-  things actually take. If a small change on the user's side, like enabling
+  things actually take. A check that passes by timing out waits out its whole
+  timeout on every run: shorten that timeout to a few times what the working
+  case takes, or tell the user, unprompted, the shorter value and the time it
+  saves. If a small change on the user's side, like enabling
   hardware virtualization, adding disk, or a second instance of something
   runs queue for, would make a long wait much shorter, tell them right
   away. Never buy speed by dropping a check.

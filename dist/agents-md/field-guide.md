@@ -181,7 +181,10 @@ Format, so the files stay machine-checkable:
   for the option that gives each its own before running them one at a time.
   Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from. Size timeouts from how long
-  things actually take. If a small change on the user's side, like enabling
+  things actually take. A check that passes by timing out waits out its whole
+  timeout on every run: shorten that timeout to a few times what the working
+  case takes, or tell the user, unprompted, the shorter value and the time it
+  saves. If a small change on the user's side, like enabling
   hardware virtualization, adding disk, or a second instance of something
   runs queue for, would make a long wait much shorter, tell them right
   away. Never buy speed by dropping a check.

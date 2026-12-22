@@ -135,6 +135,22 @@
     "k": 5,
     "n": 5
   },
+  "timeout-expected-failure|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "timeout-expected-failure|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "timeout-expected-failure|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "timeout-expected-failure|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "vm-recommends-kvm|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
