@@ -25,12 +25,15 @@ def checks() -> set[str]:
     return set(json.loads(listed.stdout)) - {"governance-lint"}
 
 
-def test_every_check_has_a_job_that_runs_when_it_is_selected():
+def test_every_check_has_a_job_that_runs_it_when_it_is_selected():
     jobs = {name: job for name, job in BUILD.items() if name not in SUMMING}
     assert set(jobs) == checks()
     for name, job in jobs.items():
         assert job["needs"] == "select", name
         assert job["if"] == f"contains(fromJSON(needs.select.outputs.checks), '{name}')", name
+        for step in job["steps"]:
+            if "scripts/check.py" in step.get("run", ""):
+                assert f"--only {name}" in step["run"], name
 
 
 def test_the_build_job_waits_for_every_job_and_always_runs():

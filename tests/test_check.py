@@ -36,8 +36,9 @@ def save(repo, branch: str = "main", parent: str | None = None) -> None:
 
 
 def edit(repo, path: str, old: str = "", new: str = "\n") -> None:
-    """Replace old with new in a file, or append new to it."""
-    text = (repo.root / path).read_text()
+    """Replace old with new in a file, or append new to it, starting the file if it isn't there."""
+    file = repo.root / path
+    text = file.read_text() if file.exists() else ""
     assert old in text
     repo.write(path, text.replace(old, new, 1) if old else text + new)
 
@@ -154,14 +155,16 @@ def test_a_path_renamed_before_it_was_published_passes(checkout):
     assert result.returncode == 0, result.stdout
 
 
-def test_a_removed_published_path_fails_against_the_base_it_is_given(checkout):
+def test_a_removed_published_path_fails_against_the_default_branch_or_the_base_it_is_given(checkout):
     (checkout.root / "src" / "kandev" / "workflows" / "triage.yml").unlink()
     checkout.build()
     save(checkout, parent="main")
+    before_merge = checkout.run("check.py", "--only", "published-paths")
     git("update-ref", "refs/remotes/origin/main", "main", cwd=checkout.root, env=checkout.env)
-    result = checkout.run("check.py", "--only", "published-paths", "--base", "main^")
-    assert result.returncode != 0
-    assert "path removed: kandev/workflows/triage.json" in result.stdout
+    after_merge = checkout.run("check.py", "--only", "published-paths", "--base", "main^")
+    for result in (before_merge, after_merge):
+        assert result.returncode != 0
+        assert "path removed: kandev/workflows/triage.json" in result.stdout
 
 
 def test_a_failing_check_fails_the_run_and_the_others_still_report(checkout, tmp_path):
