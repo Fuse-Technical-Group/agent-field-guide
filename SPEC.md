@@ -279,7 +279,7 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Guide and prompts change in step §spec:guide-prompt-lockstep
 
-*Status: not started*
+*Status: in progress*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 drift check, its map and `src/guide-prompts.txt` are unpublished, so they
@@ -287,16 +287,19 @@ are free to change. The prompts and the guide ship verbatim and gain no
 markup.
 
 **Behavior.** `src/guide-prompts.txt` names the shared prompts that
-`src/agents-md/field-guide.md` condenses. A map file links each guide
-bullet to the prompt rules it condenses, and marks every other rule in
-the listed prompts "not condensed". Rules and bullets are addressed by
-label, the way the evals address them (§spec:guidance-evals): a guide
-bullet by its bold label, and a prompt rule by its prompt and the label
-path of its line. That path is a numbered or lettered item, a bullet, or
-an uppercase heading, followed by the labels of the sub-items under it.
-A line with no label of its own belongs to the rule it sits under. A link
-or mark on a rule covers the sub-items under it, unless a sub-item has
-its own entry.
+`src/agents-md/field-guide.md` condenses. A map file,
+`src/guide-map.yml`, links each prompt rule to the guide bullets that
+condense it, and marks every other rule in the listed prompts "not
+condensed". Rules and bullets are addressed by label, never by number, as
+in the evals (§spec:guidance-evals). A label is the opening words of a
+line: the bold label where a guide bullet has one, or the uppercase title
+of a principle. A guide paragraph can be linked like a bullet. A prompt
+rule is addressed by its prompt and the label path of its line: a
+numbered or lettered item, a bullet, or an uppercase heading, followed by
+the labels of the sub-items under it. A line that starts none of these
+belongs to the rule it sits under. A prompt's first line is its title, a
+rule with nothing under it. A link or mark on a rule covers the sub-items
+under it, unless a sub-item has its own entry.
 
 The check compares the pull request's head with its base, reading only
 repo files at those two commits. It fails, naming the rule and every
@@ -305,7 +308,8 @@ guide bullet involved, when:
 - a rule's text changed and a bullet it links to, in the base map or the
   head map, did not change;
 - a listed prompt has a rule that no link or mark covers;
-- a link names a rule or a bullet that doesn't exist;
+- a link names a rule or a bullet that doesn't exist, or a label fits
+  more than one;
 - a listed name has no prompt file, so renaming a prompt can't switch the
   check off;
 - git can't find the base, so a shallow checkout can't switch it off.
@@ -329,7 +333,11 @@ at its bullet, and an edit shows that someone looked. Checking links from
 both the base map and the head map stops a pull request from unlinking a
 rule to make it pass. To stop condensing a rule, the pull request edits
 the bullet it leaves, which it changes anyway. The map uses YAML, which
-the build already parses with a locked dependency.
+the build already parses with a locked dependency. Labels are opening
+words because the bullets that condense the UI, judgement and security
+prompts have no bold label, and adding one would be markup. A title
+covers nothing else, so marking it "not condensed" can't hide a new
+principle.
 
 **Alternatives rejected.**
 

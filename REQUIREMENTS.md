@@ -84,9 +84,9 @@ production, after first trying to make the local check run.
   `AGENTS.md` out of step with the guide.
 - A pull request that changes a prompt rule the guide condenses, without
   changing the guide bullet that condenses it, shall fail, naming the
-  rule and the bullet. Re-recording the rule's fingerprint alone shall
-  not make it pass. The check shall read only repo files: no pull request
-  body text or label shall change its result.
+  rule and the bullet. Changing the map between rules and bullets alone
+  shall not make it pass. The check shall read only repo files: no pull
+  request body text or label shall change its result.
 - A README-only pull request in this repo shall run no build or test
   job. A pull request touching `src/` shall run them, with uv's cache.
 - This repo's `AGENTS.md` shall name one local check command, and shall

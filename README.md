@@ -295,11 +295,12 @@ delete them.
 | `src/agents-md/` | `field-guide.md`, a hand-condensed version of `src/prompts/` (when a prompt changes, check whether it needs the same change); `sync.sh`; and `CLAUDE.md`. The build generates the starter `AGENTS.md`. A change here also means regenerating the root `AGENTS.md` (see its "field guide" section). |
 | `src/retired.txt` | Published paths and workflow names removed on purpose |
 | `src/guide-prompts.txt` | The prompts `field-guide.md` condenses, which must change in step with it |
+| `src/guide-map.yml` | Which guide items condense each rule of those prompts |
 | `overlays/` | Personal overlays: replacement prompts, one folder each |
 | `scripts/build.py` | Builds `dist/` from `src/` and `overlays/` |
 | `scripts/check_published_paths.py` | Fails a pull request that removes a published path or workflow name not listed in `src/retired.txt` |
 | `scripts/new_overlay.py` | Starts an overlay |
-| `scripts/check_guide_lockstep.py` | Fails a pull request that changes a listed prompt but not the guide |
+| `scripts/check_guide_lockstep.py` | Fails a change to a condensed rule that leaves its guide items alone |
 
 ### Change a rule or a workflow
 
@@ -315,10 +316,12 @@ text when the step runs, and a prompt may reference others the same way.
 The build fails when a line names a prompt that doesn't exist, or when
 prompts reference each other in a loop.
 
-A pull request that changes a prompt named in `src/guide-prompts.txt`
-fails CI unless it also changes `src/agents-md/field-guide.md`. When the
-guide needs no change, add the line
-`Field guide: no change needed — <reason>` to the pull request description.
+`src/agents-md/field-guide.md` condenses the prompts named in
+`src/guide-prompts.txt`, and `src/guide-map.yml` links each of their rules
+to the guide items that condense it. A pull request that changes a linked
+rule fails CI unless it also changes every guide item linked to it. A new
+rule needs an entry in the map: its guide items, or `not condensed`. Check
+your commits with `uv run scripts/check_guide_lockstep.py`.
 
 Overlays in `overlays/` build alongside the shared prompts (see
 "Personalize it"). To preview an overlay kept outside this repo, run
