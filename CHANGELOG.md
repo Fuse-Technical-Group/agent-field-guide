@@ -34,7 +34,8 @@ Notable changes to this repo are recorded here. The format is based on
   independent work in parallel and give each run its own copy of a
   resource the repo shares by default, size timeouts from observed
   durations, and tell the operator when a small change on their side
-  would save a lot of time. Principle 8 no longer calls agent time cheap. Batches and Triage run
+  would save a lot of time. They shorten the timeout of a check that passes
+  by timing out, or say what a shorter one would save. Principle 8 no longer calls agent time cheap. Batches and Triage run
   the full CI command once per step instead of after every workstream or
   fix, and skip it on a commit that already passed. After a rebase onto a
   base that moved, every Open PR step runs the local checks covering the

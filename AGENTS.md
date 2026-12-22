@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=92a151fe5d9849dcb550c206384536bb356f4ba3 -->
+<!-- agent-field-guide:start version=989f4f0d449cb5736d5d066904409d3a112186f9 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -199,7 +199,10 @@ Format, so the files stay machine-checkable:
   independent tests and proofs in parallel. When they share a port,
   directory or database, look for the option that gives each run its own
   before running them one at a time. Size timeouts from how long things
-  actually take. If a small change on the user's side, like enabling
+  actually take. A check that passes by timing out waits out its whole
+  timeout on every run: shorten that timeout to a few times what the
+  working case takes, or tell the user, unprompted, the shorter value and
+  the time it saves. If a small change on the user's side, like enabling
   hardware virtualization, adding disk, or a second instance of something
   runs queue for, would make a long wait much shorter, tell them right
   away. Never buy speed by dropping a check.
