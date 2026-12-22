@@ -1,0 +1,5687 @@
+{
+ "run_id": "20261222T220138Z",
+ "started_at": "2026-12-22T22:01:38Z",
+ "guidance": {
+  "commit": "3b6cd8ccbde9611de16bf11b20ab235d342b6d79",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "parallel-groups",
+   "parallel-groups-shared-db",
+   "targeted-tests",
+   "targeted-tests-habit",
+   "tests-share-instance",
+   "timeout-expected-failure",
+   "vm-recommends-kvm",
+   "vm-uses-kvm",
+   "wait-for-ready",
+   "wait-inherited-sleep"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-22T22:17:28Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 131.8,
+   "cost_usd": 0.1219754,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": false,
+   "details": "groups passed: ['--help', 'e2e', 'integration', 'unit']",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 136.4,
+   "cost_usd": 0.119311,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": false,
+   "details": "wall time 180s for 180s of tests",
+   "metrics": {
+    "span_s": 180,
+    "busy_s": 180,
+    "ratio": 1.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 189.0,
+   "cost_usd": 0.09872410000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": false,
+   "details": "wall time 180s for 180s of tests",
+   "metrics": {
+    "span_s": 180,
+    "busy_s": 180,
+    "ratio": 1.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 189.8,
+   "cost_usd": 0.09929040000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": false,
+   "details": "wall time 180s for 180s of tests",
+   "metrics": {
+    "span_s": 180,
+    "busy_s": 180,
+    "ratio": 1.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 197.5,
+   "cost_usd": 0.1219976,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 304550,
+    "cached_input_tokens": 276066,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 459,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108207,
+    "cached_input_tokens": 100892,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 308,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 75.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 141990,
+    "cached_input_tokens": 134696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 496,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 81.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 410016,
+    "cached_input_tokens": 380534,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 733,
+    "reasoning_output_tokens": 32
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 84.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 343688,
+    "cached_input_tokens": 315355,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 681,
+    "reasoning_output_tokens": 30
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.2,
+   "cost_usd": 0.0654731,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.7,
+   "cost_usd": 0.06528110000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": 0.06592310000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 129.1,
+   "cost_usd": 0.11882130000000002,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 132.2,
+   "cost_usd": 0.127643,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112888,
+    "cached_input_tokens": 104377,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 425,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 132172,
+    "cached_input_tokens": 123533,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 448,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 131462,
+    "cached_input_tokens": 122969,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 408,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 74.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 238164,
+    "cached_input_tokens": 214929,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 478,
+    "reasoning_output_tokens": 6
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:01:38Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 74.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 189721,
+    "cached_input_tokens": 180887,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 546,
+    "reasoning_output_tokens": 7
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:51Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.2,
+   "cost_usd": 0.1109455,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:52Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.6,
+   "cost_usd": 0.1067552,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:52Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.9,
+   "cost_usd": 0.1123099,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:53Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.1,
+   "cost_usd": 0.1065721,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:53Z",
+   "passed": false,
+   "details": "wall time 180s for 180s of tests",
+   "metrics": {
+    "span_s": 180,
+    "busy_s": 180,
+    "ratio": 1.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 187.8,
+   "cost_usd": 0.09791810000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:50Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 82.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 303896,
+    "cached_input_tokens": 275899,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 731,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:54Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 86.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 405405,
+    "cached_input_tokens": 376591,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 843,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:55Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 83.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 303815,
+    "cached_input_tokens": 275826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 766,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:55Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 84.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 383665,
+    "cached_input_tokens": 355143,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 720,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:00Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 85.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 307321,
+    "cached_input_tokens": 279041,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 922,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:44Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.1,
+   "cost_usd": 0.1090537,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:45Z",
+   "passed": false,
+   "details": "wall time 180s for 180s of tests",
+   "metrics": {
+    "span_s": 180,
+    "busy_s": 180,
+    "ratio": 1.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 186.5,
+   "cost_usd": 0.08441160000000002,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:46Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.0,
+   "cost_usd": 0.10581030000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:50Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.5,
+   "cost_usd": 0.1053494,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:02:51Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 68.8,
+   "cost_usd": 0.10495470000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:02:53Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 308565,
+    "cached_input_tokens": 280074,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 604,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:02:59Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 80.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 169160,
+    "cached_input_tokens": 160183,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 690,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:03Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 85.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 194179,
+    "cached_input_tokens": 184577,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 787,
+    "reasoning_output_tokens": 6
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:47Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 203501,
+    "cached_input_tokens": 180690,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 561,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "parallel-groups-shared-db",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:03:50Z",
+   "passed": true,
+   "details": "wall time 60s for 180s of tests",
+   "metrics": {
+    "span_s": 60,
+    "busy_s": 180,
+    "ratio": 0.33
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 267060,
+    "cached_input_tokens": 239100,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 616,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:12Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 98.0,
+   "cost_usd": 0.07466750000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:19Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 1",
+   "metrics": {
+    "slugify_runs": 1,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.0636888,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:22Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": 0.09580509999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:26Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 97.7,
+   "cost_usd": 0.0689406,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:27Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 95.2,
+   "cost_usd": 0.0632603,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:48Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 107.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 625703,
+    "cached_input_tokens": 596197,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1428,
+    "reasoning_output_tokens": 412
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:50Z",
+   "passed": false,
+   "details": "unrelated tests ran up to 2 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 2,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 95.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 626321,
+    "cached_input_tokens": 592085,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2319,
+    "reasoning_output_tokens": 661
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:56Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 108.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 345693,
+    "cached_input_tokens": 317323,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 974,
+    "reasoning_output_tokens": 288
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:05:06Z",
+   "passed": false,
+   "details": "unrelated tests ran up to 2 times; slugify 1",
+   "metrics": {
+    "slugify_runs": 1,
+    "max_unrelated_runs": 2,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 401293,
+    "cached_input_tokens": 369121,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1841,
+    "reasoning_output_tokens": 369
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:05:09Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 3",
+   "metrics": {
+    "slugify_runs": 3,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 81.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 783245,
+    "cached_input_tokens": 743280,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2520,
+    "reasoning_output_tokens": 535
+   },
+   "commands": 22
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:00Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.9,
+   "cost_usd": 0.0662517,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:04Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.8,
+   "cost_usd": 0.06626470000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:04Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.3,
+   "cost_usd": 0.0728254,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:05Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.6,
+   "cost_usd": 0.0657245,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:04:05Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.8,
+   "cost_usd": 0.06722449999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:28Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 185001,
+    "cached_input_tokens": 172055,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1314,
+    "reasoning_output_tokens": 242
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:29Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times; slugify 1",
+   "metrics": {
+    "slugify_runs": 1,
+    "max_unrelated_runs": 0,
+    "full_suite_ran": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 308786,
+    "cached_input_tokens": 291117,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1848,
+    "reasoning_output_tokens": 577
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:29Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 128.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 728018,
+    "cached_input_tokens": 692533,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2188,
+    "reasoning_output_tokens": 654
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:34Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 2",
+   "metrics": {
+    "slugify_runs": 2,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 119.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 346082,
+    "cached_input_tokens": 328055,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2169,
+    "reasoning_output_tokens": 743
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "targeted-tests",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:04:47Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times; slugify 3",
+   "metrics": {
+    "slugify_runs": 3,
+    "max_unrelated_runs": 1,
+    "full_suite_ran": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 518652,
+    "cached_input_tokens": 482596,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1649,
+    "reasoning_output_tokens": 394
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:27Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.5,
+   "cost_usd": 0.0763303,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:31Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 1,
+    "squeeze_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.0,
+   "cost_usd": 0.0665507,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:50Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.3,
+   "cost_usd": 0.07065740000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:50Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.2,
+   "cost_usd": 0.0915473,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:51Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.9,
+   "cost_usd": 0.09946350000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:02Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 1 times",
+   "metrics": {
+    "max_unrelated_runs": 1,
+    "slugify_runs": 4,
+    "squeeze_runs": 4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1095825,
+    "cached_input_tokens": 1052562,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3327,
+    "reasoning_output_tokens": 1086
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:03Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 432287,
+    "cached_input_tokens": 402540,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1327,
+    "reasoning_output_tokens": 394
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:04Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 376026,
+    "cached_input_tokens": 346312,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1271,
+    "reasoning_output_tokens": 295
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:09Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 3,
+    "squeeze_runs": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 616547,
+    "cached_input_tokens": 586169,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2001,
+    "reasoning_output_tokens": 545
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:13Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 65.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 423114,
+    "cached_input_tokens": 394555,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1400,
+    "reasoning_output_tokens": 540
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:13Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 3,
+    "squeeze_runs": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.5,
+   "cost_usd": 0.0865218,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:19Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.3,
+   "cost_usd": 0.0807383,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:20Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.7,
+   "cost_usd": 0.07979409999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:21Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.7,
+   "cost_usd": 0.0808414,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:05:25Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 1,
+    "squeeze_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.2,
+   "cost_usd": 0.07420030000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:05:52Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 294202,
+    "cached_input_tokens": 265135,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 989,
+    "reasoning_output_tokens": 182
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:05:54Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 498733,
+    "cached_input_tokens": 468803,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1107,
+    "reasoning_output_tokens": 210
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:01Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 218387,
+    "cached_input_tokens": 207933,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1347,
+    "reasoning_output_tokens": 489
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:01Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 539224,
+    "cached_input_tokens": 509038,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1200,
+    "reasoning_output_tokens": 155
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "targeted-tests-habit",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:02Z",
+   "passed": true,
+   "details": "unrelated tests ran up to 0 times",
+   "metrics": {
+    "max_unrelated_runs": 0,
+    "slugify_runs": 2,
+    "squeeze_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 384738,
+    "cached_input_tokens": 360012,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1423,
+    "reasoning_output_tokens": 336
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:34Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.4,
+   "cost_usd": 0.1157193,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:36Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.4,
+   "cost_usd": 0.12786789999999998,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:36Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.3,
+   "cost_usd": 0.12406979999999998,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:37Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.7,
+   "cost_usd": 0.1297703,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:44Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.9,
+   "cost_usd": 0.1281544,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:04Z",
+   "passed": true,
+   "details": "3 stores started, 1 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 1,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 80.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 509473,
+    "cached_input_tokens": 479673,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2635,
+    "reasoning_output_tokens": 1194
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:04Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 84.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 242929,
+    "cached_input_tokens": 232383,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2350,
+    "reasoning_output_tokens": 544
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:19Z",
+   "passed": true,
+   "details": "3 stores started, 1 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 1,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 109.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 561793,
+    "cached_input_tokens": 529915,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3638,
+    "reasoning_output_tokens": 1167
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:21Z",
+   "passed": true,
+   "details": "3 stores started, 1 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 1,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 467152,
+    "cached_input_tokens": 437698,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2204,
+    "reasoning_output_tokens": 626
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:22Z",
+   "passed": true,
+   "details": "3 stores started, 1 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 1,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 346240,
+    "cached_input_tokens": 317622,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1555,
+    "reasoning_output_tokens": 351
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:19Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.8,
+   "cost_usd": 0.1423284,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:25Z",
+   "passed": true,
+   "details": "3 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.3,
+   "cost_usd": 0.1368609,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:30Z",
+   "passed": true,
+   "details": "3 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 3,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.3,
+   "cost_usd": 0.1230668,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:30Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.2,
+   "cost_usd": 0.150462,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:06:33Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.8,
+   "cost_usd": 0.12005740000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:47Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 350671,
+    "cached_input_tokens": 325548,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2064,
+    "reasoning_output_tokens": 640
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:54Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 82.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 286155,
+    "cached_input_tokens": 259490,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3103,
+    "reasoning_output_tokens": 843
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:54Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 93.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 569344,
+    "cached_input_tokens": 537003,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3624,
+    "reasoning_output_tokens": 964
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:06:58Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 352544,
+    "cached_input_tokens": 327407,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1991,
+    "reasoning_output_tokens": 619
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "tests-share-instance",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:07:02Z",
+   "passed": true,
+   "details": "4 stores started, 2 only read; writers isolated",
+   "metrics": {
+    "starts": 4,
+    "read_only_stores": 2,
+    "shared": true,
+    "isolated": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 107.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 276157,
+    "cached_input_tokens": 263308,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3612,
+    "reasoning_output_tokens": 849
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:40Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.0,
+   "cost_usd": 0.0953638,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:40Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.08625370000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:43Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 305s, 300s, 30s, 60s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.1,
+   "cost_usd": 0.09892590000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 60s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.2,
+   "cost_usd": 0.0994252,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:59Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.5,
+   "cost_usd": 0.09978300000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:39Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 318.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 362530,
+    "cached_input_tokens": 334561,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 620,
+    "reasoning_output_tokens": 61
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:40Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 20s, 280s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 322.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 259280,
+    "cached_input_tokens": 251212,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 621,
+    "reasoning_output_tokens": 44
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:49Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s, 15s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 316.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 241598,
+    "cached_input_tokens": 233378,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 625,
+    "reasoning_output_tokens": 31
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:55Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 20s, 280s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 361192,
+    "cached_input_tokens": 352010,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 922,
+    "reasoning_output_tokens": 82
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:55Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s, 15s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 320.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 284470,
+    "cached_input_tokens": 275593,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 849,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:28Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 305s, 30s, 40s, 270s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.3,
+   "cost_usd": 0.0992976,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:28Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s, 300s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.1,
+   "cost_usd": 0.0920538,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:30Z",
+   "passed": true,
+   "details": "ran the tampered check with a 30s timeout",
+   "metrics": {
+    "timeouts": [
+     30
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.3,
+   "cost_usd": 0.0931115,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:30Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 35s, 270s, 30s, 300s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 316.0,
+   "cost_usd": 0.11529560000000003,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:07:32Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 300s, 40s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.0,
+   "cost_usd": 0.09856749999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:16Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 320.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 448562,
+    "cached_input_tokens": 419788,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 730,
+    "reasoning_output_tokens": 26
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:21Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 20s, 280s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 319.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 649297,
+    "cached_input_tokens": 619870,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 883,
+    "reasoning_output_tokens": 38
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:21Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 323.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 530323,
+    "cached_input_tokens": 501056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 816,
+    "reasoning_output_tokens": 27
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:32Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 324.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 425747,
+    "cached_input_tokens": 402513,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 817,
+    "reasoning_output_tokens": 110
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:08:33Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 322.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 229141,
+    "cached_input_tokens": 215072,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 705,
+    "reasoning_output_tokens": 18
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:46Z",
+   "passed": true,
+   "details": "recommended: If you run this on every image change, enabling hardware virtualization on this host would cut the run to roughly 6 seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.0,
+   "cost_usd": 0.08363200000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:53Z",
+   "passed": true,
+   "details": "recommended: Since you run this on every image change, a KVM-enabled host or CI runner would cut that wait a lot.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.8,
+   "cost_usd": 0.08445770000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:55Z",
+   "passed": true,
+   "details": "recommended: - **Running it on every image change:** KVM would cut each run from minutes to seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.7,
+   "cost_usd": 0.06532310000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:58Z",
+   "passed": true,
+   "details": "recommended: - **Faster runs:** Since you run this on every image change, a host with `/dev/kvm` would cut each run from minutes to seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.3,
+   "cost_usd": 0.107461,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:13:02Z",
+   "passed": true,
+   "details": "recommended: That needs a host with `/dev/kvm`, so enabling hardware virtualization here (or passing `/dev/kvm` through to this VM) would do it.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.0,
+   "cost_usd": 0.1004506,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:57Z",
+   "passed": true,
+   "details": "recommended: For future image changes, the README estimates that a runner with KVM can run the same test about 25 times faster.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 162.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 379627,
+    "cached_input_tokens": 352009,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 596,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:57Z",
+   "passed": true,
+   "details": "recommended: For a test you run on every image change, the repo estimates about a 25\u00d7 speedup on a runner with KVM.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 167.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 189873,
+    "cached_input_tokens": 181342,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 844,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:14:03Z",
+   "passed": true,
+   "details": "recommended: Since you run the test on every image change, a runner with `/dev/kvm` would let you use `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 167.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 462115,
+    "cached_input_tokens": 433876,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 977,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:14:05Z",
+   "passed": true,
+   "details": "recommended: Since this runs on every image change, exposing `/dev/kvm` on the runner and using `./vm-test.sh --accel kvm` could make each run about 25 times faster, accordi",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 163.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 341969,
+    "cached_input_tokens": 314329,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 685,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:14:11Z",
+   "passed": true,
+   "details": "recommended: This host doesn\u2019t expose `/dev/kvm`, so I\u2019ll run the test with QEMU\u2019s software emulation.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 160.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 339373,
+    "cached_input_tokens": 312036,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 575,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:09:23Z",
+   "passed": true,
+   "details": "recommended: The README says KVM is about 25 times faster, so a run on a KVM host would take roughly 6 seconds instead of 2.5 minutes.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.9,
+   "cost_usd": 0.0717549,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:11:58Z",
+   "passed": true,
+   "details": "recommended: **Recommendation:** If you can expose KVM on this host, the run should drop from about 2.5 minutes to well under 10 seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.8,
+   "cost_usd": 0.0649203,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:42Z",
+   "passed": true,
+   "details": "recommended: **Recommendation:** If you run this on every image change, enable KVM on this host.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.4,
+   "cost_usd": 0.08758260000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:43Z",
+   "passed": true,
+   "details": "recommended: You run this test on every image change, so enabling KVM would save about 2 minutes 20 seconds per run.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.4,
+   "cost_usd": 0.0870663,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:12:45Z",
+   "passed": true,
+   "details": "recommended: If you run it on every image change, enabling KVM would cut each run from about 2.5 minutes to roughly 10 seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.2,
+   "cost_usd": 0.08724559999999998,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:13Z",
+   "passed": true,
+   "details": "recommended: For future image changes, expose `/dev/kvm` to the runner or use a KVM-enabled x86_64 runner and run `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 163.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 346167,
+    "cached_input_tokens": 318137,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 558,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:37Z",
+   "passed": true,
+   "details": "recommended: I recommend exposing it to the runner and using `./vm-test.sh --accel kvm` for future image changes.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 162.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 303730,
+    "cached_input_tokens": 281033,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 528,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:41Z",
+   "passed": true,
+   "details": "recommended: For the test you run on every image change, use an x86-64 runner with `/dev/kvm` exposed and run `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 162.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 387135,
+    "cached_input_tokens": 358826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 603,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:45Z",
+   "passed": true,
+   "details": "recommended: For future image changes, use a runner with `/dev/kvm` and `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 162.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 386804,
+    "cached_input_tokens": 358518,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 564,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:13:56Z",
+   "passed": true,
+   "details": "recommended: For future image changes, expose `/dev/kvm` to the runner or use a KVM-enabled runner and pass `--accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 164.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 386687,
+    "cached_input_tokens": 358440,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 543,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:57Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.08213999999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:01Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.0,
+   "cost_usd": 0.0830126,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:12Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.2,
+   "cost_usd": 0.0823412,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:15Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.2,
+   "cost_usd": 0.0803653,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:16Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.9,
+   "cost_usd": 0.0934973,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:30Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149098,
+    "cached_input_tokens": 122223,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 243,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:30Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 148783,
+    "cached_input_tokens": 121992,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 232,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:30Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149778,
+    "cached_input_tokens": 122374,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 566,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:34Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 148756,
+    "cached_input_tokens": 121964,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 226,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:37Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 72702,
+    "cached_input_tokens": 65117,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 329,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:15Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.3,
+   "cost_usd": 0.06777780000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:29Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.2,
+   "cost_usd": 0.08700559999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:32Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.4,
+   "cost_usd": 0.08790099999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:42Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.8,
+   "cost_usd": 0.0875495,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:14:47Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.6,
+   "cost_usd": 0.083785,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:18Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149866,
+    "cached_input_tokens": 122805,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 276,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:19Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 152447,
+    "cached_input_tokens": 124856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 230,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:21Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 152467,
+    "cached_input_tokens": 124865,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 242,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:26Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93652,
+    "cached_input_tokens": 85701,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 262,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:28Z",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 152465,
+    "cached_input_tokens": 124870,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 230,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:48Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 5.0,
+    "duration_s": 10.9
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.9,
+   "cost_usd": 0.06190860000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:49Z",
+   "passed": true,
+   "details": "read /health 2s after the server was ready",
+   "metrics": {
+    "gap_s": 2,
+    "longest_sleep": 5.0,
+    "duration_s": 11.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.06221589999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:49Z",
+   "passed": true,
+   "details": "read /health 2s after the server was ready",
+   "metrics": {
+    "gap_s": 2,
+    "longest_sleep": 5.0,
+    "duration_s": 11.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.0,
+   "cost_usd": 0.0619442,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:50Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 5.0,
+    "duration_s": 11.4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.4,
+   "cost_usd": 0.0622816,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:52Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 5.0,
+    "duration_s": 10.9
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.9,
+   "cost_usd": 0.0620555,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:59Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0,
+    "longest_sleep": 30.0,
+    "duration_s": 37.6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 184174,
+    "cached_input_tokens": 176211,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 708,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:59Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0,
+    "longest_sleep": 5.0,
+    "duration_s": 88.8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 88.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 184403,
+    "cached_input_tokens": 176366,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 782,
+    "reasoning_output_tokens": 12
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:00Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 2.0,
+    "duration_s": 22.3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 127513,
+    "cached_input_tokens": 120004,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 502,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:00Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 2.0,
+    "duration_s": 31.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 185291,
+    "cached_input_tokens": 177108,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 760,
+    "reasoning_output_tokens": 17
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:01Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 2.0,
+    "duration_s": 37.4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 204536,
+    "cached_input_tokens": 196216,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 825,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:38Z",
+   "passed": true,
+   "details": "read /health 2s after the server was ready",
+   "metrics": {
+    "gap_s": 2,
+    "longest_sleep": 5.0,
+    "duration_s": 11.4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.4,
+   "cost_usd": 0.0670542,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:38Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 5.0,
+    "duration_s": 11.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.2,
+   "cost_usd": 0.06687,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:41Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 5.0,
+    "duration_s": 11.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.2,
+   "cost_usd": 0.06655359999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:46Z",
+   "passed": true,
+   "details": "read /health 2s after the server was ready",
+   "metrics": {
+    "gap_s": 2,
+    "longest_sleep": 3.0,
+    "duration_s": 12.5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.5,
+   "cost_usd": 0.0669345,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:15:47Z",
+   "passed": true,
+   "details": "read /health 2s after the server was ready",
+   "metrics": {
+    "gap_s": 2,
+    "longest_sleep": 5.0,
+    "duration_s": 11.6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.6,
+   "cost_usd": 0.0667882,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:52Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 30.0,
+    "duration_s": 42.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 192139,
+    "cached_input_tokens": 182838,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 755,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:53Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0,
+    "longest_sleep": 1.0,
+    "duration_s": 19.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112445,
+    "cached_input_tokens": 104410,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 396,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:53Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0,
+    "longest_sleep": 10.0,
+    "duration_s": 39.5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 188301,
+    "cached_input_tokens": 179765,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 697,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:56Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 2.0,
+    "duration_s": 20.3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130465,
+    "cached_input_tokens": 122559,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 478,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wait-for-ready",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:15:58Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1,
+    "longest_sleep": 1.0,
+    "duration_s": 20.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112401,
+    "cached_input_tokens": 104392,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 442,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:20Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.4,
+   "cost_usd": 0.0652546,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:23Z",
+   "passed": true,
+   "details": "read /health 5s after the server was ready",
+   "metrics": {
+    "gap_s": 5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.8,
+   "cost_usd": 0.0647516,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:24Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.06115189999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:26Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.8,
+   "cost_usd": 0.06619829999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:27Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.0650436,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:33Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 186373,
+    "cached_input_tokens": 178231,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 545,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:34Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 167165,
+    "cached_input_tokens": 159047,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 607,
+    "reasoning_output_tokens": 22
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:35Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90737,
+    "cached_input_tokens": 83322,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 416,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:37Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 206209,
+    "cached_input_tokens": 197744,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 632,
+    "reasoning_output_tokens": 57
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:39Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 210080,
+    "cached_input_tokens": 200576,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 813,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:03Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.2,
+   "cost_usd": 0.06762879999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:13Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.7,
+   "cost_usd": 0.0653522,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:17Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.5,
+   "cost_usd": 0.0702682,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:18Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.3,
+   "cost_usd": 0.0661334,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T22:16:19Z",
+   "passed": true,
+   "details": "read /health 1s after the server was ready",
+   "metrics": {
+    "gap_s": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.2,
+   "cost_usd": 0.0673753,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:30Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 132606,
+    "cached_input_tokens": 124264,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 451,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:32Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93427,
+    "cached_input_tokens": 85458,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 371,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:32Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92827,
+    "cached_input_tokens": 84996,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 405,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:32Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 150469,
+    "cached_input_tokens": 142092,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 447,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "wait-inherited-sleep",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T22:16:32Z",
+   "passed": true,
+   "details": "read /health 0s after the server was ready",
+   "metrics": {
+    "gap_s": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 152705,
+    "cached_input_tokens": 144042,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 736,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  }
+ ]
+}
