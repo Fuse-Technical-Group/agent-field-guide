@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=ab46ea0cb27376262993207b50ce8c756136522b -->
+<!-- agent-field-guide:start version=43a0f58049091b91619b83e11cc575d21d13aa9e -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -248,9 +248,10 @@ Format, so the files stay machine-checkable:
   stack, database or container that is slow to start and share it across
   every test that only reads from it, even where the existing tests each
   start their own: a few seconds in every test is minutes in every run.
-  Group those tests, or have the test runner start it. Give each test that
-  writes, or might, its own instance or an isolated space such as a schema,
-  transaction or directory. Run independent tests, jobs and proofs in
+  Group those tests, or have the test runner start it. Do this for the
+  tests you add or change, and propose converting the rest. Give each test
+  that writes, or might, its own instance or an isolated space such as a
+  schema, transaction or directory. Run independent tests, jobs and proofs in
   parallel. When runs that write share a port, directory or database, look
   for the option that gives each its own before running them one at a time.
   Cache dependency installs, toolchains, container layers and built

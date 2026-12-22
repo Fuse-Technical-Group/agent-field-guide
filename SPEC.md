@@ -700,7 +700,9 @@ quality" bullet state these rules, which apply to local runs and to CI:
   share it across every test that only reads from it. Give each test or
   parallel run that writes its own instance or its own isolated space,
   such as a schema, a transaction or a directory. This holds even where
-  the existing tests each start their own.
+  the existing tests each start their own. It covers the tests the agent
+  adds or changes; converting the existing ones is a proposal to the
+  operator, not part of the change (operator, 2026-12-22).
 - Run independent tests and jobs in parallel.
 - Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from.
