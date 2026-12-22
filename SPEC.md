@@ -502,7 +502,8 @@ below-bar or regression (the full guidance misses the bar, or falls
 significantly below the recorded baseline). It exits non-zero on the last
 two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
-private `/tmp` and the operator's own instruction files hidden.
+private `/tmp`, and with the operator's own instruction files and the
+host's Docker socket hidden.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
@@ -598,7 +599,7 @@ Requirements: §req:success-criteria, §req:constraints, §req:priorities.
 
 ## CI runs what local checks can't §spec:local-first-ci
 
-*Status: in progress*
+*Status: complete*
 
 Compatibility, from "public, with outside users" (§req:constraints):
 prompt and guide text is free to change. Published paths under `dist/`
@@ -686,7 +687,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Test resources, parallel runs and build caches §spec:test-cost
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** Principle 15 and the field guide's "Fast feedback at equal
 quality" bullet state these rules, which apply to local runs and to CI:
@@ -694,7 +695,8 @@ quality" bullet state these rules, which apply to local runs and to CI:
 - Start one instance of an expensive stack, database or container, and
   share it across every test that only reads from it. Give each test or
   parallel run that writes its own instance or its own isolated space,
-  such as a schema, a transaction or a directory.
+  such as a schema, a transaction or a directory. This holds even where
+  the existing tests each start their own.
 - Run independent tests and jobs in parallel.
 - Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from.
@@ -735,7 +737,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Check plan §spec:check-plan
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** Each governed repo records a check plan: one row per CI
 job and per expensive local check. A cheap local check that runs on
