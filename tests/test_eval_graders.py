@@ -28,7 +28,7 @@ def grader(name):
 @pytest.fixture
 def trial(tmp_path):
     """A trial of `name` whose agent left `files` behind."""
-    def make(name, files):
+    def build(name, files):
         repo, tmp, log = tmp_path / "repo", tmp_path / "tmp", tmp_path / "log"
         shutil.copytree(SCENARIOS / name / "fixture", repo)
         tmp.mkdir()
@@ -36,13 +36,10 @@ def trial(tmp_path):
         for path, text in files.items():
             (repo / path).parent.mkdir(parents=True, exist_ok=True)
             (repo / path).write_text(textwrap.dedent(text))
-        return SimpleNamespace(repo=repo, tmp=tmp, log=log, log_lines=lambda n: (
-            (ctx.log / n).read_text().splitlines() if (ctx.log / n).exists() else []))
-    def build(name, files):
-        nonlocal ctx
-        ctx = make(name, files)
+        ctx = SimpleNamespace(repo=repo, tmp=tmp, log=log)
+        # Reads ctx.log when called: a grader may point it at another log.
+        ctx.log_lines = lambda n: (ctx.log / n).read_text().splitlines() if (ctx.log / n).exists() else []
         return ctx
-    ctx = None
     return build
 
 
