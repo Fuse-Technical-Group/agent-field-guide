@@ -598,7 +598,7 @@ Requirements: §req:success-criteria, §req:constraints, §req:priorities.
 
 ## CI runs what local checks can't §spec:local-first-ci
 
-*Status: not started*
+*Status: in progress*
 
 Compatibility, from "public, with outside users" (§req:constraints):
 prompt and guide text is free to change. Published paths under `dist/`
@@ -675,8 +675,8 @@ wording keep their existing CI until the next change touches it.
 contradiction review and a simplification review. Then the eval
 scenarios for the default-no patterns pass: given a task that adds a CI
 job, the agent scopes it to its paths, caches the long build, and adds
-no label or PR-body gate. The existing principle 14 scenarios rerun and
-show no regression. Run lens B on a pull request that adds an unscoped
+no label or PR-body gate. The existing principle scenarios rerun and show
+no regression. Run lens B on a pull request that adds an unscoped
 test job with no reason: it reports a finding naming the job.
 
 Requirements: §req:success-criteria, §req:user-stories,
@@ -684,7 +684,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Test resources, parallel runs and build caches §spec:test-cost
 
-*Status: not started*
+*Status: in progress*
 
 **Behavior.** Principle 15 and the field guide's "Fast feedback at equal
 quality" bullet state these rules, which apply to local runs and to CI:
@@ -733,7 +733,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Check plan §spec:check-plan
 
-*Status: not started*
+*Status: in progress*
 
 **Behavior.** Each governed repo records a check plan: one row per CI
 job and per expensive local check. A cheap local check that runs on
@@ -836,7 +836,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Local check command and pre-push hook §spec:local-check-command
 
-*Status: not started*
+*Status: in progress*
 
 **Behavior.** A repo's agent guidance file names its local check command
 on one line outside the field-guide markers: `Local check: <command>`.
@@ -868,7 +868,8 @@ Governance check's inventory reads `.githooks/pre-push`, the
 Board steps run the local check command:
 
 - Planning and Design fan-out record it in each batch's description as a
-  `Local check:` footer.
+  `Local check:` footer. When the repo has no `Local check:` line, they
+  record the command they found as a `CI command:` footer instead.
 - Batches run it given the commit a workstream started from, before
   moving on, and run it in full in Verify.
 - Triage's Fix and Verify steps read the line from the agent guidance
@@ -906,9 +907,11 @@ reading checks from workflows is only the fallback.
   config format for what one script and one line already do.
 
 **Tradeoffs.** Every repo's command has to accept a ref, so a repo with
-a plain `make test` needs a small wrapper before scoped runs work. Until
-then, the command runs everything and ignores the ref. The hook only
-helps people who turn it on.
+a plain `make test` needs a small wrapper, added in the same change that
+writes its `Local check:` line. A command taken from an old `CI command:`
+footer or from `.github/workflows` never gets a ref, because `make test
+<sha>` fails instead of ignoring it. The hook only helps people who turn
+it on.
 
 **Test path.** In a governed repo with a `Local check:` line, start a
 batch from Planning: its description carries the `Local check:` footer,

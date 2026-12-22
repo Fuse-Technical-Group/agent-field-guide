@@ -282,8 +282,8 @@ production, after first trying to make the local check run.
     issue #3 as the parent (operator, 2026-12-22). The guidance ships
     first; this repo's CI follows it; the drift check ships on its own.
   - Eval cost: new eval scenarios cover only check plan derivation and
-    the default-no patterns. The existing principle 14 scenarios rerun
-    for the rest (operator, 2026-12-22).
+    the default-no patterns. The existing principle scenarios rerun for
+    the rest (operator, 2026-12-22).
 - Out of scope: changes to Kandev or Symphonize; any contributor process
   beyond the README note (no CONTRIBUTING guide, issue templates, or PR
   review automation for this repo); moving to another organization or

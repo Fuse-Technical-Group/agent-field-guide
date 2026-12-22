@@ -13,8 +13,33 @@ Notable changes to this repo are recorded here. The format is based on
   (or `dist/overlays/<name>/kandev/prompts`), and re-run `sync.sh` from
   `main` in repos that installed the starter files.
 
+- Principle 14 and the field guide's "CI minutes cost money" rule say what
+  CI is for: other platforms, deploys that need CI's secrets, special
+  infrastructure or hardware, and enforcing a check where a bad merge would
+  break production. Everything else runs in the repo's local check command.
+  Six wasteful patterns need a recorded reason, and PR review lens B flags
+  them.
+- Principle 15 and "Fast feedback at equal quality" say to share one
+  instance across tests that only read, isolate tests that write, and cache
+  slow installs and builds.
+- Governance setup offers a pre-push hook that runs the local check command
+  for the pushed files, in place of the pre-commit hook. An existing
+  pre-commit hook stays, and a `Governance setup:` line that names one now
+  builds the pre-push hook. Setup adds the governance lint CI workflow only
+  when the repo's check plan puts that lint in CI, and the workflow installs
+  its linter with install scripts off and keeps no token in the git config.
+- Boards run the command on a repo's `Local check:` line, carry it to batches
+  in a `Local check:` footer, and read `.github/workflows` only when a repo
+  has no such line. The older `CI command:` footer still works.
+
 ### Added
 
+- `Local check: <command>`: one line in a repo's agent guidance file names
+  the command that runs its local checks. Given a git ref, the command runs
+  only the checks that the files changed since that ref need.
+- The check plan: a table in REQUIREMENTS.md, or in the agent guidance file,
+  with one row per CI job and per expensive local check. It records what each
+  guards, how bad a miss would be, the evidence, how often it runs and where.
 - Behavior evals for the guidance (`evals/`): scenarios that check a rule
   changes what Claude and Codex agents do, comparing the full guidance,
   the guidance without that rule, and none. The report shows which rules
