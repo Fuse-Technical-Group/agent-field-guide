@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=6ed5f2d30fd9fdee5db4bf168605f49dddeeb6b5 -->
+<!-- agent-field-guide:start version=6ec1c221860ba61d1ecea0ed7c06098837471c15 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -199,8 +199,9 @@ Format, so the files stay machine-checkable:
   it runs only the checks that the files changed since that ref need; with
   no argument, it runs them all, including those the check plan runs once
   per PR. Before-release checks run outside both, by the name in their
-  check plan row. Run the command for what you changed before
-  every push. If the line is missing, add it when one command already runs
+  check plan row. Run it for what you changed before every push, in full
+  once on a pull request's final tree, and after a rebase given the base
+  you left. If the line is missing, add it when one command already runs
   the repo's checks, with a small wrapper script if that command can't take
   a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
   runs the same command for the pushed files. Never turn a hook on or set
@@ -232,14 +233,16 @@ Format, so the files stay machine-checkable:
   push / once per PR on the final tree / nightly, in CI only / before
   release) and Location (CI / local / local gate). Material means lost data
   that can't be replaced, a security hole, or damage a revert can't undo:
-  that goes in CI, or is a local gate whose result you report in the pull
-  request when CI can't reach what it needs. Lost time and cosmetic checks
-  stay local, before-release ones included, unless they need a platform
-  this machine lacks. Deploys run in CI. Expensive checks run less often,
-  not somewhere else: once per PR when a user or a real bug has hit them,
-  otherwise before release, never nightly on a local machine. Count
-  unknown impact as lost time and unknown evidence as speculative, and end each cell you guessed with
-  "(default)". Ask the user, in one round, only about rows you can't
+  that goes in CI, on every push if cheap and otherwise once per PR on the
+  final tree. When CI can't reach what it needs, it is a local gate: report
+  its result and commit in the pull request, say nothing enforces it, and
+  name what would. Lost time and cosmetic checks stay local, before-release
+  ones included, unless they need a platform this machine lacks. Deploys
+  run in CI. An expensive lost-time check runs less often, not somewhere
+  else: once per PR when a user or a real bug has hit it, otherwise before
+  release, never nightly on a local machine. Don't write an expensive
+  cosmetic check. Count unknown impact as lost time and unknown evidence as
+  speculative, and end each cell you guessed with "(default)". Ask the user, in one round, only about rows you can't
   settle, and always about checks that guard disks, stored data or
   security.
 - **Fast feedback at equal quality.** When something takes more than a few
