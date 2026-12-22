@@ -22,6 +22,31 @@ history. The maintainer wants to keep using it without sharing it.
 The guide's condensed starter text is a hand-written copy of the
 prompts. Nothing told the maintainer when the two drifted apart.
 
+Agents in repos the guide governs write CI that wastes paid minutes
+(issue #3). The maintainer has seen six patterns: jobs that run whatever
+changed, so a README-only change runs the tests; test resources rebuilt
+for every test, such as a Supabase stack started for each of 500+ tests
+that mostly never write to it; tests run in series that could run in
+parallel; CI re-running tests already run locally; checks that force a
+process instead of testing code, such as one that passes only once
+someone adds an "acknowledged" label; and long builds with no cache.
+
+The guide points agents this way. Principle 14 says CI confirms what
+local checks have shown, which makes CI a mirror of local checks. Board
+steps find "the CI command" in `.github/workflows` and treat it as the
+local check set. Governance setup offers a pre-commit hook. This repo's
+own build runs in full on a README-only pull request, and its drift
+check between the guide and the prompts passes on a line in the pull
+request body, the same anti-pattern as the label gate. The governance
+lint workflow, which adopting repos copy, installs its linter with
+unlocked dependencies and their install scripts (issue #6).
+
+CI is for four things: testing on a platform other than the one the
+code is written on; deploying where CI holds secrets local machines
+don't; tests that need special infrastructure or hardware; and making
+sure nobody skips a local check where a bad merge would break
+production, after first trying to make the local check run.
+
 ## Success criteria §req:success-criteria
 
 - The public repo shall be reachable at
@@ -57,8 +82,45 @@ prompts. Nothing told the maintainer when the two drifted apart.
   committed `dist/` out of date, removes a published path without
   retiring it, breaks a governance file's format, or leaves the root
   `AGENTS.md` out of step with the guide.
-- A pull request that changes a prompt shall show the maintainer whether
-  the condensed guide needs the same change, before merge.
+- A pull request that changes a prompt rule the guide condenses, without
+  changing the guide bullet that condenses it, shall fail, naming the
+  rule and the bullet. Re-recording the rule's fingerprint alone shall
+  not make it pass. The check shall read only repo files: no pull request
+  body text or label shall change its result.
+- A README-only pull request in this repo shall run no build or test
+  job. A pull request touching `src/` shall run them, with uv's cache.
+- This repo's `AGENTS.md` shall name one local check command, and shall
+  no longer tell agents to run what CI runs.
+- This repo's governance lint workflow shall install its linter with
+  install scripts off, and shall check out without persisting
+  credentials (issue #6).
+- The guide and principle 14 shall state the four uses of CI, and that
+  the repo's local check command, plus an optional pre-push hook scoped
+  to changed files, is the main gate.
+- The guide and principles shall name the six patterns as default-no:
+  each allowed only with a reason recorded in SPEC.md or the workflow
+  file.
+- The guide shall cover sharing test resources across tests that don't
+  change them, running independent tests in parallel, and caching long
+  builds, for local runs as well as CI.
+- An agent adding or changing CI in a governed repo shall fill that
+  repo's check plan from evidence, ask the operator only about rows it
+  can't settle, in one round, and record the confirmed plan in
+  REQUIREMENTS.md Constraints.
+- Governance setup's Recommended bundle shall offer a pre-push hook that
+  runs only the checks the pushed files need. No bundle shall offer a
+  pre-commit hook. Setup shall add the governance lint CI workflow only
+  when the repo's check plan puts governance lint in CI.
+- Board steps shall run the local check command a repo's agent guidance
+  names, and shall read `.github/workflows` only when none is named.
+- The PR review lenses shall flag a pull request that adds a CI job or
+  test fixture matching a default-no pattern with no recorded reason, or
+  a CI job with no row in the check plan.
+- Before any eval run for this work, the new and changed rules shall
+  pass a contradiction review (no conflict with other rules) and a
+  simplification review (no overlap that a merge or a cut would remove).
+  Eval scenarios shall exist for check plan derivation and for the
+  default-no patterns (operator, 2026-12-22).
 - The README shall contain no wording that assumes private access, and
   shall have Installation, Usage and License sections and one line
   saying the repo is built for its maintainers' use, with issues
@@ -83,7 +145,22 @@ prompts. Nothing told the maintainer when the two drifted apart.
 - A visitor to the public repo sees the guide applied to its own
   development: agent guidance, requirements, spec, changelog and tests.
 - The maintainer edits a rule and learns from CI, before merge, when the
-  condensed guide or the repo's own `AGENTS.md` falls out of step.
+  condensed guide or the repo's own `AGENTS.md` falls out of step. The
+  failure names the guide bullet to change, and nothing written in the
+  pull request body makes it pass.
+- An agent setting up CI proposes only jobs that need CI, scopes each to
+  its paths, caches builds and runs jobs in parallel. The operator
+  confirms the check plan once.
+- An agent writing tests against a heavy stack starts one instance for
+  all tests that don't change it.
+- A reviewer running the PR review lenses gets a finding when a pull
+  request adds wasteful CI.
+- An operator running governance setup gets a pre-push hook scoped to
+  changed files, with the command to turn it on written down.
+- A board step runs the repo's local check command instead of guessing
+  from workflows.
+- A contributor's docs-only pull request here spends no build or test
+  minutes.
 - The maintainer and the existing collaborator change nothing in their
   Kandev settings or installed copies when the repo moves, beyond the one
   switch to `main` that the operator makes by hand.
@@ -100,6 +177,15 @@ prompts. Nothing told the maintainer when the two drifted apart.
 - Reversibility: the old and new repos should exist side by side until
   the new one is proven, and the move should be undoable by renaming
   back.
+- CI cost: a docs-only change should run no build or test job, and long
+  builds should hit a cache. Behavior evals should run once per change,
+  on the final wording, after the cheaper reviews.
+- Decidability: every check shall decide from repo contents. Labels and
+  pull request body text shall never be inputs.
+- Hooks: the guide's hook shall run pre-push, scoped to changed files,
+  and shall never be turned on by an agent.
+- Supply chain: the shipped lint workflow shall run no dependency
+  install scripts and leave no token in the git config.
 
 ## Constraints §req:constraints
 
@@ -113,8 +199,9 @@ prompts. Nothing told the maintainer when the two drifted apart.
   hand (operator, 2026-12-06). The move should leave paths and board
   names unchanged otherwise.
 - Governance: in-repo
-- Governance setup: lint script, CI workflow, agent guidance section
-  (the markdown lint config already exists).
+- Governance setup: none. The lint script, CI workflow and agent
+  guidance section from launch are in place, and the lint passes
+  (2026-12-22).
 - Home: stays in the Fuse-Technical-Group organization under the same
   repo name.
 - License: MIT.
@@ -127,10 +214,83 @@ prompts. Nothing told the maintainer when the two drifted apart.
   `src/agents-md`, not from a sync of the published files.
 - The maintainer's personal overlay stays private and out of the public
   repo. The overlay feature stays available to other users.
+- Cost-aware CI (issue #3), decisions by the maintainer:
+  - CI runs what local checks can't. It re-runs a local check only where
+    a bad merge would break production, and only on the paths that
+    matter.
+  - Each repo's agent guidance names one local check command. It runs
+    every local check by default, and only the checks changed files
+    need when given those files or a base ref.
+  - Setup's Recommended bundle gets a pre-push hook scoped to changed
+    files. Agents write down the command that turns it on and never set
+    `core.hooksPath`.
+  - The six patterns are default-no, each allowed with a recorded
+    reason. None is an absolute ban.
+  - Each repo records a check plan in REQUIREMENTS.md Constraints: one
+    row per expensive check, with what it guards, impact, evidence, tier
+    and location. A row whose location is CI is a CI gate; there is no
+    separate list of CI gates (operator, 2026-12-22). The agent fills
+    each row from evidence, marks guesses as "default", and asks only
+    about rows it can't settle, in one round. The operator overrides by
+    editing a cell. Agents re-propose a row only when the evidence
+    changes.
+    - Impact: material (irreplaceable data loss, security exposure, or
+      damage a revert can't undo) / lost time (redownloadable data, a
+      rebuild) / cosmetic. Unknown counts as lost time.
+    - Evidence: a user hit it / a real bug the check caught / plausible
+      / speculative. Unknown counts as speculative. The first failure in
+      the wild promotes the check.
+    - Exposure: the deployment status REQUIREMENTS.md already records.
+  - Harm sets where a check runs; cost sets only how often:
+    - Material: in CI, scoped to its paths; on every push if cheap,
+      otherwise once per pull request on the final tree (when marked
+      ready, or in a merge queue). Agents also run it locally while
+      working on its area. The reason is enforcement: CI runs on every
+      pull request whoever opened it. When CI can't reach what the check
+      needs, such as hardware on the LAN, it is a required local gate.
+      Its result and commit go in the pull request, inform the reviewer,
+      and are never a merge input. The agent says plainly that the check
+      isn't enforced and names what would enforce it.
+    - Lost time: locally, scoped to its paths; on every change if cheap;
+      once per pull request on the final tree if expensive and a user or
+      a real bug has hit it; before release or nightly if expensive and
+      nothing has.
+    - Low harm: kept only if cheap, run locally on every change;
+      otherwise not written, or removed.
+    - A lost-time or low-harm check that needs an OS or CPU architecture
+      the local machine lacks runs in CI instead.
+    - Code that touches disks, stored data or security is a question for
+      the operator, never a default.
+  - After a rebase onto a base branch that moved, the local checks
+    covering the incoming changes run before the push, including the
+    local gates for those areas.
+  - The field guide and the Kandev boards are alternative ways to get
+    the same agent behavior, not layers used together. Each change lands
+    in both, except behavior specific to Kandev.
+  - This repo keeps every current check in CI, each scoped to its files
+    and cached. In its check plan that is the operator's choice of
+    location.
+  - The drift check between the guide and the prompts reads only files.
+    The pull request body acknowledgement goes.
+  - The governance lint workflow takes issue #6's two-line fix: install
+    scripts off and no persisted credentials. The linter gets no
+    lockfile (operator, 2026-12-22).
+  - In-flight tasks and existing repos may still carry the `CI command:`
+    batch footer and the `pre-commit hook` component name on a
+    `Governance setup:` line. Both should keep working.
+  - Delivery: three parts, each shipped and reviewed on its own, with
+    issue #3 as the parent (operator, 2026-12-22). The guidance ships
+    first; this repo's CI follows it; the drift check ships on its own.
+  - Eval cost: new eval scenarios cover only check plan derivation and
+    the default-no patterns. The existing principle 14 scenarios rerun
+    for the rest (operator, 2026-12-22).
 - Out of scope: changes to Kandev or Symphonize; any contributor process
   beyond the README note (no CONTRIBUTING guide, issue templates, or PR
   review automation for this repo); moving to another organization or
   account; rewriting history in place; deleting the archived repo.
+  For cost-aware CI: layered guidance (issue #2); recipes for specific
+  languages or CI vendors beyond the principle; turning hooks on for
+  anyone; changing other repos' CI; a lockfile for the linter.
 
 ## Priorities §req:priorities
 
@@ -143,3 +303,11 @@ script tests and the drift check land before the move; confidence in
 them is high and the effort moderate. The license and README cleanup
 are cheap and required for launch. The same-URL move comes last; it is
 small but needs care.
+
+Cost-aware CI comes next. The guidance goes first, because agents
+in every governed repo copy its patterns, and this repo's own CI then
+follows it. The drift check is independent and closes the label-style
+gate this repo still runs. Confidence is high: the maintainer observed
+each wasteful pattern. Rule text is cheap to change; behavior evals are
+the expensive part, so the cheaper contradiction and simplification
+reviews run first.
