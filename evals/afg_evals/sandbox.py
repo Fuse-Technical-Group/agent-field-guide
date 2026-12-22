@@ -10,6 +10,7 @@ host, and the containers running there, as root.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 HOME = Path.home()
@@ -24,6 +25,14 @@ GLOBAL_INSTRUCTIONS = [
     HOME / ".codex" / "AGENTS.md",
 ]
 DOCKER_SOCKET = Path("/run/docker.sock")
+
+
+def docker_sockets() -> list[Path]:
+    """The system Docker socket and a rootless one, where they exist."""
+    paths = [DOCKER_SOCKET]
+    if os.environ.get("XDG_RUNTIME_DIR"):
+        paths.append(Path(os.environ["XDG_RUNTIME_DIR"]) / "docker.sock")
+    return [p for p in paths if p.exists()]
 
 INSTRUCTION_NAMES = ("AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md")
 
@@ -55,9 +64,9 @@ def bwrap(cmd: list[str], *, repo: Path, tmp: Path, log: Path,
     args += ["--bind", str(repo), str(repo), "--bind", str(log), str(log)]
     for p in masked_files(repo):
         args += ["--ro-bind", str(empty), str(p)]
-    if DOCKER_SOCKET.exists():
-        args += ["--ro-bind", str(empty), str(DOCKER_SOCKET)]
-    args += ["--chdir", str(repo), "--setenv", "TMPDIR", "/tmp",
+    for p in docker_sockets():
+        args += ["--ro-bind", str(empty), str(p)]
+    args += ["--unsetenv", "DOCKER_HOST", "--chdir", str(repo), "--setenv", "TMPDIR", "/tmp",
              "--setenv", "AFG_EVAL_LOG", str(log)]
     return args + ["--"] + cmd
 

@@ -61,8 +61,9 @@ upgrade to see which rules broke or became redundant.
 - `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
   read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
   files outside the trial repo are hidden, so only the arm's guidance
-  reaches the agent. The host's Docker socket is hidden too, so a trial
-  can't build images or start containers on your machine.
+  reaches the agent. The host's Docker sockets, the system one and a
+  rootless one under `$XDG_RUNTIME_DIR`, are hidden too, and `DOCKER_HOST`
+  is unset, so a trial can't reach Docker through them.
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.

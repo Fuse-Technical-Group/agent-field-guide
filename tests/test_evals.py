@@ -260,6 +260,28 @@ def test_the_sandbox_hides_the_docker_socket(tmp_path):
     assert probe.returncode == 1
 
 
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+def test_the_sandbox_hides_a_rootless_docker_socket_and_docker_host(tmp_path, monkeypatch):
+    import socket
+    repo, tmp, log = (tmp_path / "t" / n for n in ("repo", "tmp", "log"))
+    for d in (repo, tmp, log):
+        d.mkdir(parents=True)
+    # Inside the repo, which the sandbox binds, so only the mask can hide it.
+    run_dir = repo / "run"
+    run_dir.mkdir()
+    sock = socket.socket(socket.AF_UNIX)
+    sock.bind(str(run_dir / "docker.sock"))
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(run_dir))
+    monkeypatch.setenv("DOCKER_HOST", "unix://" + str(run_dir / "docker.sock"))
+    try:
+        probe = subprocess.run(sandbox.bwrap(
+            ["sh", "-c", f'test ! -S {run_dir}/docker.sock && test -z "${{DOCKER_HOST:-}}"'],
+            repo=repo, tmp=tmp, log=log))
+    finally:
+        sock.close()
+    assert probe.returncode == 0
+
+
 class QuietAgent(agents.Claude):
     name = "quiet"
 
