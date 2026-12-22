@@ -305,7 +305,7 @@ these checks and sum up their results.
 | agents-md | agents here following an old copy of the guide | lost time (default) | plausible (default) | every push | CI |
 | markdown | broken Markdown | cosmetic (default) | plausible (default) | every push | CI |
 | governance-lint | broken slugs, status lines and references | lost time | plausible (default) | every push | CI |
-| governance-lint-tests | a lint that passes broken files, here and in repos that copy it | lost time (default) | plausible (default) | every push | CI |
+| governance-lint-tests | a lint that passes broken files, here and in repos that copy it | lost time (default) | a real bug the check caught (default) | every push | CI |
 | dist | consumers syncing files that don't match the sources | lost time (default) | plausible (default) | every push | CI |
 | published-paths | a rename that duplicates or strands every consumer's boards | material (default) | plausible (default) | every push | CI |
 | guide-lockstep | the guide and the prompts giving different rules | lost time (default) | plausible (default) | every push | CI |
