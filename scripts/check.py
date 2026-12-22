@@ -98,9 +98,8 @@ def select(ref: str) -> list[str]:
 
     def changed(patterns: list[str]) -> bool:
         paths = [f":(glob){pattern}" for pattern in patterns]
-        # Without rename detection, a moved file counts at its old path too.
         listings = [
-            git("diff", "--name-only", "--no-renames", since, "--", *paths),
+            git("diff", "--name-only", since, "--", *paths),
             git("ls-files", "--others", "--exclude-standard", "--", *paths),
         ]
         for listing in listings:
