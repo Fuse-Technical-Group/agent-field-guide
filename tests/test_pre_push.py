@@ -27,7 +27,8 @@ def clone(tmp_path, env):
     git("update-ref", "refs/remotes/origin/main", "published", cwd=root, env=env)
     git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main", cwd=root, env=env)
     (root / "AGENTS.md").write_text("Prose naming the `Local check:` line.\n\nLocal check: sh check.sh --\n")
-    (root / "check.sh").write_text('echo "$# $*" >> ran.log\n! grep -q . fail 2>/dev/null\n')
+    # Notes its arguments and any GIT_DIR, uses up its input, and fails when the file `fail` exists.
+    (root / "check.sh").write_text('echo "$# $*${GIT_DIR:+ GIT_DIR}" >> ran.log\ncat >/dev/null\n[ ! -e fail ]\n')
     return root
 
 
@@ -66,10 +67,16 @@ def test_every_check_runs_when_no_base_is_known(clone, env):
     assert calls == ["1 --"]
 
 
-def test_each_pushed_branch_is_checked_and_a_deleted_one_is_not(clone, env):
+def test_every_line_is_handled_and_a_deleted_branch_is_not_checked(clone, env):
     work, pushed, published = (sha(clone, env, ref) for ref in ("work", "pushed", "published"))
-    _, calls = push(clone, env, (work, pushed), (ZEROS, pushed), (pushed, published))
+    _, calls = push(clone, env, (work, pushed), (ZEROS, pushed), (work, published))
     assert calls == [f"2 -- {pushed}", f"2 -- {published}"]
+
+
+def test_a_branch_that_is_not_checked_out_is_pushed_with_a_note(clone, env):
+    result, calls = push(clone, env, (sha(clone, env, "pushed"), sha(clone, env, "published")))
+    assert result.returncode == 0 and not calls
+    assert "refs/heads/x" in result.stderr and "not checked" in result.stderr
 
 
 def test_a_failing_check_stops_the_push(clone, env):

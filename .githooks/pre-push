@@ -14,7 +14,9 @@
 # - While it is on, checking out a branch runs any hook that branch carries in
 #   .githooks. Don't check out a pull request from someone you don't trust.
 #
-# The checks read the working tree, so commit or set aside unfinished work.
+# The checks read the working tree, so commit or set aside unfinished work. A
+# branch or tag at another commit than the one checked out is pushed unchecked,
+# with a note.
 
 set -eu
 
@@ -34,8 +36,12 @@ fi
 
 # Each line on stdin: <local ref> <local sha> <remote ref> <remote sha>.
 # A sha of zeros means that side has no such branch.
-while read -r _ local_sha _ remote_sha; do
+while read -r _ local_sha remote_ref remote_sha; do
   case $local_sha in *[!0]*) ;; *) continue ;; esac
+  if [ "$(git rev-parse "$local_sha^{commit}")" != "$(git rev-parse HEAD)" ]; then
+    echo "pre-push: $remote_ref is not checked, because its commit isn't checked out" >&2
+    continue
+  fi
 
   # The commit the push starts from; empty runs every check.
   if git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
