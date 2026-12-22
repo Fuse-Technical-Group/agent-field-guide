@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=0a1c23a33de708eb114301630d5cb8c3fb14ca2e -->
+<!-- agent-field-guide:start version=6cb491e64686dd7a9410505a1f3656693ca7993e -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -159,13 +159,14 @@ Format, so the files stay machine-checkable:
   be replaced, a security hole, or damage a revert can't undo: that goes in
   CI, or is a local gate whose result you report in the pull request when
   CI can't reach what it needs. Lost time and cosmetic checks stay local,
-  unless they need a platform this machine lacks. Deploys run in CI.
-  Expensive checks run less often, not somewhere else: once per PR when a
-  user or a real bug has hit them, otherwise nightly or before release.
-  Count unknown impact as lost time and unknown evidence as speculative,
-  and end each cell you guessed with "(default)". Ask the user, in one
-  round, only about rows you can't settle, and always about checks that
-  guard disks, stored data or security.
+  nightly and before-release ones included, unless they need a platform
+  this machine lacks. Deploys run in CI. Expensive checks run less often,
+  not somewhere else: once per PR when a user or a real bug has hit them,
+  otherwise nightly or before release. Count unknown impact as lost time
+  and unknown evidence as speculative, and end each cell you guessed with
+  "(default)". Ask the user, in one round, only about rows you can't
+  settle, and always about checks that guard disks, stored data or
+  security.
 - **Fast feedback at equal quality.** When something takes more than a few
   minutes, find out where the time goes before running it again. Run VMs
   and emulators with hardware acceleration (`/dev/kvm`) when the machine
