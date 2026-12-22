@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=112811dde43195183dbe8dc9a69e37e1ee67c316 -->
+<!-- agent-field-guide:start version=1ede7f24e326881e5e0e02aa0fbc46ad26ab4483 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -187,13 +187,14 @@ Format, so the files stay machine-checkable:
 - **Local check.** The agent guidance file names one command on a line of
   its own, outside this block: `Local check: <command>`. Given a git ref,
   it runs only the checks that the files changed since that ref need; with
-  no argument, every local check, adding those the check plan runs once per
-  PR. Run it for what you changed before every push. If the line is
-  missing, add it when one command already runs the repo's checks, with a
-  small wrapper script if that command can't take a ref; otherwise propose
-  one to the user. An optional `.githooks/pre-push` runs the same command
-  for the pushed files. Never turn a hook on or set `core.hooksPath`
-  yourself; tell the user the command that does.
+  no argument, it runs them all, including those the check plan runs once
+  per PR. Nightly and before-release checks run outside both, by the name
+  in their check plan row. Run the command for what you changed before
+  every push. If the line is missing, add it when one command already runs
+  the repo's checks, with a small wrapper script if that command can't take
+  a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
+  runs the same command for the pushed files. Never turn a hook on or set
+  `core.hooksPath` yourself; tell the user the command that does.
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check where a
