@@ -634,12 +634,10 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
 
-The existing rules stay: pre-flight the inputs a run needs, and never
-re-run a proven tree. "Local first" now points at the local check
-command instead of "the repo's CI command". The sub-bullet "Expensive
-jobs earn their place" goes, because the check plan's harm model
-replaces it. Principle 9's exception for checks reached only after
-paying for a CI run still cites principle 14.
+Two older rules stay: pre-flight the inputs a run needs, and never
+re-run a proven tree, except where the check plan has CI enforce a
+check. Principle 9's exception for checks reached only after paying for
+a CI run cites principle 14.
 
 PR review lens B flags a pull request that adds or changes a CI job or
 a test fixture matching a default-no pattern with no recorded reason, or
@@ -702,16 +700,14 @@ quality" bullet state these rules, which apply to local runs and to CI:
   binaries, keyed by what they are built from.
 
 Principle 14's default-no patterns for rebuilt resources, serial suites
-and uncached builds point here for how to fix them.
+and uncached builds point to principle 15 for how to fix them.
 
 **Decision.** Put these rules in principle 15 instead of 14. Why:
 principle 15 already owns parallel runs and shared ports, directories
 and databases, and these practices save time on a laptop as much as
-minutes in CI (§req:success-criteria). Writing them into principle 15
-also settles a conflict. Principle 15 told agents to give each run its
-own database, and the new rule shares one across tests that don't write
-to it. The merged rule says when each applies: tests that only read
-share, and tests that write get their own.
+minutes in CI (§req:success-criteria). One rule also says when each
+approach applies: tests that only read share an instance, and tests that
+write get their own.
 
 **Alternatives rejected.**
 
@@ -763,29 +759,18 @@ An agent's guess carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 
-Agents fill the plan from evidence:
+Agents fill the plan from evidence. Principle 14 holds the full model,
+and the field guide a short form:
 
+- Impact sets the location. Material checks run in CI, or are a local
+  gate when CI can't reach what they need. A local gate's result is
+  reported in the pull request and is never a merge input. Lost-time and
+  cosmetic checks run locally, unless they need a platform the local
+  machine lacks. Deploys run in CI.
+- Cost and evidence set only the tier. An expensive check runs less
+  often, not somewhere else.
 - Unknown impact counts as lost time, and unknown evidence as
-  speculative.
-- The first failure in the wild promotes a check's evidence.
-- Exposure is the deployment status REQUIREMENTS.md already records.
-- Material harm puts a check in CI, scoped to its paths. A cheap check
-  runs on every push. An expensive one runs once per pull request on the
-  final tree, when the pull request is marked ready or in a merge queue.
-  Agents also run it locally while working on its area.
-- When CI can't reach what a material check needs, such as hardware on
-  the LAN, it becomes a local gate. The agent reports its result and
-  commit in the pull request, says the check isn't enforced, and names
-  what would enforce it, such as a self-hosted runner. The report is
-  never a merge input.
-- A lost-time check runs locally, scoped to its paths. A cheap one runs
-  on every change. An expensive one runs once per pull request on the
-  final tree when a user or a real bug has hit it, and nightly or before
-  release when nothing has.
-- A cosmetic check stays only if it is cheap, and runs locally on every
-  change. Otherwise it is not written, or it is removed.
-- A lost-time or cosmetic check that needs an OS or CPU architecture the
-  local machine lacks runs in CI.
+  speculative. The first failure in the wild promotes the evidence.
 - A check guarding code that touches disks, stored data or security is
   a question for the operator, never a default.
 
@@ -850,8 +835,8 @@ ref, it runs only the checks the files changed since that ref need. A
 runner that needs `--` before arguments carries it in the line, as in
 `Local check: npm run check --`. The check plan's tiers apply: a run with
 a ref leaves out the checks the plan runs once per pull request, and
-nightly and before-release checks run on their own schedule, outside both
-(§spec:check-plan). Which checks a change needs lives inside
+nightly and before-release checks run on their own schedule, outside both,
+by the name in their check plan row (§spec:check-plan). Which checks a change needs lives inside
 the command, never in the agent guidance file (operator, 2026-12-22).
 
 When a repo has no `Local check:` line and already has one command that
