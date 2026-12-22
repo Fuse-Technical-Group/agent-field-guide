@@ -290,16 +290,10 @@ markup.
 `src/agents-md/field-guide.md` condenses. A map file,
 `src/guide-map.yml`, links each prompt rule to the guide bullets that
 condense it, and marks every other rule in the listed prompts "not
-condensed". Rules and bullets are addressed by label, never by number, as
-in the evals (§spec:guidance-evals). A label is the opening words of a
-line: the bold label where a guide bullet has one, or the uppercase title
-of a principle. A guide paragraph can be linked like a bullet. A prompt
-rule is addressed by its prompt and the label path of its line: a
-numbered or lettered item, a bullet, or an uppercase heading, followed by
-the labels of the sub-items under it. A line that starts none of these
-belongs to the rule it sits under. A prompt's first line is its title, a
-rule with nothing under it. A link or mark on a rule covers the sub-items
-under it, unless a sub-item has its own entry.
+condensed". Rules and bullets are addressed by their opening words, never
+by number, as in the evals (§spec:guidance-evals). A link or mark on a
+rule covers the sub-items under it, unless a sub-item has its own entry.
+The script's docstring gives the addressing format.
 
 The check compares the pull request's head with its base, reading only
 repo files at those two commits. It fails, naming the rule and every
@@ -945,12 +939,12 @@ counting uncommitted and new files. A change to a workflow file, to the
 command itself, to the lockfile or to `pyproject.toml` selects every
 check. The ref only selects: the retired-path guard and the drift check
 compare with the branch the change merges into, which is origin's default
-branch unless `--base` names another. The command also names the selected
-checks without running them (`--list`), and runs one by name (`--only`).
-The build runs first, because it rewrites `dist/`. The other checks then
-run in parallel. `AGENTS.md` names it on its `Local check:` line, and gives
-the command that turns on `.githooks/pre-push`, which calls it with the
-pushed range's base.
+branch unless `--base` names another. The build runs first, because it
+rewrites `dist/`. The other checks then run in parallel. The command can
+also list the selected checks, or run one by name, which is how CI uses
+it. `AGENTS.md` names it on its `Local check:` line, and gives the command
+that turns on `.githooks/pre-push`, which calls it with the pushed range's
+base.
 
 In CI, a first job asks the command which checks the pull request needs,
 or, on a push to `main`, which checks the pushed range needs. Each
@@ -960,11 +954,9 @@ job named `build` passes only when the selection job and every selected
 check passed. It stays the status the "Require build" ruleset requires,
 and a skipped check counts as passing. The governance lint runs in CI
 through its own workflow, as the scaffold writes it
-(§spec:governance-checks), so the build workflow has no job for it. The
-drift check runs as a selected job like the rest. A
+(§spec:governance-checks), so the build workflow has no job for it. A
 README-only pull request runs the selection, Markdown lint, `build` and
-the governance lint workflow, with no build or test job. A pull request
-that touches `src/` runs the build and the tests.
+the governance lint workflow, with no build or test job.
 
 The check plan in §req:constraints has one row per check, with location
 CI and tier "every push", by the operator's choice. The reason is that
