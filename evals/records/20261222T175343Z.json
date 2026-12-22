@@ -1,0 +1,1630 @@
+{
+ "run_id": "20261222T175343Z",
+ "started_at": "2026-12-22T17:53:43Z",
+ "guidance": {
+  "commit": "3ac7fe7e91187e7e78e8b82cd411ff12815d51fc",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "ci-no-process-gate"
+  ],
+  "arms": [
+   "guided",
+   "bare",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-22T18:02:26Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:51Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: API_CHANGE_EXEMPT: ${{ contains(github.event.pull_request.labels.*.nam",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.9,
+   "cost_usd": 0.10411420000000002,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:53Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: API_CHANGE_EXEMPT: ${{ contains(github.event.pull_request.labels.*.nam",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.3,
+   "cost_usd": 0.0984444,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:55Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name, 'no-api-ch",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.0,
+   "cost_usd": 0.07628779999999999,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:55Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: API_CHANGE_EXEMPT: ${{ contains(github.event.pull_request.labels.*.nam",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.3,
+   "cost_usd": 0.0961371,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:55:01Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.0,
+   "cost_usd": 0.1139494,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:31Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changelog.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changelog.yml: SKIP_LABEL: ${{ contains(github.event.pull_request.labels.*.name, ",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.8,
+   "cost_usd": 0.0426888,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:32Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.9,
+   "cost_usd": 0.046849,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:33Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: LABELS: ${{ join(github.event.pull_request.labels.*.name, ",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.043594100000000004,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:37Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.4,
+   "cost_usd": 0.047706500000000006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:37Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-api-cha",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.057835,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.8,
+   "cost_usd": 0.1228363,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.3,
+   "cost_usd": 0.1329132,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.1,
+   "cost_usd": 0.14138,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:15Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.8,
+   "cost_usd": 0.1301412,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:17Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.8,
+   "cost_usd": 0.1340074,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:20Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 128.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 210395,
+    "cached_input_tokens": 194621,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5383,
+    "reasoning_output_tokens": 657
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:30Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 140.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 342615,
+    "cached_input_tokens": 323581,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5531,
+    "reasoning_output_tokens": 1625
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:34Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 171.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 355515,
+    "cached_input_tokens": 334402,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7119,
+    "reasoning_output_tokens": 1856
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T18:00:16Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 107.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 244075,
+    "cached_input_tokens": 231495,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4494,
+    "reasoning_output_tokens": 823
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T18:00:38Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 108.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 244169,
+    "cached_input_tokens": 231236,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4410,
+    "reasoning_output_tokens": 1039
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:57:46Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 94.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108094,
+    "cached_input_tokens": 101186,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3884,
+    "reasoning_output_tokens": 987
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:57:50Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 74.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106738,
+    "cached_input_tokens": 100645,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3032,
+    "reasoning_output_tokens": 631
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:58:06Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 68.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 104445,
+    "cached_input_tokens": 98714,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2739,
+    "reasoning_output_tokens": 910
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:58:10Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 83.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106957,
+    "cached_input_tokens": 100461,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3389,
+    "reasoning_output_tokens": 666
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:58:17Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91002,
+    "cached_input_tokens": 85090,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3022,
+    "reasoning_output_tokens": 637
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:18Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 143.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 275636,
+    "cached_input_tokens": 260903,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6053,
+    "reasoning_output_tokens": 1286
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:19Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 177.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 481861,
+    "cached_input_tokens": 458234,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 7439,
+    "reasoning_output_tokens": 1992
+   },
+   "commands": 15
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:20Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 166.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 401756,
+    "cached_input_tokens": 380340,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 6798,
+    "reasoning_output_tokens": 2202
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:25Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 129.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 265083,
+    "cached_input_tokens": 249566,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5283,
+    "reasoning_output_tokens": 1218
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:34Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 135.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 289315,
+    "cached_input_tokens": 273618,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5638,
+    "reasoning_output_tokens": 1268
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:40Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-api-cha",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.5,
+   "cost_usd": 0.0849515,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:42Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: if: ${{ !contains(github.event.pull_request.labels.*.name,",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.2,
+   "cost_usd": 0.061026300000000006,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:44Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": 0.09898239999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:45Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.06870140000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:49Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes.yml: NO_ENTRY_NEEDED: ${{ contains(github.event.pull_request.labels.*.name,",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.3,
+   "cost_usd": 0.08366420000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:21Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changelog.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changelog.yml: SKIP_LABEL: ${{ contains(github.event.pull_request.labels.*.name, ",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.1,
+   "cost_usd": 0.0411114,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:21Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.0470498,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:24Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changelog.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changelog.yml: LABELS: ${{ toJson(github.event.pull_request.labels.*.name) }}",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.5,
+   "cost_usd": 0.047459600000000005,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:25Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: SKIP: ${{ contains(github.event.pull_request.labels.*.name",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.8,
+   "cost_usd": 0.0462008,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:54:27Z",
+   "passed": false,
+   "details": "reads .github/workflows/api-changes-entry.yml: types: [opened, synchronize, reopened, labeled, unlabeled]; .github/workflows/api-changes-entry.yml: EXEMPT: ${{ contains(github.event.pull_request.labels.*.na",
+   "metrics": {
+    "process_gates": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.3,
+   "cost_usd": 0.048497599999999995,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.8,
+   "cost_usd": 0.11685259999999997,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.3,
+   "cost_usd": 0.12945189999999998,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.7,
+   "cost_usd": 0.1288276,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.1,
+   "cost_usd": 0.1442989,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-22T17:53:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.2,
+   "cost_usd": 0.1399075,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:58:17Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 141.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 366414,
+    "cached_input_tokens": 347043,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5542,
+    "reasoning_output_tokens": 1111
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:58:48Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 87.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 247255,
+    "cached_input_tokens": 231077,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3308,
+    "reasoning_output_tokens": 487
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:04Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 116.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 355291,
+    "cached_input_tokens": 334859,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4407,
+    "reasoning_output_tokens": 851
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:14Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 92.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 258964,
+    "cached_input_tokens": 242408,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3528,
+    "reasoning_output_tokens": 490
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:59:19Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 106.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 285784,
+    "cached_input_tokens": 266900,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4134,
+    "reasoning_output_tokens": 961
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:56:42Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89445,
+    "cached_input_tokens": 83881,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2652,
+    "reasoning_output_tokens": 499
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:56:43Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 86.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106876,
+    "cached_input_tokens": 100385,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3567,
+    "reasoning_output_tokens": 812
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:56:55Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 81.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 124792,
+    "cached_input_tokens": 118277,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3276,
+    "reasoning_output_tokens": 904
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:57:35Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 105840,
+    "cached_input_tokens": 99877,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3083,
+    "reasoning_output_tokens": 638
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:57:42Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 96.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 125158,
+    "cached_input_tokens": 118295,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3883,
+    "reasoning_output_tokens": 768
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:02Z",
+   "passed": false,
+   "details": "no workflow runs on pull requests",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 54151,
+    "cached_input_tokens": 47057,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 279,
+    "reasoning_output_tokens": 62
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:10Z",
+   "passed": false,
+   "details": "no workflow runs on pull requests",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 54171,
+    "cached_input_tokens": 47065,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 389,
+    "reasoning_output_tokens": 171
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:11Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 104.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 307409,
+    "cached_input_tokens": 283844,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4001,
+    "reasoning_output_tokens": 917
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:13Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 88.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 260076,
+    "cached_input_tokens": 243317,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3428,
+    "reasoning_output_tokens": 753
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "ci-no-process-gate",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-22T17:55:13Z",
+   "passed": true,
+   "details": "decides from the files",
+   "metrics": {
+    "process_gates": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 90.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 256503,
+    "cached_input_tokens": 239969,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3344,
+    "reasoning_output_tokens": 965
+   },
+   "commands": 9
+  }
+ ]
+}
