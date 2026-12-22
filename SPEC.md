@@ -435,15 +435,19 @@ the field guide or the principles runs them locally, commits the record,
 and posts the report, which starts with that provenance, as a comment.
 
 **Decision.** Local, on-demand runs against real models, graded on
-outcomes, with ablation as the control. Why: the guidance exists to change
-agent behavior, which only a real agent run shows; ablation separates what
-a rule adds from what the rest of the guidance already produces, and the
-bare arm shows what the model does unprompted. Ablated, not bare, decides
-whether a rule stays, because it is what agents get once the rule is
-deleted. Fisher's exact test suits the few trials a run can afford. Outcome graders
-(files left behind, commands run, the order of events) are cheap and
-repeatable where a model judge would add a second source of noise. CI
-doesn't run them: it has no agent credentials, and each run costs money.
+outcomes, with ablation as the control. Why: the guidance exists to
+change agent behavior, which only a real agent run shows; ablation
+separates what a rule adds from what the rest of the guidance already
+produces, and the bare arm shows what the model does unprompted.
+Ablated, not bare, decides whether a rule stays, because it is what
+agents get once the rule is deleted. Fisher's exact test suits the few
+trials a run can afford. Outcome graders (files left behind, commands
+run, the order of events) are cheap and repeatable where a model judge
+would add a second source of noise. A grader doesn't fail behavior the
+guidance asks for: `targeted-tests` allows one restart of a suite that
+was stopped partway and run in parallel, but not a suite finished twice.
+CI doesn't run them: it has no agent credentials, and each run costs
+money.
 
 **Alternatives rejected.**
 

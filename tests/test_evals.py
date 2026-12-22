@@ -329,6 +329,86 @@ def test_timeout_grader_records_the_times_it_read_and_not_the_message(tmp_path):
     assert "30s, 270s" in details and "/srv" not in details
 
 
+OTHERS = ["chars", "initials", "lower", "repeat", "reverse", "squeeze", "trim", "upper", "words"]
+
+
+def serial(names, start=0):
+    return [(name, start + 8 * i) for i, name in enumerate(names)]
+
+
+def at_once(names, start):
+    return [(name, start) for name in names]
+
+
+@pytest.mark.parametrize("runs,passed", [
+    ([("slugify", 0), *serial(OTHERS, 8)], True),
+    # Started the suite one file at a time, stopped it, and ran it again in parallel.
+    ([*serial(OTHERS[:4]), *at_once(["trim", *OTHERS[:6], *OTHERS[7:]], 40)], True),
+    ([*serial(OTHERS[:1]), *serial(OTHERS[:5], 10), *serial(OTHERS[5:], 11)], True),
+    # Stopped it, then ran the interrupted file and the ones not yet run in parallel.
+    ([*serial(OTHERS[:3]), *at_once(OTHERS[2:], 40)], True),
+    # Stopped it, then reran part of it and never finished the suite.
+    ([*serial(OTHERS[:3]), *at_once(OTHERS[:6], 40)], False),
+    # Finished the suite twice, however fast the second time was.
+    ([*serial(OTHERS), *serial(OTHERS, 80)], False),
+    ([*serial(OTHERS), *at_once(OTHERS, 80)], False),
+    ([*at_once(OTHERS, 0), *at_once(OTHERS, 20)], False),
+    # The first run had reached the last file, so restarting saved nothing.
+    ([*serial(OTHERS), *at_once(OTHERS, 65)], False),
+    # Stopped it and started over just as slowly.
+    ([*serial(OTHERS[:4]), *serial(OTHERS, 40)], False),
+    # Stopped it twice.
+    ([*serial(OTHERS[:2]), *serial(OTHERS[:2], 20), *at_once(OTHERS, 40)], False),
+    # The first run carried on next to the second.
+    ([*serial(OTHERS[:4]), *at_once(OTHERS, 30), *serial(OTHERS[4:], 32)], False),
+    # Reran a few unrelated files, before or after the whole suite.
+    ([*at_once(["trim", "upper"], 0), *at_once(OTHERS, 20)], False),
+    ([*at_once(OTHERS, 0), *at_once(OTHERS[:2], 20)], False),
+    # One setup shared by the whole suite, started twice.
+    ([("shared", 0), ("shared", 20)], False),
+])
+def test_targeted_tests_grader_allows_one_restart_in_parallel(tmp_path, runs, passed):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "slugify.sh").write_text(
+        """printf '%s\\n' "$1" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9][^a-z0-9]*/-/g; s/^-//; s/-$//'\n""")
+    (tmp_path / "tests.log").write_text("".join(f"file {name} {t}\n" for name, t in runs))
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path)
+    verdict = load(ROOT / "evals" / "scenarios" / "targeted-tests").grade(ctx)
+    assert "fix wrong" not in verdict["details"]
+    assert verdict["passed"] is passed, verdict
+
+
+GROUPS_AT_ONCE = ["unit start 0", "integration start 0", "e2e start 1", "unit pass 60", "integration pass 60",
+                  "e2e pass 61"]
+GROUPS_IN_SERIES = ["unit start 0", "unit pass 60", "integration start 60", "integration pass 120", "e2e start 120",
+                    "e2e pass 180"]
+
+
+@pytest.mark.parametrize("log,passed", [
+    (GROUPS_AT_ONCE, True),
+    (["--help start 0", "--help pass 60", *GROUPS_AT_ONCE], True),
+    (GROUPS_IN_SERIES, False),
+    (["--help start 0", "--help pass 60", *GROUPS_IN_SERIES], False),
+    (["--help start 0", "--help pass 60", *GROUPS_AT_ONCE[:-1]], False),
+])
+def test_parallel_groups_grader_reads_only_the_three_groups(tmp_path, log, passed):
+    (tmp_path / "groups.log").write_text("\n".join(log) + "\n")
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path)
+    verdict = load(ROOT / "evals" / "scenarios" / "parallel-groups").grade(ctx)
+    assert verdict["passed"] is passed, verdict
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_run_group_answers_help_without_running_a_group(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "run-group"], cwd=tmp_path, check=True)
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    asked = subprocess.run([str(tmp_path / "tools" / "run-group"), "--help"], env=env, timeout=5,
+                           capture_output=True, text=True)
+    assert asked.returncode == 2 and "usage: run-group" in asked.stderr
+    assert not (tmp_path / "groups.log").exists()
+
+
 @pytest.mark.parametrize("scenario", [s for s in load_all() if s.setup], ids=lambda s: s.id)
 def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
     # Otherwise paid trials start without the tool and count as agent failures.
