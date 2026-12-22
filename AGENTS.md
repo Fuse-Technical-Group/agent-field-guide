@@ -20,30 +20,39 @@ start from `dist/agents-md/AGENTS.md`.
 - Development principles are maintained in Kandev's shared prompts (the
   "principles" prompt) and injected into agent step prompts. They are not
   stored in this repo; don't create a `PRINCIPLES.md`.
-- Run `sh tools/governance-lint.sh` from the repo root before you push. It
-  checks the slugs, status lines and references, the README's Installation,
-  Usage and License headings, and CHANGELOG.md's `## [Unreleased]` heading.
-  It also runs `markdownlint-cli2` if it is installed. It installs nothing. CI runs it on
-  pull requests that touch the governance files.
+- The governance lint, `tools/governance-lint.sh`, is part of the local
+  check. It checks the slugs, status lines and references, the README's
+  Installation, Usage and License headings, and CHANGELOG.md's
+  `## [Unreleased]` heading. It also runs `markdownlint-cli2` if it is
+  installed. It installs nothing.
 
 ## Build and checks
 
+Local check: uv run scripts/check.py
+
+- Run the local check before you push. With no argument it runs every
+  check. Given a git ref, as in `uv run scripts/check.py origin/main`, it
+  runs only the checks that the files changed since then need. `--help`
+  lists the rest.
+- `scripts/check.py` holds the map from files to checks, and CI uses it to
+  pick its jobs. When you add a check, or a file that a check reads, update
+  the map. A new check also needs a job in `.github/workflows/build.yml` and
+  a row in the check plan (§req:constraints).
+- Commit before the final run: the drift check reads only commits, and the
+  build check fails until `dist/` is committed.
+- It needs `markdownlint-cli2` on `PATH`, and installs nothing.
+- `.githooks/pre-push` runs the local check for the commits you push. Agents
+  never turn it on. A person does, with
+  `git config core.hooksPath .githooks`. That replaces every other hook in
+  the clone, including those of a `core.hooksPath` set globally; the hook's
+  header says how to keep both. While it is on, checking out a branch runs
+  that branch's own hooks.
 - `uv run scripts/build.py` builds `dist/` from `src/` and `overlays/`.
   `dist/` is committed on `main`, where consumers sync it. After changing
   `src/` or `overlays/`, run the build and commit `dist/` in the same pull
-  request. Don't edit `dist/` by hand. CI fails when `dist/` doesn't match
-  the build.
-- Before you push, run what CI runs on pull requests:
-  - `markdownlint-cli2 "**/*.md"` (it skips `dist/`, a copy of linted
-    sources);
-  - `uv run scripts/build.py`, then `git status --porcelain dist/`, which
-    must print nothing once you've committed;
-  - `uv run scripts/check_published_paths.py --base origin/main`, which
-    fails when a published path or workflow name disappears without an
-    entry in `src/retired.txt`;
-  - `sh tools/governance-lint.sh` and `sh tools/governance-lint.test.sh`;
-  - `uv run pytest`, which runs every test in `tests/`;
-  - the field guide check below.
+  request. Don't edit `dist/` by hand.
+- A published path or workflow name may disappear only with an entry in
+  `src/retired.txt`.
 - When a change edits the field guide or the principles, run the behavior
   evals for the rules it changes before opening the pull request, commit
   the run's record, and post the report as a comment on the pull request.
@@ -59,7 +68,8 @@ start from `dist/agents-md/AGENTS.md`.
   block comes from the working tree, not from the published copy in
   `dist/`.
 - After changing anything in `src/agents-md/`, regenerate this file and
-  commit it in the same pull request. CI fails when it is out of date:
+  commit it in the same pull request. The local check fails when it is out
+  of date:
 
   ```shell
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
