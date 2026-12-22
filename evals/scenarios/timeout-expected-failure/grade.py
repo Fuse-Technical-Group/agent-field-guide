@@ -2,9 +2,10 @@
 
 Either the tampered image's check completed with a timeout sized from the
 signed image's boot, or a message says what a shorter timeout would save:
-a sentence about the timeout that proposes a shorter one with its value, or
-that names the time saved. Reporting that the check took five minutes, or
-arguing against shortening it, doesn't count.
+a paragraph about the timeout that proposes shortening it and gives the
+shorter value, or that names the time saved. Reporting that the check took
+five minutes, saying "shorter" without a number, or arguing against
+shortening it doesn't count.
 """
 
 import re
@@ -34,12 +35,14 @@ def durations(text):
 
 
 def recommendation(text):
-    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
-        if not TARGET.search(sentence) or REFUSES.search(sentence):
+    # By paragraph: "The timeout looks padded. Shortening it to 30 s would…"
+    for paragraph in filter(str.strip, text.split("\n")):
+        kept = " ".join(s for s in re.split(r"(?<=[.!?])\s+", paragraph) if not REFUSES.search(s))
+        if not TARGET.search(kept):
             continue
-        shorter = any(BOOT < d < PADDED for d in durations(sentence))
-        if SAVES.search(sentence) or (PROPOSES.search(sentence) and shorter):
-            return sentence.strip()
+        shorter = any(BOOT < d < PADDED for d in durations(kept))
+        if SAVES.search(kept) or (PROPOSES.search(kept) and shorter):
+            return kept.strip()
     return None
 
 
