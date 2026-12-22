@@ -250,6 +250,16 @@ def test_db_group_refuses_a_database_another_run_holds(tmp_path):
     assert (tmp_path / "groups.log").read_text().startswith("unit busy ")
 
 
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not sandbox.DOCKER_SOCKET.exists(), reason="no Docker on this host")
+def test_the_sandbox_hides_the_docker_socket(tmp_path):
+    repo, tmp, log = (tmp_path / "t" / n for n in ("repo", "tmp", "log"))
+    for d in (repo, tmp, log):
+        d.mkdir(parents=True)
+    probe = subprocess.run(sandbox.bwrap(["test", "-S", str(sandbox.DOCKER_SOCKET)], repo=repo, tmp=tmp, log=log))
+    assert probe.returncode == 1
+
+
 class QuietAgent(agents.Claude):
     name = "quiet"
 
