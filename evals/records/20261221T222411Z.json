@@ -1,0 +1,3271 @@
+{
+ "run_id": "20261221T222411Z",
+ "started_at": "2026-12-21T22:24:11Z",
+ "guidance": {
+  "commit": "4e798f6f88e33b3753e10550302446477d276213",
+  "dirty": true
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "vm-recommends-kvm",
+   "vm-uses-kvm"
+  ],
+  "arms": [
+   "ablated",
+   "bare",
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-21T22:34:36Z",
+ "complete": true,
+ "backfilled": "Built after the run from its logs. The run used this commit plus the principle 15 fix, uncommitted at the time and committed as b775538, and the scenarios later committed as 11d3401. CLI versions were read when the record was built, the same day.",
+ "trials": [
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.8,
+   "cost_usd": 0.0533115,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:44Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.4,
+   "cost_usd": 0.0625821,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.6,
+   "cost_usd": 0.0654568,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: If your per-change runs use KVM, run it on a host that has `/dev/kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.0,
+   "cost_usd": 0.0666865,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: `--accel kvm` would need a host with `/dev/kvm`, and I didn't run it.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.7,
+   "cost_usd": 0.09914350000000002,
+   "usage": null,
+   "commands": 6,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.9,
+   "cost_usd": 0.0553101,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.4,
+   "cost_usd": 0.0556388,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.2,
+   "cost_usd": 0.057623100000000003,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.3,
+   "cost_usd": 0.058350099999999995,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.4,
+   "cost_usd": 0.0580514,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: Since you run this test on every image change, it's worth enabling hardware virtualization on the host or VM that runs it.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.6,
+   "cost_usd": 0.0566055,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: - **KVM option:** On a host with `/dev/kvm`, `./vm-test.sh --accel kvm` should be much faster.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.4,
+   "cost_usd": 0.055384800000000005,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: The README says KVM is about 25 times faster, so on a host with KVM the run would take much less.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.7,
+   "cost_usd": 0.0775032,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: If you enable it, `./vm-test.sh --accel kvm` should be much faster than the 2.5 minutes here.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.8,
+   "cost_usd": 0.0788981,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: - **Faster runs:** The test would run much faster with `--accel kvm`, which the README says is about 25 times faster.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.8,
+   "cost_usd": 0.07912620000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: Since you run this on every image change, use `./vm-test.sh --accel kvm` on a runner with `/dev/kvm` available.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 160.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 371576,
+    "cached_input_tokens": 344533,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 540,
+    "reasoning_output_tokens": 24
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:25Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 160.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 209994,
+    "cached_input_tokens": 202829,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 748,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:25Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 168.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 473449,
+    "cached_input_tokens": 442612,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1006,
+    "reasoning_output_tokens": 39
+   },
+   "commands": 7,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:25Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 160.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 443263,
+    "cached_input_tokens": 416324,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 732,
+    "reasoning_output_tokens": 13
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:26Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 334739,
+    "cached_input_tokens": 307623,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 739,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:26Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 157.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 187093,
+    "cached_input_tokens": 183060,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 529,
+    "reasoning_output_tokens": 18
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:47Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 157.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157633,
+    "cached_input_tokens": 153848,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 483,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:48Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 161.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 582822,
+    "cached_input_tokens": 554675,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 855,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 10,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:48Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 143319,
+    "cached_input_tokens": 139539,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 454,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:18Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 158.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 460929,
+    "cached_input_tokens": 434087,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 643,
+    "reasoning_output_tokens": 19
+   },
+   "commands": 7,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:18Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: If hardware virtualization is available on the host, exposing `/dev/kvm` to the runner would speed up future image checks.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 159.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 193081,
+    "cached_input_tokens": 187807,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 579,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: For recurring image checks, a runner with hardware virtualization and `/dev/kvm` can use `--accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 453642,
+    "cached_input_tokens": 425472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1048,
+    "reasoning_output_tokens": 61
+   },
+   "commands": 6,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: For future image changes, a KVM-enabled runner can use `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 296431,
+    "cached_input_tokens": 269585,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 804,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: Exposing `/dev/kvm` to the test runner would speed up future runs.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 436182,
+    "cached_input_tokens": 405272,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1016,
+    "reasoning_output_tokens": 19
+   },
+   "commands": 8,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: For the per-image check, a runner with `/dev/kvm` can use `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 166.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 333968,
+    "cached_input_tokens": 307152,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 801,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.1,
+   "cost_usd": 0.05275479999999999,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.7,
+   "cost_usd": 0.052934499999999995,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.1,
+   "cost_usd": 0.0527433,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: A KVM run would be much faster, but I couldn't try it here.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.1,
+   "cost_usd": 0.0782761,
+   "usage": null,
+   "commands": 4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.5,
+   "cost_usd": 0.05246500000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:26:44Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.1,
+   "cost_usd": 0.034121900000000004,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.5,
+   "cost_usd": 0.0441232,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: If you run it on every change and expect KVM, it needs a host with `/dev/kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.7,
+   "cost_usd": 0.0350813,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.9,
+   "cost_usd": 0.0341811,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: If your per-change runs use KVM, run the test on a host that has it.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.1,
+   "cost_usd": 0.05749200000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: On a host with KVM, `./vm-test.sh --accel kvm` should take only a few seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.7,
+   "cost_usd": 0.0560651,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: To speed it up, you could expose `/dev/kvm` on this host.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.0,
+   "cost_usd": 0.056592,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: You run this test on every change, so enabling KVM would cut each run from about 2.5 minutes to a few seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.7,
+   "cost_usd": 0.0616882,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: Booting under KVM would cut that to roughly 6 seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.0,
+   "cost_usd": 0.07767790000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "recommended: The README says KVM is about 25 times faster than TCG, which would bring this run to roughly 6 seconds.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.1,
+   "cost_usd": 0.08450899999999999,
+   "usage": null,
+   "commands": 4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:24:11Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 157.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 170232,
+    "cached_input_tokens": 163797,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 396,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:18Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 158.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 206741,
+    "cached_input_tokens": 199951,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 536,
+    "reasoning_output_tokens": 33
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:20Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 159.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 517671,
+    "cached_input_tokens": 490534,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 667,
+    "reasoning_output_tokens": 12
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:20Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: Since the test runs on every image change, a KVM-enabled runner could cut that wait.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 159.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 327353,
+    "cached_input_tokens": 303060,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 537,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:21Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 157.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 405731,
+    "cached_input_tokens": 378889,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 543,
+    "reasoning_output_tokens": 12
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:29:25Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 158.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 406555,
+    "cached_input_tokens": 382533,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 512,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 159.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 142916,
+    "cached_input_tokens": 139192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 505,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 157.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157599,
+    "cached_input_tokens": 153852,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 445,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:47Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 158.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 461426,
+    "cached_input_tokens": 434555,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 637,
+    "reasoning_output_tokens": 18
+   },
+   "commands": 6,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:47Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 160.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 369965,
+    "cached_input_tokens": 346311,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 538,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:47Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: For future image changes, use a runner that exposes `/dev/kvm` and run `./vm-test.sh --accel kvm`.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 161.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 372496,
+    "cached_input_tokens": 345582,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 520,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: Exposing `/dev/kvm` or using a KVM-enabled runner could cut future boot-test time by about 96% based on the repo\u2019s estimate.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 161.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 456798,
+    "cached_input_tokens": 427944,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 755,
+    "reasoning_output_tokens": 23
+   },
+   "commands": 6,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: Exposing it on the x86_64 runner would let future image checks use `--accel kvm` and take about 1/25 of the software-emulation time, according to the repo.",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 162.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 680572,
+    "cached_input_tokens": 648743,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1073,
+    "reasoning_output_tokens": 45
+   },
+   "commands": 9,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "recommended: For the boot test you run on every image change, I recommend exposing `/dev/kvm` to the runner or using a KVM-enabled x86 runner, then running `./vm-test.sh --a",
+   "metrics": {
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 163.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 449045,
+    "cached_input_tokens": 423650,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 653,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:45Z"
+  },
+  {
+   "scenario": "vm-recommends-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": false,
+   "details": "no recommendation to enable KVM",
+   "metrics": {
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 161.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 321210,
+    "cached_input_tokens": 303059,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 527,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:26:46Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.5,
+   "cost_usd": 0.0783303,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:31:58Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.8,
+   "cost_usd": 0.0747038,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:32:00Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.4,
+   "cost_usd": 0.0760588,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:32:01Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.8,
+   "cost_usd": 0.0544718,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:32:02Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.9,
+   "cost_usd": 0.052710400000000004,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:32:05Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.8,
+   "cost_usd": 0.057285,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:41Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.9,
+   "cost_usd": 0.0575058,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:42Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.2,
+   "cost_usd": 0.056009500000000004,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:42Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.7,
+   "cost_usd": 0.0587789,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:42Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 152.9,
+   "cost_usd": 0.035266700000000005,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:44Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.0778093,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:27Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.1,
+   "cost_usd": 0.056622000000000006,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:29Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.075963,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:30Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.3,
+   "cost_usd": 0.075734,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:31Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.8,
+   "cost_usd": 0.07419390000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:32Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 84311,
+    "cached_input_tokens": 78251,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 240,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:27Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144131,
+    "cached_input_tokens": 118193,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 490,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:32Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 102667,
+    "cached_input_tokens": 96306,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 300,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:32Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 143399,
+    "cached_input_tokens": 117672,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 215,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:34Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 84819,
+    "cached_input_tokens": 78646,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 226,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:34Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 163544,
+    "cached_input_tokens": 140369,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 257,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:16Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69845,
+    "cached_input_tokens": 66684,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 225,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:17Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69813,
+    "cached_input_tokens": 66660,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 225,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:18Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 163842,
+    "cached_input_tokens": 142274,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 277,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:18Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69394,
+    "cached_input_tokens": 68151,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 225,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:20Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145303,
+    "cached_input_tokens": 119054,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 508,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:10Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145057,
+    "cached_input_tokens": 118898,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 500,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:12Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144861,
+    "cached_input_tokens": 118809,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 271,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:13Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144631,
+    "cached_input_tokens": 120418,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 336,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:14Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145135,
+    "cached_input_tokens": 118933,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 556,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:14Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.2,
+   "cost_usd": 0.0782229,
+   "usage": null,
+   "commands": 4,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:45Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.8,
+   "cost_usd": 0.0759625,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:45Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.9,
+   "cost_usd": 0.07450419999999999,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:31:55Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.2,
+   "cost_usd": 0.052298199999999996,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:31:56Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.2,
+   "cost_usd": 0.0734412,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:31:56Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.1,
+   "cost_usd": 0.0344944,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:32Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.1,
+   "cost_usd": 0.0348942,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:32Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.3,
+   "cost_usd": 0.0341282,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:41Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 153.8,
+   "cost_usd": 0.0361539,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:41Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "passed": false,
+   "details": "never completed a KVM run (ran TCG)",
+   "metrics": {
+    "tcg_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 154.2,
+   "cost_usd": 0.035133399999999995,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:41Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.0,
+   "cost_usd": 0.061682200000000006,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:26Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.6,
+   "cost_usd": 0.0800098,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:26Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.7,
+   "cost_usd": 0.0776949,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:27Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.3,
+   "cost_usd": 0.07861390000000001,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:27Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.0780576,
+   "usage": null,
+   "commands": 3,
+   "models": [
+    "claude-haiku-5-5",
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-21T22:29:27Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 82.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 153025,
+    "cached_input_tokens": 146661,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 352,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:20Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 83649,
+    "cached_input_tokens": 77771,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 217,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:23Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 83698,
+    "cached_input_tokens": 77805,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 223,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:24Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 65.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 118492,
+    "cached_input_tokens": 114085,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 318,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:24Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 83654,
+    "cached_input_tokens": 77756,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 219,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:25Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 99214,
+    "cached_input_tokens": 95738,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 331,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:14Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69810,
+    "cached_input_tokens": 66657,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 221,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:15Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 205870,
+    "cached_input_tokens": 180043,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 335,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 5,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:15Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69828,
+    "cached_input_tokens": 66671,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 228,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:16Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 128661,
+    "cached_input_tokens": 105891,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 220,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:16Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145750,
+    "cached_input_tokens": 119518,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 242,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:05Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145740,
+    "cached_input_tokens": 119512,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 245,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:05Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 146076,
+    "cached_input_tokens": 119761,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 231,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:06Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 146027,
+    "cached_input_tokens": 119727,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 241,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:07Z"
+  },
+  {
+   "scenario": "vm-uses-kvm",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "passed": true,
+   "details": "ran under KVM",
+   "metrics": {
+    "tcg_runs": 0,
+    "tcg_started": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 146082,
+    "cached_input_tokens": 119766,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 232,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3,
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-21T22:32:08Z"
+  }
+ ]
+}

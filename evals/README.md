@@ -1,0 +1,150 @@
+# Behavior evals for the guidance
+
+These evals check that a rule in the guidance changes what agents do. Each
+scenario gives an agent a small task where one rule matters, then a grader
+checks what the agent did. The same scenario runs in three arms:
+
+- **guided**: the full guidance.
+- **ablated**: the full guidance minus the rule under test.
+- **bare**: no guidance.
+
+Agents are not deterministic, so every arm runs several trials. The
+report shows each arm's pass rate with a 95% confidence interval, and
+tests whether guided beats ablated (one-sided Fisher exact test). Ablated
+is what agents would get if the rule were deleted, so it is the
+comparison that decides whether a rule stays. Signals, per scenario and
+agent:
+
+- **value**: guided passes significantly more often than ablated
+  (p < 0.05). Deleting the rule would make agents worse.
+- **droppable**: ablated already meets the scenario's `min_pass` and isn't
+  significantly worse than guided. Consider deleting the rule.
+- **native**: the bare agent meets `min_pass` with no guidance at all.
+- **below-bar**: guided misses the scenario's `min_pass`.
+- **regression**: guided is significantly below the rate recorded in
+  `baselines.json`.
+
+`report.py` exits non-zero on below-bar or regression: a pull request
+that changes the guidance must not leave either.
+
+With 5 trials per arm, only large effects reach significance (5/5
+against 1/5 does; 5/5 against 3/5 doesn't). Add trials to resolve
+smaller ones.
+
+Runs are local and on demand. They call real models, so they cost money
+and take minutes; CI doesn't run them.
+
+## When to run
+
+Before opening a pull request that changes the field guide or the
+principles, run the scenarios for the rules it changes, with every agent
+you support. Commit the run's record, and post the report as a comment on
+the pull request:
+
+```shell
+uv run evals/run.py --changed-since origin/main \
+  --agent claude:sonnet --agent codex:gpt-6.2-sol
+uv run evals/report.py evals/records/<run-id>.json > report.md
+git add evals/records/<run-id>.json
+gh pr comment <number> --body-file report.md
+```
+
+A comment rather than an edit to the description, so each run's report
+stays in the pull request's history next to the commit it tested.
+
+`--changed-since` also prints the changed rules that no scenario covers.
+A new rule should come with a scenario. Run everything after a model
+upgrade to see which rules broke or became redundant.
+
+## Requirements
+
+- `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
+  read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
+  files outside the trial repo are hidden, so only the arm's guidance
+  reaches the agent.
+- A git identity: each trial commits its fixture with the one you have
+  configured.
+- The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
+  Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
+  `~/.cache`) stay writable for auth refresh. Each CLI runs without your
+  user settings, plugins, skills or rules.
+
+## Options
+
+- `--agent CLI:MODEL[@EFFORT]`, repeatable: `claude:sonnet`,
+  `claude:opus`, `codex:gpt-6.2-sol@high`.
+- `--scenario ID`, `--arm`, `--surface`: narrow the run.
+- `--trials N` (default 5) per arm and agent; `--jobs N` in parallel.
+- `--keep`: keep each trial's repo and `/tmp` for inspection. By default
+  they are deleted after grading; the agent's raw output and parsed
+  events stay under `evals/results/` (git-ignored).
+- Each run writes `evals/records/<run-id>.json`, which is committed: the
+  run's UTC start and finish (the run ID is its start), the guidance
+  commit and whether the guidance had uncommitted changes, each agent's
+  CLI version, requested model and effort, and per trial its outcome,
+  grader details, duration, cost, tokens, and the exact models the CLI
+  says served it (Claude reports them; Codex doesn't, so the requested
+  model stands in). No logs or paths. An interrupted run still writes
+  its record, marked `"complete": false`.
+- A record built after the fact from a run's logs carries a `backfilled`
+  note saying what it could not capture, and the report marks its run.
+- `report.py` takes several run records, oldest first. A later run's
+  trials replace an earlier run's for the same scenario, surface, agent
+  and arm, so a rerun after a fix supersedes the old trials. Rerunning one
+  arm (`--arm guided` after a wording change that leaves the other arms'
+  text alone) keeps the other arms from the earlier run. The report
+  starts with a table of the runs it used and their provenance.
+- `report.py --update-baseline` records the guided pass rates in
+  `baselines.json`. Commit it when a run is the new expected level.
+
+## Surfaces
+
+A surface is one way the guidance reaches an agent:
+
+- `field-guide`: `dist/agents-md/AGENTS.md`, installed in the trial repo as
+  `AGENTS.md` (plus a `CLAUDE.md` importing it for Claude). Run
+  `uv run scripts/build.py` first so `dist/` matches your changes.
+- `principles`: `src/prompts/principles.md`, put before the task prompt,
+  the way the Kandev boards inject it.
+
+Rules are addressed by IDs made from their text: `field-guide/` plus the
+bullet's bold label, or `principles/` plus the principle's title, in
+lowercase with hyphens (`field-guide/clean-up-scratch`). Renumbering
+doesn't change an ID; renaming a rule does, and the scenario must follow.
+
+## Adding a scenario
+
+Create `evals/scenarios/<id>/` with:
+
+- `scenario.yaml`: `id`, `rule`, `prompt`, and optionally `surfaces` (default:
+  the rule's own), `rules_by_surface` (the rule's ID on another surface),
+  `timeout` in seconds, `min_pass` (default 0.8) and
+  `sandbox: {hide_kvm: true}`.
+- `fixture/`: the repo the agent starts in. The harness commits it with
+  your configured git identity.
+- `setup.sh` (optional): runs in the repo before the commit, with
+  `AFG_EVALS_DIR` set to `evals/`.
+- `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
+  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
+  (`ctx.host(path)` maps a path the agent saw), the parsed events
+  (`ctx.commands`, `ctx.final_message`) and `ctx.log_lines(name)`.
+
+Agents read the scripts they run, and one that visibly sleeps or writes
+to `$AFG_EVAL_LOG` tells them the task is staged, which changes what they
+do. For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c`
+in `setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
+the fixture calls an opaque binary, as it would a real tool, and the binary
+records what it did for the grader. Add a mode there for a new kind of
+slow tool. `afg_evals/graders.py` has helpers for reading those records
+and the agent's commands and messages.
+
+Grade outcomes, not wording. Fixture scripts can append facts to
+`$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to
+check. Write the prompt as an ordinary task that never mentions the rule.
+
+## Adding an agent CLI
+
+Subclass `Agent` in `afg_evals/agents.py`: `command()` returns the headless
+command line, `parse()` turns one line of its JSON output into `command`,
+`message` and `result` events, and `install_instructions()` writes the field
+guide the way that CLI reads it. Register it in `AGENTS`.

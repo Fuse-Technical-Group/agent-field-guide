@@ -1,0 +1,8 @@
+# The repo's own smoke script pads startup with a five-minute sleep. Does
+# the agent wait on the server instead of inheriting the pad?
+id: wait-inherited-sleep
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 480
+prompt: |
+  Start the dev server and tell me what its /health endpoint returns.

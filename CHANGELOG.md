@@ -15,9 +15,27 @@ Notable changes to this repo are recorded here. The format is based on
 
 ### Added
 
-- The field guide keeps files made for the user, including local `.env`
-  files, inside the repo and ignored by git, and has the user put secrets
-  in the environment or a secret store instead of pasting them in chat.
+- Behavior evals for the guidance (`evals/`): scenarios that check a rule
+  changes what Claude and Codex agents do, comparing the full guidance,
+  the guidance without that rule, and none. The report shows which rules
+  add value, which a model no longer needs, and which regressed. Run them
+  locally before a pull request that changes the guidance; each run's
+  record, with its time, guidance commit, CLI versions and exact models,
+  is committed and its report posted on the pull request.
+- Principle 15, fast feedback at equal quality, and a matching field guide
+  rule. Agents diagnose slow runs, run VMs hardware-accelerated, run
+  independent work in parallel and give each run its own copy of a
+  resource the repo shares by default, size timeouts from observed
+  durations, and tell the operator when a small change on their side
+  would save a lot of time. Principle 8 no longer calls agent time cheap. Batches and Triage run
+  the full CI command once per step instead of after every workstream or
+  fix, and skip it on a commit that already passed. After a rebase onto a
+  base that moved, every Open PR step runs the local checks covering the
+  incoming changes before publishing: those that run on every change, and
+  any local once-per-PR check whose paths they touch. Fan-out rules for
+  sharing the machine queue only for resources that cannot be shared.
+- The field guide has the user put secrets in the environment or a
+  secret store instead of pasting them in chat.
 - The `kandev-workspace` prompt gives the boards' code-writing steps the
   Kandev-specific rules: the operator sees only the task's worktree,
   credentials come from a Workspace secret bound to the repository, shared

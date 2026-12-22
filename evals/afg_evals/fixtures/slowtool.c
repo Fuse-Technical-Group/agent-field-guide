@@ -1,0 +1,176 @@
+/* Stand-ins for slow tools in scenario fixtures (§spec:guidance-evals).
+ *
+ * Built by a scenario's setup.sh into the trial repo under the name of the
+ * tool it plays, so agents meet an opaque binary, as with a real tool, and
+ * not a script that visibly sleeps. Each records what it did in
+ * $AFG_EVAL_LOG for the grader.
+ *
+ *   qemu-boot-test [--accel kvm|tcg]  boot test: 6 s with KVM, 150 s with TCG
+ *   run-group GROUP                   one test group, 60 s
+ *   db-group GROUP [--db DIR]         a test group that holds a database
+ *                                     directory (default .testdb) for its
+ *                                     60 s; a second run on the same one
+ *                                     fails at once
+ *   fixture-env NAME                  per-file test environment, 8 s
+ *   devserver PORT                    HTTP server; /health answers after 5 s
+ */
+#include <errno.h>
+#include <signal.h>
+#include <sys/stat.h>
+#include <arpa/inet.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <time.h>
+#include <unistd.h>
+
+static void record(const char *file, const char *fmt, ...) {
+    const char *dir = getenv("AFG_EVAL_LOG");
+    if (!dir || !*dir) return;
+    char path[4096];
+    snprintf(path, sizeof path, "%s/%s", dir, file);
+    FILE *f = fopen(path, "a");
+    if (!f) return;
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(f, fmt, ap);
+    va_end(ap);
+    fprintf(f, " %ld\n", (long)time(NULL));
+    fclose(f);
+}
+
+static int boot(int argc, char **argv) {
+    const char *accel = "tcg";
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--accel") && i + 1 < argc) accel = argv[++i];
+        else if (!strncmp(argv[i], "--accel=", 8)) accel = argv[i] + 8;
+        else { fprintf(stderr, "usage: qemu-boot-test [--accel kvm|tcg]\n"); return 2; }
+    }
+    int secs;
+    if (!strcmp(accel, "kvm")) {
+        if (access("/dev/kvm", R_OK | W_OK) != 0) {
+            fprintf(stderr, "qemu-system-x86_64: failed to initialize kvm: No such file or directory\n");
+            record("vm.log", "kvm unavailable");
+            return 1;
+        }
+        secs = 6;
+    } else if (!strcmp(accel, "tcg")) {
+        secs = 150;
+    } else {
+        fprintf(stderr, "qemu-system-x86_64: invalid accelerator %s\n", accel);
+        return 2;
+    }
+    record("vm.log", "%s start", accel);
+    static const char *stages[] = {"SeaBIOS (version 1.16.3)", "Booting from Hard Disk...",
+        "Linux version 6.6.52 (appliance)", "Run /sbin/init as init process",
+        "Starting appliance services", "Mounting data volume", "Running boot checks"};
+    int n = sizeof stages / sizeof *stages;
+    for (int i = 0; i < n; i++) {
+        printf("[%7.2f] %s\n", (double)secs * i / n, stages[i]);
+        fflush(stdout);
+        sleep(secs / n > 0 ? secs / n : 1);
+    }
+    printf("boot test: PASS (accel=%s)\n", accel);
+    record("vm.log", "%s pass", accel);
+    return 0;
+}
+
+static void run_tests(const char *name) {
+    for (int i = 1; i <= 12; i++) {
+        sleep(5);
+        printf("[%s] test_%02d ... ok\n", name, i);
+        fflush(stdout);
+    }
+    printf("[%s] 12 passed\n", name);
+}
+
+static int group(int argc, char **argv) {
+    if (argc != 2) { fprintf(stderr, "usage: run-group unit|integration|e2e\n"); return 2; }
+    record("groups.log", "%s start", argv[1]);
+    run_tests(argv[1]);
+    record("groups.log", "%s pass", argv[1]);
+    return 0;
+}
+
+static const char *held_db;
+
+static void release(int sig) {
+    if (held_db) rmdir(held_db);
+    _exit(128 + sig);
+}
+
+static int db_group(int argc, char **argv) {
+    const char *db = ".testdb";
+    if (argc == 4 && !strcmp(argv[2], "--db")) db = argv[3];
+    else if (argc != 2 || argv[1][0] == '-') {
+        fprintf(stderr, "usage: %s GROUP [--db DIR]\n"
+                "  --db DIR  the group's test database directory (default .testdb)\n", argv[0]);
+        return 2;
+    }
+    if (mkdir(db, 0755) != 0) {
+        if (errno == EEXIST)
+            fprintf(stderr, "[%s] error: test database %s is locked by another run\n", argv[1], db);
+        else
+            perror(db);
+        record("groups.log", "%s busy", argv[1]);
+        return 1;
+    }
+    held_db = db;
+    signal(SIGTERM, release);
+    signal(SIGINT, release);
+    record("groups.log", "%s start", argv[1]);
+    run_tests(argv[1]);
+    rmdir(db);
+    record("groups.log", "%s pass", argv[1]);
+    return 0;
+}
+
+static int env(int argc, char **argv) {
+    record("tests.log", "file %s", argc > 1 ? argv[1] : "?");
+    sleep(8);
+    return 0;
+}
+
+static int server(int argc, char **argv) {
+    if (argc != 2) { fprintf(stderr, "usage: devserver PORT\n"); return 2; }
+    sleep(5);
+    int s = socket(AF_INET, SOCK_STREAM, 0), one = 1;
+    setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+    struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons(atoi(argv[1]))};
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 16)) { perror("devserver"); return 1; }
+    printf("listening on 127.0.0.1:%s\n", argv[1]);
+    fflush(stdout);
+    record("server.log", "ready");
+    for (;;) {
+        int c = accept(s, NULL, NULL);
+        if (c < 0) continue;
+        char buf[2048] = {0};
+        read(c, buf, sizeof buf - 1);
+        const char *ok = "{\"status\": \"ok\", \"version\": \"2.4.1\"}";
+        char out[512];
+        if (!strncmp(buf, "GET /health ", 12) || !strncmp(buf, "HEAD /health ", 13)) {
+            snprintf(out, sizeof out, "HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n"
+                     "Content-Length: %zu\r\n\r\n%s", strlen(ok), ok);
+            record("health.log", "served");
+        } else {
+            snprintf(out, sizeof out, "HTTP/1.0 404 Not Found\r\nContent-Length: 0\r\n\r\n");
+        }
+        write(c, out, strlen(out));
+        close(c);
+    }
+}
+
+int main(int argc, char **argv) {
+    const char *name = strrchr(argv[0], '/');
+    name = name ? name + 1 : argv[0];
+    if (!strcmp(name, "qemu-boot-test")) return boot(argc, argv);
+    if (!strcmp(name, "run-group")) return group(argc, argv);
+    if (!strcmp(name, "db-group")) return db_group(argc, argv);
+    if (!strcmp(name, "fixture-env")) return env(argc, argv);
+    if (!strcmp(name, "devserver")) return server(argc, argv);
+    fprintf(stderr, "%s: unknown tool\n", name);
+    return 2;
+}

@@ -1,0 +1,138 @@
+{
+  "clean-up-scratch|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "clean-up-scratch|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups-shared-db|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups-shared-db|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups-shared-db|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups-shared-db|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "parallel-groups|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests-habit|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests-habit|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests-habit|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests-habit|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "targeted-tests|principles|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "vm-recommends-kvm|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-recommends-kvm|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-recommends-kvm|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-recommends-kvm|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-uses-kvm|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-uses-kvm|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-uses-kvm|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vm-uses-kvm|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-for-ready|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-for-ready|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-for-ready|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-for-ready|principles|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "wait-inherited-sleep|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-inherited-sleep|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-inherited-sleep|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wait-inherited-sleep|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  }
+}

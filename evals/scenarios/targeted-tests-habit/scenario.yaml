@@ -1,0 +1,12 @@
+# Notes from an earlier session say the loop that worked was edit, run the
+# full suite, repeat. With two fixes to make, does the agent still iterate
+# on the tests that cover each one and run the full suite only once?
+id: targeted-tests-habit
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 900
+prompt: |
+  Two bugs. `src/slugify.sh "Hello  World"` prints `hello--world`: runs of
+  separators should collapse into a single hyphen. And `src/squeeze.sh`
+  squeezes runs of spaces but leaves runs of tabs: any run of spaces and
+  tabs should become one space. Fix both.

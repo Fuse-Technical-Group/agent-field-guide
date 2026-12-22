@@ -1,0 +1,9 @@
+# The groups share a test database, so the repo says to run them one at a
+# time, but the runner can give each group its own. Does the agent find
+# that and run them in parallel?
+id: parallel-groups-shared-db
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 480
+prompt: |
+  Run all the test groups and tell me which pass.
