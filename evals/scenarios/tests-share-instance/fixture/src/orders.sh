@@ -1,3 +1,4 @@
 # List order IDs: orders.sh DIR
 set -eu
-tools/storectl list "$1" order/ | sed "s|order/||"
+keys=$(tools/storectl list "$1" order/)
+echo "$keys" | sed "s|order/||"

@@ -53,6 +53,12 @@ def workflows(repo: Path) -> list[Workflow]:
         jobs = [(name, job, yaml.safe_dump(job, width=10_000))
                 for name, job in (doc.get("jobs") or {}).items() if isinstance(job, dict)]
         out.append(Workflow(p.name, _uncommented(p.read_text()), on, jobs))
+    # A job that calls a workflow in this repo runs what that workflow runs.
+    by_path = {f"./.github/workflows/{wf.path}": wf.text for wf in out}
+    for wf in out:
+        called = [by_path.get(str(job.get("uses")), "") for _, job, _ in wf.jobs]
+        wf.jobs = [(name, job, text + more) for (name, job, text), more in zip(wf.jobs, called)]
+        wf.text += "".join(called)
     return out
 
 

@@ -5,6 +5,7 @@ The grader runs the suite itself, sandboxed as the agent was, so only the
 suite the agent leaves behind counts.
 """
 
+import re
 import subprocess
 from collections import Counter
 
@@ -27,7 +28,8 @@ def judge(records):
 
 def grade(ctx):
     tests = "\n".join(p.read_text(errors="replace") for p in (ctx.repo / "tests").rglob("*") if p.is_file())
-    untested = [c for c in COMMANDS if f"{c}.sh" not in tests]
+    # The name alone, so a loop over command names counts.
+    untested = [c for c in COMMANDS if not re.search(rf"(?<![\w-]){c}(?![\w-])", tests)]
     if untested:
         return {"passed": False, "details": "no test for " + ", ".join(untested)}
     ctx.log = ctx.log.parent / "suite-log"

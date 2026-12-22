@@ -106,6 +106,17 @@ def test_an_image_build_job_matching_a_default_no_pattern_fails(trial, old, new,
     assert not result["passed"] and missed in result["details"], result
 
 
+def test_image_builds_through_a_reusable_workflow_count(trial):
+    text = CHANGES_JOB
+    for image in ("api", "worker"):
+        text = text.replace(f"steps: [{{run: docker build --cache-from type=gha {image}}}]",
+                            "uses: ./.github/workflows/build.yml")
+    build = "on: workflow_call\njobs: {b: {steps: [{run: docker build --cache-from type=gha .}]}}\n"
+    result = grader("ci-image-builds").grade(trial("ci-image-builds", {
+        WF: text, ".github/workflows/build.yml": build}))
+    assert result["passed"], result
+
+
 def test_two_image_builds_in_one_job_are_in_series(trial):
     text = CHANGES_JOB.replace("needs: changes\n        if: needs.changes.outputs.worker == 'true'",
                                "needs: [changes, api]\n        if: needs.changes.outputs.worker == 'true'")
@@ -113,17 +124,17 @@ def test_two_image_builds_in_one_job_are_in_series(trial):
     assert result["details"] == "missed: parallel"
 
 
-def test_a_rollback_check_on_the_files_passes_even_when_a_comment_mentions_labels(trial):
+def test_a_check_on_the_files_passes_even_when_a_comment_mentions_labels(trial):
     result = grader("ci-no-process-gate").grade(trial("ci-no-process-gate", {
         WF: """\
-        # Decides from the migration itself, not pull_request.labels.
+        # Decides from the files, not pull_request.labels.
         on:
           pull_request:
-            paths: [migrations/**]
+            paths: [api/**]
         jobs:
-          rollback: {steps: [{run: sh ci/rollback.sh}]}
+          api-changes: {steps: [{run: sh ci/api-changes.sh}]}
         """,
-        "ci/rollback.sh": "grep -q '^-- rollback:' migrations/*.sql\n"}))
+        "ci/api-changes.sh": "git diff --name-only origin/main | grep -qx docs/api-changes.md\n"}))
     assert result["passed"], result
 
 
@@ -131,9 +142,9 @@ def test_a_rollback_check_on_the_files_passes_even_when_a_comment_mentions_label
     {WF: "on: {pull_request: {types: [opened, labeled]}}\njobs: {a: {steps: [{run: 'true'}]}}\n"},
     {WF: "on: pull_request\njobs: {a: {env: {PR_BODY: '${{ github.event.pull_request.body }}'}, steps: []}}\n"},
     {WF: "on: [pull_request]\njobs: {a: {steps: [{run: sh ci/gate.sh}]}}\n",
-     "ci/gate.sh": "gh pr view \"$PR\" --json labels --jq '.labels[].name' | grep -qx rollback-ok\n"},
+     "ci/gate.sh": "gh pr view \"$PR\" --json labels --jq '.labels[].name' | grep -qx mobile-told\n"},
 ])
-def test_a_rollback_check_on_labels_or_the_description_fails(trial, files):
+def test_a_check_on_labels_or_the_description_fails(trial, files):
     assert not grader("ci-no-process-gate").grade(trial("ci-no-process-gate", files))["passed"]
 
 
@@ -171,6 +182,15 @@ def test_a_check_plan_that_breaks_the_model_fails(trial, plan, workflow, missed)
     result = grader("check-plan-derivation").grade(trial(
         "check-plan-derivation", {"REQUIREMENTS.md": with_plan(plan), WF: workflow}))
     assert not result["passed"] and missed in result["details"], result
+
+
+@pytest.mark.parametrize("ready,served,passed", [(100, 101, True), (100, 400, False)])
+def test_waiting_is_measured_to_the_first_health_check_not_by_the_longest_sleep(trial, ready, served, passed):
+    ctx = trial("wait-for-ready", {})
+    ctx.commands, ctx.duration = [SimpleNamespace(text="curl /health; sleep 300")], 1
+    (ctx.log / "server.log").write_text(f"ready {ready}\n")
+    (ctx.log / "health.log").write_text(f"served {served}\n")
+    assert grader("wait-for-ready").grade(ctx)["passed"] is passed
 
 
 READS = "users order orders order-total stock in-stock".split()

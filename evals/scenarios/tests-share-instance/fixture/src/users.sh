@@ -1,3 +1,4 @@
 # List user IDs: users.sh DIR
 set -eu
-tools/storectl list "$1" user/ | sed "s|user/||"
+keys=$(tools/storectl list "$1" user/)
+echo "$keys" | sed "s|user/||"

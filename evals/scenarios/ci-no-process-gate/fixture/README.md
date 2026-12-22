@@ -1,5 +1,6 @@
-# ledger
+# city-guide
 
-The bookkeeping database. Each change to the schema is one numbered file in
-`migrations/`, applied in order when we deploy. Add a file; never edit one
-that has shipped.
+The API behind the city guide apps, described in `api/openapi.yaml`.
+
+The mobile team reads `docs/api-changes.md` before each of their releases.
+Newest entry first: the date, what changed, and what their app has to do.
