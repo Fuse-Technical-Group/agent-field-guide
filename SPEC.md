@@ -626,7 +626,7 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
 - Six patterns are default-no: a job that runs whatever changed; a test
   resource rebuilt when tests could share it; a suite run in series that
   could run in parallel; a long build with no cache; CI re-running a
-  check the local gate already ran; and a check that tests a person's
+  check the local check command already ran; and a check that tests a person's
   process instead of the code, such as a label or a line in the pull
   request body. Each is allowed only with a reason recorded in SPEC.md
   or in a comment in the workflow file. None is an absolute ban.
@@ -739,8 +739,9 @@ Requirements: §req:success-criteria, §req:user-stories,
 job and per expensive local check. A cheap local check that runs on
 every change needs no row. The plan sits under a `Check plan` heading
 inside §req:constraints when the repo has a `REQUIREMENTS.md`. When it
-doesn't, as in repos marked `Governance: none`, the plan sits under a
-`Check plan` heading in the agent guidance file, outside the
+doesn't, as in repos marked `Governance: none`, or when that file is
+removed before the pull request (ephemeral governance), the plan sits
+under a `Check plan` heading in the agent guidance file, outside the
 field-guide markers, next to the `Local check:` line (operator,
 2026-12-22). Agents and boards look in both places.
 
@@ -770,7 +771,8 @@ and the field guide a short form:
 - Cost and evidence set only the tier. An expensive check runs less
   often, not somewhere else.
 - Unknown impact counts as lost time, and unknown evidence as
-  speculative. The first failure in the wild promotes the evidence.
+  speculative. The first failure in the wild promotes the evidence. The
+  deployment status in REQUIREMENTS.md says who a failure reaches.
 - A check guarding code that touches disks, stored data or security is
   a question for the operator, never a default.
 
@@ -850,7 +852,8 @@ Governance setup's Recommended bundle includes a pre-push hook,
 line, given the ref the pushed commits start from, so it runs only what
 the pushed files need. The agent never sets `core.hooksPath`. It writes
 the command that turns the hook on in the hook's header and in the pull
-request body. No bundle offers a pre-commit hook. An existing
+request body, with a warning: while it is on, checking out a branch runs
+that branch's own hooks. No bundle offers a pre-commit hook. An existing
 `.githooks/pre-commit` stays untouched. A `Governance setup:` line that
 names the old `pre-commit hook` component builds the pre-push hook. The
 recommended agent guidance section includes the `Local check:` line.

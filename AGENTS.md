@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=1ede7f24e326881e5e0e02aa0fbc46ad26ab4483 -->
+<!-- agent-field-guide:start version=ab46ea0cb27376262993207b50ce8c756136522b -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -194,7 +194,8 @@ Format, so the files stay machine-checkable:
   the repo's checks, with a small wrapper script if that command can't take
   a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
   runs the same command for the pushed files. Never turn a hook on or set
-  `core.hooksPath` yourself; tell the user the command that does.
+  `core.hooksPath` yourself; tell the user the command that does, and that
+  while it is on, checking out a branch runs that branch's own hooks.
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check where a
