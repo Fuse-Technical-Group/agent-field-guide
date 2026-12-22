@@ -887,8 +887,9 @@ Board steps run the local check command:
   Integrate & Review runs it in full once, on the final tree, so a check
   tiered once per pull request runs once per feature, not once per batch
   (operator, 2026-12-22). A batch with a `CI command:` footer can't take
-  a ref, so it runs that command in full, and the parent may reuse that
-  green.
+  a ref, so it runs that command in full. The parent reuses that green
+  only when the integrated tree has no `Local check:` line of its own,
+  since a setup batch may have added one that no batch ran.
 - Triage's Fix and Verify steps read the line from the agent guidance
   file.
 - A batch whose description carries the old `CI command:` footer uses
