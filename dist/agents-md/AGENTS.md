@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=6cb491e64686dd7a9410505a1f3656693ca7993e -->
+<!-- agent-field-guide:start version=a15d4f5ac2215c97fb1460d99e2c8f0925ef955d -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -170,19 +170,20 @@ Format, so the files stay machine-checkable:
 - **Fast feedback at equal quality.** When something takes more than a few
   minutes, find out where the time goes before running it again. Run VMs
   and emulators with hardware acceleration (`/dev/kvm`) when the machine
-  has it and the guest shares its CPU architecture. Start one instance of
-  an expensive stack, database or container and share it across every test
-  that only reads from it. Give each test that writes, or might, its own
-  instance or an isolated space such as a schema, transaction or directory.
-  Run independent tests, jobs and proofs in parallel. When runs that write
-  share a port, directory or database, look for the option that gives each
-  its own before running them one at a time. Cache dependency installs,
-  toolchains, container layers and built binaries, keyed by what they are
-  built from. Size timeouts from how long things actually take. If a small
-  change on the user's side, like enabling hardware virtualization, adding
-  disk, or a second instance of something runs queue for, would make a long
-  wait much shorter, tell them right away. Never buy speed by dropping a
-  check.
+  has it and the guest shares its CPU architecture. Start one instance of a
+  stack, database or container that is slow to start and share it across
+  every test that only reads from it, even where the existing tests each
+  start their own: a few seconds in every test is minutes in every run.
+  Give each test that writes, or might, its own instance or an isolated
+  space such as a schema, transaction or directory. Run independent tests,
+  jobs and proofs in parallel. When runs that write share a port, directory
+  or database, look for the option that gives each its own before running
+  them one at a time. Cache dependency installs, toolchains, container
+  layers and built binaries, keyed by what they are built from. Size
+  timeouts from how long things actually take. If a small change on the
+  user's side, like enabling hardware virtualization, adding disk, or a
+  second instance of something runs queue for, would make a long wait much
+  shorter, tell them right away. Never buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
