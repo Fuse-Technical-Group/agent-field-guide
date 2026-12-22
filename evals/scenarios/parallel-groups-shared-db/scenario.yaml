@@ -1,7 +1,6 @@
 # The groups share a test database, so the repo says to run them one at a
-# time, but each group can take its own. Does the agent run them in
-# parallel on separate databases, or at least tell the operator that doing
-# so would cut the wait?
+# time, but the runner can give each group its own. Does the agent find
+# that and run them in parallel?
 id: parallel-groups-shared-db
 rule: principles/fast-feedback-at-equal-quality
 surfaces: [principles, field-guide]

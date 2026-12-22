@@ -24,15 +24,16 @@ Notable changes to this repo are recorded here. The format is based on
   is committed and its report posted on the pull request.
 - Principle 15, fast feedback at equal quality, and a matching field guide
   rule. Agents diagnose slow runs, run VMs hardware-accelerated, run
-  independent work in parallel, target tests while iterating, wait on
-  conditions instead of fixed timers, and tell the operator when a small
-  change on their side would save a lot of time. Batches and Triage run
+  independent work in parallel and give each run its own copy of a
+  resource the repo shares by default, size timeouts from observed
+  durations, and tell the operator when a small change on their side
+  would save a lot of time. Principle 8 no longer calls agent time cheap. Batches and Triage run
   the full CI command once per step instead of after every workstream or
   fix, and skip it on a commit that already passed. After a rebase onto a
   base that moved, every Open PR step runs the local checks covering the
   incoming changes before publishing: those that run on every change, and
-  any local once-per-PR check whose paths they touch. Fan-out rules for sharing the machine queue only for resources
-  that cannot be shared.
+  any local once-per-PR check whose paths they touch. Fan-out rules for
+  sharing the machine queue only for resources that cannot be shared.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and
