@@ -872,7 +872,13 @@ Board steps run the local check command:
   `Local check:` footer. When the repo has no `Local check:` line, they
   record the command they found as a `CI command:` footer instead.
 - Batches run it given the commit a workstream started from, before
-  moving on, and run it in full in Verify.
+  moving on. At the end of Implement and in Verify they run it given the
+  pull request's base branch, from a `PR base:` footer. The parent's
+  Integrate & Review runs it in full once, on the final tree, so a check
+  tiered once per pull request runs once per feature, not once per batch
+  (operator, 2026-12-22). A batch with a `CI command:` footer can't take
+  a ref, so it runs that command in full, and the parent may reuse that
+  green.
 - Triage's Fix and Verify steps read the line from the agent guidance
   file.
 - A batch whose description carries the old `CI command:` footer uses
