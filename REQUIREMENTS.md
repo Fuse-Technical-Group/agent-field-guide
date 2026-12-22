@@ -63,6 +63,11 @@ prompts. Nothing told the maintainer when the two drifted apart.
   shall have Installation, Usage and License sections and one line
   saying the repo is built for its maintainers' use, with issues
   welcome and no support promised.
+- A pull request that changes the field guide or the principles shall
+  show, from runs of real agents on each supported CLI and model, that the
+  rules it changes still change what agents do. The same runs shall show
+  when a model change breaks a rule, or makes a rule unnecessary because
+  the model already behaves that way (operator, 2026-12-21).
 
 ## User stories §req:user-stories
 

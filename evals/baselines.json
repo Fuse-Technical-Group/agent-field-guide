@@ -1,0 +1,10 @@
+{
+  "clean-up-scratch|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "clean-up-scratch|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  }
+}

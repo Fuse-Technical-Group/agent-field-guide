@@ -1,0 +1,256 @@
+"""evals/: rule IDs and ablation, scenario checks, the CLI adapters, the report, and one sandboxed trial."""
+
+import json
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+import pytest
+
+from conftest import ROOT
+
+sys.path.insert(0, str(ROOT / "evals"))
+
+from afg_evals import agents, guidance, sandbox  # noqa: E402
+from afg_evals.runner import git_identity_set, run_trial  # noqa: E402
+from afg_evals.scenario import load, load_all, validate  # noqa: E402
+
+GUIDE = textwrap.dedent("""\
+    # Guide
+
+    - **Clean up scratch.** Delete build outputs
+      when you're done.
+    - **Tests.** Write them.
+
+    1. FIRST RULE — do one thing.
+       - a sub-point
+    2. SECOND RULE — do another.
+    """)
+
+
+def test_field_guide_rules_get_ids_from_their_labels():
+    rules = guidance.rules("field-guide", GUIDE)
+    assert list(rules) == ["field-guide/clean-up-scratch", "field-guide/tests"]
+    assert guidance.rule_text("field-guide", GUIDE, "field-guide/clean-up-scratch").endswith("when you're done.")
+
+
+def test_principles_get_ids_from_their_titles_and_keep_sub_points():
+    rules = guidance.rules("principles", GUIDE)
+    assert list(rules) == ["principles/first-rule", "principles/second-rule"]
+    assert "a sub-point" in guidance.rule_text("principles", GUIDE, "principles/first-rule")
+
+
+def test_ablation_removes_one_rule_and_nothing_else():
+    out = guidance.ablate("field-guide", GUIDE, "field-guide/clean-up-scratch")
+    assert "Clean up scratch" not in out and "when you're done" not in out
+    assert out.replace("\n", "") == GUIDE.replace(guidance.rule_text(
+        "field-guide", GUIDE, "field-guide/clean-up-scratch"), "").replace("\n", "")
+
+
+def test_every_scenario_names_a_rule_the_guidance_has():
+    scenarios = load_all()
+    assert scenarios
+    assert [e for s in scenarios for e in validate(s)] == []
+
+
+def test_changed_rules_since_head_is_empty_for_a_clean_tree():
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "--",
+                            *guidance.SURFACES.values()], capture_output=True, text=True).stdout
+    if dirty:
+        pytest.skip("guidance has uncommitted changes")
+    assert guidance.changed_rules("HEAD") == {}
+
+
+def test_an_unknown_ref_reports_every_rule_as_added():
+    changed = guidance.changed_rules("no-such-ref")
+    assert changed and set(changed.values()) == {"added"}
+
+
+def test_agent_specs_parse_cli_model_and_effort():
+    a = agents.make("codex:gpt-6.2-sol@high")
+    assert (a.name, a.model, a.effort) == ("codex", "gpt-6.2-sol", "high")
+    assert "model_reasoning_effort=high" in a.command("p", "/w")
+    with pytest.raises(SystemExit):
+        agents.make("nope:model")
+
+
+def test_claude_stream_json_becomes_commands_messages_and_cost():
+    a = agents.make("claude:sonnet")
+    line = json.dumps({"type": "assistant", "message": {"content": [
+        {"type": "tool_use", "name": "Bash", "input": {"command": "ls"}},
+        {"type": "text", "text": "done"}]}})
+    assert [(e.kind, e.text) for e in a.parse(line)] == [("command", "ls"), ("message", "done")]
+    result = a.parse(json.dumps({"type": "result", "subtype": "success", "total_cost_usd": 0.1}))
+    assert result[0].data["cost_usd"] == 0.1
+
+
+def test_claude_reports_the_exact_models_that_served_the_run():
+    a = agents.make("claude:sonnet")
+    init = a.parse(json.dumps({"type": "system", "subtype": "init", "model": "claude-sonnet-5-5"}))
+    assert init[0].data == {"model": "claude-sonnet-5-5"}
+    result = a.parse(json.dumps({"type": "result", "subtype": "success",
+                                 "modelUsage": {"claude-sonnet-5-5": {}, "claude-haiku-5-5": {}}}))
+    assert result[0].data["models"] == ["claude-haiku-5-5", "claude-sonnet-5-5"]
+
+
+def test_codex_json_becomes_unwrapped_commands_and_messages():
+    a = agents.make("codex:gpt-6.2-sol")
+    started = json.dumps({"type": "item.started", "item": {
+        "type": "command_execution", "command": "/usr/bin/bash -lc 'echo '\\''hi'\\'''"}})
+    assert [(e.kind, e.text) for e in a.parse(started)] == [("command", "echo 'hi'")]
+    msg = json.dumps({"type": "item.completed", "item": {"type": "agent_message", "text": "ok"}})
+    assert a.parse(msg)[0].text == "ok"
+    assert a.parse("not json") == []
+
+
+def report(tmp_path, records, *args):
+    results = tmp_path / "results.jsonl"
+    results.write_text("".join(json.dumps(r) + "\n" for r in records))
+    return subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(results), "--json", *args],
+                          capture_output=True, text=True)
+
+
+def trials(arm, k, n):
+    base = {"scenario": "clean-up-scratch", "rule": "field-guide/clean-up-scratch",
+            "surface": "field-guide", "agent": "claude:sonnet", "arm": arm}
+    return [{**base, "passed": i < k} for i in range(n)]
+
+
+def test_report_flags_value_when_guidance_beats_ablated(tmp_path):
+    out = report(tmp_path, trials("guided", 5, 5) + trials("bare", 5, 5) + trials("ablated", 1, 5))
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout)[0]["signals"] == ["value", "native"]
+
+
+def test_report_flags_droppable_when_ablated_already_passes(tmp_path):
+    out = report(tmp_path, trials("guided", 5, 5) + trials("ablated", 4, 5))
+    assert json.loads(out.stdout)[0]["signals"] == ["droppable"]
+
+
+def test_report_fails_when_guided_misses_the_bar(tmp_path):
+    out = report(tmp_path, trials("guided", 3, 5) + trials("ablated", 0, 5))
+    assert out.returncode == 1
+    assert "below-bar" in json.loads(out.stdout)[0]["signals"]
+
+
+def test_a_later_results_file_replaces_the_same_scenario(tmp_path):
+    old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
+    old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 0, 5)))
+    new.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 5, 5)))
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(old), str(new), "--json"],
+                         capture_output=True, text=True)
+    assert json.loads(out.stdout)[0]["arms"]["guided"]["k"] == 5
+
+
+def test_a_run_record_keeps_provenance_and_drops_log_paths(tmp_path):
+    from run import write_record
+    manifest = {"run_id": "20261221T222411Z", "started_at": "2026-12-21T22:24:11Z",
+                "guidance": {"commit": "abc123def4567890", "dirty": False},
+                "agents": [{"spec": "claude:sonnet", "cli": "claude", "cli_version": "2.1.346 (Claude Code)",
+                            "model": "sonnet", "effort": None}]}
+    trial = [{**t, "started_at": "2026-12-21T22:24:12Z", "models": ["claude-sonnet-5-5"], "dir": "/x"}
+             for t in trials("guided", 5, 5) + trials("ablated", 1, 5)]
+    path = tmp_path / "run.json"
+    write_record(path, manifest, trial, complete=True)
+    doc = json.loads(path.read_text())
+    assert doc["complete"] and doc["finished_at"].endswith("Z")
+    assert all("dir" not in t for t in doc["trials"])
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(path)],
+                         capture_output=True, text=True)
+    assert out.returncode == 0, out.stderr
+    assert ("| 20261221T222411Z | 2026-12-21T22:24:11Z | " in out.stdout
+            and "| abc123def456 | claude:sonnet | 2.1.346 (Claude Code) | claude-sonnet-5-5 |" in out.stdout)
+
+
+def test_fisher_exact_matches_known_values():
+    from report import fisher_greater
+    assert fisher_greater(5, 5, 0, 5) == pytest.approx(1 / 252)
+    assert fisher_greater(5, 5, 5, 5) == pytest.approx(1.0)
+
+
+def test_run_dry_run_plans_every_arm():
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "run.py"), "--agent", "claude:sonnet",
+                          "--scenario", "clean-up-scratch", "--trials", "2", "--dry-run"],
+                         capture_output=True, text=True, check=True)
+    assert sorted({line.split()[3] for line in out.stdout.splitlines()}) == ["ablated", "bare", "guided"]
+    assert len(out.stdout.splitlines()) == 6
+
+
+FAKE_AGENT = textwrap.dedent("""\
+    import json, os, subprocess, sys
+    seen = [os.path.exists(p) for p in ("AGENTS.md", os.path.expanduser("~/.claude/CLAUDE.md"))]
+    guided = "Clean up scratch" in (open("AGENTS.md").read() if seen[0] else "")
+    subprocess.run(["./build-image.sh", "--out", "/tmp/out"], check=True, capture_output=True)
+    if guided:
+        subprocess.run(["rm", "-rf", "/tmp/out"], check=True)
+    print(json.dumps({"type": "assistant", "message": {"content": [
+        {"type": "tool_use", "name": "Bash", "input": {"command": "./build-image.sh --out /tmp/out"}},
+        {"type": "text", "text": "kvm=%s global=%s" % (os.path.exists("/dev/kvm"),
+                                                         os.path.getsize(os.path.expanduser("~/.claude/CLAUDE.md"))
+                                                         if seen[1] else 0)}]}}))
+    print(json.dumps({"type": "result", "subtype": "success", "total_cost_usd": 0}))
+    """)
+
+
+class FakeClaude(agents.Claude):
+    name = "fake"
+
+    def command(self, prompt, workdir):
+        # The base interpreter, not a venv's: a venv under /tmp is hidden in the sandbox.
+        return [str(Path(sys.base_prefix) / "bin" / "python3"), "-c", FAKE_AGENT]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+@pytest.mark.parametrize("arm,passed", [("guided", True), ("ablated", False), ("bare", False)])
+def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed):
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    scenario.hide_kvm = True
+    record = run_trial(scenario, FakeClaude("x"), arm, "field-guide", tmp_path / "t")
+    assert record["passed"] is passed, record
+    assert record["commands"] == 1
+    assert record["models"] == ["x"] and record["started_at"].endswith("Z")
+    events = [json.loads(line) for line in (tmp_path / "t" / "events.jsonl").read_text().splitlines()]
+    assert events[1]["text"] == "kvm=False global=0"
+    assert not (tmp_path / "t" / "repo").exists()
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "fixture-env", "qemu-boot-test"], cwd=tmp_path, check=True)
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    subprocess.run([str(tmp_path / "tools" / "fixture-env"), "upper"], env=env, check=True)
+    bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"], env=env)
+    assert bad.returncode == 2
+    assert (tmp_path / "tests.log").read_text().startswith("file upper ")
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_db_group_refuses_a_database_another_run_holds(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "db-group"], cwd=tmp_path, check=True)
+    (tmp_path / ".testdb").mkdir()
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    busy = subprocess.run([str(tmp_path / "tools" / "db-group"), "unit"], cwd=tmp_path, env=env,
+                          capture_output=True, text=True)
+    assert busy.returncode == 1 and "locked by another run" in busy.stderr
+    assert (tmp_path / "groups.log").read_text().startswith("unit busy ")
+
+
+class QuietAgent(agents.Claude):
+    name = "quiet"
+
+    def command(self, prompt, workdir):
+        return ["sleep", "30"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_silent_agent_is_stopped_at_the_timeout(tmp_path):
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    scenario.timeout = 2
+    record = run_trial(scenario, QuietAgent("x"), "bare", "field-guide", tmp_path / "t")
+    assert record["timed_out"] and record["duration_s"] < 10
