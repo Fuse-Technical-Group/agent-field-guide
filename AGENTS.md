@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=ae60ff628f919f07227fd0be0e9c9c7a26feb000 -->
+<!-- agent-field-guide:start version=92a151fe5d9849dcb550c206384536bb356f4ba3 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -80,8 +80,9 @@ These hold even when the repo does otherwise. If the user asks you to break
 one, say what it risks and go ahead only when they confirm for this change.
 
 - **Secrets.** Never commit, log, or print credentials, tokens, or keys.
-  Read them from the environment or a secret store. A secret already in the
-  history needs rotating, not just deleting; tell the user.
+  Read them from the environment or a secret store, and have the user put
+  them there; never ask for one in chat. A secret already in the history
+  needs rotating, not just deleting; tell the user.
 - **Personal data.** No real names, emails, or user data in commits, test
   fixtures, logs, or screenshots. Use made-up values.
 - **Security controls.** Never turn off authentication, TLS verification,

@@ -41,6 +41,8 @@ workflows:
       @ui-rules
       - Judgement and questions — injected from the kandev shared prompt "judgement". This batch never calls ask_user_question: each question goes to the parent planning task (CHANNELS B) the moment it arises, and you keep working on whatever does not depend on it:
       @judgement
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
 
       0. ENTRY CHECK: this board only runs batches that "AFG - Planning" or "AFG - Design" created. If the batch description below has no "Integration branch:" and no "Parent planning task:" footer, this task was started here by hand: make no changes, tell the operator in two or three sentences that work started on this board has no PR, review gate, or requirements, and recommend instead a "AFG - Planning" task (or "AFG - Triage" for a small fix) with this description as its topic. Then end your turn without signalling.
       1. BRANCH SYNC: read the batch description below and note the "Integration branch:" footer — every workstream builds on it, never on the repo trunk directly. Finished sibling batches merge THEMSELVES into the integration branch as they land — each batch runs the merge from its own session with `git -C` against the parent's parked worktree, and this batch will do the same in Verify & Harden — so the integration branch may have advanced past this task branch's fork point while this batch was queued. Compare local refs: if the integration branch has newer commits, rebase this task branch onto its tip BEFORE anything else. Then check each batch named in "Depends on:": if a predecessor's work is NOT in the integration branch (its task plan says "unmerged — integrate at parent"), merge that predecessor's branch — the "Batch branch:" line in its plan artifact (get_task_plan) — into this task branch as well. If the rebase/merge conflicts badly, a predecessor's branch cannot be resolved, or the branch situation is unclear, stop and report rather than building on the wrong base.
@@ -93,6 +95,8 @@ workflows:
       @host-tooling
       - Judgement and questions — injected from the kandev shared prompt "judgement". This batch never calls ask_user_question: each question goes to the parent planning task (CHANNELS B) the moment it arises, and you keep working on whatever does not depend on it:
       @judgement
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
 
       1. Re-read this task's plan artifact (get_task_plan). Confirm the current branch is based on the integration branch named in the batch description; if not, stop and report rather than building on the wrong base.
       2. For each workstream in plan order:
@@ -140,6 +144,8 @@ workflows:
       @host-tooling
       - Judgement and questions — injected from the kandev shared prompt "judgement". This batch never calls ask_user_question: each question goes to the parent planning task (CHANNELS B) the moment it arises, and you keep working on whatever does not depend on it:
       @judgement
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
 
       1. CI: if the CI command already passed on this exact commit at the end of Implement, don't run it again — record the sha and go on. Otherwise run the full CI command until zero failures and zero warnings from new/modified code. "Pre-existing" is not an excuse in files you touched — fix it or flag it explicitly in the task plan.
       2. Vertical integration: execute this batch's "Verify:" block from the user-facing surface; confirm every workstream is reachable from a user path. If the batch has a "Visual check:" block: every listed golden passes, every listed state exists, only kit tokens and components are used, and design:accessibility-review (where installed) on the changed screens finds nothing unresolved; render the changed screens and record the PNG paths in the plan artifact for the parent's review. When the batch changes an existing page, compare it with the base branch: every server call, action, and section the page had still exists unless the handoff spec removes it on purpose — a page can match its reference because something was removed to make it match; a loss the spec does not call for is a question to the parent. Goldens are regenerated in this step only as knock-on changes ("ui-rules" SCREENSHOT CHANGES), each recorded in the plan artifact with its cause and one before/after pair. Update SPEC.md status lines for sections this batch completes (`*Status: complete*` / `*Status: in progress*`), COMPRESS each section newly complete — a completed section shifts from guiding implementation to documenting the running system: KEEP design rationale, observable behavior, decisions and rejected alternatives; CUT wire formats, pseudocode, and detail that merely restates the code — and commit. (The parent's Integrate & Review only audits this bookkeeping; doing it here keeps it out of the integration review.)

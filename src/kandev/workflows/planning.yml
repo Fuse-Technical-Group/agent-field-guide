@@ -246,6 +246,8 @@ workflows:
       @operator-voice
       - Principles — the operator-owned development philosophy the review judges against, injected from the kandev shared prompt "principles":
       @principles
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
       - UI rules — the standard visible changes must meet, including UI COPY; applies only when this work changes what users see; injected from the kandev shared prompt "ui-rules":
       @ui-rules
       - UI loop — how to render, review with the operator, and lock visible changes; applies only when this work changes what users see; injected from the kandev shared prompt "ui-loop":

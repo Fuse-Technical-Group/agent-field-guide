@@ -98,6 +98,8 @@ workflows:
       @ui-loop
       - Judgement — when to decide and when to ask, injected from the kandev shared prompt "judgement" (CHANNELS A): obvious calls are made and listed, never asked; screen wording is written to the rules and reviewed in place, never sent as a table; ask as early as possible and keep working on whatever does not depend on the answer:
       @judgement
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
       - Operator questions: ask via ask_user_question at director level (architecture shape, UX tradeoffs, security implications, scope) — never assume an answer; no reply means end your turn and wait.
 
       1. Confirm you are on this task's branch and that it is based on the task's configured base branch (for a CONTRIBUTOR PR, on the PR head).
@@ -143,6 +145,8 @@ workflows:
       @ui-rules
       - Judgement — when to decide and when to ask, injected from the kandev shared prompt "judgement" (CHANNELS A): obvious calls are made and listed, never asked; screen wording is written to the rules and reviewed in place, never sent as a table; ask as early as possible and keep working on whatever does not depend on the answer:
       @judgement
+      - Kandev workspace — where files, credentials, and scratch go on this board, injected from the shared prompt "kandev-workspace":
+      @kandev-workspace
       - Operator questions: director-level framing via ask_user_question; never assume an unanswered question.
 
       1. CI: if the CI command already passed on this exact commit at the end of Fix, don't run it again — record the sha and go on. Otherwise run the full CI command (from .github/workflows or repo guidance) until zero failures and zero warnings from new/modified code. "Pre-existing" is not an excuse in files you touched — fix it or flag it explicitly.

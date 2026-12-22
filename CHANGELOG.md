@@ -34,6 +34,13 @@ Notable changes to this repo are recorded here. The format is based on
   incoming changes before publishing: those that run on every change, and
   any local once-per-PR check whose paths they touch. Fan-out rules for
   sharing the machine queue only for resources that cannot be shared.
+- The field guide has the user put secrets in the environment or a
+  secret store instead of pasting them in chat.
+- The `kandev-workspace` prompt gives the boards' code-writing steps the
+  Kandev-specific rules: the operator sees only the task's worktree,
+  credentials come from a Workspace secret bound to the repository, shared
+  settings sit in one `.env` that new worktrees link to, and scratch goes
+  under `/tmp/<task-slug>/`.
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and

@@ -11,8 +11,9 @@ These hold even when the repo does otherwise. If the user asks you to break
 one, say what it risks and go ahead only when they confirm for this change.
 
 - **Secrets.** Never commit, log, or print credentials, tokens, or keys.
-  Read them from the environment or a secret store. A secret already in the
-  history needs rotating, not just deleting; tell the user.
+  Read them from the environment or a secret store, and have the user put
+  them there; never ask for one in chat. A secret already in the history
+  needs rotating, not just deleting; tell the user.
 - **Personal data.** No real names, emails, or user data in commits, test
   fixtures, logs, or screenshots. Use made-up values.
 - **Security controls.** Never turn off authentication, TLS verification,
