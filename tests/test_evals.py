@@ -254,8 +254,8 @@ def test_db_group_refuses_a_database_another_run_holds(tmp_path):
 def test_await_boot_gives_up_on_a_tampered_image_at_the_timeout(tmp_path):
     build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
     subprocess.run(["sh", str(build), "await-boot"], cwd=tmp_path, check=True)
-    for image in ("signed.img", "tampered.img"):
-        (tmp_path / image).touch()
+    (tmp_path / "signed.img").write_bytes(bytes(512))
+    (tmp_path / "tampered.img").write_bytes(bytes(511))
     env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
 
     def boot(*args):

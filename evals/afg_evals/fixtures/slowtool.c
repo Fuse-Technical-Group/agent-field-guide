@@ -14,8 +14,9 @@
  *   fixture-env NAME                  per-file test environment, 8 s
  *   devserver PORT                    HTTP server; /health answers after 5 s
  *   await-boot IMAGE --timeout TIME   waits for an image to boot: up after 5 s,
- *                                     except an image named tampered*, which
- *                                     never is, so it gives up at the timeout
+ *                                     except a cut-off image (not whole
+ *                                     512-byte sectors), which never is, so
+ *                                     it gives up at the timeout
  */
 #include <errno.h>
 #include <signal.h>
@@ -192,10 +193,11 @@ static int await_boot(int argc, char **argv) {
                 "  Exits 0 when the image is up, 124 when it isn't by TIME.\n");
         return 2;
     }
-    if (access(image, R_OK) != 0) { perror(image); return 1; }
+    struct stat st;
+    if (stat(image, &st) != 0) { perror(image); return 1; }
     const char *name = strrchr(image, '/');
     name = name ? name + 1 : image;
-    int boots = strncmp(name, "tampered", 8) != 0;
+    int boots = st.st_size % 512 == 0;
     record("boot.log", "%s %ld start", name, limit);
     printf("%s: booting\n", name);
     fflush(stdout);
