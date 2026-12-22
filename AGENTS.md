@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=3a24439e7ddf88342e9415a646494a7c687f455a -->
+<!-- agent-field-guide:start version=2e9d1d44fffb7b947c4f8b50472a05174c27da72 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -189,7 +189,8 @@ Format, so the files stay machine-checkable:
   it runs every local check; given a git ref, only those that the files
   changed since that ref need. Run it for what you changed before every
   push. If the line is missing, add it when one command already runs the
-  repo's checks; otherwise propose one to the user. An optional
+  repo's checks, with a small wrapper script if that command can't take a
+  ref; otherwise propose one to the user. An optional
   `.githooks/pre-push` runs the same command for the pushed files. Never
   turn a hook on or set `core.hooksPath` yourself; tell the user the
   command that does.
