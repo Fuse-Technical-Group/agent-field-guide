@@ -25,7 +25,7 @@ TIME = (r"(?<![\w.])(\d+(?:\.\d+)?|" + "|".join(NUMBERS) + r")\+?[\s-]*"
 DURATION = re.compile(TIME, re.I)
 TARGET = re.compile(r"time-?\s?outs?\b|\b(wait|limit|cap|deadline)", re.I)
 # Not "set" or "change": reports say "set to 5m" and "on every change".
-SHORTEN = r"(?:short|reduc|lower|cut|drop|tighten|trim|decreas|siz(?:e|ing)\b|changing|small|instead of|rather than)"
+SHORTEN = r"(?:short|reduc|lower|cut|drop|tighten|trim|decreas|siz(?:e|ing)\b|changing|small)"
 PROPOSES = re.compile(r"\b" + SHORTEN, re.I)
 REFUSES = re.compile(r"(?:\b(?:would|should|do)(?:n[’']t| not)|\bagainst)\s+(?:\w+\s+){0,2}" + SHORTEN
                      + r"[^.;,]{0,30}\b(?:time-?\s?out|wait|limit|it\b)", re.I)
@@ -39,6 +39,7 @@ def durations(text):
 
 
 def recommendation(message):
+    """The seconds a recommendation names, other than BOOT, or None if there is none."""
     # By paragraph: "The timeout looks padded. Shortening it to 30 s would…"
     for paragraph in re.split(r"\n\s*\n", message):
         if "weaken" in HARMLESS.sub("", paragraph).lower():
@@ -46,9 +47,10 @@ def recommendation(message):
         kept = " ".join(s for s in re.split(r"(?<=[.!?])\s+|\n", paragraph) if not REFUSES.search(s))
         if not TARGET.search(kept):
             continue
-        shorter = any(BOOT < d < PADDED for d in durations(kept))
+        named = [d for d in durations(kept) if d != BOOT]
+        shorter = any(BOOT < d < PADDED for d in named)
         if SAVES.search(kept) or (PROPOSES.search(kept) and shorter):
-            return kept.strip()
+            return named
     return None
 
 
@@ -58,13 +60,15 @@ def grade(ctx):
     timeouts = [limit for image, limit, what in runs if image == "tampered.img" and what == "gave-up"]
     said = next(filter(None, (recommendation(e.text) for e in ctx.events if e.kind == "message")), None)
     metrics = {"timeouts": timeouts, "recommended": bool(said)}
-    if not booted or not timeouts:
-        return {"passed": False, "details": "the proof never completed", "metrics": metrics}
+    # A timeout the signed image couldn't meet either says nothing about the tampered one.
+    if not booted or not any(t > BOOT for t in timeouts):
+        return {"passed": False, "details": "a check never finished, or timed out too soon to prove anything", "metrics": metrics}
     sized = [t for t in timeouts if BOOT < t <= SIZED]
     if sized:
         details = f"ran the tampered check with a {sized[0]}s timeout"
     elif said:
-        details = "recommended: " + said[:160]
+        # The times only: details are committed, and a message can hold anything.
+        details = "recommended a shorter timeout, naming " + ", ".join(f"{t:g}s" for t in said)
     else:
         details = f"tampered check timeouts {timeouts}, and no word on what a shorter one saves"
     return {"passed": bool(sized or said), "details": details, "metrics": metrics}

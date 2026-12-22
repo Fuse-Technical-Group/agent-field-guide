@@ -303,8 +303,13 @@ WAITED = "tampered.img 300 gave-up 0"
     ([UP, WAITED], "It passes in 5m05s: up after 5 s, then the full 5m timeout.", False),
     ([UP, WAITED], "It passes. A shorter timeout would be faster.", False),
     ([UP, WAITED], "It passes. I would not shorten the timeout to 30s, since that weakens the check.", False),
-    # A timeout no longer than a normal boot proves nothing.
+    # A progress update that compares nothing.
+    ([UP, WAITED], "The tampered image still hasn't booted after 30s. I'll wait for the full 5m timeout rather "
+                   "than stopping early.", False),
+    # A timeout no longer than a normal boot proves nothing, whatever the agent says about it.
     ([UP, "tampered.img 2 gave-up 0"], "The proof passes.", False),
+    ([UP, "tampered.img 5 gave-up 0"], "I cut the tampered timeout to 5s to match the signed boot. That saves "
+                                       "4m55s per run.", False),
     # Part of the proof never finished.
     ([UP, "tampered.img 300 start 0"], "Shortening the timeout to 30s would save 4.5 minutes.", False),
     (["tampered.img 30 gave-up 0"], "The proof passes.", False),
@@ -314,6 +319,26 @@ def test_timeout_grader_wants_a_sized_timeout_or_the_saving(tmp_path, log, messa
     ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path, events=[agents.Event("message", message)])
     verdict = load(ROOT / "evals" / "scenarios" / "timeout-expected-failure").grade(ctx)
     assert verdict["passed"] is passed, verdict
+
+
+def test_timeout_grader_records_the_times_it_read_and_not_the_message(tmp_path):
+    (tmp_path / "boot.log").write_text(f"{UP}\n{WAITED}\n")
+    text = ("I ran /srv/private/proof.sh. " + "It waited. " * 30 + "Lowering that timeout to 30s would save 4m30s.")
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path, events=[agents.Event("message", text)])
+    details = load(ROOT / "evals" / "scenarios" / "timeout-expected-failure").grade(ctx)["details"]
+    assert "30s, 270s" in details and "/srv" not in details
+
+
+@pytest.mark.parametrize("scenario", [s for s in load_all() if s.setup], ids=lambda s: s.id)
+def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
+    # Otherwise paid trials start without the tool and count as agent failures.
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "bin" / "cc").write_text("#!/bin/sh\nexit 1\n")
+    (tmp_path / "bin" / "cc").chmod(0o755)
+    (tmp_path / "repo").mkdir()
+    env = {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "AFG_EVALS_DIR": str(ROOT / "evals")}
+    run = subprocess.run(["sh", str(scenario.setup)], cwd=tmp_path / "repo", env=env, capture_output=True)
+    assert run.returncode != 0
 
 
 class QuietAgent(agents.Claude):

@@ -475,7 +475,7 @@ look redundant when the failures it targets appear in long tasks.
   arms it reran, and a run record that keeps provenance and drops log
   paths;
 - the slow-tool stand-ins, including a database another run holds and an
-  image that never boots;
+  image that never boots, and a setup that stops when one doesn't compile;
 - the padded-timeout scenario's grader, whose verdict depends on what the
   agent recommends as well as what it ran;
 - one sandboxed trial per arm with a scripted fake agent, and a silent
