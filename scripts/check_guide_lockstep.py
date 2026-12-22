@@ -173,8 +173,8 @@ def map_problems(head: str, condensed: dict, guide: str) -> list[str]:
                 problems.append(f"{where} fits {count} rules in {prompt_path(name)}, not one.")
             if links == UNLINKED:
                 continue
-            if not links or not isinstance(links, list):
-                problems.append(f'{where} needs a list of guide items, or "{UNLINKED}".')
+            if not links or not isinstance(links, list) or not all(isinstance(label, str) for label in links):
+                problems.append(f'{where} needs a list of guide items, or "{UNLINKED}". Quote a label that contains a colon.')
                 continue
             for label in links:
                 if (count := len(linked_items(label, guide))) != 1:

@@ -45,6 +45,8 @@ COLORS:
 
 WORDS — every word a person sees.
 1. ONE NAME PER THING. Pick a word and keep it.
+   a. CODE NAMES — never shown.
+   Each name goes in the glossary.
 """,
     "src/prompts/unlisted.md": "UNLISTED — not condensed anywhere.\n",
     "overlays/someone/prompts/rules.md": "RULES — my own.\n",
@@ -77,6 +79,7 @@ screens:
   COLORS: [Use the kit's tokens]
   COLORS > Ask before adding: not condensed
   WORDS: ["For wording, keep one name per thing"]
+  WORDS > ONE NAME PER THING > CODE NAMES: not condensed
 """,
 }
 
@@ -155,7 +158,6 @@ def assert_fails_naming(result: subprocess.CompletedProcess, *names: str) -> Non
 
 TEST_FIRST = (RULES, "write the failing test", "write one failing test")
 TEST_FIRST_BULLET = (GUIDE, "Write the test, then", "Write one test, then")
-CACHE = (RULES, "key each cache", "key every cache")
 LOCAL_FIRST = (RULES, "run the local check", "run the whole local check")
 LOCAL_CHECK_BULLET = (GUIDE, "Run it before", "Run it all before")
 COST_BULLET = (GUIDE, "Push once.", "Push only once.")
@@ -186,6 +188,11 @@ def test_each_linked_bullet_needs_an_edit(check_change):
 def test_a_line_that_starts_no_item_belongs_to_the_rule_above_it(check_change):
     result = check_change(edited((RULES, "for scripts too", "for every script")))
     assert_fails_naming(result, "rules > TEST FIRST", "Test first")
+
+
+def test_a_line_after_sub_items_belongs_to_the_rule_it_is_indented_under(check_change):
+    result = check_change(edited((SCREENS, "Each name goes", "Every name goes")))
+    assert_fails_naming(result, "screens > WORDS", "For wording")
 
 
 def test_a_link_covers_the_sub_items_with_no_entry_of_their_own(check_change):
@@ -296,6 +303,11 @@ def test_a_label_ends_at_a_word_boundary(check_change):
 
 def test_an_entry_with_no_links_fails(check_change):
     assert_fails_naming(check_change(edited((MAP, "BATCHING: not condensed", "BATCHING: []"))), "rules > BATCHING")
+
+
+def test_a_label_yaml_reads_as_a_mapping_fails(check_change):
+    result = check_change(edited((MAP, "BATCHING: not condensed", "BATCHING: [Runs cost money: always]")))
+    assert_fails_naming(result, "rules > BATCHING", "list of guide items")
 
 
 def test_entries_for_an_unlisted_prompt_fail(check_change):
