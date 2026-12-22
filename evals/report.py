@@ -94,11 +94,12 @@ def load(path: Path) -> tuple[dict | None, list[dict]]:
 
 def latest(runs: list[list[dict]]) -> list[dict]:
     """Trials from all runs; a later run replaces an earlier one's trials
-    of the same scenario, surface and agent (a rerun after a fix)."""
+    of the same scenario, surface, agent and arm (a rerun after a fix).
+    Arms the later run didn't run keep their earlier trials."""
     by_key: dict[tuple, tuple[int, list[dict]]] = {}
     for i, trials in enumerate(runs):
         for r in trials:
-            key = (r["scenario"], r["surface"], r["agent"])
+            key = (r["scenario"], r["surface"], r["agent"], r["arm"])
             if key not in by_key or by_key[key][0] < i:
                 by_key[key] = (i, [])
             by_key[key][1].append(r)
@@ -140,7 +141,7 @@ def main(argv=None) -> int:
     ap.add_argument("runs", nargs="+", type=Path,
                     help="run records (evals/records/*.json) or results.jsonl files, oldest "
                          "first; a later run's trials replace an earlier run's for the same "
-                         "scenario, surface and agent")
+                         "scenario, surface, agent and arm")
     ap.add_argument("--update-baseline", action="store_true",
                     help="record each guided pass rate in baselines.json")
     ap.add_argument("--json", action="store_true")
