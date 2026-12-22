@@ -320,8 +320,9 @@ prompts reference each other in a loop.
 `src/guide-prompts.txt`, and `src/guide-map.yml` links each of their rules
 to the guide items that condense it. A pull request that changes a linked
 rule fails CI unless it also changes every guide item linked to it. A new
-rule needs an entry in the map: its guide items, or `not condensed`. Check
-your commits with `uv run scripts/check_guide_lockstep.py`.
+rule needs an entry in the map: its guide items, or `not condensed`. A new
+item under a linked rule also counts as a change to that rule. Check your
+commits with `uv run scripts/check_guide_lockstep.py`.
 
 Overlays in `overlays/` build alongside the shared prompts (see
 "Personalize it"). To preview an overlay kept outside this repo, run
