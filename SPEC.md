@@ -450,7 +450,9 @@ doesn't run them: it has no agent credentials, and each run costs money.
 - An LLM judge reading the transcript: costlier, and its verdicts drift
   with the judge model.
 - Matching the agent's wording: agents follow a rule without quoting it,
-  and quote rules they then break.
+  and quote rules they then break. Where the outcome is telling the
+  operator something, the grader reads the message for that fact, such as
+  the shorter timeout or the time it saves.
 - Running in CI on every pull request: no agent access there today, and
   most pull requests don't touch the guidance.
 - Fixture scripts that sleep to stand in for slow tools: agents read
