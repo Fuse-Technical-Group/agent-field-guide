@@ -292,6 +292,25 @@ production, after first trying to make the local check run.
   languages or CI vendors beyond the principle; turning hooks on for
   anyone; changing other repos' CI; a lockfile for the linter.
 
+### Check plan
+
+Every check runs in CI on every push that touches its files, by the
+operator's choice (2026-12-22): consumers sync `dist/` on `main`, so a bad
+merge reaches them directly. Each name is the check's name in
+`scripts/check.py` and its CI job. The `select` and `build` jobs only pick
+these checks and sum up their results.
+
+| Check | Guards | Impact | Evidence | Tier | Location |
+| --- | --- | --- | --- | --- | --- |
+| agents-md | agents here following an old copy of the guide | lost time (default) | plausible (default) | every push | CI |
+| markdown | broken Markdown | cosmetic (default) | plausible (default) | every push | CI |
+| governance-lint | broken slugs, status lines and references | lost time | plausible (default) | every push | CI |
+| governance-lint-tests | a lint that passes broken files, here and in repos that copy it | lost time (default) | plausible (default) | every push | CI |
+| dist | consumers syncing files that don't match the sources | lost time (default) | plausible (default) | every push | CI |
+| published-paths | a rename that duplicates or strands every consumer's boards | material (default) | plausible (default) | every push | CI |
+| guide-lockstep | the guide and the prompts giving different rules | lost time (default) | plausible (default) | every push | CI |
+| tests | broken build, check, install and eval scripts | lost time (default) | a real bug the check caught | every push | CI |
+
 ## Priorities §req:priorities
 
 Keeping the overlay private and starting from a clean history come
