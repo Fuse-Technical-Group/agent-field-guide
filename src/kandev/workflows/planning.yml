@@ -32,6 +32,8 @@ workflows:
       - Conventions: follow repo agent guidance (AGENTS.md, CLAUDE.md, CONTRIBUTING.md) if present, including its issue conventions. Conventional Commits.
       - Operator voice — the register for every text a human reads (interview questions, chat summaries, and any issue — collaborators are humans), injected from the kandev shared prompt "operator-voice". REQUIREMENTS.md keeps its specified format — it is a machine contract downstream phases parse:
       @operator-voice
+      - Principles — the operator-owned development philosophy, injected from the kandev shared prompt "principles"; principle 14 defines the check plan and the local check command that step 5's governance check records:
+      @principles
       - Operator questions: the operator is the product director — they know code, but not necessarily this codebase. Ask via ask_user_question, 2–3 questions per round, adapting to answers. Concrete options with plain-language consequences; no internal file/symbol trivia. NEVER assume an answer: if a question goes unanswered, end your turn and wait — never proceed on a guess.
 
       If REQUIREMENTS.md already exists, read it first and focus the interview on gaps, changes, and the new area below. If this task carries a triage brief (escalated bug), treat its evidence as answers already given — confirm, don't re-ask.
