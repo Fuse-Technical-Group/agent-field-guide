@@ -2,8 +2,7 @@
 # line (a file in src/prompts/ without .md). src/guide-map.yml says which
 # guide items condense each of their rules, and
 # scripts/check_guide_lockstep.py fails a change to a rule that leaves those
-# items alone. A name added here also goes in the paths of
-# .github/workflows/guide-lockstep.yml.
+# items alone.
 principles
 judgement
 ui-rules
