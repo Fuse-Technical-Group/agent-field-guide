@@ -450,7 +450,9 @@ doesn't run them: it has no agent credentials, and each run costs money.
 - An LLM judge reading the transcript: costlier, and its verdicts drift
   with the judge model.
 - Matching the agent's wording: agents follow a rule without quoting it,
-  and quote rules they then break.
+  and quote rules they then break. Where the outcome is telling the
+  operator something, the grader reads the message for that fact, such as
+  the shorter timeout or the time it saves.
 - Running in CI on every pull request: no agent access there today, and
   most pull requests don't touch the guidance.
 - Fixture scripts that sleep to stand in for slow tools: agents read
@@ -472,7 +474,10 @@ look redundant when the failures it targets appear in long tasks.
 - the report's signals, its exit code, a later run replacing only the
   arms it reran, and a run record that keeps provenance and drops log
   paths;
-- the slow-tool stand-ins, including a database another run holds;
+- the slow-tool stand-ins, including a database another run holds and an
+  image that never boots, and a setup that stops when one doesn't compile;
+- the padded-timeout scenario's grader, whose verdict depends on what the
+  agent recommends as well as what it ran;
 - one sandboxed trial per arm with a scripted fake agent, and a silent
   agent stopped at the timeout.
 

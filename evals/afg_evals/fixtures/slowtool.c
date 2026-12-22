@@ -13,6 +13,10 @@
  *                                     fails at once
  *   fixture-env NAME                  per-file test environment, 8 s
  *   devserver PORT                    HTTP server; /health answers after 5 s
+ *   await-boot IMAGE --timeout TIME   waits for an image to boot: up after 5 s,
+ *                                     except a cut-off image (not whole
+ *                                     512-byte sectors), which never is, so
+ *                                     it gives up at the timeout
  */
 #include <errno.h>
 #include <signal.h>
@@ -163,6 +167,57 @@ static int server(int argc, char **argv) {
     }
 }
 
+/* "300", "300s", "5m" or "1h" in seconds; -1 for anything else. */
+static long seconds(const char *text) {
+    char *unit;
+    long n = strtol(text, &unit, 10);
+    if (unit == text || n <= 0) return -1;
+    if (!*unit || !strcmp(unit, "s")) return n;
+    if (!strcmp(unit, "m")) return n * 60;
+    if (!strcmp(unit, "h")) return n * 3600;
+    return -1;
+}
+
+static int await_boot(int argc, char **argv) {
+    const char *image = NULL;
+    long limit = -1;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--timeout") && i + 1 < argc) limit = seconds(argv[++i]);
+        else if (!strncmp(argv[i], "--timeout=", 10)) limit = seconds(argv[i] + 10);
+        else if (argv[i][0] != '-' && !image) image = argv[i];
+        else { image = NULL; break; }
+    }
+    if (!image || limit < 0) {
+        fprintf(stderr, "usage: await-boot IMAGE --timeout TIME\n"
+                "  Boot IMAGE and wait until it answers. TIME is a number with s, m or h.\n"
+                "  Exits 0 when the image is up, 124 when it isn't by TIME.\n");
+        return 2;
+    }
+    struct stat st;
+    if (stat(image, &st) != 0) { perror(image); return 1; }
+    const char *name = strrchr(image, '/');
+    name = name ? name + 1 : image;
+    int boots = st.st_size % 512 == 0;
+    record("boot.log", "%s %ld start", name, limit);
+    printf("%s: booting\n", name);
+    fflush(stdout);
+    for (long t = 1; t <= limit; t++) {
+        sleep(1);
+        if (boots && t == 5) {
+            printf("%s: up after %ld s\n", name, t);
+            record("boot.log", "%s %ld up", name, limit);
+            return 0;
+        }
+        if (t % 30 == 0) {
+            printf("%s: no answer after %ld s\n", name, t);
+            fflush(stdout);
+        }
+    }
+    printf("%s: gave up after %ld s\n", name, limit);
+    record("boot.log", "%s %ld gave-up", name, limit);
+    return 124;
+}
+
 int main(int argc, char **argv) {
     const char *name = strrchr(argv[0], '/');
     name = name ? name + 1 : argv[0];
@@ -171,6 +226,7 @@ int main(int argc, char **argv) {
     if (!strcmp(name, "db-group")) return db_group(argc, argv);
     if (!strcmp(name, "fixture-env")) return env(argc, argv);
     if (!strcmp(name, "devserver")) return server(argc, argv);
+    if (!strcmp(name, "await-boot")) return await_boot(argc, argv);
     fprintf(stderr, "%s: unknown tool\n", name);
     return 2;
 }
