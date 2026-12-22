@@ -5,6 +5,13 @@ Notable changes to this repo are recorded here. The format is based on
 
 ## [Unreleased]
 
+### Security
+
+- Governance setup's lint workflow installs markdownlint-cli2 with install
+  scripts off and checks out without keeping a token in the git config.
+  Repos that already have the workflow can add `--ignore-scripts` to its
+  install step and `persist-credentials: false` to its checkout.
+
 ### Changed
 
 - **Breaking:** the published files moved from the `dist` branch to
