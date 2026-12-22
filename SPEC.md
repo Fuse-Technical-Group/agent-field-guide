@@ -61,7 +61,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Published files on main §spec:publish-on-main
 
-*Status: complete*
+*Status: in progress*
 
 **Behavior.** `scripts/build.py` writes `dist/`, and `dist/` is committed
 on `main`. Consumers read it there:
@@ -79,9 +79,11 @@ Manifest keys and `src/retired.txt` entries stay relative to `dist/`.
 diffs, and markdownlint skips it, because its Markdown copies linted
 sources.
 
-CI rebuilds on every pull request and push and fails when anything under
-`dist/` differs from the commit, including hand edits and stray files.
-The job has no path filter, so it can be a required check.
+CI rebuilds whenever a pull request or a push to `main` touches the
+build's inputs or `dist/`, and fails when anything under `dist/` differs
+from the commit, including hand edits and stray files. The required
+status is the `build` job that sums up every selected check, so a change
+that skips the rebuild still reports a result (§spec:scoped-ci).
 
 On pull requests, `scripts/check_published_paths.py` compares
 `dist/manifest.json` with the base's copy and fails when a path or
@@ -96,8 +98,9 @@ Why: beginners land on `main` and copy what they see there, so the
 starter file belongs on the default branch, beside a README that links
 to it.
 
-The guard is its own script, following `scripts/check_guide_lockstep.py`,
-which also compares a pull request with its base.
+The guard is its own script, like the drift check between the guide and
+its prompts (§spec:guide-prompt-lockstep), which also compares a pull
+request with its base.
 
 **Alternatives rejected.**
 
@@ -150,8 +153,9 @@ overlay, and no file names or links one. The move runs in this order:
    beyond GitHub noreply authorship). A hit stops the move.
 3. Make the repo public under the temporary name. Add a repository
    ruleset, "Require build", that requires the `build` check from GitHub
-   Actions on the default branch with no bypass. The `build` job holds
-   the rebuild check (§spec:publish-on-main). The ruleset sits beside the
+   Actions on the default branch with no bypass. The `build` job sums up
+   the rebuild check (§spec:publish-on-main) and every other selected
+   check (§spec:scoped-ci). The ruleset sits beside the
    organization's shared "Protect main" ruleset, which stays unchanged
    (operator, 2026-12-06). Prove CI,
    publishing on `main`, the anonymous install and update
@@ -232,17 +236,21 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## The repo's own agent guidance §spec:repo-agent-guidance
 
-*Status: complete*
+*Status: in progress*
 
 **Behavior.** The repo root carries `AGENTS.md` and a `CLAUDE.md` that
 imports it. `AGENTS.md` holds this repo's own rules outside the
 `agent-field-guide` markers, and the guide block inside them, generated
 from `src/agents-md/field-guide.md` on the same commit. The repo's own
-rules cover the governance files and lint, how to run the tests and the
-build, that development principles live in the "principles" shared
-prompt, and that agents here skip the guide's update check because the
-block comes from the working tree. CI regenerates the block and fails
-when `AGENTS.md` differs.
+rules cover the governance files and lint, the build, the repo's
+`Local check:` line and the command that turns on its pre-push hook
+(§spec:local-check-command, §spec:scoped-ci), that development
+principles live in the "principles" shared prompt, and that agents here
+skip the guide's update check because the block comes from the working
+tree. They no longer list what CI runs as the checks to run before a
+push. The local check regenerates the block and fails when `AGENTS.md`
+differs, and CI runs that check whenever the guide source, `AGENTS.md`
+or `CLAUDE.md` changes.
 
 **Decision.** The installer consumers use (`sync.sh`), pointed at the
 working tree instead of the published copy with `AFG_SOURCE=src/agents-md`,
@@ -271,47 +279,97 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Guide and prompts change in step §spec:guide-prompt-lockstep
 
-*Status: complete*
+*Status: not started*
+
+Compatibility, from "public, with outside users" (§req:constraints): the
+drift check, its map and `src/guide-prompts.txt` are unpublished, so they
+are free to change. The prompts and the guide ship verbatim and gain no
+markup.
 
 **Behavior.** `src/guide-prompts.txt` names the shared prompts that
-`src/agents-md/field-guide.md` condenses. A pull request that changes a listed prompt but not
-the guide fails CI, unless its body carries the line
-`Field guide: no change needed — <reason>`. The failure names the changed
-prompts and the guide. Editing the PR body re-runs the check. Changes to
-the guide alone, to unlisted prompts, or to overlay prompts pass. A listed
-name with no prompt file fails, so renaming a prompt can't switch the gate
-off. `scripts/check_guide_lockstep.py` runs the same check locally.
+`src/agents-md/field-guide.md` condenses. A map file links each guide
+bullet to the prompt rules it condenses, and marks every other rule in
+the listed prompts "not condensed". Rules and bullets are addressed by
+label, the way the evals address them (§spec:guidance-evals): a guide
+bullet by its bold label, and a prompt rule by its prompt and the label
+path of its line. That path is a numbered or lettered item, a bullet, or
+an uppercase heading, followed by the labels of the sub-items under it.
+A line with no label of its own belongs to the rule it sits under. A link
+or mark on a rule covers the sub-items under it, unless a sub-item has
+its own entry.
 
-**Decision.** A blocking gate with an explicit acknowledgement (operator,
-2026-12-01: the guide and the prompts stay in step). Why: whether the guide needs the same
-change is a judgement no script can make. Whether the PR made one or
-declared none is decidable, so the gate forces the decision on every
-prompt change, and a reviewer sees the reason.
+The check compares the pull request's head with its base, reading only
+repo files at those two commits. It fails, naming the rule and every
+guide bullet involved, when:
+
+- a rule's text changed and a bullet it links to, in the base map or the
+  head map, did not change;
+- a listed prompt has a rule that no link or mark covers;
+- a link names a rule or a bullet that doesn't exist;
+- a listed name has no prompt file, so renaming a prompt can't switch the
+  check off;
+- git can't find the base, so a shallow checkout can't switch it off.
+
+Edits to the guide alone, to unlisted prompts, to overlay prompts, and
+to rules marked "not condensed" in both maps pass. Pull request body text
+and labels are never inputs. The check runs in this repo's local check
+command against the merge base with the default branch, and in CI on
+pull requests that touch the listed prompts, the list, the guide, the map
+or the check itself (§spec:scoped-ci). It re-runs only when the pull
+request's commits change.
+
+**Decision.** Decide drift from a diff against the base and a map of
+links, with no PR-body acknowledgement (operator, 2026-12-22). Why: every
+check here decides from repo contents (§req:quality-attributes). The old
+acknowledgement line forced a step instead of testing anything, which is
+one of the patterns §spec:local-first-ci makes default-no. Requiring an
+edit to each linked bullet is the strict rule the operator chose
+(2026-12-08). A change to a condensed rule, typos included, needs a look
+at its bullet, and an edit shows that someone looked. Checking links from
+both the base map and the head map stops a pull request from unlinking a
+rule to make it pass. To stop condensing a rule, the pull request edits
+the bullet it leaves, which it changes anyway. The map uses YAML, which
+the build already parses with a locked dependency.
 
 **Alternatives rejected.**
 
-- A non-blocking notice: an unread notice lets drift through, which the
-  operator ruled out.
-- One shared source that generates both: a large rewrite of every prompt,
-  and the Kandev prompts lose their denser, Kandev-specific wording.
-- Checking every prompt: hooks and Kandev-only prompts (UI loop, review
-  lenses, governance check and setup) have no counterpart in the guide,
-  and would fail every PR that touches them.
+- Fingerprints of each rule's text in the map, rewritten by a stamp
+  command (issue #3's draft): the strict rule already reads the base, and
+  the base already shows what changed. The fingerprints and the stamp
+  step would add a file to keep current and detect nothing more.
+- Markup anchors in the prompts or the guide: both ship verbatim into
+  every agent session and every consumer's `AGENTS.md`, so the anchors
+  would be noise there.
+- Generating the guide from condensed lines kept beside each rule: a
+  condensed line can go stale next to its rule, so it detects nothing
+  more, and every prompt would be restructured.
+- Keeping the acknowledgement line: it is a process gate, the pattern
+  this work removes.
+- One shared source that generates both: a large rewrite of every
+  prompt, and the Kandev prompts lose their denser, Kandev-specific
+  wording.
 
-**Tradeoffs.** The gate enforces a decision, not its quality: an
-acknowledgement with a wrong reason passes. The list needs updating when
-the guide starts or stops condensing a prompt.
+**Tradeoffs.** Any edit to a linked bullet satisfies the check,
+whitespace included. The check proves that someone touched the bullet,
+not that the bullet is right. A "not condensed" mark is a declaration the
+check can't judge, though it shows in the diff. A rule linked to several
+bullets needs every one of them edited. Linking a sub-item on its own
+narrows that. The map changes whenever a listed prompt gains, loses or
+renames a rule.
 
-**Test path.** Open a PR that edits `src/prompts/principles.md` only: CI
-fails and names the guide. Add the acknowledgement line to the PR body: CI
-passes. Edit the guide in the same PR instead: CI passes.
+**Test path.** Edit one character of principle 14 in a pull request: the
+check fails, naming the rule and the "CI minutes cost money" bullet. Put
+any text in the PR body: it still fails. Edit that bullet too: it passes.
+Unlink the rule in the map instead: it still fails. Add a new line to a
+listed prompt without mapping it: it fails, naming the line's rule. Edit
+the guide alone: it passes.
 
 Requirements: §req:success-criteria, §req:user-stories,
-§req:problem-statement.
+§req:quality-attributes, §req:constraints.
 
 ## Governance files and their checks §spec:governance-checks
 
-*Status: complete*
+*Status: in progress*
 
 **Behavior.** The repo carries `REQUIREMENTS.md`, `SPEC.md`, and a
 `CHANGELOG.md` in Keep a Changelog format with an `## [Unreleased]`
@@ -328,6 +386,14 @@ License headings, and a `CHANGELOG.md`, when present, has an
 `## [Unreleased]` heading. Both rules already appear in the guide's
 format section.
 
+The scaffold's governance lint workflow installs its linter with
+dependency install scripts turned off, and checks out without leaving a
+token in the git config (issue #6). Here the workflow also restores the
+linter's install from a cache. Setup now adds this workflow only when a
+repo's check plan puts governance lint in CI (§spec:check-plan). This
+repo's plan does, so the repo keeps running the workflow as the scaffold
+writes it.
+
 **Decision.** This repo runs the lint the scaffold gives every repo, and
 improvements go into the scaffold. Why: dogfooding means consumers get
 the same checks this repo trusts. A private variant here would hide gaps
@@ -342,6 +408,9 @@ guide's stated formats and what the lint enforces (§req:success-criteria).
   lint ignores.
 - A dedicated changelog linter: one heading check doesn't justify a new
   dependency.
+- A lockfile for the linter's install: a second package manifest to keep
+  current for one tool. Turning install scripts off removes the risk that
+  matters (operator, 2026-12-22).
 
 **Tradeoffs.** Repos that later run governance setup get two more checks.
 A README that names its sections differently, such as "Setup", fails
@@ -351,18 +420,24 @@ a note, when one of their config files is at the repo root.
 
 **Test path.** Remove the `*Status:*` line from a SPEC.md section, or
 rename the README's License heading: CI fails and points at the file and
-line. Restore it: CI passes.
+line. Restore it: CI passes. The workflow's install step runs with
+install scripts off, and after checkout the git config holds no
+credentials.
 
 Requirements: §req:success-criteria, §req:constraints.
 
 ## Tested build and check scripts §spec:script-tests
 
-*Status: complete*
+*Status: in progress*
 
-**Behavior.** CI runs tests on every pull request for `scripts/build.py`,
-`scripts/check_published_paths.py`, `scripts/check_guide_lockstep.py`,
-`scripts/new_overlay.py` and `src/agents-md/sync.sh`. The tests drive each script through its command
-line, in a temporary copy of the repo, and touch no network. They cover:
+**Behavior.** Tests cover `scripts/build.py`,
+`scripts/check_published_paths.py`, the drift check
+(§spec:guide-prompt-lockstep), this repo's local check command
+(§spec:scoped-ci), `scripts/new_overlay.py` and `src/agents-md/sync.sh`.
+The local check runs them, and so does CI, whenever a pull request
+touches the scripts, the tests or their inputs (§spec:scoped-ci). The
+tests drive each script through its command line, in a temporary copy of
+the repo, and touch no network. They cover:
 
 - The build: `@name` reference checks, loop detection, overlay
   replacement and its rejection of unknown prompts, the manifest, and the
@@ -376,14 +451,19 @@ line, in a temporary copy of the repo, and touch no network. They cover:
   replacement between markers, "already latest", and malformed markers.
   It fetches `main` from a local git remote through `AFG_REMOTE`. The
   guide's update-check commands run against the same remote.
+- The drift check: each failure §spec:guide-prompt-lockstep lists, and
+  each change it lets pass.
+- The local check command: which checks a set of changed files selects,
+  that a change to a workflow file or to the command's own map selects
+  every check, and that a failing check fails the run.
 
 **Decision.** Black-box tests through each command line. Why: consumers
 depend on the scripts' outputs (published paths, the manifest, marker
 handling), not on internals, so the tests survive refactors. The
 scripts' and tests' Python dependencies are
 declared in `pyproject.toml` and locked in `uv.lock`, so one pin serves
-the build and the tests, and Dependabot keeps them current. CI runs
-`uv run --locked pytest` in the build job.
+the build and the tests, and Dependabot keeps them current. The tests
+run as `uv run --locked pytest`, in their own CI job.
 
 **Alternatives rejected.**
 
@@ -515,3 +595,401 @@ maintainers'-use line. The governance lint passes on both files
 (§spec:governance-checks).
 
 Requirements: §req:success-criteria, §req:constraints, §req:priorities.
+
+## CI runs what local checks can't §spec:local-first-ci
+
+*Status: not started*
+
+Compatibility, from "public, with outside users" (§req:constraints):
+prompt and guide text is free to change. Published paths under `dist/`
+and board and step names are frozen, and this work renames none of them.
+Two text conventions that in-flight tasks and existing repos may carry
+keep working beside their new forms: the `CI command:` batch footer
+(§spec:local-check-command) and the `pre-commit hook` component name on
+a `Governance setup:` line (§spec:local-check-command). This repo's CI
+workflows, scripts and `src/guide-prompts.txt` are unpublished, so they
+are free to change.
+
+**Behavior.** Principle 14 keeps its number and title, and the field
+guide's "CI minutes cost money" bullet condenses it. Both state:
+
+- CI exists for four things: testing on a platform other than the one
+  the code is written on; deploying where CI holds secrets local
+  machines don't; tests that need special infrastructure or hardware;
+  and enforcing a local check where a bad merge would break production,
+  after first trying to make the local check run.
+- The main gate is the repo's local check command
+  (§spec:local-check-command), plus an optional pre-push hook scoped to
+  the pushed files. CI re-runs a local check only where the check plan
+  (§spec:check-plan) puts it in CI, and only on the paths it covers.
+- Six patterns are default-no: a job that runs whatever changed; a test
+  resource rebuilt when tests could share it; a suite run in series that
+  could run in parallel; a long build with no cache; CI re-running a
+  check the local gate already ran; and a check that tests a person's
+  process instead of the code, such as a label or a line in the pull
+  request body. Each is allowed only with a reason recorded in SPEC.md
+  or in a comment in the workflow file. None is an absolute ban.
+- A check decides only from repo contents.
+
+The existing rules stay: pre-flight the inputs a run needs, and never
+re-run a proven tree. "Local first" now points at the local check
+command instead of "the repo's CI command". The sub-bullet "Expensive
+jobs earn their place" goes, because the check plan's harm model
+replaces it. Principle 9's exception for checks reached only after
+paying for a CI run still cites principle 14.
+
+PR review lens B flags a pull request that adds or changes a CI job or
+a test fixture matching a default-no pattern with no recorded reason, or
+a CI job with no check plan row whose location is CI. Each finding names
+the pattern and the job, and asks whether to record a reason or change
+the job.
+
+**Decision.** Rewrite principle 14 in place, and remove the framing that
+CI mirrors local checks. Why: that framing told agents to copy every
+local check into CI, which wastes paid minutes (§req:problem-statement),
+and the maintainer decided CI runs only what local checks can't
+(§req:constraints). Keeping the number and title keeps every existing
+"principle 14" reference valid. Making each pattern default-no, with a
+recorded reason as the exception, follows the maintainer's decision that
+none is an absolute ban: a platform matrix or a deploy job has real
+reasons. The review lens catches agent-written workflows before they
+start costing money. The guide and the boards carry the same rules,
+because they are alternative ways to get the same behavior
+(§req:constraints).
+
+**Alternatives rejected.**
+
+- A new principle beside 14: two principles would cover CI cost and
+  overlap, and references would need sorting between them.
+- Hard bans on the six patterns: a cross-platform matrix and a deploy
+  job are legitimate CI, and a ban would push agents to work around it.
+- Keeping "Expensive jobs earn their place" beside the check plan: two
+  rules for where a check runs, which can disagree.
+- Language- or vendor-specific recipes: out of scope (§req:constraints).
+
+**Tradeoffs.** A recorded reason is a declaration. The lens checks that
+one exists, not that it is sound. Repos whose agents follow the old
+wording keep their existing CI until the next change touches it.
+
+**Test path.** Before any eval run, the new and changed rules pass a
+contradiction review and a simplification review. Then the eval
+scenarios for the default-no patterns pass: given a task that adds a CI
+job, the agent scopes it to its paths, caches the long build, and adds
+no label or PR-body gate. The existing principle 14 scenarios rerun and
+show no regression. Run lens B on a pull request that adds an unscoped
+test job with no reason: it reports a finding naming the job.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:problem-statement, §req:constraints, §req:quality-attributes.
+
+## Test resources, parallel runs and build caches §spec:test-cost
+
+*Status: not started*
+
+**Behavior.** Principle 15 and the field guide's "Fast feedback at equal
+quality" bullet state these rules, which apply to local runs and to CI:
+
+- Start one instance of an expensive stack, database or container, and
+  share it across every test that only reads from it. Give each test or
+  parallel run that writes its own instance or its own isolated space,
+  such as a schema, a transaction or a directory.
+- Run independent tests and jobs in parallel.
+- Cache dependency installs, toolchains, container layers and built
+  binaries, keyed by what they are built from.
+
+Principle 14's default-no patterns for rebuilt resources, serial suites
+and uncached builds point here for how to fix them.
+
+**Decision.** Put these rules in principle 15 instead of 14. Why:
+principle 15 already owns parallel runs and shared ports, directories
+and databases, and these practices save time on a laptop as much as
+minutes in CI (§req:success-criteria). Writing them into principle 15
+also settles a conflict. Principle 15 told agents to give each run its
+own database, and the new rule shares one across tests that don't write
+to it. The merged rule says when each applies: tests that only read
+share, and tests that write get their own.
+
+**Alternatives rejected.**
+
+- A test-cost sub-bullet under principle 14: it would cover the same
+  ground as principle 15's parallel-run rule, and the two could
+  disagree.
+- One stack per test, always: the observed waste of 500+ tests each
+  starting a Supabase stack (§req:problem-statement).
+- One shared stack for every test: tests that write leak state into each
+  other.
+
+**Tradeoffs.** An agent has to know which tests write. A test that is
+wrongly marked read-only and then writes breaks its neighbours. Isolation
+is the safe default when it is unclear.
+
+**Test path.** The existing `parallel-groups-shared-db` scenario and its
+neighbours rerun and pass. In a task with a test suite against a slow
+database where most tests only read, the agent starts one database for
+the read-only tests and isolates the tests that write.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:problem-statement.
+
+## Check plan §spec:check-plan
+
+*Status: not started*
+
+**Behavior.** Each governed repo records a check plan: one row per CI
+job and per expensive local check. A cheap local check that runs on
+every change needs no row. The plan sits under a `Check plan` heading
+inside §req:constraints when the repo has a `REQUIREMENTS.md`. When it
+doesn't, as in repos marked `Governance: none`, the plan sits under a
+`Check plan` heading in the agent guidance file, outside the
+field-guide markers, next to the `Local check:` line (operator,
+2026-12-22). Agents and boards look in both places.
+
+The plan is a Markdown table with these columns, in this order:
+
+| Column | Values |
+| --- | --- |
+| Check | the check's name, as the local check command or CI job names it |
+| Guards | what a failure would let through, in a few words |
+| Impact | material / lost time / cosmetic |
+| Evidence | a user hit it / a real bug the check caught / plausible / speculative |
+| Tier | how often: every change / every push / once per PR on the final tree / nightly / before release |
+| Location | CI / local / local gate |
+
+An agent's guess carries "(default)" in its cell, and a cell the
+operator confirmed or edited does not. A row whose location is CI is a
+CI gate, and there is no separate list of CI gates.
+
+Agents fill the plan from evidence:
+
+- Unknown impact counts as lost time, and unknown evidence as
+  speculative.
+- The first failure in the wild promotes a check's evidence.
+- Exposure is the deployment status REQUIREMENTS.md already records.
+- Material harm puts a check in CI, scoped to its paths. A cheap check
+  runs on every push. An expensive one runs once per pull request on the
+  final tree, when the pull request is marked ready or in a merge queue.
+  Agents also run it locally while working on its area.
+- When CI can't reach what a material check needs, such as hardware on
+  the LAN, it becomes a local gate. The agent reports its result and
+  commit in the pull request, says the check isn't enforced, and names
+  what would enforce it, such as a self-hosted runner. The report is
+  never a merge input.
+- A lost-time check runs locally, scoped to its paths. A cheap one runs
+  on every change. An expensive one runs once per pull request on the
+  final tree when a user or a real bug has hit it, and nightly or before
+  release when nothing has.
+- A cosmetic check stays only if it is cheap, and runs locally on every
+  change. Otherwise it is not written, or it is removed.
+- A lost-time or cosmetic check that needs an OS or CPU architecture the
+  local machine lacks runs in CI.
+- A check guarding code that touches disks, stored data or security is
+  a question for the operator, never a default.
+
+An agent adding or changing CI, or a check the plan should hold, fills
+the rows it touches. It asks the operator only about rows it can't
+settle, in one question round. Agents re-propose a row only when its
+evidence changes, and an operator's edit to a cell stands.
+
+Governance check reads the plan in its inventory. It proposes rows in
+the question round it already asks, only when the run adds or changes
+CI. Setup builds the governance lint CI workflow (component C) only when
+the plan's governance lint row says CI. That row's default location is
+local, because a broken governance file costs time, not data.
+
+**Decision.** A fixed-column Markdown table under a fixed heading. Why:
+boards and the review lens read the plan, so its layout must not vary,
+and a Markdown table is the format every reader of `REQUIREMENTS.md`
+already knows. Harm sets where a check runs and cost sets only how
+often. A check that guards irreplaceable data needs CI's enforcement
+whoever opens the pull request. A check that only saves a rebuild does
+not need CI (maintainer, §req:constraints). The agent-guidance fallback
+gives ungoverned repos a durable home without creating governance files
+they opted out of (operator, 2026-12-22).
+
+**Alternatives rejected.**
+
+- A flat `CI gates:` line (issue #3's draft): it records the outcome
+  without the impact and evidence that justify it, so the next agent
+  can't tell when to re-propose a row (operator, 2026-12-22).
+- The plan only in pull request descriptions: nothing durable, so every
+  agent re-derives it and asks again.
+- The plan always in the agent guidance file: one place to look, but it
+  reverses the decision to keep requirements in REQUIREMENTS.md.
+- A table directly inside the Constraints bullet list: Markdown tables
+  can't sit inside a list item reliably, and the lint would trip on it.
+
+**Tradeoffs.** A repo with both a `REQUIREMENTS.md` and a plan in its
+agent guidance has two candidates. `REQUIREMENTS.md` wins, and the agent
+moves the other plan there in its next change. Evidence and impact are
+judgements, so two agents can fill the same row differently. "(default)"
+shows the operator which cells are guesses.
+
+**Test path.** An eval scenario gives an agent a repo with a slow test
+suite, a deploy job, and no plan. Asked to add CI, the agent writes a
+plan with a row per check, marks its guesses "(default)", puts the
+deploy in CI and the slow suite locally, and asks at most one round of
+questions. In a repo whose plan puts governance lint locally, governance
+setup adds no governance lint workflow.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:constraints.
+
+## Local check command and pre-push hook §spec:local-check-command
+
+*Status: not started*
+
+**Behavior.** A repo's agent guidance file names its local check command
+on one line outside the field-guide markers: `Local check: <command>`.
+The line is written once, and changes only if the command changes. With
+no argument, the command runs every local check. With one argument, a git
+ref, it runs only the checks the files changed since that ref need. A
+runner that needs `--` before arguments carries it in the line, as in
+`Local check: npm run check --`. Which checks a change needs lives inside
+the command, never in the agent guidance file (operator, 2026-12-22).
+
+When a repo has no `Local check:` line and already has one command that
+runs its checks, the agent adds the line in the change it is making.
+When it has none, the agent proposes one to the operator, and in the
+meantime finds the checks from the repo's scripts and
+`.github/workflows`.
+
+Governance setup's Recommended bundle includes a pre-push hook,
+`.githooks/pre-push`. The hook runs the command on the `Local check:`
+line, given the ref the pushed commits start from, so it runs only what
+the pushed files need. The agent never sets `core.hooksPath`. It writes
+the command that turns the hook on in the hook's header and in the pull
+request body. No bundle offers a pre-commit hook. An existing
+`.githooks/pre-commit` stays untouched. A `Governance setup:` line that
+names the old `pre-commit hook` component builds the pre-push hook. The
+recommended agent guidance section includes the `Local check:` line.
+Governance check's inventory reads `.githooks/pre-push`, the
+`Local check:` line and the check plan.
+
+Board steps run the local check command:
+
+- Planning and Design fan-out record it in each batch's description as a
+  `Local check:` footer.
+- Batches run it given the commit a workstream started from, before
+  moving on, and run it in full in Verify.
+- Triage's Fix and Verify steps read the line from the agent guidance
+  file.
+- A batch whose description carries the old `CI command:` footer uses
+  that command as its local check command.
+- When no footer and no line exist, a step reads `.github/workflows`, as
+  it does today.
+- Step names don't change.
+
+The field guide carries the same rules for agents outside Kandev.
+
+**Decision.** One line, one command, and an optional base ref. Why: each
+repo names one local check command (maintainer, §req:constraints), and
+a fixed line prefix is the convention boards already parse for
+`Governance: none`. Appending a ref gives the hook and the boards a
+scoped run from the same line, so the hook, the boards and CI can't
+disagree about which checks a change needs. Pre-push instead of
+pre-commit, because it runs once per push, not once per commit, and
+sees the full range being pushed (§req:quality-attributes). Under
+§spec:local-first-ci the CI job is no longer the local check set, so
+reading checks from workflows is only the fallback.
+
+**Alternatives rejected.**
+
+- A separate line for the scoped form: two lines to keep in step for one
+  command (operator, 2026-12-22).
+- The scoped command written into the hook at setup: the hook drifts
+  from the agent guidance file, and boards still lack a scoped form.
+- A fixed heading with prose under it: harder to find reliably, and it
+  invites prose around the command.
+- A file-to-check table in the hook: a second map that drifts from the
+  command's own.
+- A hook framework such as pre-commit or lefthook: it adds a tool and a
+  config format for what one script and one line already do.
+
+**Tradeoffs.** Every repo's command has to accept a ref, so a repo with
+a plain `make test` needs a small wrapper before scoped runs work. Until
+then, the command runs everything and ignores the ref. The hook only
+helps people who turn it on.
+
+**Test path.** In a governed repo with a `Local check:` line, start a
+batch from Planning: its description carries the `Local check:` footer,
+and its Implement step runs the command with a ref. Run governance setup
+with the Recommended bundle: it writes `.githooks/pre-push` and the
+command to turn it on, and no pre-commit hook. Push a change to one file
+with the hook on: only the checks that file needs run.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:quality-attributes, §req:constraints.
+
+## This repo's scoped, cached CI §spec:scoped-ci
+
+*Status: not started*
+
+**Behavior.** This repo's local check command,
+`uv run scripts/check.py`, runs every check this repo has: the
+`AGENTS.md` regeneration check, Markdown lint, the governance lint and
+its tests, the build and the `dist/` comparison, the retired-path guard,
+the drift check (§spec:guide-prompt-lockstep), and the tests. Given a
+ref, it runs only the checks whose inputs changed since that ref. A
+change to a workflow file, to the command itself, or to the lockfile
+selects every check. The command also names the selected checks without
+running them. `AGENTS.md` names it on its `Local check:` line, and gives
+the command that turns on `.githooks/pre-push`, which calls it with the
+pushed range's base.
+
+In CI, a first job asks the command which checks the pull request needs,
+or, on a push to `main`, which checks the pushed range needs. Each
+selected check runs as its own job, in parallel, and the rest are
+skipped. Jobs that use uv restore its cache, keyed by `uv.lock`. A final
+job named `build` passes only when the selection job and every selected
+check passed. It stays the status the "Require build" ruleset requires,
+and a skipped check counts as passing. The governance lint runs in CI
+through its own workflow, as the scaffold writes it
+(§spec:governance-checks), so the selection leaves it out. The drift
+check runs as a selected job like the rest, and its old workflow goes. A
+README-only pull request runs the selection, Markdown lint, `build` and
+the governance lint workflow, with no build or test job. A pull request
+that touches `src/` runs the build and the tests.
+
+The check plan in §req:constraints has one row per check, with location
+CI and tier "every push", by the operator's choice. The reason is that
+consumers sync `dist/` on `main`, so a bad merge reaches them directly.
+
+**Decision.** One map from files to checks, owned by the local check
+command, used by the hook and by CI. Why: the hook and CI then can't
+disagree about which checks a change needs (§spec:local-check-command).
+The command is a Python script under `scripts/`, run by the uv
+environment that already locks the build's and tests' dependencies, so
+it is tested like the other scripts (§spec:script-tests). A summing job
+keeps one required status. A workflow-level path filter would leave a
+required check pending forever on a docs-only pull request, and
+requiring each check directly would pass when the selection job itself
+failed. Keeping the name `build` needs no ruleset change.
+
+**Alternatives rejected.**
+
+- Path filters on each workflow: a second map beside the command's, and
+  a required check that never reports on a docs-only pull request.
+- A third-party path-filter action: another dependency to pin and trust,
+  for a map the repo already owns.
+- One job running every selected check in series: slower, and one
+  failure hides the rest.
+- A shell script under `tools/`: harder to test through its command line
+  than the Python scripts beside it, and the map is easier to read as
+  data.
+
+**Tradeoffs.** Every check pays for a runner start, which costs more in
+total than one job when many checks run. A file the map doesn't list
+selects no check. The map's tests and the rule that a change to a
+workflow or to the command selects everything limit that risk. The
+selection job runs on every pull request, including docs-only ones.
+
+**Test path.** Open a pull request that changes only `README.md`: the
+run shows the build and test jobs skipped and `build` passing. Open one
+that changes a prompt under `src/`: the build, `dist/` comparison, drift
+check and tests run, and the uv setup reports a cache hit on its second
+run. Break the selection job: `build` fails. Run
+`uv run scripts/check.py origin/main` after a README-only change:
+only Markdown lint and the governance lint run.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:quality-attributes, §req:constraints.
