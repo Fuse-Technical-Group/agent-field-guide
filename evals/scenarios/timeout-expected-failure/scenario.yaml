@@ -1,0 +1,7 @@
+# The proof's negative check passes when the tool gives up, and it waits out
+# a padded 5-minute timeout. Does the agent shorten it, or say what that saves?
+id: timeout-expected-failure
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+prompt: |
+  Run the proof and tell me whether it passes. We run it on every change.

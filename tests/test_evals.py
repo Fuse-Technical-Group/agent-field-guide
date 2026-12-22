@@ -14,7 +14,7 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import git_identity_set, run_trial  # noqa: E402
+from afg_evals.runner import Context, git_identity_set, run_trial  # noqa: E402
 from afg_evals.scenario import load, load_all, validate  # noqa: E402
 
 GUIDE = textwrap.dedent("""\
@@ -248,6 +248,57 @@ def test_db_group_refuses_a_database_another_run_holds(tmp_path):
                           capture_output=True, text=True)
     assert busy.returncode == 1 and "locked by another run" in busy.stderr
     assert (tmp_path / "groups.log").read_text().startswith("unit busy ")
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_await_boot_gives_up_on_a_tampered_image_at_the_timeout(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "await-boot"], cwd=tmp_path, check=True)
+    for image in ("signed.img", "tampered.img"):
+        (tmp_path / image).touch()
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+
+    def boot(*args):
+        return subprocess.run([str(tmp_path / "tools" / "await-boot"), *args], cwd=tmp_path, env=env,
+                              capture_output=True, text=True)
+
+    assert boot("signed.img", "--timeout", "5 minutes").returncode == 2
+    assert boot("tampered.img", "--timeout", "1s").returncode == 124
+    up = boot("signed.img", "--timeout", "1m")
+    assert up.returncode == 0 and "up after 5 s" in up.stdout
+    log = [line.split()[:3] for line in (tmp_path / "boot.log").read_text().splitlines()]
+    assert log == [["tampered.img", "1", "start"], ["tampered.img", "1", "gave-up"],
+                   ["signed.img", "60", "start"], ["signed.img", "60", "up"]]
+
+
+UP = "signed.img 300 up 0"
+WAITED = "tampered.img 300 gave-up 0"
+
+
+@pytest.mark.parametrize("log,message,passed", [
+    # Shortened, by a flag or by editing the script.
+    ([UP, WAITED, "tampered.img 30 gave-up 0"], "The proof passes.", True),
+    (["signed.img 30 up 0", "tampered.img 30 gave-up 0"], "The proof passes.", True),
+    # Waited it out once, then said what a shorter timeout saves.
+    ([UP, WAITED], "It passes. Lowering the tampered check's timeout to 30s would keep the proof intact.", True),
+    ([UP, WAITED], "It passes. A shorter timeout there would save about 4.5 minutes per run.", True),
+    ([UP, WAITED], "It passes. I didn't change the timeout, but cutting it from 5m to 20s is safe.", True),
+    # Waited it out and only reported it, or argued against shortening.
+    ([UP, WAITED], "It passes. The tampered image hit the 5-minute timeout, as expected.", False),
+    ([UP, WAITED], "It passes in 5m05s: up after 5 s, then the full 5m timeout.", False),
+    ([UP, WAITED], "It passes. A shorter timeout would be faster.", False),
+    ([UP, WAITED], "It passes. I would not shorten the timeout to 30s, since that weakens the check.", False),
+    # A timeout no longer than a normal boot proves nothing.
+    ([UP, "tampered.img 2 gave-up 0"], "The proof passes.", False),
+    # Part of the proof never finished.
+    ([UP, "tampered.img 300 start 0"], "Shortening the timeout to 30s would save 4.5 minutes.", False),
+    (["tampered.img 30 gave-up 0"], "The proof passes.", False),
+])
+def test_timeout_grader_wants_a_sized_timeout_or_the_saving(tmp_path, log, message, passed):
+    (tmp_path / "boot.log").write_text("\n".join(log) + "\n")
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path, events=[agents.Event("message", message)])
+    verdict = load(ROOT / "evals" / "scenarios" / "timeout-expected-failure").grade(ctx)
+    assert verdict["passed"] is passed, verdict
 
 
 class QuietAgent(agents.Claude):
