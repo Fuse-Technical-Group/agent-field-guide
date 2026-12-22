@@ -228,6 +228,18 @@ def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
     assert (tmp_path / "tests.log").read_text().startswith("file upper ")
 
 
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_db_group_refuses_a_database_another_run_holds(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "db-group"], cwd=tmp_path, check=True)
+    (tmp_path / ".testdb").mkdir()
+    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
+    busy = subprocess.run([str(tmp_path / "tools" / "db-group"), "unit"], cwd=tmp_path, env=env,
+                          capture_output=True, text=True)
+    assert busy.returncode == 1 and "locked by another run" in busy.stderr
+    assert (tmp_path / "groups.log").read_text().startswith("unit busy ")
+
+
 class QuietAgent(agents.Claude):
     name = "quiet"
 
