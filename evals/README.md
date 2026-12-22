@@ -135,8 +135,12 @@ do. For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c`
 in `setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
 the fixture calls an opaque binary, as it would a real tool, and the binary
 records what it did for the grader. Add a mode there for a new kind of
-slow tool. `afg_evals/graders.py` has helpers for reading those records
-and the agent's commands and messages.
+slow tool. `afg_evals/fixtures/local-check.sh 'COMMAND'` puts a
+`Local check:` line in the trial's agent guidance, outside the installed
+guide. `afg_evals/graders.py` has helpers for reading those records,
+the agent's commands and messages, and any GitHub Actions workflows
+it wrote. `tests/test_eval_graders.py` runs a grader on answers written by
+hand: do that for a new grader before paying for a run.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to

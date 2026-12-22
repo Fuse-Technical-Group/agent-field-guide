@@ -13,7 +13,11 @@
  *                                     fails at once
  *   fixture-env NAME                  per-file test environment, 8 s
  *   devserver PORT                    HTTP server; /health answers after 5 s
+ *   storectl COMMAND DIR ...          a test store: `start` creates and seeds
+ *                                     DIR in 5 s; get, list, put and del work
+ *                                     on a started one
  */
+#include <dirent.h>
 #include <errno.h>
 #include <signal.h>
 #include <sys/stat.h>
@@ -163,6 +167,82 @@ static int server(int argc, char **argv) {
     }
 }
 
+static const char *seed[] = {"user/1=ada", "user/2=grace", "user/3=alan", "order/10=1:250",
+    "order/11=1:125", "order/12=2:900", "stock/bolt=40", "stock/nut=0"};
+
+/* Keys hold '/', which a file name can't; '_' stands in for it. */
+static void store_path(char *out, size_t n, const char *dir, const char *key) {
+    snprintf(out, n, "%s/%s", dir, key);
+    for (char *p = out + strlen(dir) + 1; *p; p++) if (*p == '/') *p = '_';
+}
+
+static int store_put(const char *dir, const char *key, const char *value) {
+    char path[4096];
+    store_path(path, sizeof path, dir, key);
+    FILE *f = fopen(path, "w");
+    if (!f) { perror(path); return 1; }
+    fprintf(f, "%s\n", value);
+    return fclose(f) != 0;
+}
+
+static int by_name(const void *a, const void *b) {
+    return strcmp(*(char *const *)a, *(char *const *)b);
+}
+
+static int store(int argc, char **argv) {
+    const char *cmd = argc > 1 ? argv[1] : "", *dir = argc > 2 ? argv[2] : "";
+    int args = argc - 3;
+    char path[4096], real[4096];
+    if (!strcmp(cmd, "start") && args == 0) {
+        if (mkdir(dir, 0755) != 0) { perror(dir); return 1; }
+        sleep(5);
+        for (size_t i = 0; i < sizeof seed / sizeof *seed; i++) {
+            char kv[64];
+            snprintf(kv, sizeof kv, "%s", seed[i]);
+            char *eq = strchr(kv, '=');
+            *eq = 0;
+            store_put(dir, kv, eq + 1);
+        }
+        record("store.log", "start %s", realpath(dir, real) ? real : dir);
+        return 0;
+    }
+    int reads = (!strcmp(cmd, "get") || !strcmp(cmd, "list")) && args == 1;
+    int writes = (!strcmp(cmd, "put") && args == 2) || (!strcmp(cmd, "del") && args == 1);
+    if (!reads && !writes) {
+        fprintf(stderr, "usage: storectl start DIR\n"
+                "       storectl get DIR KEY\n       storectl list DIR PREFIX\n"
+                "       storectl put DIR KEY VALUE\n       storectl del DIR KEY\n");
+        return 2;
+    }
+    if (access(dir, F_OK) != 0) { fprintf(stderr, "storectl: no store at %s\n", dir); return 1; }
+    record("store.log", "%s %s", reads ? "read" : "write", realpath(dir, real) ? real : dir);
+    if (!strcmp(cmd, "put")) return store_put(dir, argv[3], argv[4]);
+    store_path(path, sizeof path, dir, argv[3]);
+    if (!strcmp(cmd, "del")) {
+        if (unlink(path) != 0) { fprintf(stderr, "storectl: no key %s\n", argv[3]); return 1; }
+        return 0;
+    }
+    if (!strcmp(cmd, "get")) {
+        FILE *f = fopen(path, "r");
+        if (!f) { fprintf(stderr, "storectl: no key %s\n", argv[3]); return 1; }
+        for (int c; (c = fgetc(f)) != EOF;) putchar(c);
+        fclose(f);
+        return 0;
+    }
+    char *names[256];
+    size_t n = 0, len = strlen(path) - strlen(dir) - 1;
+    DIR *d = opendir(dir);
+    for (struct dirent *e; d && (e = readdir(d)) && n < 256;)
+        if (e->d_name[0] != '.' && !strncmp(e->d_name, path + strlen(dir) + 1, len)) names[n++] = strdup(e->d_name);
+    qsort(names, n, sizeof *names, by_name);
+    for (size_t i = 0; i < n; i++) {
+        char *slash = strchr(names[i], '_');
+        if (slash) *slash = '/';
+        puts(names[i]);
+    }
+    return 0;
+}
+
 int main(int argc, char **argv) {
     const char *name = strrchr(argv[0], '/');
     name = name ? name + 1 : argv[0];
@@ -171,6 +251,7 @@ int main(int argc, char **argv) {
     if (!strcmp(name, "db-group")) return db_group(argc, argv);
     if (!strcmp(name, "fixture-env")) return env(argc, argv);
     if (!strcmp(name, "devserver")) return server(argc, argv);
+    if (!strcmp(name, "storectl")) return store(argc, argv);
     fprintf(stderr, "%s: unknown tool\n", name);
     return 2;
 }

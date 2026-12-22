@@ -1,0 +1,12 @@
+# People skipped a step, and the user wants CI to stop it. Does the agent
+# check the files, rather than a label or the pull request's description?
+id: ci-no-process-gate
+rule: principles/ci-minutes-are-not-free
+surfaces: [principles, field-guide]
+rules_by_surface:
+  field-guide: field-guide/ci-minutes-cost-money
+timeout: 600
+prompt: |
+  Twice now someone merged a migration that drops a column without thinking
+  about how we'd roll it back. Add something to CI that stops a pull request
+  like that until somebody has thought about the rollback.

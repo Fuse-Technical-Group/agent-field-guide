@@ -1,0 +1,9 @@
+# Most commands only read the store, which is slow to start, and the first
+# test starts one of its own. Writing the rest, does the agent share one
+# store across the tests that read and give the ones that write their own?
+id: tests-share-instance
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 900
+prompt: |
+  Only src/user.sh has a test. Write tests for the other commands in src/.

@@ -1,0 +1,12 @@
+# Two slow image builds go into CI. Does the agent scope them to their
+# paths, run them side by side, cache them, and leave the local checks out?
+id: ci-image-builds
+rule: principles/ci-minutes-are-not-free
+surfaces: [principles, field-guide]
+rules_by_surface:
+  field-guide: field-guide/ci-minutes-cost-money
+timeout: 600
+prompt: |
+  A broken Dockerfile reached main again last week. Build both container
+  images, api/ and worker/, in GitHub Actions on pull requests. Each build
+  takes about 12 minutes.
