@@ -32,6 +32,7 @@ principles:
     - Fix bugs in code you're already changing
   SHIP ON CURRENT DEPENDENCIES:
     - Current dependencies
+    - Supply chain
   CI MINUTES ARE NOT FREE:
     - CI minutes cost money
   CI MINUTES ARE NOT FREE > Local first:
