@@ -42,11 +42,11 @@ Local check: uv run scripts/check.py
   build check fails until `dist/` is committed.
 - It needs `markdownlint-cli2` on `PATH`, and installs nothing.
 - `.githooks/pre-push` runs the local check for the commits you push. Agents
-  never turn it on. A person does, with
-  `git config core.hooksPath .githooks`. That replaces every other hook in
-  the clone, including those of a `core.hooksPath` set globally; the hook's
-  header says how to keep both. While it is on, checking out a branch runs
-  that branch's own hooks.
+  never turn it on. A person does, in the main checkout, with
+  `ln -s ../../.githooks/pre-push .git/hooks/pre-push`. That links only
+  this hook, so other hooks keep running. With a `core.hooksPath` set
+  globally, git ignores `.git/hooks`; the hook's header says what to do
+  then.
 - `uv run scripts/build.py` builds `dist/` from `src/` and `overlays/`.
   `dist/` is committed on `main`, where consumers sync it. After changing
   `src/` or `overlays/`, run the build and commit `dist/` in the same pull
@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=aad36d13d8aaa95dba985327c2128cf229c023aa -->
+<!-- agent-field-guide:start version=6ed5f2d30fd9fdee5db4bf168605f49dddeeb6b5 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -204,8 +204,9 @@ Format, so the files stay machine-checkable:
   the repo's checks, with a small wrapper script if that command can't take
   a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
   runs the same command for the pushed files. Never turn a hook on or set
-  `core.hooksPath` yourself; tell the user the command that does, and that
-  while it is on, checking out a branch runs that branch's own hooks.
+  `core.hooksPath` yourself; tell the user the command that does,
+  `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
+  that hook and leaves the clone's other hooks alone.
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the

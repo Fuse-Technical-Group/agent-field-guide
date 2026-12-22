@@ -224,7 +224,9 @@ production, after first trying to make the local check run.
     need when given those files or a base ref.
   - Setup's Recommended bundle gets a pre-push hook scoped to changed
     files. Agents write down the command that turns it on and never set
-    `core.hooksPath`.
+    `core.hooksPath`. That command links only the pre-push hook into
+    `.git/hooks`, so a person's other hooks keep running (operator,
+    2026-12-22).
   - The six patterns are default-no, each allowed with a recorded
     reason. None is an absolute ban.
   - Each repo records a check plan in REQUIREMENTS.md Constraints: one

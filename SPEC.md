@@ -860,10 +860,16 @@ Governance setup's Recommended bundle includes a pre-push hook,
 line, given the ref the pushed commits start from, so it runs only what
 the pushed files need. The command checks the working tree, so a pushed
 ref whose commit isn't checked out is skipped with a note, never reported
-as passed. The agent never sets `core.hooksPath`. It writes
-the command that turns the hook on in the hook's header and in the pull
-request body, with a warning: while it is on, checking out a branch runs
-that branch's own hooks. No bundle offers a pre-commit hook. An existing
+as passed. The agent never turns the hook on or sets `core.hooksPath`.
+It writes the command that turns it on in the hook's header and in the
+pull request body: `ln -s ../../.githooks/pre-push .git/hooks/pre-push`.
+That links only the pre-push hook, so the clone's other hooks keep
+running. With a `core.hooksPath` set globally, git ignores `.git/hooks`,
+and the person's own pre-push hook calls this one instead. Why not
+`git config core.hooksPath .githooks`: it switches off every other hook
+in the clone, including machine-wide ones such as commit identity
+checks, and runs any hook a checked-out branch carries (operator,
+2026-12-22). No bundle offers a pre-commit hook. An existing
 `.githooks/pre-commit` stays untouched. A `Governance setup:` line that
 names the old `pre-commit hook` component builds the pre-push hook. The
 recommended agent guidance section includes the `Local check:` line.

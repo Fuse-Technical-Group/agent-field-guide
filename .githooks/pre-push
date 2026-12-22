@@ -2,17 +2,13 @@
 # Runs the checks that the pushed commits need, with the command on the
 # "Local check:" line of AGENTS.md. A failing check stops the push.
 #
-# Turn it on for this clone:
+# Turn it on for this clone, from the main checkout:
 #
-#     git config core.hooksPath .githooks
+#     ln -s ../../.githooks/pre-push .git/hooks/pre-push
 #
-# Know this first:
-# - That setting replaces every other hook in this clone: those in .git/hooks,
-#   and those of a core.hooksPath you set globally, such as a check on commit
-#   identities. To keep yours, leave the setting alone and have your own
-#   pre-push hook run this file with the same arguments and standard input.
-# - While it is on, checking out a branch runs any hook that branch carries in
-#   .githooks. Don't check out a pull request from someone you don't trust.
+# That links only this hook, so your other hooks keep running. If you set
+# core.hooksPath globally, git ignores .git/hooks: have your own pre-push hook
+# run this file with the same arguments and standard input instead.
 #
 # The checks read the working tree, so commit or set aside unfinished work. A
 # branch or tag at another commit than the one checked out is pushed unchecked,

@@ -125,8 +125,9 @@ Format, so the files stay machine-checkable:
   the repo's checks, with a small wrapper script if that command can't take
   a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
   runs the same command for the pushed files. Never turn a hook on or set
-  `core.hooksPath` yourself; tell the user the command that does, and that
-  while it is on, checking out a branch runs that branch's own hooks.
+  `core.hooksPath` yourself; tell the user the command that does,
+  `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
+  that hook and leaves the clone's other hooks alone.
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
