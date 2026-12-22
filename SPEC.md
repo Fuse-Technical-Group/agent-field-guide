@@ -236,7 +236,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## The repo's own agent guidance §spec:repo-agent-guidance
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** The repo root carries `AGENTS.md` and a `CLAUDE.md` that
 imports it. `AGENTS.md` holds this repo's own rules outside the
@@ -279,7 +279,7 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Guide and prompts change in step §spec:guide-prompt-lockstep
 
-*Status: in progress*
+*Status: complete*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 drift check, its map and `src/guide-prompts.txt` are unpublished, so they
@@ -377,7 +377,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Governance files and their checks §spec:governance-checks
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** The repo carries `REQUIREMENTS.md`, `SPEC.md`, and a
 `CHANGELOG.md` in Keep a Changelog format with an `## [Unreleased]`
@@ -436,7 +436,7 @@ Requirements: §req:success-criteria, §req:constraints.
 
 ## Tested build and check scripts §spec:script-tests
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** Tests cover `scripts/build.py`,
 `scripts/check_published_paths.py`, the drift check
@@ -464,14 +464,19 @@ the repo, and touch no network. They cover:
 - The local check command: which checks a set of changed files selects,
   that a change to a workflow file or to the command's own map selects
   every check, and that a failing check fails the run.
+- The pre-push hook: the ref it passes, and that a failing check stops
+  the push.
+- The CI workflows: every check has a job, and `build` waits for each job
+  and fails unless the selection and every selected check passed.
 
 **Decision.** Black-box tests through each command line. Why: consumers
 depend on the scripts' outputs (published paths, the manifest, marker
 handling), not on internals, so the tests survive refactors. The
 scripts' and tests' Python dependencies are
 declared in `pyproject.toml` and locked in `uv.lock`, so one pin serves
-the build and the tests, and Dependabot keeps them current. The tests
-run as `uv run --locked pytest`, in their own CI job.
+the build and the tests, and Dependabot keeps them current. The local
+check runs the tests in parallel with pytest-xdist, and CI runs them the
+same way in their own job.
 
 **Alternatives rejected.**
 
@@ -835,7 +840,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Local check command and pre-push hook §spec:local-check-command
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** A repo's agent guidance file names its local check command
 on one line outside the field-guide markers: `Local check: <command>`.
@@ -928,17 +933,22 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## This repo's scoped, cached CI §spec:scoped-ci
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** This repo's local check command,
 `uv run scripts/check.py`, runs every check this repo has: the
 `AGENTS.md` regeneration check, Markdown lint, the governance lint and
 its tests, the build and the `dist/` comparison, the retired-path guard,
 the drift check (§spec:guide-prompt-lockstep), and the tests. Given a
-ref, it runs only the checks whose inputs changed since that ref. A
-change to a workflow file, to the command itself, or to the lockfile
-selects every check. The command also names the selected checks without
-running them. `AGENTS.md` names it on its `Local check:` line, and gives
+ref, it runs only the checks whose inputs changed since that ref,
+counting uncommitted and new files. A change to a workflow file, to the
+command itself, to the lockfile or to `pyproject.toml` selects every
+check. The ref only selects: the retired-path guard and the drift check
+compare with the branch the change merges into, which is origin's default
+branch unless `--base` names another. The command also names the selected
+checks without running them (`--list`), and runs one by name (`--only`).
+The build runs first, because it rewrites `dist/`. The other checks then
+run in parallel. `AGENTS.md` names it on its `Local check:` line, and gives
 the command that turns on `.githooks/pre-push`, which calls it with the
 pushed range's base.
 
@@ -950,8 +960,8 @@ job named `build` passes only when the selection job and every selected
 check passed. It stays the status the "Require build" ruleset requires,
 and a skipped check counts as passing. The governance lint runs in CI
 through its own workflow, as the scaffold writes it
-(§spec:governance-checks), so the selection leaves it out. The drift
-check runs as a selected job like the rest, and its old workflow goes. A
+(§spec:governance-checks), so the build workflow has no job for it. The
+drift check runs as a selected job like the rest. A
 README-only pull request runs the selection, Markdown lint, `build` and
 the governance lint workflow, with no build or test job. A pull request
 that touches `src/` runs the build and the tests.
@@ -969,7 +979,12 @@ it is tested like the other scripts (§spec:script-tests). A summing job
 keeps one required status. A workflow-level path filter would leave a
 required check pending forever on a docs-only pull request, and
 requiring each check directly would pass when the selection job itself
-failed. Keeping the name `build` needs no ruleset change.
+failed. Keeping the name `build` needs no ruleset change. The two checks
+that compare don't use the selecting ref, because the hook passes the
+commit the remote branch already has. Compared with that, a file added
+and then renamed on one unmerged branch would fail as a removed path. A
+new push to a pull request cancels the run before it, but each push to
+`main` keeps its own run, because that run checks only its own range.
 
 **Alternatives rejected.**
 
@@ -985,9 +1000,10 @@ failed. Keeping the name `build` needs no ruleset change.
 
 **Tradeoffs.** Every check pays for a runner start, which costs more in
 total than one job when many checks run. A file the map doesn't list
-selects no check. The map's tests and the rule that a change to a
-workflow or to the command selects everything limit that risk. The
-selection job runs on every pull request, including docs-only ones.
+selects no check. The map's tests, a test that every check has a job
+which `build` waits for, and the rule that a change to a workflow or to
+the command selects everything limit that risk. The selection job runs
+on every pull request, including docs-only ones.
 
 **Test path.** Open a pull request that changes only `README.md`: the
 run shows the build and test jobs skipped and `build` passing. Open one
