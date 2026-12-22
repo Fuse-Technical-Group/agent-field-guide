@@ -215,9 +215,10 @@ production, after first trying to make the local check run.
 - The maintainer's personal overlay stays private and out of the public
   repo. The overlay feature stays available to other users.
 - Cost-aware CI (issue #3), decisions by the maintainer:
-  - CI runs what local checks can't. It re-runs a local check only where
-    a bad merge would break production, and only on the paths that
-    matter.
+  - CI runs what local checks can't. It re-runs a local check only when
+    the check plan rates it material, and only on the paths that matter.
+    The check plan decides, not whether a bad merge would reach
+    production (operator, 2026-12-22).
   - Each repo's agent guidance names one local check command. It runs
     every local check by default, and only the checks changed files
     need when given those files or a base ref.
@@ -253,8 +254,9 @@ production, after first trying to make the local check run.
       isn't enforced and names what would enforce it.
     - Lost time: locally, scoped to its paths; on every change if cheap;
       once per pull request on the final tree if expensive and a user or
-      a real bug has hit it; before release or nightly if expensive and
-      nothing has.
+      a real bug has hit it; before release if expensive and nothing
+      has. Never nightly on a local machine: most aren't on around the
+      clock (operator, 2026-12-22). Nightly is a CI tier only.
     - Low harm: kept only if cheap, run locally on every change;
       otherwise not written, or removed.
     - A lost-time or low-harm check that needs an OS or CPU architecture

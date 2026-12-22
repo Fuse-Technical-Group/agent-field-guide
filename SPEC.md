@@ -623,7 +623,7 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
 - CI exists for four things: testing on a platform other than the one
   the code is written on; deploying where CI holds secrets local
   machines don't; tests that need special infrastructure or hardware;
-  and enforcing a local check where a bad merge would break production,
+  and enforcing a local check the check plan rates material,
   after first trying to make the local check run.
 - The main gate is the repo's local check command
   (§spec:local-check-command), plus an optional pre-push hook scoped to
@@ -761,7 +761,7 @@ The plan is a Markdown table with these columns, in this order:
 | Guards | what a failure would let through, in a few words |
 | Impact | material / lost time / cosmetic |
 | Evidence | a user hit it / a real bug the check caught / plausible / speculative |
-| Tier | how often: every change / every push / once per PR on the final tree / nightly / before release |
+| Tier | how often: every change / every push / once per PR on the final tree / nightly, in CI only / before release |
 | Location | CI / local / local gate |
 
 An agent's guess carries "(default)" in its cell, and a cell the
@@ -845,8 +845,8 @@ ref, it runs only the checks the files changed since that ref need. A
 runner that needs `--` before arguments carries it in the line, as in
 `Local check: npm run check --`. The check plan's tiers apply: a run with
 a ref leaves out the checks the plan runs once per pull request, and
-nightly and before-release checks run on their own schedule, outside both,
-by the name in their check plan row (§spec:check-plan). Which checks a change needs lives inside
+before-release checks run outside both, by the name in their check plan
+row (§spec:check-plan). Which checks a change needs lives inside
 the command, never in the agent guidance file (operator, 2026-12-22).
 
 When a repo has no `Local check:` line and already has one command that

@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=43a0f58049091b91619b83e11cc575d21d13aa9e -->
+<!-- agent-field-guide:start version=aad36d13d8aaa95dba985327c2128cf229c023aa -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -126,8 +126,8 @@ Format, so the files stay machine-checkable:
   its own, outside this block: `Local check: <command>`. Given a git ref,
   it runs only the checks that the files changed since that ref need; with
   no argument, it runs them all, including those the check plan runs once
-  per PR. Nightly and before-release checks run outside both, by the name
-  in their check plan row. Run the command for what you changed before
+  per PR. Before-release checks run outside both, by the name in their
+  check plan row. Run the command for what you changed before
   every push. If the line is missing, add it when one command already runs
   the repo's checks, with a small wrapper script if that command can't take
   a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
@@ -136,8 +136,8 @@ Format, so the files stay machine-checkable:
   while it is on, checking out a branch runs that branch's own hooks.
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
-  holds, use special infrastructure or hardware, or enforce a check where a
-  bad merge would break production. Don't write any of these six unless you
+  holds, use special infrastructure or hardware, or enforce a check the
+  check plan rates material. Don't write any of these six unless you
   record a reason in SPEC.md or a comment in the workflow: a job that runs
   whatever changed (a docs-only change shouldn't boot a VM), a test
   resource rebuilt when tests could share it, a suite run in series that
@@ -156,16 +156,16 @@ Format, so the files stay machine-checkable:
   `Local check:` line. The columns are always Check, Guards, Impact
   (material / lost time / cosmetic), Evidence (a user hit it / a real bug
   the check caught / plausible / speculative), Tier (every change / every
-  push / once per PR on the final tree / nightly / before release) and
-  Location (CI / local / local gate). Material means lost data that can't
-  be replaced, a security hole, or damage a revert can't undo: that goes in
-  CI, or is a local gate whose result you report in the pull request when
-  CI can't reach what it needs. Lost time and cosmetic checks stay local,
-  nightly and before-release ones included, unless they need a platform
+  push / once per PR on the final tree / nightly, in CI only / before
+  release) and Location (CI / local / local gate). Material means lost data
+  that can't be replaced, a security hole, or damage a revert can't undo:
+  that goes in CI, or is a local gate whose result you report in the pull
+  request when CI can't reach what it needs. Lost time and cosmetic checks
+  stay local, before-release ones included, unless they need a platform
   this machine lacks. Deploys run in CI. Expensive checks run less often,
   not somewhere else: once per PR when a user or a real bug has hit them,
-  otherwise nightly or before release. Count unknown impact as lost time
-  and unknown evidence as speculative, and end each cell you guessed with
+  otherwise before release, never nightly on a local machine. Count
+  unknown impact as lost time and unknown evidence as speculative, and end each cell you guessed with
   "(default)". Ask the user, in one round, only about rows you can't
   settle, and always about checks that guard disks, stored data or
   security.
