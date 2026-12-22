@@ -4,7 +4,9 @@ Each test drives the scripts through their command lines, as CI and
 contributors do, inside a copy of the repo under pytest's tmp_path. The
 scripts find the repo from their own path, so they build, check and write
 overlays in the copy and never touch this checkout. The copy leaves out
-overlays/: tests that need an overlay create their own.
+overlays/: tests that need an overlay create their own. It also leaves out
+evals/, which no script reads and where running trials keep sockets that
+cannot be copied.
 
     uv run pytest
 """
@@ -18,7 +20,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-LEFT_OUT = {".git", ".venv", "__pycache__", "dist", "overlays", "tests"}
+LEFT_OUT = {".git", ".venv", "__pycache__", "dist", "evals", "overlays", "tests"}
 PROXY_VARS = {"http_proxy", "https_proxy", "all_proxy", "no_proxy"}
 
 
