@@ -254,8 +254,8 @@ or `CLAUDE.md` changes.
 
 **Decision.** The installer consumers use (`sync.sh`), pointed at the
 working tree instead of the published copy with `AFG_SOURCE=src/agents-md`,
-writes the block. Why: one implementation of the marker logic, and every
-CI run exercises the consumer's code path. The block comes from the guide
+writes the block. Why: one implementation of the marker logic, and the
+check exercises the consumer's code path. The block comes from the guide
 source, not a sync of the published files, so agents here follow rules as
 they are edited (§req:constraints).
 
@@ -311,10 +311,9 @@ guide bullet involved, when:
 Edits to the guide alone, to unlisted prompts, to overlay prompts, and
 to rules marked "not condensed" in both maps pass. Pull request body text
 and labels are never inputs. The check runs in this repo's local check
-command against the merge base with the default branch, and in CI on
-pull requests that touch the listed prompts, the list, the guide, the map
-or the check itself (§spec:scoped-ci). It re-runs only when the pull
-request's commits change.
+command against the merge base with the default branch, and in CI when a
+change touches the prompts, the list, the guide, the map or the check
+itself (§spec:scoped-ci).
 
 **Decision.** Decide drift from a diff against the base and a map of
 links, with no PR-body acknowledgement (operator, 2026-12-22). Why: every
@@ -458,8 +457,8 @@ the repo, and touch no network. They cover:
 - The local check command: which checks a set of changed files selects,
   that a change to a workflow file or to the command's own map selects
   every check, and that a failing check fails the run.
-- The pre-push hook: the ref it passes, and that a failing check stops
-  the push.
+- The pre-push hook: the ref it passes, that a failing check stops the
+  push, and that it says when a pushed commit isn't checked out.
 - The CI workflows: every check has a job, and `build` waits for each job
   and fails unless the selection and every selected check passed.
 
@@ -944,17 +943,19 @@ rewrites `dist/`. The other checks then run in parallel. The command can
 also list the selected checks, or run one by name, which is how CI uses
 it. `AGENTS.md` names it on its `Local check:` line, and gives the command
 that turns on `.githooks/pre-push`, which calls it with the pushed range's
-base.
+base. The checks read the working tree, so the hook pushes a commit that
+isn't checked out with a note, unchecked.
 
 In CI, a first job asks the command which checks the pull request needs,
 or, on a push to `main`, which checks the pushed range needs. Each
 selected check runs as its own job, in parallel, and the rest are
 skipped. Jobs that use uv restore its cache, keyed by `uv.lock`. A final
-job named `build` passes only when the selection job and every selected
-check passed. It stays the status the "Require build" ruleset requires,
+job named `build` passes only when the selection job and every job it
+selected passed. It stays the status the "Require build" ruleset requires,
 and a skipped check counts as passing. The governance lint runs in CI
 through its own workflow, as the scaffold writes it
-(§spec:governance-checks), so the build workflow has no job for it. A
+(§spec:governance-checks), so the build workflow has no job for it, and
+its failure shows on the pull request without failing `build`. A
 README-only pull request runs the selection, Markdown lint, `build` and
 the governance lint workflow, with no build or test job.
 

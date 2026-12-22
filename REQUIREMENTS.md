@@ -298,7 +298,9 @@ Every check runs in CI on every push that touches its files, by the
 operator's choice (2026-12-22): consumers sync `dist/` on `main`, so a bad
 merge reaches them directly. Each name is the check's name in
 `scripts/check.py` and its CI job. The `select` and `build` jobs only pick
-these checks and sum up their results.
+these checks and sum up their results. `governance-lint` has its own
+workflow, which `build` doesn't wait for: a failure shows on the pull
+request but doesn't block the merge.
 
 | Check | Guards | Impact | Evidence | Tier | Location |
 | --- | --- | --- | --- | --- | --- |
