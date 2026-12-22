@@ -472,7 +472,10 @@ look redundant when the failures it targets appear in long tasks.
 - the report's signals, its exit code, a later run replacing only the
   arms it reran, and a run record that keeps provenance and drops log
   paths;
-- the slow-tool stand-ins, including a database another run holds;
+- the slow-tool stand-ins, including a database another run holds and an
+  image that never boots;
+- the padded-timeout scenario's grader, whose verdict depends on what the
+  agent recommends as well as what it ran;
 - one sandboxed trial per arm with a scripted fake agent, and a silent
   agent stopped at the timeout.
 
