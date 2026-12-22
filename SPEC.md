@@ -858,7 +858,9 @@ meantime finds the checks from the repo's scripts and
 Governance setup's Recommended bundle includes a pre-push hook,
 `.githooks/pre-push`. The hook runs the command on the `Local check:`
 line, given the ref the pushed commits start from, so it runs only what
-the pushed files need. The agent never sets `core.hooksPath`. It writes
+the pushed files need. The command checks the working tree, so a pushed
+ref whose commit isn't checked out is skipped with a note, never reported
+as passed. The agent never sets `core.hooksPath`. It writes
 the command that turns the hook on in the hook's header and in the pull
 request body, with a warning: while it is on, checking out a branch runs
 that branch's own hooks. No bundle offers a pre-commit hook. An existing
