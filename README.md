@@ -297,6 +297,8 @@ delete them.
 | `src/guide-prompts.txt` | The prompts `field-guide.md` condenses, which must change in step with it |
 | `src/guide-map.yml` | Which guide items condense each rule of those prompts |
 | `overlays/` | Personal overlays: replacement prompts, one folder each |
+| `scripts/check.py` | The local check: runs every check, or only those that the files changed since a git ref need |
+| `.githooks/pre-push` | Runs the local check for the commits being pushed, once you turn it on |
 | `scripts/build.py` | Builds `dist/` from `src/` and `overlays/` |
 | `scripts/check_published_paths.py` | Fails a pull request that removes a published path or workflow name not listed in `src/retired.txt` |
 | `scripts/new_overlay.py` | Starts an overlay |
@@ -305,9 +307,17 @@ delete them.
 ### Change a rule or a workflow
 
 Edit the sources, run `uv run scripts/build.py`, and commit `dist/` in
-the same pull request. CI builds on every pull request, so a broken
-reference fails before merge, and CI also fails when the committed `dist/`
-doesn't match the build. After merge, Kandev picks the change up on its
+the same pull request. Then run the checks your change needs:
+
+```shell
+uv run scripts/check.py origin/main
+```
+
+It needs `markdownlint-cli2` on your `PATH`. CI asks the same command which
+checks a pull request needs and runs each as its own job, so a broken
+reference or a `dist/` that doesn't match the build fails before merge.
+To run the checks on every push, turn on `.githooks/pre-push`; its header
+says how, and what to know first. After merge, Kandev picks the change up on its
 next sync.
 
 A step prompt brings in a shared prompt with `@name` on a line of its
@@ -321,8 +331,8 @@ prompts reference each other in a loop.
 to the guide items that condense it. A pull request that changes a linked
 rule fails CI unless it also changes every guide item linked to it. A new
 rule needs an entry in the map: its guide items, or `not condensed`. A new
-item under a linked rule also counts as a change to that rule. Check your
-commits with `uv run scripts/check_guide_lockstep.py`.
+item under a linked rule also counts as a change to that rule. This check
+reads only commits, so commit before you run it.
 
 Overlays in `overlays/` build alongside the shared prompts (see
 "Personalize it"). To preview an overlay kept outside this repo, run

@@ -22,8 +22,8 @@ A preview writes dist/ like any build, so run the plain build again
 before committing.
 
 dist/ is committed on main, where consumers sync it. Run this after
-changing src/ or overlays/ and commit dist/ in the same pull request. CI
-runs it on every pull request and push and fails when dist/ differs.
+changing src/ or overlays/ and commit dist/ in the same pull request. The local check
+(scripts/check.py) and CI run it and fail when dist/ differs.
 """
 
 import hashlib
