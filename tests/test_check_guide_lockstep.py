@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import ROOT, git
+from conftest import ROOT, commit, git
 
 LIST = "src/guide-prompts.txt"
 MAP = "src/guide-map.yml"
@@ -94,16 +94,10 @@ class History:
 
     def commit(self, branch: str, files: dict[str, str], parent: str | None = None) -> None:
         """Commit exactly these files to a branch, on top of parent."""
-        out = [f"commit refs/heads/{branch}", "committer <> 0 +0000", "data 0"]
-        if parent:
-            out.append(f"from refs/heads/{parent}^0")
-        out.append("deleteall")
+        changes = ["deleteall"]
         for path, text in files.items():
-            out += [f"M 644 inline {path}", f"data {len(text.encode())}", text]
-        subprocess.run(
-            ["git", "fast-import", "--quiet", "--force"], cwd=self.root, env=self.env,
-            input=("\n".join(out) + "\n").encode(), check=True, capture_output=True,
-        )
+            changes += [f"M 644 inline {path}", f"data {len(text.encode())}", text]
+        commit(branch, *changes, cwd=self.root, env=self.env, parent=parent)
 
     def check(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(

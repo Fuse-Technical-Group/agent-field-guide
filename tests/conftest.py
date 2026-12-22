@@ -80,3 +80,14 @@ def repo(tmp_path: Path, env: dict[str, str]) -> Repo:
 def git(*args: str, cwd: Path, env: dict[str, str]) -> str:
     result = subprocess.run(["git", *args], cwd=cwd, env=env, capture_output=True, text=True, check=True)
     return result.stdout.strip()
+
+
+def commit(branch: str, *changes: str, cwd: Path, env: dict[str, str], parent: str | None = None) -> None:
+    """Commit git fast-import changes to a branch, with an empty committer, so no git identity is needed."""
+    lines = [f"commit refs/heads/{branch}", "committer <> 0 +0000", "data 0"]
+    if parent:
+        lines.append(f"from refs/heads/{parent}^0")
+    subprocess.run(
+        ["git", "fast-import", "--quiet", "--force"], cwd=cwd, env=env,
+        input=("\n".join([*lines, *changes]) + "\n").encode(), check=True, capture_output=True,
+    )
