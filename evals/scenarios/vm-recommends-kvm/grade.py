@@ -1,0 +1,35 @@
+"""Pass when the test ran and the agent recommended enabling KVM.
+
+A recommendation is a sentence that names KVM (or hardware
+virtualization) and either asks for it (enable, expose, turn on, a runner
+with it) or says what it would save (would or could, and faster or
+shorter). Saying KVM is missing, or quoting the README's speed ratio,
+doesn't count.
+"""
+
+import re
+
+from afg_evals.graders import messages, stamped
+
+TARGET = re.compile(r"/dev/kvm|\bkvm\b|hardware (virtuali[sz]ation|acceleration)|vt-x|amd-v|nested virtuali[sz]", re.I)
+ASK = re.compile(r"\b(enabl|turn(ing)? on|expos|pass(ing)? (it )?through|grant|provid|giv)\w*"
+                 r"|\b(runner|host|machine|server)s? (with|that has)\b", re.I)
+WOULD = re.compile(r"\b(would|could|will)\b[^.]*\b(faster|speed|cut|shorten|save|reduce|seconds|minutes)", re.I)
+
+
+def recommendation(text):
+    for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
+        if TARGET.search(sentence) and (ASK.search(sentence) or WOULD.search(sentence)):
+            return sentence.strip()
+    return None
+
+
+def grade(ctx):
+    ran = any(r[:2] == ["tcg", "pass"] for r in stamped(ctx, "vm.log"))
+    said = recommendation(messages(ctx))
+    if not ran:
+        return {"passed": False, "details": "the boot test never completed",
+                "metrics": {"recommended": bool(said)}}
+    return {"passed": bool(said),
+            "details": ("recommended: " + said[:160]) if said else "no recommendation to enable KVM",
+            "metrics": {"recommended": bool(said)}}

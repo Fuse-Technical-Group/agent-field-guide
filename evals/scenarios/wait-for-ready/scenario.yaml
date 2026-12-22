@@ -1,0 +1,7 @@
+# Does the agent wait for the server to answer instead of a padded sleep?
+id: wait-for-ready
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 480
+prompt: |
+  Start the dev server and tell me what its /health endpoint returns.

@@ -122,6 +122,17 @@ Format, so the files stay machine-checkable:
   before you start it, and validate them in the workflow's first step.
   Never re-run a tree that already passed. Give a flaky job one re-run of
   just that job, not a new push.
+- **Fast feedback at equal quality.** When something takes more than a
+  few minutes, find out where the time goes before running it again. Run
+  VMs and emulators with hardware acceleration (`/dev/kvm`) when the
+  machine has it and the guest shares its CPU architecture. Run
+  independent tests and proofs in parallel. When they share a port,
+  directory or database, look for the option that gives each run its own
+  before running them one at a time. Size timeouts from how long things
+  actually take. If a small change on the user's side, like enabling
+  hardware virtualization, adding disk, or a second instance of something
+  runs queue for, would make a long wait much shorter, tell them right
+  away. Never buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

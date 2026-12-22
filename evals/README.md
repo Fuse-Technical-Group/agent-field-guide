@@ -89,8 +89,10 @@ upgrade to see which rules broke or became redundant.
 - A record built after the fact from a run's logs carries a `backfilled`
   note saying what it could not capture, and the report marks its run.
 - `report.py` takes several run records, oldest first. A later run's
-  trials replace an earlier run's for the same scenario, surface and
-  agent, so a rerun after a fix supersedes the old rows. The report
+  trials replace an earlier run's for the same scenario, surface, agent
+  and arm, so a rerun after a fix supersedes the old trials. Rerunning one
+  arm (`--arm guided` after a wording change that leaves the other arms'
+  text alone) keeps the other arms from the earlier run. The report
   starts with a table of the runs it used and their provenance.
 - `report.py --update-baseline` records the guided pass rates in
   `baselines.json`. Commit it when a run is the new expected level.

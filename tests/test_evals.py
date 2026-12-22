@@ -144,6 +144,16 @@ def test_a_later_results_file_replaces_the_same_scenario(tmp_path):
     assert json.loads(out.stdout)[0]["arms"]["guided"]["k"] == 5
 
 
+def test_a_later_run_of_one_arm_keeps_the_other_arms(tmp_path):
+    old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
+    old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 0, 5) + trials("ablated", 1, 5)))
+    new.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 5, 5)))
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(old), str(new), "--json"],
+                         capture_output=True, text=True)
+    arms = json.loads(out.stdout)[0]["arms"]
+    assert (arms["guided"]["k"], arms["ablated"]["k"]) == (5, 1)
+
+
 def test_a_run_record_keeps_provenance_and_drops_log_paths(tmp_path):
     from run import write_record
     manifest = {"run_id": "20261221T222411Z", "started_at": "2026-12-21T22:24:11Z",
