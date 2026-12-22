@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=a15d4f5ac2215c97fb1460d99e2c8f0925ef955d -->
+<!-- agent-field-guide:start version=112811dde43195183dbe8dc9a69e37e1ee67c316 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -142,12 +142,12 @@ Format, so the files stay machine-checkable:
   could run in parallel, a long build with no cache, CI re-running a local
   check that the check plan doesn't put in CI, or a check on people's
   process, such as a label or a line in the pull request body. A check on a
-  change decides only from what is in the repo. Push all your fixes at once
-  rather than one at a time. Check secrets and other inputs a run needs
-  before you start it, and validate them in the workflow's first step.
-  Don't re-run a check on a tree that already passed it, unless the check
-  plan has CI enforce it. Give a flaky job one re-run of just that job, not
-  a new push.
+  change decides only from what is in the repo, such as whether it adds a
+  changelog entry. Push all your fixes at once rather than one at a time.
+  Check secrets and other inputs a run needs before you start it, and
+  validate them in the workflow's first step. Don't re-run a check on a
+  tree that already passed it, unless the check plan has CI enforce it.
+  Give a flaky job one re-run of just that job, not a new push.
 - **Check plan.** When you add or change CI or an expensive check, record a
   row for it in a table under `### Check plan` in REQUIREMENTS.md's
   Constraints, or, without that file, under `## Check plan` next to the
@@ -174,16 +174,17 @@ Format, so the files stay machine-checkable:
   stack, database or container that is slow to start and share it across
   every test that only reads from it, even where the existing tests each
   start their own: a few seconds in every test is minutes in every run.
-  Give each test that writes, or might, its own instance or an isolated
-  space such as a schema, transaction or directory. Run independent tests,
-  jobs and proofs in parallel. When runs that write share a port, directory
-  or database, look for the option that gives each its own before running
-  them one at a time. Cache dependency installs, toolchains, container
-  layers and built binaries, keyed by what they are built from. Size
-  timeouts from how long things actually take. If a small change on the
-  user's side, like enabling hardware virtualization, adding disk, or a
-  second instance of something runs queue for, would make a long wait much
-  shorter, tell them right away. Never buy speed by dropping a check.
+  Group those tests, or have the test runner start it. Give each test that
+  writes, or might, its own instance or an isolated space such as a schema,
+  transaction or directory. Run independent tests, jobs and proofs in
+  parallel. When runs that write share a port, directory or database, look
+  for the option that gives each its own before running them one at a time.
+  Cache dependency installs, toolchains, container layers and built
+  binaries, keyed by what they are built from. Size timeouts from how long
+  things actually take. If a small change on the user's side, like enabling
+  hardware virtualization, adding disk, or a second instance of something
+  runs queue for, would make a long wait much shorter, tell them right
+  away. Never buy speed by dropping a check.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

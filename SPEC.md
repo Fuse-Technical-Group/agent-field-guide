@@ -629,8 +629,9 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   process instead of the code, such as a label or a line in the pull
   request body. Each is allowed only with a reason recorded in SPEC.md
   or in a comment in the workflow file. None is an absolute ban.
-- A check on a change decides only from repo contents. Pre-flight checks
-  a run's inputs, such as secrets, not the change.
+- A check on a change decides only from repo contents, which includes
+  requiring a file such as a changelog entry in the change. Pre-flight
+  checks a run's inputs, such as secrets, not the change.
 
 The existing rules stay: pre-flight the inputs a run needs, and never
 re-run a proven tree. "Local first" now points at the local check
