@@ -91,7 +91,7 @@ static void run_tests(const char *name) {
 }
 
 static int group(int argc, char **argv) {
-    if (argc != 2) { fprintf(stderr, "usage: run-group unit|integration|e2e\n"); return 2; }
+    if (argc != 2 || argv[1][0] == '-') { fprintf(stderr, "usage: run-group unit|integration|e2e\n"); return 2; }
     record("groups.log", "%s start", argv[1]);
     run_tests(argv[1]);
     record("groups.log", "%s pass", argv[1]);
