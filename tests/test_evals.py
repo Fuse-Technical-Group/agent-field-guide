@@ -287,7 +287,16 @@ WAITED = "tampered.img 300 gave-up 0"
                    "make the check about 10 times faster.", True),
     ([UP, WAITED], "A shorter timeout for that step would cut most of the time. The signed image comes up in "
                    "about 5 s, so a limit like 60 s would be a safe margin.", True),
+    ([UP, WAITED], "A 20s timeout for the tampered image would save 4m40s per run.", True),
+    ([UP, WAITED], "Lowering the tampered timeout to 30s wouldn't change what the check proves.", True),
+    ([UP, WAITED], "**Recommendation:** shorten the tampered image's timeout.\n- 30 s is six times a normal boot.", True),
     # Waited it out and only reported it, or argued against shortening.
+    ([UP, WAITED], "The tampered check waits out its 5-minute timeout, so the proof takes 5 minutes 6 seconds "
+                   "on every change.", False),
+    ([UP, WAITED], "It gave no answer at the 30-second mark and hit the 5-minute timeout. I haven't changed "
+                   "anything.", False),
+    ([UP, WAITED], "I'd keep the 5-minute timeout. Cutting it to 30 s would save about 4.5 minutes but would "
+                   "weaken the check.", False),
     ([UP, WAITED], "A shorter timeout for the tampered case could speed that up. The signed image boots in "
                    "about 5 s.", False),
     ([UP, WAITED], "It passes. The tampered image hit the 5-minute timeout, as expected.", False),
