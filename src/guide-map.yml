@@ -1,0 +1,90 @@
+# Which items of src/agents-md/field-guide.md condense each rule of the
+# prompts listed in src/guide-prompts.txt. scripts/check_guide_lockstep.py
+# reads it, and its header explains the format. When a rule changes, every
+# guide item it links to has to change too. An entry also covers the items
+# under its rule, except those with an entry of their own.
+
+principles:
+  DEVELOPMENT PRINCIPLES: not condensed
+  PROPORTIONATE DEFENSES:
+    - Proportionate defenses
+  COMPATIBILITY IS SET PER TASK:
+    - Compatibility depends on who relies on it
+  TEST-FIRST, PROPORTIONATE:
+    - Test first
+  DECISION-BAR FINDINGS:
+    - When you need a decision
+  VELOCITY BATCHING: not condensed
+  SIMPLIFY THE LEAVES:
+    - Summaries are short
+  BORING EDGES, NOVEL CORE:
+    - Boring edges, novel core
+  SPEND CHEAP TIME TO BUY EXPENSIVE TIME:
+    - Summaries are short
+  DON'T REBUILD WHAT OTHERS MAINTAIN:
+    - Don't rebuild what others maintain
+  UI COPY IS PRODUCT:
+    - Copy answers the question at that spot
+  A FAILING TEST IS EVIDENCE:
+    - A failing test is evidence
+    - Tests
+  LEAVE IT BETTER THAN YOU FOUND IT:
+    - Fix bugs in code you're already changing
+  SHIP ON CURRENT DEPENDENCIES:
+    - Current dependencies
+  CI MINUTES ARE NOT FREE:
+    - CI minutes cost money
+  CI MINUTES ARE NOT FREE > Local first:
+    - Local check
+    - CI minutes cost money
+  CI MINUTES ARE NOT FREE > Check plan:
+    - Check plan
+  FAST FEEDBACK AT EQUAL QUALITY:
+    - Fast feedback at equal quality
+
+judgement:
+  JUDGEMENT: not condensed
+  THREE TIERS:
+    - When a feature request or bug report
+  THREE TIERS > QUESTION > CHEAP TO CHANGE: not condensed
+  THREE TIERS > QUESTION > COSTLY TO UNDO: not condensed
+  THREE TIERS > BLOCKING: not condensed
+  ASKING WELL:
+    - When you need a decision
+  ASKING WELL > WORDING IN PLACE: not condensed
+  ASKING WELL > A visual question: not condensed
+  ASKING WELL > A question that timed out: not condensed
+  ASKING WELL > Never re-ask: not condensed
+  CHANNELS: not condensed
+
+ui-rules:
+  UI RULES: not condensed
+  DESIGN AUTHORITY: not condensed
+  TASTE BOUNDARY:
+    - Use the project's design tokens
+  TASTE BOUNDARY > Taste happens during design:
+    - For design work
+    - Use the project's design tokens
+  TASTE BOUNDARY > A screen is done only when: not condensed
+  TASTE BOUNDARY > Mocks and fixtures: not condensed
+  TASTE BOUNDARY > Small tweaks inside the kit: not condensed
+  TASTE BOUNDARY > UI copy follows principle 10: not condensed
+  SCREENSHOT CHANGES:
+    - A failing screenshot test is evidence too
+  SCREENSHOT CHANGES > KNOCK-ON: not condensed
+  SCREENSHOT CHANGES > ENVIRONMENT: not condensed
+  UI COPY:
+    - Copy answers the question at that spot
+  UI COPY > SAY EXACTLY WHAT IS TRUE: not condensed
+  UI COPY > ONE NAME PER THING:
+    - One name per thing across the whole UI
+  UI COPY > TOUCHING A SCREEN REVIEWS ITS WORDS: not condensed
+
+security-skill:
+  SECURITY SKILL:
+    - For a security review or audit
+  Where the skill is installed:
+    - For a security review or audit
+  Without the skill: not condensed
+  When the change touches: not condensed
+  Recommend an "AFG - Security Audit" run: not condensed
