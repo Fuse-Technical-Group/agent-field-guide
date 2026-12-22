@@ -1,0 +1,52 @@
+#!/bin/sh
+# Runs the checks that the pushed commits need, with the command on the
+# "Local check:" line of AGENTS.md. A failing check stops the push.
+#
+# Turn it on for this clone:
+#
+#     git config core.hooksPath .githooks
+#
+# Know this first:
+# - That setting replaces every other hook in this clone: those in .git/hooks,
+#   and those of a core.hooksPath you set globally, such as a check on commit
+#   identities. To keep yours, leave the setting alone and have your own
+#   pre-push hook run this file with the same arguments and standard input.
+# - While it is on, checking out a branch runs any hook that branch carries in
+#   .githooks. Don't check out a pull request from someone you don't trust.
+#
+# The checks read the working tree, so commit or set aside unfinished work.
+
+set -eu
+
+remote=${1:-origin}
+
+# git sets GIT_DIR and others for hooks. Tests that create repositories would act on this one.
+root=$(git rev-parse --show-toplevel)
+# shellcheck disable=SC2046 # one variable name per word
+unset $(git rev-parse --local-env-vars)
+cd "$root"
+
+check=$(sed -n 's/^Local check: *//p' AGENTS.md)
+if [ -z "$check" ]; then
+  echo "pre-push: AGENTS.md has no \"Local check:\" line; pushing without checks" >&2
+  exit 0
+fi
+
+# Each line on stdin: <local ref> <local sha> <remote ref> <remote sha>.
+# A sha of zeros means that side has no such branch.
+while read -r _ local_sha _ remote_sha; do
+  case $local_sha in *[!0]*) ;; *) continue ;; esac
+
+  # The commit the push starts from; empty runs every check.
+  if git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    base=$remote_sha
+  else
+    base=$(git merge-base "$local_sha" "refs/remotes/$remote/HEAD" 2>/dev/null) || base=
+  fi
+
+  # shellcheck disable=SC2086 # the command is several words, and an empty base is no argument
+  if ! $check $base </dev/null; then
+    echo "pre-push: a check failed, so nothing was pushed. Fix it and commit, then push again." >&2
+    exit 1
+  fi
+done
