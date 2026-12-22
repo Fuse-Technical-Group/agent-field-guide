@@ -19,12 +19,25 @@ jobs:
   governance-lint:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      LINTER: markdownlint-cli2@0.25.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.14.0
+          node-version: 26.15.1
+      - id: linter
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.governance-linter
+          key: ${{ runner.os }}-${{ env.LINTER }}
       - name: Install markdownlint-cli2
-        run: npm install --global markdownlint-cli2@0.24.2
+        if: steps.linter.outputs.cache-hit != 'true'
+        run: npm install --global --ignore-scripts --prefix ~/.governance-linter "$LINTER"
+      - run: echo "$HOME/.governance-linter/bin" >> "$GITHUB_PATH"
       - name: Run the governance lint
-        run: sh tools/governance-lint.sh
+        run: |
+          command -v markdownlint-cli2 # without it, the lint skips Markdown and passes
+          sh tools/governance-lint.sh

@@ -20,7 +20,7 @@ B. GOVERNANCE LINT SCRIPT — tools/governance-lint.sh (POSIX shell, executable,
    6. CHANGELOG heading: a root CHANGELOG.md, when present, must have an `## [Unreleased]` heading (Keep a Changelog); it is optional, and gets no slug or reference checks. Skip it, printing a note, when a release tool's config file is at the root (release-please-config.json, .release-please-manifest.json, semantic-release's .releaserc* or release.config.*): those tools write CHANGELOG.md without an Unreleased section.
    7. Vale (only if .vale.ini exists and vale is installed): run it over REQUIREMENTS.md and SPEC.md; warnings print, errors fail.
 
-C. CI WORKFLOW — .github/workflows/governance-lint.yml: on pull_request paths matching the governance files (REQUIREMENTS.md, SPEC.md, ROADMAP.md, README.md, CHANGELOG.md), the markdownlint config and the script itself; checkout, setup node (for markdownlint), run tools/governance-lint.sh. Nothing else — no releases, no publishing.
+C. CI WORKFLOW — .github/workflows/governance-lint.yml: on pull_request paths matching the governance files (REQUIREMENTS.md, SPEC.md, ROADMAP.md, README.md, CHANGELOG.md), the markdownlint config and the script itself; `permissions: contents: read`; checkout with `persist-credentials: false`, so no token stays in the git config; setup node, then `npm install --global --ignore-scripts markdownlint-cli2@<latest stable>`, so no dependency's install script runs; run tools/governance-lint.sh. Nothing else — no releases, no publishing.
 
 D. MARKDOWNLINT CONFIG — .markdownlint.json: {"MD013": false, "MD024": false, "MD036": false}.
 
