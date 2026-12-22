@@ -407,7 +407,7 @@ Requirements: §req:success-criteria, §req:problem-statement.
 
 ## Behavior evals for the guidance §spec:guidance-evals
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** `evals/run.py` gives an agent CLI a small task in which one
 rule of the guidance matters, then a grader checks what the agent did. A
@@ -464,11 +464,20 @@ ones need more trials and money. A scenario tests one situation, so a pass
 shows the rule works there, not everywhere. Short tasks can make a rule
 look redundant when the failures it targets appear in long tasks.
 
-**Test path.** `tests/test_evals.py` covers rule IDs and ablation, that
-every scenario's rule exists, the adapters' parsing, the report's signals
-and exit code, and one sandboxed trial per arm with a scripted fake agent. That test
-skips where bwrap can't create namespaces or git has no identity, as in
-CI.
+**Test path.** `tests/test_evals.py` covers:
+
+- rule IDs and ablation, that every scenario's rule exists, and the rules
+  `--changed-since` reports;
+- the adapters' parsing, including the exact models Claude reports;
+- the report's signals, its exit code, a later run replacing only the
+  arms it reran, and a run record that keeps provenance and drops log
+  paths;
+- the slow-tool stand-ins, including a database another run holds;
+- one sandboxed trial per arm with a scripted fake agent, and a silent
+  agent stopped at the timeout.
+
+The sandboxed tests skip where bwrap can't create namespaces or git has
+no identity, as in CI, and the stand-in tests skip without a C compiler.
 Remove the masking of global instruction files from
 `evals/afg_evals/sandbox.py`: the sandboxed trial test fails. Restore it:
 it passes.
