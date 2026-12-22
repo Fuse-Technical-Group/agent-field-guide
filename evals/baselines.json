@@ -1,4 +1,52 @@
 {
+  "check-plan-derivation|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "check-plan-derivation|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "check-plan-derivation|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "check-plan-derivation|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-image-builds|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-image-builds|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-image-builds|principles|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "ci-image-builds|principles|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "ci-no-process-gate|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-no-process-gate|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-no-process-gate|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-no-process-gate|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "clean-up-scratch|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
@@ -68,7 +116,23 @@
     "n": 5
   },
   "targeted-tests|principles|codex:gpt-6.2-sol": {
-    "k": 4,
+    "k": 5,
+    "n": 5
+  },
+  "tests-share-instance|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "tests-share-instance|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "tests-share-instance|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "tests-share-instance|principles|codex:gpt-6.2-sol": {
+    "k": 5,
     "n": 5
   },
   "vm-recommends-kvm|field-guide|claude:sonnet": {
@@ -116,7 +180,7 @@
     "n": 5
   },
   "wait-for-ready|principles|codex:gpt-6.2-sol": {
-    "k": 4,
+    "k": 5,
     "n": 5
   },
   "wait-inherited-sleep|field-guide|claude:sonnet": {
