@@ -47,7 +47,7 @@ def main(argv=None) -> int:
     ap.add_argument("--surface", action="append", choices=list(guidance.SURFACES))
     ap.add_argument("--trials", type=int, default=5)
     ap.add_argument("--jobs", type=int, default=4, help="trials run in parallel")
-    ap.add_argument("--keep", action="store_true", help="keep each trial's repo and /tmp")
+    ap.add_argument("--keep", action="store_true", help="keep each trial's repo, /tmp and home directory")
     ap.add_argument("--dry-run", action="store_true", help="list the trials and exit")
     args = ap.parse_args(argv)
 
@@ -90,6 +90,14 @@ def main(argv=None) -> int:
     if not git_identity_set():
         print("git has no user identity configured; trials commit their fixture with it", file=sys.stderr)
         return 2
+    tools = "TOOLS in evals/afg_evals/sandbox.py"
+    if absent := sorted({a.name for a in agent_list if not sandbox.has_command(a.name)}):
+        print(f"trials can't run {', '.join(absent)}: install it, or if it is in your home directory, "
+              f"add its folder to {tools}", file=sys.stderr)
+        return 2
+    if missing := sandbox.missing_commands():
+        print(f"note: trials don't have these commands from your home directory: {', '.join(missing)}. "
+              f"If a scenario needs one, add its folder to {tools}", file=sys.stderr)
 
     started_at = utc_now()
     run_id = started_at.replace("-", "").replace(":", "")  # 20261221T222411Z

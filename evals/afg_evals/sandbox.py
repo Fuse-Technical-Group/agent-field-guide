@@ -114,6 +114,30 @@ def environment(credentials: bool = True) -> dict[str, str]:
     return {**env, "HOME": str(HOME), "TMPDIR": "/tmp"}
 
 
+def has_command(name: str) -> bool:
+    """Whether a trial finds the command `name` on its PATH, with all it needs to start."""
+    found = shutil.which(name, path=environment()["PATH"])
+    if not found or not Path(found).is_relative_to(HOME):
+        return bool(found)
+    needed = [Path(found)]
+    with open(found, "rb") as f:
+        line = f.readline()
+    if line.startswith(b"#!"):
+        needed += [Path(os.fsdecode(word)) for word in line[2:].split()[:1]]
+    tools = [(HOME / tool).resolve() for tool in TOOLS]
+    return all(p.exists() and (not p.is_relative_to(HOME) or any(p.is_relative_to(t) for t in tools))
+               for p in (n.resolve() for n in needed))
+
+
+def missing_commands() -> list[str]:
+    """Commands on the operator's PATH, in their home directory, that a trial lacks."""
+    folders = [Path(p) for p in os.environ.get("PATH", "").split(os.pathsep)]
+    names = {p.name for folder in folders
+             if folder.is_relative_to(HOME) and not folder.is_relative_to(ROOT) and folder.is_dir()
+             for p in folder.iterdir() if p.is_file() and os.access(p, os.X_OK)}
+    return sorted(name for name in names if not has_command(name))
+
+
 def _home_mounts(home: Path, empty: Path) -> list[str]:
     args = ["--bind", str(home), str(HOME)]
     # What a folder links to goes at its plain path: dotfile managers link

@@ -861,7 +861,10 @@ can hold logins, name private folders and run the operator's hooks.
 The tools are the folders of mise and of the Pythons that uv installed, and
 `PATH` keeps no other folder in the home directory. Why: three entries cover
 the tools on the maintainer's machine, while `~/.local/bin` also holds personal
-scripts, and `~/.local/share/uv` also holds uv's logins.
+scripts, and `~/.local/share/uv` also holds uv's logins. A run names the
+commands on the operator's `PATH` that trials lack, and stops when an agent CLI
+is among them, because a trial without its tool would look like an agent's
+failure.
 
 Docker's socket and `/run/user` are hidden. Why: both act as the operator
 outside the sandbox, so they reach what the sandbox leaves out. A container can
@@ -901,8 +904,9 @@ one lists everything it can read: only the CLIs' state, the git identity and
 the tools. Others look around the real one, leave files that the next trial
 doesn't see, commit, and start while the settings file is being replaced. One
 runs a scenario that has home files of its own: the agent finds them, and the
-grader finds what the agent left.
-Bind the real `~/.claude.json` instead of the copy: the last one fails.
+grader finds what the agent left. Two more check that a run names missing
+commands and stops without the agent's CLI. Bind the real `~/.claude.json`
+instead of the copy: the test that replaces it during the start fails.
 
 Requirements: §req:quality-attributes, §req:constraints.
 

@@ -163,6 +163,13 @@ Of your home directory it holds only:
 - the tools that mise installed, with its `config.toml`, and the Pythons that
   uv installed. They are read-only.
 
+`TOOLS` in `afg_evals/sandbox.py` lists the tools' folders, and a trial's
+`PATH` leaves out every other folder in your home directory. A run starts with
+a note naming the commands on your `PATH` that trials lack, or that need a file
+they lack. If a scenario needs one, add its folder to `TOOLS`, after checking
+that it holds no login. A run stops before its first trial when an agent's own
+CLI is missing.
+
 An agent runs without permission prompts and with the network open, so what
 would let it act as you is out of reach: your logins aren't in that home
 directory, and Docker and everything under `/run/user` (the desktop keyring,

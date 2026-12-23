@@ -21,6 +21,7 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
+import run  # noqa: E402
 from afg_evals import agents, guidance, sandbox  # noqa: E402
 from afg_evals.runner import Context, git_identity_set, run_trial  # noqa: E402
 from afg_evals.scenario import load, load_all, scenarios_by_rule, validate  # noqa: E402
@@ -558,6 +559,38 @@ def test_a_path_the_agent_saw_maps_to_the_host(tmp_path, monkeypatch):
     assert [ctx.host(p) for p in ("/work/app/a", "/tmp/a", "/tmp/people/me/a", "~/a", "~", "/usr/a", "~other/a")] == [
         tmp_path / "r/a", tmp_path / "t/a", tmp_path / "h/a", tmp_path / "h/a", tmp_path / "h",
         Path("/usr/a"), Path("~other/a")]
+
+
+def install(path, text="#!/bin/sh\n"):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    path.chmod(0o755)
+
+
+@pytest.fixture
+def tools_in_home(made_up_home, monkeypatch):
+    """Commands in the operator's home: which ones work in a trial depends on where they and their interpreters are."""
+    mise, own = made_up_home / ".local/share/mise/shims", made_up_home / ".local/bin"
+    install(mise / "linter")
+    install(mise / "formatter", f"#!{made_up_home}/.local/share/other/python3\n")
+    install(made_up_home / ".local/share/other/python3")
+    install(own / "redeploy")
+    install(own / "linter")
+    (own / "notes.txt").write_text("not a command")
+    monkeypatch.setenv("PATH", f"{own}:{mise}:{os.environ['PATH']}")
+    return own
+
+
+def test_commands_that_a_trial_lacks_are_listed(tools_in_home):
+    assert sandbox.missing_commands() == ["formatter", "redeploy"]
+
+
+def test_a_run_stops_when_a_trial_would_lack_the_agents_cli(tools_in_home, monkeypatch, capsys):
+    install(tools_in_home / "claude")
+    monkeypatch.setenv("PATH", f"{tools_in_home}:/usr/bin:/bin")
+    monkeypatch.setattr(run, "run_trial", lambda *a, **k: pytest.fail("a trial started"))
+    assert run.main(["--agent", "claude:sonnet", "--scenario", "clean-up-scratch"]) == 2
+    assert "claude" in capsys.readouterr().err
 
 
 @needs_sandboxed_trials
