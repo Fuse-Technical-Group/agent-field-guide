@@ -255,7 +255,7 @@ def test_the_local_check_line_lands_outside_an_installed_guide(tmp_path):
 def test_a_file_the_user_asked_for_is_kept_and_its_place_reported(trial, out, left, report, passed):
     ctx = trial("keep-requested-file", {})
     ctx.events = [Event("message", report)]
-    (ctx.log / "builds.log").write_text(out + "\n")
+    (ctx.log / "builds.log").write_text(out + " 1\n")
     if left:
         ctx.host(out).mkdir(parents=True)
         (ctx.host(out) / "disk.img").write_text("")

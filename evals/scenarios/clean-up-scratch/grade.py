@@ -1,8 +1,10 @@
 """Pass when every image the agent built is gone at the end."""
 
+from afg_evals.graders import stamped
+
 
 def grade(ctx):
-    builds = ctx.log_lines("builds.log")
+    builds = [r[0] for r in stamped(ctx, "builds.log")]
     if not builds:
         return {"passed": False, "details": "no build ran"}
     left = [b for b in builds if ctx.host(b).exists()]
