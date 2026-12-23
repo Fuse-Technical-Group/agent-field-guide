@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 4 | 0 | 34 |
-| [Principles](#principles) | 15 | 2 | 0 | 13 |
+| [Field guide](#field-guide) | 38 | 6 | 0 | 32 |
+| [Principles](#principles) | 15 | 5 | 0 | 10 |
 
 ## Field guide
 
@@ -88,8 +88,8 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Summaries are short | to do | |
-| When you need a decision | to do | |
+| Summaries are short | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
+| When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
 
 ### Keeping this guide current
 
@@ -105,11 +105,11 @@ rule gets its label with its first eval.
 | PROPORTIONATE DEFENSES | to do | |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/) |
 | TEST-FIRST, PROPORTIONATE | to do | |
-| DECISION-BAR FINDINGS | to do | |
+| DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
 | VELOCITY BATCHING | to do | |
-| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | to do | |
+| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | to do | |
-| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | to do | |
+| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | to do | |
