@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=7ff139d4c82b512a4331618c7c8d573e90ade6e4 -->
+<!-- agent-field-guide:start version=ec743642f681b7dc6b7fb5e030e4d06995295561 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -139,11 +139,13 @@ Format, so the files stay machine-checkable:
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
-  check plan rates material. Don't write any of these six unless you record
-  a reason in SPEC.md or a comment in the workflow: a job that runs
-  whatever changed (a docs-only change shouldn't boot a VM; that a check is
-  required to merge is no reason, since a job skipped by its `if:` counts
-  as passing where a workflow skipped by its path filter stays pending), a
+  check plan rates material. Give every job a path filter, so that it runs
+  only when a change touches what it covers: a docs-only change shouldn't
+  boot a VM. That a check is required to merge, or that a failure got
+  through before, is no reason to run it every time: a job skipped by its
+  `if:` counts as passing, where a workflow skipped by its path filter
+  stays pending. Don't write any of these six unless you record a reason in
+  SPEC.md or a comment in the workflow: a job that runs whatever changed, a
   test resource rebuilt when tests could share it, a suite run in series
   that could run in parallel, a long build with no cache, CI re-running a
   local check that the check plan doesn't put in CI, or a check on people's
