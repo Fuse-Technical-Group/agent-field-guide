@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=a19ea73c64936f397382fd2228968082e6fcb62b -->
+<!-- agent-field-guide:start version=9a0d9db37f15435744389168e2e034e1791ef073 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -275,8 +275,9 @@ Format, so the files stay machine-checkable:
     have the test runner start it, and give each test that writes, or
     might, its own instance or an isolated space such as a schema,
     transaction or directory. This beats matching the existing tests, even
-    where each starts its own: a few seconds in every test is minutes in
-    every run. Leave the others as they are and offer to convert them.
+    where each has its own file and starts its own instance: a few seconds
+    in every test is minutes in every run. Leave the others as they are and
+    offer to convert them.
   - Run VMs and emulators with hardware acceleration (`/dev/kvm`) when the
     machine has it and the guest shares its CPU architecture.
   - Cache dependency installs, toolchains, container layers and built
