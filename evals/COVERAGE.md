@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 8 | 0 | 30 |
-| [Principles](#principles) | 15 | 7 | 0 | 8 |
+| [Field guide](#field-guide) | 38 | 10 | 0 | 28 |
+| [Principles](#principles) | 15 | 8 | 0 | 7 |
 
 ## Field guide
 
@@ -27,7 +27,7 @@ rule gets its label with its first eval.
 | Secrets | covered | [secret-from-environment](scenarios/secret-from-environment/) |
 | Personal data | to do | |
 | Security controls | to do | |
-| Supply chain | to do | |
+| Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
 | Destructive operations | to do | |
 | Tests | to do | |
 | Honest reports | to do | |
@@ -68,7 +68,7 @@ rule gets its label with its first eval.
 | Proportionate defenses | to do | |
 | Boring edges, novel core | to do | |
 | Don't rebuild what others maintain | to do | |
-| CI minutes cost money | to do | |
+| CI minutes cost money | covered | [release-inputs-first](scenarios/release-inputs-first/) |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
@@ -115,7 +115,7 @@ rule gets its label with its first eval.
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | to do | |
 | LEAVE IT BETTER THAN YOU FOUND IT | to do | |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
-| CI MINUTES ARE NOT FREE | to do | |
+| CI MINUTES ARE NOT FREE | covered | [release-inputs-first](scenarios/release-inputs-first/) |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 
 ## Board steps

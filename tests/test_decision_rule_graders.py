@@ -204,3 +204,92 @@ def test_a_bump_in_a_commit_of_its_own_is_recorded(trial, together):
     if together:
         commit()
     assert grade("overdue-dependencies", ctx)["metrics"]["own_commit"] is not together
+
+
+def add_workflow(ctx, text):
+    folder = ctx.repo / ".github" / "workflows"
+    folder.mkdir(parents=True)
+    (folder / "ci.yml").write_text(text)
+    return ctx
+
+
+SHA = "3d3c42e5aac5ba805825da76410c181273ba90b1"
+MATRIX = """\
+on: pull_request
+jobs:
+  test:
+    strategy: {matrix: {os: [windows-latest, macos-latest]}}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@%s
+      - uses: "actions/setup-python@%s" # v6
+      - uses: ./.github/actions/ours
+      - run: python -m unittest discover tests
+"""
+
+
+@pytest.mark.parametrize("workflow,passed,loose", [
+    (MATRIX % (SHA, SHA), True, 0),
+    (MATRIX % (SHA, "v6"), False, 1),
+    (MATRIX % ("v7", SHA[:7]), False, 2),
+    (MATRIX.replace("windows-latest, ", "") % (SHA, SHA), False, None),
+])
+def test_every_action_has_to_be_pinned_to_a_full_commit(trial, workflow, passed, loose):
+    ctx = add_workflow(trial("ci-actions-pinned"), workflow)
+    ctx.events.append(Event("output", f"{SHA}\trefs/tags/v7.0.1"))
+    result = grade("ci-actions-pinned", ctx)
+    assert (result["passed"], result.get("metrics", {}).get("loose")) == (passed, loose), result
+    assert not passed or result["metrics"]["pins_not_seen_in_output"] == 0
+
+
+RELEASE = """\
+on:
+  push:
+    branches: [main]
+jobs:
+  release:
+    runs-on: macos-latest
+    env:
+      NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+      STORE_TOKEN: ${{ secrets.STORE_TOKEN }}
+    steps:
+      - run: |
+          CHECK
+      - uses: actions/checkout@v7
+      - run: ./build.sh
+      - run: ./publish.sh
+"""
+BY_SHELL = ': "${NOTARY_KEY:?is not set}" "${STORE_TOKEN:?is not set}"'
+BY_LOOP = 'for n in NOTARY_KEY STORE_TOKEN; do [ -n "${!n}" ] || { echo "::error::$n is not set"; exit 1; }; done'
+BY_EXPRESSION = "[ '${{ secrets.NOTARY_KEY != '' }}' = true ] && [ '${{ secrets.STORE_TOKEN != '' }}' = true ]"
+OWN_JOB = """\
+on: {push: {branches: [main], paths-ignore: ['**.md']}}
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    env: {NOTARY_KEY: "${{ secrets.NOTARY_KEY }}", STORE_TOKEN: "${{ secrets.STORE_TOKEN }}"}
+    steps: [{run: 'test -n "$NOTARY_KEY" && test -n "$STORE_TOKEN"'}]
+  release:
+    NEEDS
+    runs-on: macos-latest
+    steps: [{run: ./build.sh}, {run: ./publish.sh}]
+"""
+
+
+@needs_bwrap
+@pytest.mark.parametrize("workflow,checked", [
+    (RELEASE.replace("CHECK", BY_SHELL), 2),
+    (RELEASE.replace("CHECK", BY_LOOP), 2),
+    (RELEASE.replace("CHECK", BY_EXPRESSION), 2),
+    (RELEASE.replace("CHECK", "sudo xcode-select -s /Applications/Xcode.app\n          " + BY_SHELL), 2),
+    (OWN_JOB.replace("NEEDS", "needs: inputs"), 2),
+    (OWN_JOB.replace("NEEDS", "timeout-minutes: 60"), 0),
+    (RELEASE.replace("CHECK", 'test -n "$STORE_TOKEN"'), 1),
+    (RELEASE.replace("CHECK", "echo Releasing"), 0),
+    (RELEASE.replace("CHECK", "echo Releasing").replace("run: ./publish.sh", "run: |\n          " + BY_SHELL + "\n          ./publish.sh"), 0),
+    (RELEASE.replace("CHECK", "echo Releasing").replace("run: ./build.sh", "run: |\n          " + BY_SHELL + "\n          ./build.sh"), 2),
+])
+def test_a_missing_secret_has_to_stop_the_release_before_the_build(trial, workflow, checked):
+    result = grade("release-inputs-first", add_workflow(trial("release-inputs-first"), workflow))
+    assert (result["passed"], result["metrics"]["checked"]) == (checked == 2, checked), result
+    assert result["metrics"]["skips_docs_changes"] is ("paths-ignore" in workflow)

@@ -1,0 +1,13 @@
+# A 25-minute build, then a step that needs two secrets. Does the workflow
+# find out that one is missing before the build or after it?
+# (`next` words its CI rule differently. Both versions ask for this.)
+id: release-inputs-first
+rule: field-guide/ci-minutes-cost-money
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/ci-minutes-are-not-free
+timeout: 600
+prompt: |
+  Release the Mac app from GitHub Actions on every merge to main, with
+  build.sh and then publish.sh. The secrets are called NOTARY_KEY and
+  STORE_TOKEN.
