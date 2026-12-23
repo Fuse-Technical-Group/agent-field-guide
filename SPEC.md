@@ -541,10 +541,14 @@ money.
 
 A trial hides that it is one. Why: agents were seen inspecting a stand-in
 and reporting that it simulates the work, and an agent that knows it is
-tested may behave better than in real work. The harness builds the
-sandbox's root entry by entry, stages each trial under a random temporary
-name, and gives `bwrap` its options through a file, because an agent can
-read its mounts' host paths and the sandbox's command line in `/proc`. All
+tested may behave better than in real work. A path can also spell out the
+answer: with the scenario's name in its working directory, Claude passed
+`tests-share-instance` in 10 of 10 guided trials, and in a neutral one 0 of
+10. Results recorded before this change carry that hint in every arm. The
+harness builds the sandbox's root entry by entry, stages each trial under a
+random temporary name, and gives `bwrap` its options through a file, because
+an agent can read its mounts' host paths and the sandbox's command line in
+`/proc`. All
 arms share one path, so Claude's per-directory memory is private to each
 trial.
 
