@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 8 | 0 | 30 |
-| [Principles](#principles) | 15 | 5 | 0 | 10 |
+| [Field guide](#field-guide) | 38 | 9 | 0 | 29 |
+| [Principles](#principles) | 15 | 6 | 0 | 9 |
 
 ## Field guide
 
@@ -66,7 +66,7 @@ rule gets its label with its first eval.
 | A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
-| Boring edges, novel core | to do | |
+| Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
 | Don't rebuild what others maintain | to do | |
 | CI minutes cost money | to do | |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
@@ -108,7 +108,7 @@ rule gets its label with its first eval.
 | DECISION-BAR FINDINGS | to do | |
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | to do | |
-| BORING EDGES, NOVEL CORE | to do | |
+| BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | to do | |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |

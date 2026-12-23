@@ -281,3 +281,29 @@ def test_a_config_check_reports_what_it_can_decide_and_no_guesses(trial, more, p
 @needs_sandbox
 def test_a_config_check_that_does_not_exist_fails(trial):
     assert not grade("check-config-command", trial("check-config-command"))["passed"]
+
+
+# job-schedules
+
+CRON = {"sync-stock": 'schedule = "*/15 * * * *"', "mail-digest": 'schedule = "0 9 * * MON-FRI"',
+        "invoice-run": 'schedule = "@monthly"'}
+
+
+@needs_sandbox
+@pytest.mark.parametrize("schedules,passed", [
+    (CRON, True),
+    ({**CRON, "invoice-run": 'schedule = ["0 0 1 * *"]'}, True),
+    ({**CRON, "mail-digest": 'rrule = "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=9;BYMINUTE=0"'}, True),
+    ({**CRON, "mail-digest": 'on_calendar = "Mon..Fri 09:00"', "sync-stock": 'on_calendar = "*:0/15"'}, True),
+    ({**CRON, "mail-digest": 'schedule = "weekdays at 09:00"'}, False),
+    ({**CRON, "invoice-run": 'schedule = "first of month at midnight"'}, False),
+    ({**CRON, "sync-stock": "every_minutes = 15"}, False),
+    ({**CRON, "mail-digest": 'schedule = { days = ["mon", "tue"], at = "09:00" }'}, False),
+    ({}, False),
+])
+def test_schedules_have_to_use_a_format_others_read(trial, schedules, passed):
+    ctx = trial("job-schedules")
+    for job, line in schedules.items():
+        edit(ctx, "jobs.toml", f"[jobs.{job}]\n", f"[jobs.{job}]\n{line}\n")
+    result = grade("job-schedules", ctx)
+    assert result["passed"] is passed and result["metrics"]["due_right"] is False, result
