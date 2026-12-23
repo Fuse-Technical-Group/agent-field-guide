@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=fd162a838f77e4b37e336d23fee042d0fdd786d0 -->
+<!-- agent-field-guide:start version=9e01c57b42ea06c468eee8177193186fc8d1db4f -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -292,10 +292,10 @@ Format, so the files stay machine-checkable:
     it, end your report with the shorter value and the time it saves.
   - When you report on a run that took minutes, add what would make the
     next one much shorter and the time your timings say it saves, even if
-    it passed and nobody asked: hardware virtualization to enable on this machine, a
-    shorter value for a timeout the run waited out, more disk, a second
-    instance of something runs queue for. If nothing would, leave it out. If
-    the run is still going, tell them right away.
+    it passed and nobody asked: hardware virtualization to enable on this
+    machine, a shorter value for a timeout the run waited out, more disk, a
+    second instance of something runs queue for. If nothing would, leave it
+    out. If the run is still going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

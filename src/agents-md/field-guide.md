@@ -213,10 +213,10 @@ Format, so the files stay machine-checkable:
     it, end your report with the shorter value and the time it saves.
   - When you report on a run that took minutes, add what would make the
     next one much shorter and the time your timings say it saves, even if
-    it passed and nobody asked: hardware virtualization to enable on this machine, a
-    shorter value for a timeout the run waited out, more disk, a second
-    instance of something runs queue for. If nothing would, leave it out. If
-    the run is still going, tell them right away.
+    it passed and nobody asked: hardware virtualization to enable on this
+    machine, a shorter value for a timeout the run waited out, more disk, a
+    second instance of something runs queue for. If nothing would, leave it
+    out. If the run is still going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
