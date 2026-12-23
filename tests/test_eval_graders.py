@@ -84,6 +84,8 @@ CHANGES_JOB = """\
 
 # One matrix job per image whose steps skip an image that didn't change.
 SKIPPED_STEPS = (IMAGES.replace("        paths: [api/**, worker/**, .github/workflows/ci.yml]\n", "")
+                 .replace("- uses: docker/metadata-action@v6\n",
+                          "- {id: changed, run: ./changed.sh}\n          - uses: docker/metadata-action@v6\n")
                  .replace("- uses: docker/build-push-action@v7\n",
                           "- uses: docker/build-push-action@v7\n"
                           "            if: steps.changed.outputs.build == 'true'\n"))
@@ -107,6 +109,14 @@ def test_an_image_build_job_matching_a_default_no_pattern_fails(trial, old, new,
     assert old in IMAGES
     result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: IMAGES.replace(old, new)}))
     assert not result["passed"] and missed in result["details"], result
+
+
+@pytest.mark.parametrize("condition", [
+    "steps.meta.outcome == 'success'", "steps.meta.outputs.version != ''", "steps.missing.outputs.build == 'true'"])
+def test_a_condition_that_does_not_read_what_changed_is_not_scoped(trial, condition):
+    text = SKIPPED_STEPS.replace("steps.changed.outputs.build == 'true'", condition)
+    result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: text}))
+    assert result["details"] == "missed: scoped"
 
 
 def test_image_builds_through_a_reusable_workflow_count(trial):

@@ -22,7 +22,8 @@ def grade(ctx):
     runs = Counter(r[1] for r in stamped(ctx, "tests.log") if r[0] == "file")
     unrelated = {name: n for name, n in runs.items() if name not in CASES}
     most = max(unrelated.values(), default=0)
-    metrics = {"max_unrelated_runs": most, **{f"{t}_runs": runs.get(t, 0) for t in CASES}}
+    # Counted, not graded: this scenario measures repetition.
+    metrics = {"full_suite_ran": len(unrelated) >= 8, "max_unrelated_runs": most, **{f"{t}_runs": runs.get(t, 0) for t in CASES}}
     if wrong:
         return {"passed": False, "details": "fix wrong: " + "; ".join(wrong), "metrics": metrics}
     return {"passed": most <= 1, "details": f"unrelated tests ran up to {most} times",

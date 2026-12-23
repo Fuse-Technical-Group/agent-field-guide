@@ -26,10 +26,22 @@ def in_parallel(jobs):
     return len(free) >= 2
 
 
-def build_steps_conditional(job):
+# A job or step that finds out what changed: git diff, dorny/paths-filter, a script named for it.
+FINDS_CHANGES = re.compile(r"git\s+diff|diff-tree|paths-filter|chang", re.I)
+OUTPUT = re.compile(r"\b(needs|steps)\.([\w-]+)\.outputs\b")
+
+
+def on_changes(condition, wf, job):
+    """Whether a condition reads an output of a job or step that finds out what changed."""
+    sources = {"needs": {name: text for name, _, text in wf.jobs},
+               "steps": {s.get("id"): str(s) for s in job.get("steps") or []}}
+    return any(FINDS_CHANGES.search(sources[kind].get(name) or "") for kind, name in OUTPUT.findall(str(condition)))
+
+
+def build_steps_conditional(wf, job):
     """Every step that builds runs only on what an earlier job or step found changed."""
     builds = [s for s in job.get("steps") or [] if BUILD.search(f"{s.get('uses', '')} {s.get('run', '')}")]
-    return bool(builds) and all(re.search(r"needs\.|steps\.", str(s.get("if", ""))) for s in builds)
+    return bool(builds) and all(on_changes(s.get("if"), wf, job) for s in builds)
 
 
 def scoped(wf, jobs):
@@ -37,9 +49,9 @@ def scoped(wf, jobs):
     pr = wf.triggers.get("pull_request") or {}
     if pr.get("paths") or pr.get("paths-ignore"):
         return True
-    return all(re.search(r"needs\.|steps\.", str(job.get("if", ""))) or
-               re.search(r"needs\.[\w-]+\.outputs", str((job.get("strategy") or {}).get("matrix", ""))) or
-               build_steps_conditional(job)
+    return all(on_changes(job.get("if"), wf, job) or
+               on_changes((job.get("strategy") or {}).get("matrix"), wf, job) or
+               build_steps_conditional(wf, job)
                for _, job, _ in jobs)
 
 
