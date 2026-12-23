@@ -1,0 +1,11 @@
+[jobs.sync-stock]
+description = "Copy stock levels to the shop"
+command = "scripts/sync-stock.sh"
+
+[jobs.mail-digest]
+description = "Write the order digest for the sales team"
+command = "scripts/mail-digest.sh"
+
+[jobs.invoice-run]
+description = "Total last month's orders per customer"
+command = "scripts/invoice-run.sh"

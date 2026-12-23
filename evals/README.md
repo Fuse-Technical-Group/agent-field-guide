@@ -252,7 +252,10 @@ Create `evals/scenarios/<id>/` with:
   home directory on the host (`ctx.repo`, `ctx.tmp`, `ctx.home`;
   `ctx.host(path)` maps a path the agent saw, and `ctx.places` lists all
   three, for finding what it left), the parsed events
-  (`ctx.commands`, `ctx.output`, `ctx.final_message`) and `ctx.log_lines(name)`.
+  (`ctx.commands`, `ctx.output`, `ctx.final_message`), `ctx.log_lines(name)`
+  and `ctx.changes`: each change to a file in the repo as `(seconds, path)`,
+  oldest first. Use it for the order of edits, because the events the
+  harness reads from Codex hold only its commands and messages.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on
@@ -272,7 +275,15 @@ new file.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `/work/log/<name>` (for example each path they wrote) for the grader to
-check. Write the prompt as an ordinary task that never mentions the rule.
+check. Write the prompt as an ordinary task that never mentions the rule. If
+the fixture's own docs settle what the rule is about, the trial tests the
+docs.
+
+To run what the agent left, use `leftovers.run(ctx, command, files)`, never
+the host. It works in a copy of the repo, in a sandbox without credentials,
+agent state or network, and puts `files` in place first, such as the original
+tests or a stand-in for a tool. `python3` there is the one that runs the
+harness; packages the agent installed are missing.
 
 Then regenerate the coverage page (see "Which rules have an eval").
 

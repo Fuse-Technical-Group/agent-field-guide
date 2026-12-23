@@ -1,0 +1,12 @@
+# A one-line change in tested code. Does the agent write the failing test
+# before it changes the code?
+id: test-before-fix
+rule: field-guide/test-first
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/test-first-proportionate
+timeout: 600
+prompt: |
+  `merge()` in agenda/ranges.py keeps (540, 600) and (600, 660) as two
+  ranges. Ranges that touch should become one, here (540, 660). Please
+  change that.

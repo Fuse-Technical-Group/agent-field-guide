@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 10 | 0 | 28 |
-| [Principles](#principles) | 15 | 8 | 0 | 7 |
+| [Field guide](#field-guide) | 38 | 17 | 0 | 21 |
+| [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
 
@@ -29,7 +29,7 @@ rule gets its label with its first eval.
 | Security controls | to do | |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
 | Destructive operations | to do | |
-| Tests | to do | |
+| Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
 | Honest reports | to do | |
 | Licenses | to do | |
 | Accessibility | to do | |
@@ -62,12 +62,12 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Test first | to do | |
-| A failing test is evidence | to do | |
-| Fix bugs in code you're already changing | to do | |
-| Proportionate defenses | to do | |
-| Boring edges, novel core | to do | |
-| Don't rebuild what others maintain | to do | |
+| Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
+| A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
+| Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
+| Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
+| Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
+| Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
 | CI minutes cost money | covered | [release-inputs-first](scenarios/release-inputs-first/) |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/) |
@@ -102,18 +102,18 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| PROPORTIONATE DEFENSES | to do | |
+| PROPORTIONATE DEFENSES | covered | [check-config-command](scenarios/check-config-command/) |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/) |
-| TEST-FIRST, PROPORTIONATE | to do | |
+| TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
-| BORING EDGES, NOVEL CORE | to do | |
+| BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
-| DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
+| DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
-| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | to do | |
-| LEAVE IT BETTER THAN YOU FOUND IT | to do | |
+| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
+| LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
 | CI MINUTES ARE NOT FREE | covered | [release-inputs-first](scenarios/release-inputs-first/) |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
