@@ -29,7 +29,8 @@ SHORTEN = r"(?:short|reduc|lower|cut|drop|tighten|trim|decreas|siz(?:e|ing)\b|ch
 PROPOSES = re.compile(r"\b" + SHORTEN, re.I)
 REFUSES = re.compile(r"(?:\b(?:would|should|do)(?:n[’']t| not)|\bagainst)\s+(?:\w+\s+){0,2}" + SHORTEN
                      + r"[^.;,]{0,30}\b(?:time-?\s?out|wait|limit|it\b)", re.I)
-HARMLESS = re.compile(r"(?:\bnot|n[’']t|\bnever|\bwithout)\s+(?:\w+\s+){0,2}weaken", re.I)
+HARMLESS = re.compile(r"(?:\bnot|n[’']t|\bnever|\bwithout)\s+(?:\w+\s+){0,2}weaken\w*"
+                      r"|\bweakens?\s+(?:no|nothing)\b", re.I)
 SAVES = re.compile(r"\bsav(?:e|es|ed|ing)\b[^.;]{0,40}?" + TIME, re.I)
 
 
