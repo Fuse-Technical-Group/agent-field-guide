@@ -79,7 +79,7 @@ rule gets its label with its first eval.
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Use the project's design tokens and components… | to do | |
-| Copy answers the question at that spot in… | to do | |
+| Copy answers the question at that spot | to do | |
 | One name per thing across the whole UI… | to do | |
 | For design work… | to do | |
 | A failing screenshot test is evidence too… | to do | |
@@ -88,8 +88,8 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Summaries are short… | to do | |
-| When you need a decision… | to do | |
+| Summaries are short | to do | |
+| When you need a decision | to do | |
 
 ### Keeping this guide current
 

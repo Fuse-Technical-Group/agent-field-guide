@@ -19,6 +19,10 @@ Notable changes to this repo are recorded here. The format is based on
   `main`, directories `dist/kandev/workflows` and `dist/kandev/prompts`
   (or `dist/overlays/<name>/kandev/prompts`), and re-run `sync.sh` from
   `main` in repos that installed the starter files.
+- Three field guide rules got a bold label from their own opening words:
+  "Copy answers the question at that spot", "Summaries are short" and
+  "When you need a decision". No word changed, but repos that installed the
+  guide are offered an update.
 
 ### Added
 
