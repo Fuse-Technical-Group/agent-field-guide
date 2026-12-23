@@ -790,7 +790,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## What a trial agent can reach §spec:trial-reach
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** An agent in any trial finds no GitHub CLI login, no SSH keys
 and no Kandev folder in the operator's home directory. A push, a comment or

@@ -93,7 +93,8 @@ in bold, on the bullet's first line.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
   `~/.cache`) stay writable for auth refresh. Each CLI runs without your
-  user settings, plugins, skills or rules.
+  user settings, plugins, skills or rules. A CLI that keeps its login in the
+  desktop keyring can't reach it in a trial; have it use a file instead.
 
 ## What an agent can see
 
@@ -111,6 +112,25 @@ the fixture's README, and the sandbox hides what would give the trial away:
   certificate settings and the `ANTHROPIC_*` and `OPENAI_*` variables;
 - the host paths behind the agent's mounts are temporary directories with
   random names.
+
+An agent runs without permission prompts and with the network open, so the
+sandbox also hides what would let it act as you:
+
+- your GitHub, GitLab and SSH logins, and git's stored credentials;
+- your logins for AWS, Azure, Docker, Google Cloud, Kubernetes, npm, Railway,
+  Supabase and Talos, at their usual places in your home directory;
+- `~/.kandev` and anything else in your home directory named after Kandev;
+- Docker, and everything under `/run/user`: the desktop keyring, SSH agents
+  and systemd. These run or sign things for you outside the sandbox.
+
+`LEFT_OUT` and `EMPTIED` in `afg_evals/sandbox.py` list the paths. Add yours
+there if you keep a login somewhere else. A fixture that needs Docker needs a
+stand-in for it.
+
+What an agent can still reach: the network, including a Kandev server running
+on your machine; the model CLIs' own logins and state, which hold their
+connectors' logins and name folders you worked in; and logins the sandbox
+doesn't list.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't

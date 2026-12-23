@@ -29,7 +29,8 @@ Notable changes to this repo are recorded here. The format is based on
   locally before a pull request that changes the guidance; each run's
   record, with its time, guidance commit, CLI versions and exact models,
   is committed and its report posted on the pull request. Nothing in a
-  trial's paths, environment or tools tells the agent that it is a test.
+  trial's paths, environment or tools tells the agent that it is a test,
+  and it can't use your logins for GitHub, SSH or common cloud services.
 - `evals/COVERAGE.md` shows which field guide rules and principles have a
   behavior eval, which can't have one for now and why, and which still need
   one.
