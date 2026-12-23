@@ -25,10 +25,12 @@ Notable changes to this repo are recorded here. The format is based on
   infrastructure or hardware, and enforcing a check where a bad merge would
   break production. Everything else runs in the repo's local check command.
   Six wasteful patterns need a recorded reason, and PR review lens B flags
-  them.
+  them. That a check is required to merge is not such a reason.
 - Principle 15 and "Fast feedback at equal quality" say to share one
   instance across tests that only read, isolate tests that write, and cache
-  slow installs and builds.
+  slow installs and builds. New tests don't copy one that starts its own
+  slow instance, and runs the docs keep apart go in parallel when each can
+  have its own copy of what they share.
 - Governance setup offers a pre-push hook that runs the local check command
   for the pushed files, in place of the pre-commit hook. An existing
   pre-commit hook stays, and a `Governance setup:` line that names one now
@@ -53,7 +55,8 @@ Notable changes to this repo are recorded here. The format is based on
   add value, which a model no longer needs, and which regressed. Run them
   locally before a pull request that changes the guidance; each run's
   record, with its time, guidance commit, CLI versions and exact models,
-  is committed and its report posted on the pull request.
+  is committed and its report posted on the pull request. Nothing in a
+  trial's paths, environment or tools tells the agent that it is a test.
 - Principle 15, fast feedback at equal quality, and a matching field
   guide rule. Agents diagnose slow runs, run VMs hardware-accelerated,
   run independent work in parallel and give each run its own copy of a
@@ -78,7 +81,8 @@ Notable changes to this repo are recorded here. The format is based on
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and
-  says what it kept.
+  says what it kept. In the field guide this covers what piles up over
+  long work, and the deliverable, as the user sees it, is left alone.
 - Public release under the MIT license. The starter files install and
   update without a GitHub login.
 - The governance lint checks that README.md has Installation, Usage and

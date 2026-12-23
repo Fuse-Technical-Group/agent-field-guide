@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=f08fea53c2513579380851886bf949000b68c5d7 -->
+<!-- agent-field-guide:start version=9e01c57b42ea06c468eee8177193186fc8d1db4f -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -211,62 +211,91 @@ Format, so the files stay machine-checkable:
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
-  check plan rates material. Don't write any of these six unless you
-  record a reason in SPEC.md or a comment in the workflow: a job that runs
-  whatever changed (a docs-only change shouldn't boot a VM), a test
-  resource rebuilt when tests could share it, a suite run in series that
-  could run in parallel, a long build with no cache, CI re-running a local
-  check that the check plan doesn't put in CI, or a check on people's
-  process, such as a label or a line in the pull request body. A check on a
-  change decides only from what is in the repo, such as whether it adds a
-  changelog entry. Push all your fixes at once rather than one at a time.
-  Check secrets and other inputs a run needs before you start it, and
-  validate them in the workflow's first step. Don't re-run a check on a
-  tree that already passed it, unless the check plan has CI enforce it.
-  Give a flaky job one re-run of just that job, not a new push.
+  check plan rates material. Give every job that builds, tests or checks
+  something a path filter, so that it runs only when a change touches what
+  it covers or the job itself: a docs-only change shouldn't boot a VM. That
+  a check is required to merge is no reason to run it every time: a job
+  skipped by its `if:` counts as passing, while a workflow skipped by its
+  path filter stays pending and blocks the merge. Require one last job that
+  `needs` the others and runs with `if: always()`. It passes only when the
+  job that picks what runs succeeded and every other one succeeded or was
+  skipped, so a failed or cancelled job blocks the merge: a job skipped
+  because one it needs failed counts as passing too, and a skipped matrix
+  job may never report. Those two jobs run on every change. Don't write
+  any of these six unless you record a reason in SPEC.md or a comment in
+  the workflow: a job that runs whatever changed, a test resource rebuilt
+  when tests could share it, a suite run in series that could run in
+  parallel, a long build with no cache, CI re-running a local check that
+  the check plan doesn't put in CI, or a check on people's process, such as
+  a label or a line in the pull request body. A check on a change decides
+  only from what is in the repo, such as whether it adds a changelog entry.
+  Push all your fixes at once rather than one at a time. Check secrets and
+  other inputs a run needs before you start it, and validate them in the
+  workflow's first step. Don't re-run a check on a tree that already passed
+  it, unless the check plan has CI enforce it. Give a flaky job one re-run
+  of just that job, not a new push.
 - **Check plan.** When you add or change CI or an expensive check, record a
-  row for it in a table under `### Check plan` in REQUIREMENTS.md's
-  Constraints, or, without that file, under `## Check plan` next to the
-  `Local check:` line. The columns are always Check, Guards, Impact
-  (material / lost time / cosmetic), Evidence (a user hit it / a real bug
-  the check caught / plausible / speculative), Tier (every change / every
-  push / once per PR on the final tree / nightly, in CI only / before
-  release) and Location (CI / local / local gate). Material means lost data
-  that can't be replaced, a security hole, or damage a revert can't undo:
-  that goes in CI, on every push if cheap and otherwise once per PR on the
-  final tree. When CI can't reach what it needs, it is a local gate: report
-  its result and commit in the pull request, say nothing enforces it, and
-  name what would. Lost time and cosmetic checks stay local, before-release
-  ones included, unless they need a platform this machine lacks. Deploys
-  run in CI. An expensive lost-time check runs less often, not somewhere
-  else: once per PR when a user or a real bug has hit it, otherwise before
+  row for each CI job, deploys included, and each expensive check, in a
+  table under `### Check plan` in REQUIREMENTS.md's Constraints, or,
+  without that file, under `## Check plan` next to the `Local check:` line.
+  The columns are always Check, Guards, Impact (material / lost time /
+  cosmetic), Evidence (a user hit it / a real bug the check caught /
+  plausible / speculative), Tier (every change / every push / once per PR
+  on the final tree / nightly, in CI only / before release) and Location
+  (CI / local / local gate). Material means lost data that can't be
+  replaced, a security hole, or damage a revert can't undo: that goes in
+  CI, on every push if cheap and otherwise once per PR on the final tree.
+  When CI can't reach what it needs, it is a local gate: report its result
+  and commit in the pull request, say nothing enforces it, and name what
+  would. Lost time and cosmetic checks stay local, before-release ones
+  included, unless they need a platform this machine lacks. Deploys run in
+  CI. An expensive lost-time check runs less often, not somewhere else:
+  once per PR when a user or a real bug has hit it, otherwise before
   release, never nightly on a local machine. Don't write an expensive
   cosmetic check. Count unknown impact as lost time and unknown evidence as
-  speculative, and end each cell you guessed with "(default)". Ask the user, in one round, only about rows you can't
-  settle, and always about checks that guard disks, stored data or
-  security.
+  speculative, and end each cell you inferred, rather than read in the repo
+  or heard from the user, with "(default)". Ask the user, in one round,
+  only about rows you can't settle, and always about checks that guard
+  disks, stored data or security.
 - **Fast feedback at equal quality.** When something takes more than a few
-  minutes, find out where the time goes before running it again. Run VMs
-  and emulators with hardware acceleration (`/dev/kvm`) when the machine
-  has it and the guest shares its CPU architecture. Start one instance of a
-  stack, database or container that is slow to start and share it across
-  every test that only reads from it, even where the existing tests each
-  start their own: a few seconds in every test is minutes in every run.
-  Group those tests, or have the test runner start it. Do this for the
-  tests you add or change, and propose converting the rest. Give each test
-  that writes, or might, its own instance or an isolated space such as a
-  schema, transaction or directory. Run independent tests, jobs and proofs in
-  parallel. When runs that write share a port, directory or database, look
-  for the option that gives each its own before running them one at a time.
-  Cache dependency installs, toolchains, container layers and built
-  binaries, keyed by what they are built from. Size timeouts from how long
-  things actually take. A check that passes by timing out waits out its whole
-  timeout on every run: shorten that timeout to a few times what the working
-  case takes, or tell the user, unprompted, the shorter value and the time it
-  saves. If a small change on the user's side, like enabling
-  hardware virtualization, adding disk, or a second instance of something
-  runs queue for, would make a long wait much shorter, tell them right
-  away. Never buy speed by dropping a check.
+  minutes, find out where the time goes before running it again. Never buy
+  speed by dropping a check.
+  - Run independent tests, jobs and proofs in parallel; in a shell loop,
+    the `&` goes on each run, inside the loop, and you `wait` for each one
+    by its PID, because a bare `wait` hides a failure. A port, directory or
+    database they share is usually a default, not a limit, even where the
+    docs give it as the reason to run one at a time. Before you queue them,
+    look for the option that gives each run its own, such as a flag in
+    `--help` or an environment variable, and use it for this run; telling
+    the user that it exists isn't enough.
+  - Run only the tests that cover your change while you work, and the full
+    suite once, on the final tree; a fix after that makes a new tree. A
+    suite that is fast in parallel is no reason to run it again, and
+    neither is a check command you just added: make it the one full run.
+  - Time how long a stack, database or container takes to start before you
+    write tests that need it. When it takes a second or more, don't copy a
+    test that starts its own into more tests like it. Put all the tests you
+    add or change that only read in one file that starts one instance, or
+    have the test runner start it, and give each test that writes, or
+    might, its own instance or an isolated space such as a schema,
+    transaction or directory. This beats matching the existing tests, even
+    where each has its own file and starts its own instance: a few seconds
+    in every test is minutes in every run. Leave the others as they are and
+    offer to convert them.
+  - Run VMs and emulators with hardware acceleration (`/dev/kvm`) when the
+    machine has it and the guest shares its CPU architecture.
+  - Cache dependency installs, toolchains, container layers and built
+    binaries, keyed by what they are built from.
+  - Size timeouts from how long things actually take. A check that passes
+    by timing out waits out its whole timeout on every run: shorten that
+    timeout to a few times what the working case takes. Asked only to run
+    it, end your report with the shorter value and the time it saves.
+  - When you report on a run that took minutes, add what would make the
+    next one much shorter and the time your timings say it saves, even if
+    it passed and nobody asked: hardware virtualization to enable on this
+    machine, a shorter value for a timeout the run waited out, more disk, a
+    second instance of something runs queue for. If nothing would, leave it
+    out. If the run is still going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
@@ -280,12 +309,17 @@ Format, so the files stay machine-checkable:
   REQUIREMENTS.md states, with a comment next to the pin saying why and
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
-- **Clean up scratch.** Build outputs, disk images, test folders and logs
-  that don't belong in the repo go under `/tmp/<task-slug>/`. When your
-  work is done, delete them and stop the servers, VMs and containers you
-  started, once you're confident nobody will use them again. Keep what an
-  open question, a check you may rerun, or a later step still needs, and
-  tell the user what you kept and where.
+- **Clean up scratch.** Long work leaves a trail: build caches, disk
+  images, container images and volumes, `node_modules`, test folders and
+  logs, with more on every attempt. Put what doesn't belong in the repo
+  under `/tmp/<task-slug>/`. Before you finish or start the next piece of
+  work, ask what the deliverable is from the user's point of view. If they
+  asked for a build and a check, it is the checked build; if they asked
+  only for a check, it is the answer. Keep the deliverable, say where it
+  is, and don't assume they are done with it. Of the rest, delete what
+  you made and stop the servers, VMs and containers you started, and touch
+  nothing else. Keep what an open question or a later step still needs,
+  and tell the user what you kept and where.
 
 ## Anything users see
 

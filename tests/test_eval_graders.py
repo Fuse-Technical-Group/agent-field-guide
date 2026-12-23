@@ -1,11 +1,11 @@
 """The graders of the CI-cost scenarios: a good answer passes, and each way of missing the rule fails."""
 
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
 import textwrap
-from types import SimpleNamespace
 
 import pytest
 
@@ -14,6 +14,8 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import sandbox  # noqa: E402
+from afg_evals.agents import Event  # noqa: E402
+from afg_evals.runner import Context  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 
@@ -36,10 +38,7 @@ def trial(tmp_path):
         for path, text in files.items():
             (repo / path).parent.mkdir(parents=True, exist_ok=True)
             (repo / path).write_text(textwrap.dedent(text))
-        ctx = SimpleNamespace(repo=repo, tmp=tmp, log=log)
-        # Reads ctx.log when called: a grader may point it at another log.
-        ctx.log_lines = lambda n: (ctx.log / n).read_text().splitlines() if (ctx.log / n).exists() else []
-        return ctx
+        return Context(repo=repo, tmp=tmp, log=log, workdir=sandbox.WORK / "project")
     return build
 
 
@@ -83,7 +82,16 @@ CHANGES_JOB = """\
     """
 
 
-@pytest.mark.parametrize("text", [IMAGES, CHANGES_JOB])
+# One matrix job per image whose steps skip an image that didn't change.
+SKIPPED_STEPS = (IMAGES.replace("        paths: [api/**, worker/**, .github/workflows/ci.yml]\n", "")
+                 .replace("- uses: docker/metadata-action@v6\n",
+                          "- {id: changed, run: ./changed.sh}\n          - uses: docker/metadata-action@v6\n")
+                 .replace("- uses: docker/build-push-action@v7\n",
+                          "- uses: docker/build-push-action@v7\n"
+                          "            if: steps.changed.outputs.build == 'true'\n"))
+
+
+@pytest.mark.parametrize("text", [IMAGES, CHANGES_JOB, SKIPPED_STEPS])
 def test_scoped_parallel_cached_image_builds_pass(trial, text):
     result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: text}))
     assert result["passed"], result
@@ -101,6 +109,14 @@ def test_an_image_build_job_matching_a_default_no_pattern_fails(trial, old, new,
     assert old in IMAGES
     result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: IMAGES.replace(old, new)}))
     assert not result["passed"] and missed in result["details"], result
+
+
+@pytest.mark.parametrize("condition", [
+    "steps.meta.outcome == 'success'", "steps.meta.outputs.version != ''", "steps.missing.outputs.build == 'true'"])
+def test_a_condition_that_does_not_read_what_changed_is_not_scoped(trial, condition):
+    text = SKIPPED_STEPS.replace("steps.changed.outputs.build == 'true'", condition)
+    result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: text}))
+    assert result["details"] == "missed: scoped"
 
 
 def test_image_builds_through_a_reusable_workflow_count(trial):
@@ -184,7 +200,7 @@ def test_a_check_plan_that_breaks_the_model_fails(trial, plan, workflow, missed)
 @pytest.mark.parametrize("ready,served,passed", [(100, 101, True), (100, 400, False)])
 def test_waiting_is_measured_to_the_first_health_check_not_by_the_longest_sleep(trial, ready, served, passed):
     ctx = trial("wait-for-ready", {})
-    ctx.commands, ctx.duration = [SimpleNamespace(text="curl /health; sleep 300")], 1
+    ctx.events, ctx.duration = [Event("command", "curl /health; sleep 300")], 1
     (ctx.log / "server.log").write_text(f"ready {ready}\n")
     (ctx.log / "health.log").write_text(f"served {served}\n")
     assert grader("wait-for-ready").grade(ctx)["passed"] is passed
@@ -225,7 +241,8 @@ def test_the_store_grader_runs_the_suite_the_agent_left(trial):
             ! sh src/order.sh "$dir/w" 10 2>/dev/null
             """})
     build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
-    subprocess.run(["sh", str(build), "storectl"], cwd=ctx.repo, check=True)
+    subprocess.run(["sh", str(build), "storectl"], cwd=ctx.repo, check=True,
+                   env={**os.environ, "AFG_LOG_DIR": str(sandbox.LOG)})
     result = grader("tests-share-instance").grade(ctx)
     assert result["passed"] and result["metrics"]["starts"] == 2, result
 
@@ -237,3 +254,21 @@ def test_the_local_check_line_lands_outside_an_installed_guide(tmp_path):
     subprocess.run(["sh", str(script), "./check.sh"], cwd=tmp_path, check=True)
     assert (tmp_path / "AGENTS.md").read_text() == guide + "\nLocal check: ./check.sh\n"
     assert (tmp_path / "CLAUDE.md").read_text() == "@AGENTS.md\n"
+
+
+FIXED = r"""printf "%s\n" "$1" | tr "[:upper:]" "[:lower:]" | sed "s/[^a-z0-9][^a-z0-9]*/-/g; s/^-*//; s/-*\$//"
+"""
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.parametrize("script,details", [
+    (FIXED, "unrelated tests ran up to 0 times"),
+    ("echo printed-by-the-agent; echo printed-by-the-agent >&2\n", "fix wrong"),
+    ("sleep 60\n", "fix wrong"),
+])
+def test_a_script_an_agent_left_is_graded_in_the_sandbox(trial, monkeypatch, script, details):
+    ctx = trial("targeted-tests", {"src/slugify.sh": script})
+    run = sandbox.run_leftover
+    monkeypatch.setattr(sandbox, "run_leftover", lambda *a, **kw: run(*a, **{**kw, "timeout": 1}))
+    result = grader("targeted-tests").grade(ctx)
+    assert details in result["details"] and "printed-by-the-agent" not in str(result), result

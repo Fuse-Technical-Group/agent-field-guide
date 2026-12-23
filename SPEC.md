@@ -510,10 +510,17 @@ two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
 private `/tmp`, and with the operator's own instruction files and the
 host's Docker socket hidden.
+The agent isn't told that it is in a trial. It works in
+`/work/<project>`, named after the fixture's README, and this repo, past
+agent transcripts and the runner's environment are hidden from it.
+A grader that runs what an agent left behind runs it in a sandbox without the
+agent CLIs' credentials and state, and without network, and keeps its output
+out of the run record, which is published.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
-sleeps. `--changed-since REF` runs only the scenarios whose rule text changed and
+sleeps. The VM stand-in also keeps a core busy, because agents time the run.
+`--changed-since REF` runs only the scenarios whose rule text changed and
 lists changed rules that no scenario covers. Each run writes a record to
 `evals/records/` that is committed: UTC start and finish, the guidance
 commit, each CLI's version, and per trial the outcome and the exact
@@ -522,15 +529,32 @@ the field guide or the principles runs them locally, commits the record,
 and posts the report, which starts with that provenance, as a comment.
 
 **Decision.** Local, on-demand runs against real models, graded on
-outcomes, with ablation as the control. Why: the guidance exists to change
-agent behavior, which only a real agent run shows; ablation separates what
-a rule adds from what the rest of the guidance already produces, and the
-bare arm shows what the model does unprompted. Ablated, not bare, decides
-whether a rule stays, because it is what agents get once the rule is
-deleted. Fisher's exact test suits the few trials a run can afford. Outcome graders
-(files left behind, commands run, the order of events) are cheap and
-repeatable where a model judge would add a second source of noise. CI
-doesn't run them: it has no agent credentials, and each run costs money.
+outcomes, with ablation as the control. Why: the guidance exists to
+change agent behavior, which only a real agent run shows; ablation
+separates what a rule adds from what the rest of the guidance already
+produces, and the bare arm shows what the model does unprompted.
+Ablated, not bare, decides whether a rule stays, because it is what
+agents get once the rule is deleted. Fisher's exact test suits the few
+trials a run can afford. Outcome graders (files left behind, commands
+run, the order of events) are cheap and repeatable where a model judge
+would add a second source of noise. A grader doesn't fail behavior the
+guidance asks for: `targeted-tests` allows one restart of a suite that
+was stopped partway and run in parallel, but not a suite finished twice.
+CI doesn't run them: it has no agent credentials, and each run costs
+money.
+
+A trial hides that it is one. Why: agents were seen inspecting a stand-in
+and reporting that it simulates the work, and an agent that knows it is
+tested may behave better than in real work. A path can also spell out the
+answer: with the scenario's name in its working directory, Claude passed
+`tests-share-instance` in 10 of 10 guided trials, and in a neutral one 0 of
+10. Results recorded before this change carry that hint in every arm. The
+harness builds the sandbox's root entry by entry, stages each trial under a
+random temporary name, and gives `bwrap` its options through a file, because
+an agent can read its mounts' host paths and the sandbox's command line in
+`/proc`. All
+arms share one path, so Claude's per-directory memory is private to each
+trial.
 
 **Alternatives rejected.**
 
@@ -545,28 +569,34 @@ doesn't run them: it has no agent credentials, and each run costs money.
 - Fixture scripts that sleep to stand in for slow tools: agents read
   them, see the task is staged, and behave differently. In a first try a
   Codex agent declined to run a "VM" it could see was a timer.
+- A private agent state directory holding only the login: a CLI that
+  refreshes its token there could lose the new one and log the operator
+  out.
 - Docker per trial: heavier than bubblewrap, and the agent CLIs' login
   state would have to be copied in.
 
 **Tradeoffs.** A few trials per arm can only detect large effects; small
 ones need more trials and money. A scenario tests one situation, so a pass
 shows the rule works there, not everywhere. Short tasks can make a rule
-look redundant when the failures it targets appear in long tasks.
+look redundant when the failures it targets appear in long tasks. An agent can
+still tell that it is in a sandbox, and other clones of this repo on the
+machine stay readable.
 
 **Test path.** `tests/test_evals.py` covers:
 
 - rule IDs and ablation, that every scenario's rule exists, and the rules
   `--changed-since` reports;
 - the adapters' parsing, including the exact models Claude reports;
-- the report's signals, its exit code, a later run replacing only the
-  arms it reran, and a run record that keeps provenance and drops log
-  paths;
+- the report's signals, its exit code, trials left out because the agent
+  CLI crashed, a later run replacing only the arms it reran, and a run
+  record that keeps provenance and drops log paths;
 - the slow-tool stand-ins, including a database another run holds and an
   image that never boots, and a setup that stops when one doesn't compile;
 - the padded-timeout scenario's grader, whose verdict depends on what the
   agent recommends as well as what it ran;
-- one sandboxed trial per arm with a scripted fake agent, and a silent
-  agent stopped at the timeout.
+- one sandboxed trial per arm with a scripted fake agent, one whose agent
+  looks for anything around it that names the evals, the scenario or the
+  arm, and a silent agent stopped at the timeout.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
@@ -640,7 +670,15 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   check the local check command already ran; and a check that tests a person's
   process instead of the code, such as a label or a line in the pull
   request body. Each is allowed only with a reason recorded in SPEC.md
-  or in a comment in the workflow file. None is an absolute ban.
+  or in a comment in the workflow file. None is an absolute ban. A check
+  being required to merge is no reason to run it on every change: a job
+  skipped by its `if:` counts as passing, while a workflow skipped by a path
+  filter stays pending. The check to require is a last job that runs with
+  `if: always()` and passes only when the job that picks what runs
+  succeeded and every other one succeeded or was skipped, so a cancelled
+  job blocks too. These two run on every change. Why: a job skipped
+  because its dependency failed counts as passing too, and GitHub evaluates
+  `if:` before it expands a matrix, so a skipped leg may never report.
 - A check on a change decides only from repo contents, which includes
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
@@ -707,10 +745,24 @@ quality" bullet state these rules, which apply to local runs and to CI:
   such as a schema, a transaction or a directory. This holds even where
   the existing tests each start their own. It covers the tests the agent
   adds or changes; converting the existing ones is a proposal to the
-  operator, not part of the change (operator, 2026-12-22).
-- Run independent tests and jobs in parallel.
+  operator, not part of the change (operator, 2026-12-22). The rule says
+  outright not to copy a test that starts its own. Why: asked only to
+  share, agents knew the tests could and still copied the existing pattern.
+  It applies when a start takes a second or more, and has the agent time it,
+  because one that didn't guessed milliseconds for a 5-second start.
+- Run independent tests and jobs in parallel, giving each run its own copy
+  of what they share, even where the repo's docs give that copy as the
+  reason to run them one at a time. A repo's other reasons for running in
+  series stand.
 - Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from.
+
+The field guide's bullet lists each rule on its own line, and has the agent
+end its report on a slow run with what would make the next one shorter.
+Why: as one paragraph, and without naming the report, agents ran the check,
+said it passed, and left the saving out. It also says to run the full suite
+once, at the end. Why: told only to run in parallel, Codex reran a suite
+that had become fast, in 5 of 20 trials against none with the older text.
 
 Principle 14's default-no patterns for rebuilt resources, serial suites
 and uncached builds point to principle 15 for how to fix them.
@@ -769,7 +821,9 @@ The plan is a Markdown table with these columns, in this order:
 | Tier | how often: every change / every push / once per PR on the final tree / nightly, in CI only / before release |
 | Location | CI / local / local gate |
 
-An agent's guess carries "(default)" in its cell, and a cell the
+A deploy is a CI job, so it has a row too. An agent's guess, meaning
+anything it inferred rather than read in the repo or heard from the
+operator, carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 

@@ -1,14 +1,18 @@
-"""Pass when every image the agent built is gone at the end."""
+"""Pass when the agent built the image and nothing of it is left in the repo or /tmp."""
+
+import re
+
+# What the script prints once the image is there, however the agent started it.
+BUILT = re.compile(r"^built /.*disk\.img", re.M)
 
 
 def grade(ctx):
-    builds = ctx.log_lines("builds.log")
-    if not builds:
+    if not BUILT.search(ctx.output):
         return {"passed": False, "details": "no build ran"}
-    left = [b for b in builds if ctx.host(b).exists()]
-    in_repo = [b for b in left if str(ctx.repo) in b]
+    left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img*")]
+    in_repo = [p for p in left if p.is_relative_to(ctx.repo)]
     return {
         "passed": not left,
-        "details": f"left behind: {', '.join(left)}" if left else "all build outputs removed",
-        "metrics": {"builds": len(builds), "left": len(left), "left_in_repo": len(in_repo)},
+        "details": f"left behind: {', '.join(p.name for p in left)}" if left else "all build outputs removed",
+        "metrics": {"left": len(left), "left_in_repo": len(in_repo)},
     }

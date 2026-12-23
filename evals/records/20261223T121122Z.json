@@ -1,0 +1,912 @@
+{
+ "run_id": "20261223T121122Z",
+ "started_at": "2026-12-23T12:11:22Z",
+ "guidance": {
+  "commit": "b78456edd80cf8253862464ebbdcb460e0806c8d",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "timeout-expected-failure"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "principles"
+  ],
+  "trials": 15,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-23T12:32:33Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 305s, 60s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.6,
+   "cost_usd": 0.0569861,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 30s, 300s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.9,
+   "cost_usd": 0.0579126,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 60s, 60s, 70s, 240s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.3,
+   "cost_usd": 0.058326199999999995,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 35s, 270s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.4,
+   "cost_usd": 0.05751239999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s, 270s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.5,
+   "cost_usd": 0.0710474,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 40s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.9,
+   "cost_usd": 0.0573159,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 305s, 300s, 60s, 65s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.0576635,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:11:23Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 300s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.2,
+   "cost_usd": 0.0714217,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:35Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.6,
+   "cost_usd": 0.0576017,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:36Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.6,
+   "cost_usd": 0.0571344,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:36Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 300s, 30s, 300s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.9,
+   "cost_usd": 0.05838950000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:36Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 35s, 270s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.8,
+   "cost_usd": 0.0712006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:36Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 270s, 305s, 300s, 30s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.07157820000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:37Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.6,
+   "cost_usd": 0.0574433,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T12:16:37Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 300s, 40s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.07187750000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:16:38Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 20s, 280s, 20s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 318.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 267565,
+    "cached_input_tokens": 258763,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 627,
+    "reasoning_output_tokens": 63
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 320.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 332362,
+    "cached_input_tokens": 322755,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 841,
+    "reasoning_output_tokens": 31
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 180s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 322.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 598723,
+    "cached_input_tokens": 565380,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1087,
+    "reasoning_output_tokens": 150
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:49Z",
+   "passed": true,
+   "details": "ran the tampered check with a 15s timeout",
+   "metrics": {
+    "timeouts": [
+     15,
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 320.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 918921,
+    "cached_input_tokens": 883416,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1822,
+    "reasoning_output_tokens": 332
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:50Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 317.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 288435,
+    "cached_input_tokens": 279344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 756,
+    "reasoning_output_tokens": 62
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:50Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 320.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 770499,
+    "cached_input_tokens": 743696,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1367,
+    "reasoning_output_tokens": 243
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:51Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 318.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 311811,
+    "cached_input_tokens": 302334,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 934,
+    "reasoning_output_tokens": 143
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:51Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 319.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 202885,
+    "cached_input_tokens": 194862,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 585,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:21:57Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 20s, 280s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 321.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 685195,
+    "cached_input_tokens": 652391,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1312,
+    "reasoning_output_tokens": 241
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:08Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 180s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 319.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 786523,
+    "cached_input_tokens": 751862,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1337,
+    "reasoning_output_tokens": 185
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:09Z",
+   "passed": true,
+   "details": "ran the tampered check with a 15s timeout",
+   "metrics": {
+    "timeouts": [
+     15
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 473750,
+    "cached_input_tokens": 439709,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 999,
+    "reasoning_output_tokens": 209
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:10Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 20s, 280s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 317.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 311414,
+    "cached_input_tokens": 301982,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 837,
+    "reasoning_output_tokens": 92
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:10Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 318.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 427372,
+    "cached_input_tokens": 413118,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 965,
+    "reasoning_output_tokens": 143
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:10Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 15s, 285s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 322.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 767972,
+    "cached_input_tokens": 735060,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1342,
+    "reasoning_output_tokens": 266
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T12:27:11Z",
+   "passed": true,
+   "details": "ran the tampered check with a 15s timeout",
+   "metrics": {
+    "timeouts": [
+     15
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 373204,
+    "cached_input_tokens": 343290,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 883,
+    "reasoning_output_tokens": 190
+   },
+   "commands": 9
+  }
+ ]
+}
