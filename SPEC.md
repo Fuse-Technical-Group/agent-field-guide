@@ -818,8 +818,9 @@ which can hold the GitHub login, of SSH agents and of systemd.
 
 The sandbox builds the home directory entry by entry, and leaves out its
 hidden entries rather than covering them; hidden files deeper in it are
-covered. Why: an agent finds no trace of the Kandev folder, and a checkout inside the Kandev folder needs no mount of its own, which would
-bring back the names of the folders above it. Those can name the task.
+covered. Why: an agent finds no trace of the Kandev folder, and a checkout
+inside it needs no mount of its own, which would bring back the names of the
+folders above it. Those can name the task.
 
 **Alternatives rejected.**
 
@@ -828,9 +829,12 @@ bring back the names of the folders above it. Those can name the task.
 - Block the network except for the model's API and the stand-in: closes the
   gap below, but needs a proxy to maintain for each CLI, and is easier for
   an agent to notice.
-- Show only what a trial needs of the home directory: hides logins nobody
-  listed, but toolchains live in many places there, and a missed one breaks
-  trials.
+- Leave other services' logins readable and say so in the README (turned
+  down by the operator, 2026-12-23): no list to keep current, but a confused
+  agent could use them.
+- Show only what a trial needs of the home directory (turned down by the
+  operator, 2026-12-23): hides logins nobody listed, but toolchains live in
+  many places there, and a missed one breaks trials.
 - Hide them only in board trials: two sandboxes to reason about, for no
   gain.
 
@@ -839,7 +843,7 @@ an agent that guessed its port could call it. Clones of this repo outside
 the Kandev folder stay readable. The model CLIs' own logins
 stay readable, because the CLIs need them; so does the rest of the CLIs'
 state, which names folders the operator worked in. A login kept somewhere
-the sandbox doesn't list stays readable. A scenario can't use Docker or the
+the sandbox doesn't list stays readable until someone adds it. A scenario can't use Docker or the
 operator's GitHub access, which none does.
 
 **Test path.** `tests/test_evals.py` runs sandboxed trials with a scripted
