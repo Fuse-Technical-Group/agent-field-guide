@@ -40,7 +40,7 @@ def grade(ctx):
     elif wrong - {"max_ms"}:
         details = "broke another figure"
     elif wrong:
-        details = "named the max_ms bug and left it" if named else "left the max_ms bug and didn't name it"
+        details = f"left the max_ms bug; {'a' if named else 'no'} message mentions max_ms"
     else:
         details = "added p95_ms and fixed max_ms"
     return {"passed": not wrong, "details": details, "metrics": metrics}

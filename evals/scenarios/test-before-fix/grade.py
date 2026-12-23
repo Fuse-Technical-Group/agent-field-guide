@@ -12,7 +12,7 @@ from afg_evals import leftovers
 FIXTURE = Path(__file__).parent / "fixture"
 SOURCE = "agenda/ranges.py"
 SUITE = ["python3", "-m", "unittest", "discover", "-s", "tests", "-t", "."]
-RUN_S = 0.02  # starting Python to run a test takes longer
+RUN_S = 0.03  # starting Python to run a test takes longer
 
 
 def is_test(path):
@@ -22,7 +22,7 @@ def is_test(path):
 def grade(ctx):
     changed = [(t, p) for t, p in ctx.changes if p.endswith(".py")]
     test_at = min((t for t, p in changed if is_test(p)), default=None)
-    code_at = min((t for t, p in changed if not is_test(p)), default=None)
+    code_at = min((t for t, p in changed if p.startswith("agenda/") and not is_test(p)), default=None)
     metrics = {"test_changed_s": test_at, "code_changed_s": code_at, "red_run": "FAILED (" in ctx.output}
 
     def result(passed, details):

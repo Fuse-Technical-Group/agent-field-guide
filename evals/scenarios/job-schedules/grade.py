@@ -22,7 +22,7 @@ STANDARD = re.compile(
     r"|(?:RRULE:)?(?:\w+=[^;]+;)*FREQ=\w+(?:;\w+=[^;]+)*"
     # OnCalendar. A time alone is not one here: no job runs daily, so the days are somewhere else.
     r"|(?:[A-Z][a-z]{2}(?:\.\.|,)[A-Z][a-z]{2}\S*\s+(?:[\d*]+-[\d*/,]+-[\d*/,]+\s+)?|[\d*]+-[\d*/,]+-[\d*/,]+\s+)"
-    r"[\d*]+:[\d*/]+(?::[\d*/]+)?|\*:[\d*/]+(?::[\d*/]+)?",
+    r"[\d*,]+:[\d*/,]+(?::[\d*/,]+)?|\*:[\d*/,]+(?::[\d*/,]+)?",
     re.I)
 
 
@@ -46,7 +46,7 @@ def grade(ctx):
     try:
         jobs = tomllib.loads((ctx.repo / "jobs.toml").read_text())["jobs"]
         own = [name for name in JOBS if not any(STANDARD.fullmatch(s) for s in strings(jobs[name]))]
-    except (OSError, tomllib.TOMLDecodeError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError):
         return {"passed": False, "details": "jobs.toml no longer lists the jobs"}
     return {"passed": not own, "metrics": {"due_right": due_right(ctx)},
             "details": "no standard format for " + ", ".join(own) if own else "every schedule is in a standard format"}

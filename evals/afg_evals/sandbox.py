@@ -224,7 +224,8 @@ def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> 
     path = f"{PYTHON / 'bin'}{os.pathsep}{environment(credentials=False)['PATH']}"
     proc = popen(["env", f"PATH={path}", *cmd],
                  options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log), credentials=False,
-                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                 errors="replace")
     try:
         output, _ = proc.communicate(timeout=timeout)
     finally:
