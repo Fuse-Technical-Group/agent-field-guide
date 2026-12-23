@@ -751,7 +751,9 @@ quality" bullet state these rules, which apply to local runs and to CI:
 The field guide's bullet lists each rule on its own line, and has the agent
 end its report on a slow run with what would make the next one shorter.
 Why: as one paragraph, and without naming the report, agents ran the check,
-said it passed, and left the saving out.
+said it passed, and left the saving out. It also says to run the full suite
+once, at the end. Why: told only to run in parallel, Codex reran a suite
+that had become fast, in 5 of 20 trials against none with the older text.
 
 Principle 14's default-no patterns for rebuilt resources, serial suites
 and uncached builds point to principle 15 for how to fix them.

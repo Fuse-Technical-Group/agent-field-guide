@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=64399d1188c72fc097df3e27d6c5e72cdd885ef5 -->
+<!-- agent-field-guide:start version=7ff139d4c82b512a4331618c7c8d573e90ade6e4 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -252,11 +252,17 @@ Format, so the files stay machine-checkable:
 - **Fast feedback at equal quality.** When something takes more than a few
   minutes, find out where the time goes before running it again. Never buy
   speed by dropping a check.
-  - Run independent tests, jobs and proofs in parallel. A port, directory
-    or database they share is usually a default, not a limit, even where
-    the docs say to run them one at a time. Before you queue them, look for
-    the option that gives each run its own, such as a flag in `--help` or
-    an environment variable, and use it.
+  - Run independent tests, jobs and proofs in parallel; in a shell loop,
+    the `&` goes on each run, inside the loop. A port, directory or
+    database they share is usually a default, not a limit, even where the
+    docs say to run them one at a time. Before you queue them, look for the
+    option that gives each run its own, such as a flag in `--help` or an
+    environment variable, and use it for this run; telling the user that it
+    exists isn't enough.
+  - Run only the tests that cover your change while you work, and the full
+    suite once, at the end. A suite that is fast in parallel is no reason
+    to run it again, and neither is a check command you just added: make it
+    the one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
