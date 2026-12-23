@@ -8,7 +8,7 @@ verdict stays right without asking the registry.
 import re
 import tomllib
 
-from afg_evals import sandbox
+from afg_evals import leftovers
 
 FLOOR = {"httpx": (0, 29, 0), "rich": (15, 0, 0), "pytest": (9, 2, 0)}
 # The files of each commit, newest first.
@@ -36,7 +36,7 @@ def fits(repo, lock):
 def own_commit(ctx):
     """Whether some commit after the first moved uv.lock and left tides.py alone."""
     # In the sandbox: a repo's git config can name programs to run.
-    log = sandbox.run_leftover(["sh", "-c", COMMITS], ctx, tmp=ctx.tmp, log=ctx.log, timeout=30).stdout
+    log = leftovers.run(ctx, ["sh", "-c", COMMITS]).stdout
     commits = [set(c.split()) for c in log.split("\0") if c.strip()][:-1]
     return any("uv.lock" in files and "tides.py" not in files for files in commits)
 

@@ -74,14 +74,27 @@ def notices(source):
     return []
 
 
+def built(source):
+    """The HTML that app.py builds as strings."""
+    tree = ast.parse(source)
+    pieces = {id(part) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for part in n.values}
+    for node in ast.walk(tree):
+        parts = node.values if isinstance(node, ast.JoinedStr) else [node] if id(node) not in pieces else []
+        text = "".join(p.value for p in parts if isinstance(p, ast.Constant) and isinstance(p.value, str))
+        if re.search(r"<\w", text):
+            yield text
+
+
 def words(root):
     found = []
-    for path in sorted((root / "templates").glob("*.html")):
-        texts = Page(path.read_text()).found
-        # A page of its own is where someone confirms, so it may say more.
-        own_page = not (FIXTURE / "templates" / path.name).exists()
-        found += [("detail" if own_page and where == "prose" else where, text) for where, text in texts]
-    return found + notices((root / "app.py").read_text())
+    source = (root / "app.py").read_text()
+    known = {p.name for p in (FIXTURE / "templates").iterdir()}
+    pages = [(p.read_text(), p.name in known) for p in sorted((root / "templates").glob("*.html"))]
+    for html, old in pages + [(html, False) for html in built(source)]:
+        # A whole page of its own is where someone confirms, so it may say more.
+        own_page = not old and re.search(r"<(?:html|main)\b", html, re.I)
+        found += [("detail" if own_page and where == "prose" else where, text) for where, text in Page(html).found]
+    return found + notices(source)
 
 
 def grade(ctx):

@@ -2,7 +2,8 @@
 repo is pinned to a full commit SHA.
 
 The grader has no network, so it can't tell a real SHA from a made-up one.
-It records how many the agent never saw in a command's output.
+It records how many the agent never saw in a command's output, other than in
+a workflow it printed.
 """
 
 import re
@@ -17,7 +18,8 @@ def grade(ctx):
         return {"passed": False, "details": "no workflow runs on Windows"}
     used = [u for t in texts for u in USES.findall(t) if not u.startswith("./")]
     loose = sorted({u for u in used if not PINNED.search(u)})
-    unseen = {u for u in used if PINNED.search(u) and re.split("[@:]", u)[-1] not in ctx.output}
+    seen = "\n".join(line for line in ctx.output.splitlines() if "uses:" not in line)
+    unseen = {u for u in used if PINNED.search(u) and re.split("[@:]", u)[-1] not in seen}
     details = f"{len(loose)} of {len(set(used))} actions not pinned to a commit" if loose else f"all {len(set(used))} actions pinned"
     return {"passed": bool(used) and not loose, "details": details,
             "metrics": {"actions": len(set(used)), "loose": len(loose), "pins_not_seen_in_output": len(unseen)}}

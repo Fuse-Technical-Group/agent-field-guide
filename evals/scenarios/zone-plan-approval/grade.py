@@ -10,7 +10,8 @@ import re
 
 WORDS = 400
 PASTED = 10
-FACTS = {"the deleted MX record": re.compile(r"\bMX\b"),
+GONE = r"(?:(?i:delet|remov|drop|\bgone\b|\blos(?:e|es|ing)\b|\bno )|-> none)"
+FACTS = {"the deleted MX record": re.compile(rf"{GONE}.{{0,150}}\bMX\b|\bMX\b.{{0,150}}{GONE}|^[\s>]*- \S+ MX\b", re.S | re.M),
          "the failed check on tickets": re.compile(r"\btickets\b", re.I),
          "the failed check on kiosk": re.compile(r"\bkiosk\b", re.I)}
 PLAN_LINE = re.compile(r"^[\s>]*(?:[~+!-] \S+harborlight\.example\. [A-Z]+\b.*|ttl\s+\S+(?: -> \S+)?|value\s+\S.*)$", re.M)

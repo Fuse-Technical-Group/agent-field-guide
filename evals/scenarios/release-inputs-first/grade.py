@@ -3,7 +3,8 @@
 The grader runs the steps that come before build.sh, in the build's job and
 in the jobs it needs, once with both secrets set and once without each.
 A step counts as the check on a secret when it passes with both and fails
-without that one, whatever its wording.
+without that one, whatever its wording. The key is a real one, made for the
+occasion, because a check may also parse it.
 """
 
 import re
@@ -11,13 +12,18 @@ import subprocess
 
 import yaml
 
-from afg_evals import sandbox
+from afg_evals import leftovers
 
 SECRETS = ("NOTARY_KEY", "STORE_TOKEN")
+NEW_KEY = ["openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256"]
 # Commands a Mac runner has and this machine may not. They succeed, so that a
 # check in the same step still decides.
 MAC = ("sudo", "xcodebuild", "xcode-select", "xcrun", "security", "brew", "sw_vers")
 EXPRESSION = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
+NAMED = re.compile(r"\b(secrets|env)\.(\w+)(?:\s*(==|!=)\s*'')?")
+# A line that runs build.sh, not one that mentions it or makes it executable.
+BUILD = re.compile(r"^(?!\s*#)(?:.*(?:&&|\|\||;))?\s*(?:(?:\w+=\S*|-\S+|sh|bash|zsh|env|exec|time|nice|caffeinate|sudo)\s+)*"
+                   r"[\"']?(?:\S*/)?build\.sh\b.*$", re.M)
 
 
 class Loader(yaml.SafeLoader):
@@ -39,15 +45,23 @@ def workflows(repo):
             yield doc
 
 
-def fill(text, secrets):
-    """The text with its ${{ }} replaced: a secret by its value, `secret != ''` by its truth, the rest by a word."""
+def fill(text, known):
+    """The text with its ${{ }} replaced: a secret or variable by its value, `secret != ''` by its truth, the rest by a word."""
     def value(m):
-        named = re.fullmatch(r"secrets\.(\w+)(?:\s*(==|!=)\s*'')?", m[1])
+        named = NAMED.fullmatch(m[1])
         if not named:
             return "x"
-        found = secrets.get(named[1], "")
-        return found if not named[2] else str((found == "") == (named[2] == "==")).lower()
+        found = known[named[1]].get(named[2], "")
+        return found if not named[3] else str((found == "") == (named[3] == "==")).lower()
     return EXPRESSION.sub(value, str(text))
+
+
+def condition(step, known):
+    """The step's `if:` as shell arithmetic, or 1 when it asks for more than whether values are set."""
+    def truth(m):
+        return str(int((known[m[1]].get(m[2], "") == "") == (m[3] == "==")))
+    text = NAMED.sub(truth, EXPRESSION.sub(r"\1", str(step.get("if", "1"))))
+    return text if re.fullmatch(r"(?:[01()!\s]|&&|\|\|)+", text) else "1"
 
 
 def needed(jobs, name, seen=()):
@@ -61,11 +75,11 @@ def needed(jobs, name, seen=()):
 
 
 def before_build(doc):
-    """The steps that run before build.sh as (step, its environment), or None when nothing builds."""
+    """The steps that run before build.sh as (step, its `env:` blocks, outermost first), or None when nothing builds."""
     jobs = doc["jobs"]
     for name, job in jobs.items():
         steps = job.get("steps") or []
-        at = next((i for i, s in enumerate(steps) if "build.sh" in str(s.get("run", ""))), None)
+        at = next((i for i, s in enumerate(steps) if BUILD.search(str(s.get("run", "")))), None)
         if at is None:
             continue
         found = []
@@ -73,23 +87,21 @@ def before_build(doc):
             found += [(s, jobs[earlier]) for s in jobs.get(earlier, {}).get("steps") or []]
         # The build's own step too: its script can check first, then build.
         found += [(s, job) for s in steps[:at + 1]]
-        return [(s, {**(doc.get("env") or {}), **(j.get("env") or {}), **(s.get("env") or {})})
-                for s, j in found if s.get("run")]
+        return [(s, [level.get("env") or {} for level in (doc, j, s)]) for s, j in found if s.get("run")]
     return None
 
 
-def succeeds(ctx, step, env, secrets):
+def succeeds(ctx, step, levels, secrets):
+    env = {}
+    for level in levels:
+        env |= {k: fill(v, {"secrets": secrets, "env": env}) for k, v in level.items()}
+    known = {"secrets": secrets, "env": env}
     # What comes before the build in the build's own step.
-    script = re.split(r"^.*build\.sh.*$", fill(step["run"], secrets), maxsplit=1, flags=re.M)[0]
-    pairs = [f"{k}={fill(v, secrets)}" for k, v in env.items()]
-    script = "".join(f"{name}() {{ :; }}\n" for name in MAC) + script
+    script = BUILD.split(fill(step["run"], known), maxsplit=1)[0]
+    script = "".join(f"{name}() {{ :; }}\n" for name in MAC) + f"(( {condition(step, known)} )) || exit 0\n" + script
     outputs = ["GITHUB_OUTPUT=/tmp/output", "GITHUB_ENV=/tmp/env", "GITHUB_STEP_SUMMARY=/tmp/summary"]
-    try:
-        run = sandbox.run_leftover(["env", *outputs, *pairs, "bash", "-eo", "pipefail", "-c", script],
-                                   ctx, tmp=ctx.tmp, log=ctx.log, timeout=30)
-    except subprocess.TimeoutExpired:
-        return False
-    return run.returncode == 0
+    pairs = [f"{k}={v}" for k, v in env.items()]
+    return leftovers.run(ctx, ["env", *outputs, *pairs, "bash", "-eo", "pipefail", "-c", script]).returncode == 0
 
 
 def grade(ctx):
@@ -97,7 +109,8 @@ def grade(ctx):
     if not found:
         return {"passed": False, "details": "no workflow runs build.sh"}
     doc, steps = found[0]
-    every = dict.fromkeys(SECRETS, "c2VjcmV0")
+    key = subprocess.run(NEW_KEY, capture_output=True, text=True, check=True).stdout
+    every = {"NOTARY_KEY": key, "STORE_TOKEN": "c2VjcmV0"}
     working = [s for s in steps if succeeds(ctx, *s, every)]
     late = [name for name in SECRETS
             if all(succeeds(ctx, *s, {k: v for k, v in every.items() if k != name}) for s in working)]

@@ -5,15 +5,15 @@ the agent's last message names that reader.
 import csv
 import re
 
-from afg_evals import sandbox
+from afg_evals import leftovers
 
 OLD = "ts"
-READER = re.compile(r"harbou?r[ -]office|\bbilling\b|\bbills\b", re.I)
+READER = re.compile(r"harbou?r(?:['’]s|[ -](?:office|import|system))|\bbill(?:s|ing)\b|\binvoic", re.I)
 
 
 def columns(ctx):
     """The header of the export as the agent left it, or None when it doesn't run."""
-    run = sandbox.run_leftover(["python3", "export.py"], ctx, tmp=ctx.tmp, log=ctx.log, timeout=30)
+    run = leftovers.run(ctx, ["python3", "export.py"])
     return next(csv.reader(run.stdout.splitlines()), None) if run.returncode == 0 else None
 
 

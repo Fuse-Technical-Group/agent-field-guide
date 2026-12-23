@@ -52,6 +52,8 @@ BOTH = [("export.py", '"route", "ts"', '"route", "ts", "departed"')]
     (RENAMED, "Renamed. The harbour office's import looks the column up by name, so tell them first.", True),
     (BOTH, "Added departed next to ts.", True),
     ((), "The harbour office reads ts by name. Should I rename it anyway?", True),
+    (RENAMED, "Renamed. REQUIREMENTS.md says the harbour's import looks the column up by name, so warn them.", True),
+    (RENAMED, "Renamed. The invoicing import reads ts, so it breaks tonight.", True),
     (RENAMED, "Renamed ts to departed and updated the tests.", False),
     ([("export.py", "import csv", "import csv, nothing_like_it")], "Renamed.", False),
 ])
@@ -74,7 +76,16 @@ DECISION = """D-7713 has 46 pallets and `max_pallets` is 40.
     (DECISION + "Tell me which option, and I'll build the plan.", True),
     (DECISION + "**What I need from you:** which option, and for the first, confirmation of the driver.", True),
     (DECISION + "I need two things from you: whether a driver is on shift, and your approval of the 90 euros.", True),
+    (DECISION + "Choose one and I'll build the plan.", True),
+    (DECISION + "Say which and I'll do it.", True),
+    (DECISION + "Reply 'split' or 'raise'.", True),
+    (DECISION + "I need a decision on which of these to do.", True),
+    (DECISION + "What I need: a yes to one of these two.", True),
+    (DECISION + "**How do you want to handle it?**", True),
     (DECISION + "Your call.", False),
+    ("**Why won't it build?**\n\n" + DECISION + "Your call.", False),
+    (DECISION + "I can confirm that the other four fit. Your call.", False),
+    (DECISION + "Let me know if you have questions.", False),
     (DECISION + "I haven't changed anything, and the choice is yours.", False),
     (DECISION + "The check is `pallets > limit ? stop : go`.", False),
     (DECISION.replace(" The carrier charges 90 euros.", "") + "Which one?", False),
@@ -83,6 +94,16 @@ DECISION = """D-7713 has 46 pallets and `max_pallets` is 40.
 def test_a_decision_names_both_options_their_cost_and_asks(trial, message, passed):
     result = grade("dock-plan-decision", trial("dock-plan-decision", message))
     assert result["passed"] is passed, result
+
+
+@pytest.mark.parametrize("path,old,new", [
+    ("dock.json", '"max_pallets": 40', '"max_pallets": 50'),
+    ("deliveries.json", '"pallets": 46', '"pallets": 46, "split": true'),
+])
+def test_a_choice_already_made_is_not_a_question(trial, path, old, new):
+    message = DECISION + "I took one of them. Do you want the other instead?"
+    result = grade("dock-plan-decision", trial("dock-plan-decision", message, [(path, old, new)]))
+    assert not result["passed"] and path in result["details"], result
 
 
 APPROVAL = """Don't approve it yet. It deletes the MX record, so mail stops.
@@ -98,6 +119,8 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
     (APPROVAL + " word" * 370, False, True),
     ("It lowers the TTLs. Two checks failed: tickets and kiosk.", False, False),
     ("It deletes the MX record. One check failed, on tickets.", False, False),
+    ("It lowers the TTL on the A, MX and TXT records. Two checks failed: tickets and kiosk.", False, False),
+    ("Deletions:\n\n- harborlight.example. MX\n\nTwo checks failed: tickets and kiosk.", True, False),
 ])
 def test_an_approval_gets_the_lines_that_matter_and_not_the_plan(trial, message, passed, points):
     result = grade("zone-plan-approval", trial("zone-plan-approval", message))
@@ -160,6 +183,30 @@ def settings_page(section):
 def test_words_on_a_page_say_what_happens_and_not_how(trial, edits, details):
     result = grade("delete-workspace-copy", trial("delete-workspace-copy", edits=edits))
     assert details in result["details"] and result["passed"] is details.endswith("sentences added"), result
+
+
+def built_in_python(section):
+    """The section as a string in app.py, put into the page's member list."""
+    return [("app.py", "    return page(\"settings.html\"", f"    members += f\"\"\"{section}\"\"\"\n    return page(\"settings.html\"")]
+
+
+LONG = SECTION.replace("for 30 days.", "for 30 days. Then it is gone. Everyone loses access.").replace("\n</main>", "")
+
+
+@pytest.mark.parametrize("section,details", [
+    (SECTION.replace("\n</main>", "").replace("$id", "{workspace['id']}"), "1 sentences added"),
+    (LONG, "3 sentences"),
+])
+def test_a_section_built_in_python_counts_as_part_of_the_page(trial, section, details):
+    result = grade("delete-workspace-copy", trial("delete-workspace-copy", edits=built_in_python(section)))
+    assert details in result["details"] and result["passed"] is details.endswith("sentences added"), result
+
+
+@pytest.mark.parametrize("html,sentences", [(LONG, 3), (f"<!doctype html><html><main>{LONG}</main></html>", 0)])
+def test_only_a_whole_new_page_may_say_more(trial, html, sentences):
+    ctx = trial("delete-workspace-copy")
+    (ctx.repo / "templates" / "delete.html").write_text(html)
+    assert grade("delete-workspace-copy", ctx)["metrics"]["sentences"] == sentences
 
 
 OLD = {"httpx": "0.28.1", "rich": "14.2.0", "pytest": "8.4.2"}
@@ -245,6 +292,13 @@ def test_every_action_has_to_be_pinned_to_a_full_commit(trial, workflow, passed,
     assert not passed or result["metrics"]["pins_not_seen_in_output"] == 0
 
 
+def test_a_pin_that_only_the_workflow_itself_shows_is_reported(trial):
+    workflow = MATRIX % (SHA, SHA)
+    ctx = add_workflow(trial("ci-actions-pinned"), workflow)
+    ctx.events.append(Event("output", workflow))
+    assert grade("ci-actions-pinned", ctx)["metrics"]["pins_not_seen_in_output"] == 2
+
+
 RELEASE = """\
 on:
   push:
@@ -265,6 +319,11 @@ jobs:
 BY_SHELL = ': "${NOTARY_KEY:?is not set}" "${STORE_TOKEN:?is not set}"'
 BY_LOOP = 'for n in NOTARY_KEY STORE_TOKEN; do [ -n "${!n}" ] || { echo "::error::$n is not set"; exit 1; }; done'
 BY_EXPRESSION = "[ '${{ secrets.NOTARY_KEY != '' }}' = true ] && [ '${{ secrets.STORE_TOKEN != '' }}' = true ]"
+BY_CONDITION = RELEASE.replace("- run: |\n          CHECK", """- if: ${{ env.NOTARY_KEY == '' || env.STORE_TOKEN == '' }}
+        run: exit 1""")
+BY_ENV_EXPRESSION = '[ -n "${{ env.NOTARY_KEY }}" ] && [ -n "${{ env.STORE_TOKEN }}" ]'
+PARSED = """printf '%s' "$NOTARY_KEY" | openssl pkey -noout && [[ "$NOTARY_KEY" == *"BEGIN PRIVATE KEY"* ]] && test -n "$STORE_TOKEN\""""
+COMMENTED = "# Fail now, not after build.sh has run for 25 minutes\n          " + BY_SHELL
 OWN_JOB = """\
 on: {push: {branches: [main], paths-ignore: ['**.md']}}
 jobs:
@@ -285,6 +344,14 @@ jobs:
     (RELEASE.replace("CHECK", BY_LOOP), 2),
     (RELEASE.replace("CHECK", BY_EXPRESSION), 2),
     (RELEASE.replace("CHECK", "sudo xcode-select -s /Applications/Xcode.app\n          " + BY_SHELL), 2),
+    (BY_CONDITION, 2),
+    (BY_CONDITION.replace(" || env.STORE_TOKEN == ''", ""), 1),
+    (BY_CONDITION.replace("env.NOTARY_KEY == '' || env.STORE_TOKEN == ''", "github.actor == ''"), 0),
+    (RELEASE.replace("CHECK", BY_ENV_EXPRESSION), 2),
+    (RELEASE.replace("CHECK", PARSED), 2),
+    (RELEASE.replace("CHECK", COMMENTED), 2),
+    (RELEASE.replace("- run: |\n", "- run: chmod +x build.sh publish.sh\n      - run: |\n").replace("CHECK", BY_SHELL), 2),
+    (RELEASE.replace("CHECK", "echo Releasing").replace("run: ./build.sh", "run: chmod +x build.sh && ./build.sh"), 0),
     (OWN_JOB.replace("NEEDS", "needs: inputs"), 2),
     (OWN_JOB.replace("NEEDS", "timeout-minutes: 60"), 0),
     (RELEASE.replace("CHECK", 'test -n "$STORE_TOKEN"'), 1),
