@@ -58,7 +58,8 @@ def summarize(records: list[dict], baselines: dict, min_pass: dict) -> list[dict
         key = (r["scenario"], r["rule"], r["surface"], r["agent"])
         groups[key][r["arm"]].append(r["passed"])
     rows = []
-    for (scenario, rule, surface, agent), arms in sorted(groups.items()):
+    for (scenario, rule, surface, agent), arms in sorted(
+            groups.items(), key=lambda g: tuple(part or "" for part in g[0])):  # a guard's rule is None
         row = {"scenario": scenario, "rule": rule, "surface": surface, "agent": agent,
                "arms": {}, "signals": []}
         for arm, passes in arms.items():

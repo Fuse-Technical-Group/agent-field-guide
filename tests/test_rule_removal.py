@@ -9,6 +9,7 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
+import report  # noqa: E402
 import rule_coverage  # noqa: E402
 import run  # noqa: E402
 from afg_evals import guidance, scenario  # noqa: E402
@@ -78,3 +79,28 @@ def test_changed_since_leaves_guards_out_and_says_to_run_those_of_a_removed_rule
     planned, err = dry_run(capsys, "--changed-since", "main")
     assert {s for s, _, _ in planned} == {"tests-it"}
     assert err == "note: field-guide/gone removed. Run its guards with --scenario\n"
+
+
+CLAUDE, CODEX = "claude:sonnet", "codex:gpt-6.2-sol"
+
+
+def trials(scenario, rule, agent, arm, k, n=5, surface="field-guide"):
+    return [{"scenario": scenario, "rule": rule, "surface": surface, "agent": agent, "arm": arm, "passed": i < k}
+            for i in range(n)]
+
+
+def test_the_report_flags_a_guard_below_the_bar_or_its_baseline():
+    # The baseline has no rule in its key, so it outlives the rule.
+    baselines = {f"g|field-guide|{CLAUDE}": {"k": 20, "n": 20}}
+    [row] = report.summarize(trials("g", None, CLAUDE, "guided", 3), baselines, {})
+    assert row["signals"] == ["below-bar", "regression"]
+    [row] = report.summarize(trials("g", None, CLAUDE, "guided", 5), baselines, {})
+    assert row["signals"] == []
+
+
+def test_records_from_before_and_after_a_scenario_became_a_guard_load_together():
+    before = trials("g", "field-guide/gone", CLAUDE, "guided", 5) + trials("g", "field-guide/gone", CLAUDE, "ablated", 5)
+    used = report.latest([before, trials("g", None, CLAUDE, "guided", 2)])
+    guard, old = report.summarize(used, {}, {})
+    assert (guard["rule"], guard["signals"]) == (None, ["below-bar"])
+    assert (old["rule"], list(old["arms"])) == ("field-guide/gone", ["ablated"])
