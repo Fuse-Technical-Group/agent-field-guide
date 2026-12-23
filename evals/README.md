@@ -58,6 +58,30 @@ stays in the pull request's history next to the commit it tested.
 A new rule should come with a scenario. Run everything after a model
 upgrade to see which rules broke or became redundant.
 
+## Which rules have an eval
+
+[COVERAGE.md](COVERAGE.md) lists every field guide rule and every principle
+as covered, not testable for now, or to do. It is generated from the
+guidance, the scenarios and the reasons in `not-testable.yaml`:
+
+```shell
+uv run evals/rule_coverage.py
+```
+
+Run it and commit the page after you add, rename, label or remove a rule, add
+a scenario, or change a reason. For a rule in the field guide, run
+`uv run scripts/build.py` first. The test suite fails when the page is out of
+date. If a merge conflicts in the page, run the command again instead of
+resolving it by hand.
+
+When no scenario can test a rule for now, add its ID to `not-testable.yaml`
+with `reason` and `testable_when`. The command and the test suite reject a
+reason for a rule that doesn't exist or that has a scenario.
+
+A field guide rule without a bold label is listed by its opening words, and
+no scenario or reason can name it. To give it one, set its own opening words
+in bold, on the bullet's first line.
+
 ## Requirements
 
 - `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
@@ -169,6 +193,8 @@ and the agent's commands and messages.
 Grade outcomes, not wording. Fixture scripts can append facts to
 `/work/log/<name>` (for example each path they wrote) for the grader to
 check. Write the prompt as an ordinary task that never mentions the rule.
+
+Then regenerate the coverage page (see "Which rules have an eval").
 
 ## Adding an agent CLI
 

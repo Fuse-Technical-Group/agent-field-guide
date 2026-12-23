@@ -30,6 +30,9 @@ Notable changes to this repo are recorded here. The format is based on
   record, with its time, guidance commit, CLI versions and exact models,
   is committed and its report posted on the pull request. Nothing in a
   trial's paths, environment or tools tells the agent that it is a test.
+- `evals/COVERAGE.md` shows which field guide rules and principles have a
+  behavior eval, which can't have one for now and why, and which still need
+  one.
 - Principle 15, fast feedback at equal quality, and a matching field
   guide rule. Agents diagnose slow runs, run VMs hardware-accelerated,
   run independent work in parallel and give each run its own copy of a

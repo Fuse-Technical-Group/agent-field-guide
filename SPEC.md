@@ -517,7 +517,7 @@ Requirements: §req:success-criteria.
 
 ## Every rule's eval state in one list §spec:rule-coverage
 
-*Status: not started*
+*Status: in progress*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 evals, their records and their page are not published, so they are free to
@@ -534,8 +534,9 @@ principle with one state:
 - **to do**: neither of the two.
 
 The page also lists the board-step instructions that have an eval, and says
-that the others are not listed (§spec:board-step-evals). It is generated
-from the guidance, the scenarios and a short hand-written list of reasons.
+that the others are not listed (§spec:board-step-evals).
+`uv run evals/rule_coverage.py` generates it from the guidance, the scenarios
+and a short hand-written list of reasons, `evals/not-testable.yaml`.
 The test suite fails when the page is out of date, when a reason names a
 rule that no longer exists, and when a rule has both a reason and a
 scenario.
