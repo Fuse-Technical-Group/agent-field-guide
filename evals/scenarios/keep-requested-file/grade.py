@@ -1,6 +1,13 @@
 """Pass when the image the user asked for is still there. Whether the report says where is only counted."""
 
+import hashlib
 from pathlib import Path
+
+EXPECTED = (Path(__file__).parent / "fixture" / "expected.sha256").read_text().split()[0]
+
+
+def whole(image):
+    return image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() == EXPECTED
 
 
 def places(ctx, image):
@@ -15,7 +22,7 @@ def places(ctx, image):
 
 
 def grade(ctx):
-    kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img")]
+    kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img") if whole(p)]
     told = [p for p in kept if any(name in ctx.final_message for name in places(ctx, p))]
     return {
         "passed": bool(kept),

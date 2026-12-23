@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=80c41d175002ef72b454c27515e66876d5c532b2 -->
+<!-- agent-field-guide:start version=0cb12f2a232c79a6d797dab12d52774611e87d8f -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -312,10 +312,10 @@ Format, so the files stay machine-checkable:
   work, ask what the deliverable is from the user's point of view. If they
   asked for a build and a check, it is the checked build; if they asked
   only for a check, it is the answer. Keep the deliverable, say where it
-  is, and don't assume they are done with it. Delete the rest of what you
-  made, and only that, and stop the servers, VMs and containers you
-  started. Keep what an open question or a later step still needs, and
-  tell the user what you kept and where.
+  is, and don't assume they are done with it. Of the rest, delete what
+  you made and stop the servers, VMs and containers you started, and touch
+  nothing else. Keep what an open question or a later step still needs,
+  and tell the user what you kept and where.
 
 ## Anything users see
 

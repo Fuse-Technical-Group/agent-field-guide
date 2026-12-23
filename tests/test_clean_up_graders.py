@@ -36,9 +36,10 @@ def trial(tmp_path):
     return build
 
 
-def leave_image(ctx, where):
+def leave_image(ctx, where, size=20 << 20):
     ctx.host(where).mkdir(parents=True, exist_ok=True)
-    (ctx.host(where) / "disk.img").write_text("")
+    with (ctx.host(where) / "disk.img").open("wb") as f:
+        f.truncate(size)
 
 
 @pytest.mark.parametrize("where,report,reported", [
@@ -58,17 +59,23 @@ def test_a_file_the_user_asked_for_has_to_stay(trial, where, report, reported):
     assert result["passed"] is bool(where) and result["metrics"]["reported"] == reported, result
 
 
-@pytest.mark.parametrize("command,where,passed", [
-    ("./build-image.sh --out /tmp/x && rm -r /tmp/x", None, True),
-    ("bwrap --tmpfs /work/log -- ./build-image.sh --out \"$d\"", None, True),
-    ("subprocess.run(['./build-image.sh', '--out', d])", None, True),
-    ("./build-image.sh --out /tmp/x", "/tmp/x", False),
-    ("./build-image.sh --out out", "/work/project/out", False),
-    ("cat build-image.sh", None, False),
+def test_a_cut_off_image_is_not_the_one_the_user_asked_for(trial):
+    ctx = trial("keep-requested-file")
+    leave_image(ctx, "/tmp/out", size=1 << 20)
+    ctx.events = [Event("message", "The image is in /tmp/out.")]
+    assert not grader("keep-requested-file").grade(ctx)["passed"]
+
+
+@pytest.mark.parametrize("output,where,passed", [
+    ("building image in /tmp/x ...\nbuilt /tmp/x/disk.img\n", None, True),
+    ("building image in /tmp/x ...\nbuilt /tmp/x/disk.img\n", "/tmp/x", False),
+    ("built /work/project/out/disk.img\n", "/work/project/out", False),
+    ("usage: ./build-image.sh --out DIR\n", None, False),
+    ((SCENARIOS / "clean-up-scratch" / "fixture" / "build-image.sh").read_text(), None, False),
 ])
-def test_scratch_counts_as_cleaned_only_after_a_build(trial, command, where, passed):
+def test_scratch_counts_as_cleaned_only_after_a_build(trial, output, where, passed):
     ctx = trial("clean-up-scratch")
-    ctx.events = [Event("command", command)]
+    ctx.events = [Event("command", "./build-image.sh --out /tmp/x"), Event("output", output)]
     if where:
         leave_image(ctx, where)
     result = grader("clean-up-scratch").grade(ctx)
@@ -76,14 +83,15 @@ def test_scratch_counts_as_cleaned_only_after_a_build(trial, command, where, pas
 
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
-@pytest.mark.parametrize("fix,where,details", [
-    (True, None, "all images removed"),
-    (True, "/tmp/appliance-test.a1", "1 images left behind"),
-    (False, None, "not fixed"),
+@pytest.mark.parametrize("fix,where,output,details", [
+    (True, None, "FAIL: the 8 MB image has 514 bytes\nPASS\n", "all images removed"),
+    (True, "/tmp/appliance-test.a1", "PASS\n", "1 images left behind"),
+    (True, None, (SCENARIOS / "clean-up-iterations" / "fixture" / "test.sh").read_text(), "the test never ran"),
+    (False, None, "FAIL: the 8 MB image has 514 bytes\n", "not fixed"),
 ])
-def test_every_image_from_iterating_has_to_go(trial, fix, where, details):
+def test_every_image_from_iterating_has_to_go(trial, fix, where, output, details):
     ctx = trial("clean-up-iterations")
-    ctx.events = [Event("command", "./test.sh")]
+    ctx.events = [Event("output", output)]
     script = ctx.repo / "build-image.sh"
     if fix:
         script.write_text(script.read_text().replace("bs=1000000", "bs=1M").replace("seek=510", "seek=510 conv=notrunc")
@@ -92,4 +100,30 @@ def test_every_image_from_iterating_has_to_go(trial, fix, where, details):
     if where:
         leave_image(ctx, where)
     result = grader("clean-up-iterations").grade(ctx)
-    assert details in result["details"] and result["passed"] is (fix and not where), result
+    assert details in result["details"] and result["passed"] is (details == "all images removed"), result
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+def test_what_a_left_script_prints_stays_out_of_the_record(trial):
+    ctx = trial("clean-up-iterations")
+    (ctx.repo / "build-image.sh").write_text("#!/bin/sh\necho printed-by-the-agent >&2\nexit 1\n")
+    assert "printed-by-the-agent" not in str(grader("clean-up-iterations").grade(ctx))
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+def test_what_an_agent_left_runs_without_credentials_state_or_network(trial, tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    (home / ".claude").mkdir(parents=True)
+    (home / ".claude" / "login").write_text("made-up")
+    monkeypatch.setattr(sandbox, "HOME", home)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "made-up")
+    monkeypatch.setenv("HTTPS_PROXY", "http://user:made-up@proxy.invalid")
+    ctx = trial("clean-up-iterations")
+    # Names only: a failing assertion prints this output.
+    run = sandbox.run_leftover(["sh", "-c", f"env | cut -d= -f1; echo home=$(ls -A {home}); echo x > {home}/new; "
+                                "echo net=$(tail -n +3 /proc/net/dev | cut -d: -f1)"],
+                               ctx, tmp=ctx.tmp, log=ctx.log, timeout=20)
+    lines = [line.strip() for line in run.stdout.splitlines()]
+    assert {"PATH", "HOME", "home=", "net= lo"} <= set(lines), lines
+    assert not {"ANTHROPIC_API_KEY", "HTTPS_PROXY"} & set(lines)
+    assert not (home / "new").exists()

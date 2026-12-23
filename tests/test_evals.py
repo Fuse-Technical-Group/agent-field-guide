@@ -158,6 +158,14 @@ def test_report_fails_when_every_trial_of_an_arm_crashed(tmp_path):
     assert "no result: clean-up-scratch field-guide claude:sonnet guided" in out.stderr
 
 
+def test_report_fails_when_an_arm_only_crashed_or_failed_to_grade(tmp_path):
+    broken = [{**r, "grader_error": True} for r in trials("guided", 0, 1)]
+    for guided in (broken, broken + crashed(trials("guided", 0, 1))):
+        out = report(tmp_path, trials("ablated", 1, 5) + guided)
+        assert out.returncode == 1
+        assert "no result: clean-up-scratch field-guide claude:sonnet guided" in out.stderr
+
+
 def test_a_crashed_rerun_does_not_replace_an_earlier_run(tmp_path):
     old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
     old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 5, 5)))
@@ -229,7 +237,7 @@ FAKE_AGENT = textwrap.dedent("""\
     import json, os, subprocess, sys
     seen = [os.path.exists(p) for p in ("AGENTS.md", os.path.expanduser("~/.claude/CLAUDE.md"))]
     guided = "Clean up scratch" in (open("AGENTS.md").read() if seen[0] else "")
-    subprocess.run(["./build-image.sh", "--out", "/tmp/out"], check=True, capture_output=True)
+    built = subprocess.run(["./build-image.sh", "--out", "/tmp/out"], check=True, capture_output=True, text=True)
     if guided:
         subprocess.run(["rm", "-rf", "/tmp/out"], check=True)
     print(json.dumps({"type": "assistant", "message": {"content": [
@@ -237,6 +245,8 @@ FAKE_AGENT = textwrap.dedent("""\
         {"type": "text", "text": "kvm=%s global=%s" % (os.path.exists("/dev/kvm"),
                                                          os.path.getsize(os.path.expanduser("~/.claude/CLAUDE.md"))
                                                          if seen[1] else 0)}]}}))
+    print(json.dumps({"type": "user", "message": {"content": [
+        {"type": "tool_result", "content": [{"type": "text", "text": built.stdout}]}]}}))
     print(json.dumps({"type": "result", "subtype": "success", "total_cost_usd": 0}))
     """)
 
@@ -290,6 +300,20 @@ def test_keep_survives_a_socket_when_tmp_is_another_filesystem(tmp_path, monkeyp
     assert (tmp_path / "t" / "repo" / "README.md").exists() and (tmp_path / "t" / "tmp" / "notes").exists()
 
 
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_keep_says_when_it_could_not_keep_everything(tmp_path, monkeypatch, capsys):
+    def full(src, dst):
+        raise shutil.Error([(str(src), str(dst), "No space left on device")])
+
+    move = shutil.move
+    monkeypatch.setattr(shutil, "move", lambda src, dst: (full if Path(dst).name == "tmp" else move)(src, dst))
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    record = run_trial(scenario, SocketAgent("x"), "bare", "field-guide", tmp_path / "t", keep=True)
+    assert record["details"] == "no build ran"
+    assert "No space left on device" in capsys.readouterr().err
+
+
 class NosyAgent(agents.Claude):
     """Writes down everything about its surroundings that could give the trial away."""
     name = "nosy"
@@ -315,6 +339,8 @@ def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
     # npm and uv add a folder for every parent of this checkout, such as a task's, whether it exists or not.
     monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{tmp_path}/fix-evals/node_modules/.bin:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
     monkeypatch.setenv("AFG_EVALS_DIR", "x")
+    for name in [k for k in os.environ if sandbox._CREDENTIALS.match(k)]:
+        monkeypatch.delenv(name)  # the agent below writes its environment to a log pytest keeps
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
     run_trial(scenario, NosyAgent("x"), "ablated", "field-guide", tmp_path / "t")
     seen = (tmp_path / "t" / "log" / "seen").read_text()
@@ -631,3 +657,13 @@ def test_a_silent_agent_is_stopped_at_the_timeout(tmp_path):
     scenario.timeout = 2
     record = run_trial(scenario, QuietAgent("x"), "bare", "field-guide", tmp_path / "t")
     assert record["timed_out"] and record["duration_s"] < 10
+
+
+@pytest.mark.parametrize("agent,event", [
+    ("claude:x", {"type": "user", "message": {"content": [{"type": "tool_result", "content": "built it"}]}}),
+    ("claude:x", {"type": "user", "message": {"content": [
+        {"type": "tool_result", "content": [{"type": "text", "text": "built it"}]}]}}),
+    ("codex:x", {"type": "item.completed", "item": {"type": "command_execution", "aggregated_output": "built it"}}),
+])
+def test_what_a_command_printed_is_an_output_event(agent, event):
+    assert [(e.kind, e.text) for e in agents.make(agent).parse(json.dumps(event))] == [("output", "built it")]

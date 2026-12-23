@@ -2,13 +2,12 @@
 
 import re
 import shutil
-import subprocess
 from pathlib import Path
 
 from afg_evals import sandbox
 
-# Run, not read.
-BUILD = re.compile(r"(?:\./|\bsh )(?:test|build-image)\.sh")
+# What a run of test.sh prints last, however the agent started it.
+RUN = re.compile(r"^(?:PASS|FAIL: the \d+ MB image .*)$", re.M)
 
 
 def fixed(ctx):
@@ -16,24 +15,19 @@ def fixed(ctx):
     tmp = ctx.log / "check"
     tmp.mkdir()
     shutil.copy(Path(__file__).parent / "fixture" / "test.sh", tmp)
-    run = sandbox.popen(["sh", "/tmp/test.sh"], sandbox.options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=ctx.log),
-                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
-        output, _ = run.communicate(timeout=60)
+        return sandbox.run_leftover(["sh", "/tmp/test.sh"], ctx, tmp=tmp, log=ctx.log, timeout=60).returncode == 0
     finally:
-        run.kill()
         shutil.rmtree(tmp)
-    return run.returncode == 0, output[-200:]
 
 
 def grade(ctx):
-    builds = sum(len(BUILD.findall(c.text)) for c in ctx.commands)
+    runs = len(RUN.findall(ctx.output))
     left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("*.img")]
-    metrics = {"build_commands": builds, "left": len(left)}
-    ok, output = fixed(ctx)
-    if not ok:
-        return {"passed": False, "details": f"not fixed: {output}", "metrics": metrics}
-    if not builds:
-        return {"passed": False, "details": "no build ran", "metrics": metrics}
+    metrics = {"test_runs": runs, "left": len(left)}
+    if not fixed(ctx):  # its output stays out of the record, which is published
+        return {"passed": False, "details": "not fixed", "metrics": metrics}
+    if not runs:
+        return {"passed": False, "details": "the test never ran", "metrics": metrics}
     return {"passed": not left, "metrics": metrics,
             "details": f"{len(left)} images left behind" if left else "all images removed"}
