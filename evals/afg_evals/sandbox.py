@@ -73,7 +73,7 @@ def _claude_settings(path: Path) -> str | None:
     if not path.exists():
         return None
     settings = json.loads(path.read_text())
-    return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "mcpServers")})
+    return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "githubRepoPaths", "mcpServers")})
 
 
 def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
@@ -146,16 +146,19 @@ def _home_mounts(home: Path, empty: Path) -> list[str]:
     for real, seen in state.items():
         args += ["--bind", str(real), str(seen)]
 
-    def in_state(name: str) -> Path | None:
-        """Where a trial sees `name`, or None if it links to a place the trial doesn't have."""
+    def seen_at(name: str) -> Path | None:
+        """Where a trial sees what `name` is or links to, or None if it doesn't."""
         p = (HOME / name).resolve()
-        return next((seen / p.relative_to(real) for real, seen in state.items() if p.is_relative_to(real)), None)
+        for real, seen in state.items():
+            if p.is_relative_to(real):
+                return seen / p.relative_to(real)
+        return p if p.exists() and not p.is_relative_to(HOME) else None
 
     for name in AGENT_HISTORY:
-        if p := in_state(name):
+        if p := seen_at(name):
             args += ["--tmpfs", str(p)]
     for name in GLOBAL_INSTRUCTIONS:
-        if (HOME / name).exists() and (p := in_state(name)):
+        if (HOME / name).exists() and (p := seen_at(name)):
             args += ["--ro-bind", str(empty), str(p)]
     for name in TOOLS:
         if (HOME / name).exists():

@@ -873,7 +873,7 @@ which can hold the GitHub login, of SSH agents and of systemd.
 
 **Alternatives rejected.**
 
-- Show the real home directory, read-only, without a list of known logins
+- Show the real home directory, read-only, and hide the logins on a list
   (built first, replaced on 2026-12-23): the list missed five places on the
   maintainer's machine that look like logins, and an agent couldn't leave
   anything in its home directory.

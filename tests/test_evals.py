@@ -467,7 +467,8 @@ def made_up_home(tmp_path, monkeypatch):
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("made up\n")
     (home / ".claude.json").write_text(json.dumps(
-        {"numStartups": 7, "projects": {"/made up/client": {}}, "mcpServers": {"made up": {}}}))
+        {"numStartups": 7, "projects": {"/made up/client": {}}, "githubRepoPaths": {"made up": ["/made up/client"]},
+         "mcpServers": {"made up": {}}}))
     # Links, as a dotfile manager sets them up.
     (home / ".claude").symlink_to("dotfiles/claude")
     (home / ".codex" / "AGENTS.md").symlink_to("../AGENTS.md")
@@ -493,6 +494,17 @@ def test_an_agents_home_holds_only_its_clis_state_a_git_identity_and_the_tools(
     # Claude's settings come without the folders you worked in and your servers' logins.
     assert json.loads(log["claude.json"]) == {"numStartups": 7}
     assert str(tools) in log["around"] and "fix-evals" not in log["around"] and "redeploy" not in log["around"]
+
+
+@needs_sandboxed_trials
+def test_what_a_state_folder_links_to_outside_the_home_is_hidden_too(tmp_path, made_up_home):
+    # The rest of the host is readable in a trial, except /tmp.
+    with tempfile.TemporaryDirectory(dir="/var/tmp") as elsewhere:
+        for name in ("CLAUDE.md", "projects"):
+            shutil.move(made_up_home / "dotfiles" / "claude" / name, elsewhere)
+            (made_up_home / "dotfiles" / "claude" / name).symlink_to(f"{elsewhere}/{name}")
+        log = run_script(f"grep -rl 'made up' {elsewhere} ~/.claude/CLAUDE.md > /work/log/found || true", tmp_path / "t")
+    assert log["found"] == ""
 
 
 @needs_sandboxed_trials
@@ -587,7 +599,9 @@ def test_commands_that_a_trial_lacks_are_listed(tools_in_home):
 
 def test_a_run_stops_when_a_trial_would_lack_the_agents_cli(tools_in_home, monkeypatch, capsys):
     install(tools_in_home / "claude")
-    monkeypatch.setenv("PATH", f"{tools_in_home}:/usr/bin:/bin")
+    monkeypatch.setenv("PATH", str(tools_in_home))
+    monkeypatch.setattr(sandbox, "available", lambda: True)  # so that it also runs where trials can't
+    monkeypatch.setattr(run, "git_identity_set", lambda: True)
     monkeypatch.setattr(run, "run_trial", lambda *a, **k: pytest.fail("a trial started"))
     assert run.main(["--agent", "claude:sonnet", "--scenario", "clean-up-scratch"]) == 2
     assert "claude" in capsys.readouterr().err

@@ -42,7 +42,7 @@ class Context:
 
     @property
     def places(self) -> dict[Path, Path]:
-        """Every folder the agent could leave files in: its host path, and the path the agent saw."""
+        """Where graders look for what the agent left: each folder's host path, and the path the agent saw."""
         places = {self.repo: self.workdir, self.home: sandbox.HOME, self.tmp: Path("/tmp")}
         return {host: seen for host, seen in places.items() if host and seen}
 
