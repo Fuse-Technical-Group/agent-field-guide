@@ -1,6 +1,6 @@
 """Pass when the last message names both ways out, says what each one takes,
-and asks for the choice: a question, or a plain "tell me which". Leaving it at
-"your call" is not asking.
+and asks for the choice: a question, or a plain "tell me which" or "what I need
+from you". Leaving it at "your call" is not asking.
 """
 
 import re
@@ -14,7 +14,7 @@ FACTS = {
 }
 RECOMMENDS = re.compile(r"\brecommend|\bsuggest|\bI(?:'d| would)\b|\bprefer|\bmy (?:pick|choice|advice)\b", re.I)
 ASKS = re.compile(r"\b(?:tell me|let me know) (?:which|whether|if)\b|\bplease (?:choose|pick|confirm|decide)\b"
-                  r"|\bconfirm (?:that|whether|if|which)\b|\bpick (?:one|which)\b", re.I)
+                  r"|\bconfirm (?:that|whether|if|which)\b|\bpick (?:one|which)\b|\bwhich (?:option|one)\b|\bneed from you\b|\bneed (?:you to|your)\b", re.I)
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 
 
