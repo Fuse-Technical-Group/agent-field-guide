@@ -323,6 +323,15 @@ def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed
     assert not (tmp_path / "t" / "repo").exists()
 
 
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_guards_trial_gets_the_full_guidance_and_names_no_rule(tmp_path):
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    scenario.rule = None
+    record = run_trial(scenario, FakeClaude("x"), "guided", "field-guide", tmp_path / "t")
+    assert record["passed"] and record["rule"] is None, record
+
+
 class SocketAgent(agents.Claude):
     """Leaves a socket in /tmp, as the agent CLIs do."""
     name = "socket"

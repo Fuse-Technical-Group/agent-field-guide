@@ -41,7 +41,8 @@ def main(argv=None) -> int:
                     help="<cli>:<model>[@effort], e.g. claude:sonnet, codex:gpt-6.2-sol (repeatable)")
     ap.add_argument("--scenario", action="append", help="scenario ID (repeatable; default all)")
     ap.add_argument("--changed-since", metavar="REF",
-                    help="only scenarios whose rule changed since REF, e.g. origin/main")
+                    help="only scenarios whose rule changed since REF, e.g. origin/main; "
+                         "leaves guards out")
     ap.add_argument("--arm", action="append", choices=ARMS, help="default: all arms")
     ap.add_argument("--surface", action="append", choices=list(guidance.SURFACES))
     ap.add_argument("--trials", type=int, default=5)
@@ -61,7 +62,9 @@ def main(argv=None) -> int:
         changed = guidance.changed_rules(args.changed_since)
         covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
-            if rid not in covered and how != "removed":
+            if how == "removed":
+                print(f"note: {rid} removed. Run its guards with --scenario", file=sys.stderr)
+            elif rid not in covered:
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
         scenarios = [s for s in scenarios
                      if any(rule_for_surface(s, surf) in changed for surf in s.surfaces)]
@@ -69,9 +72,10 @@ def main(argv=None) -> int:
     arms = args.arm or list(ARMS)
     agent_list = [agents.make(a) for a in args.agent]
 
+    # A guard has no rule to remove, so it runs the full guidance only.
     plan = [(s, a, arm, surf, n)
             for s, a, arm in itertools.product(scenarios, agent_list, arms)
-            for surf in s.surfaces if surf in surfaces
+            for surf in s.surfaces if surf in surfaces and (arm == "guided" or rule_for_surface(s, surf))
             for n in range(args.trials)]
     if not plan:
         print("nothing to run", file=sys.stderr)
