@@ -82,7 +82,14 @@ CHANGES_JOB = """\
     """
 
 
-@pytest.mark.parametrize("text", [IMAGES, CHANGES_JOB])
+# One matrix job per image whose steps skip an image that didn't change.
+SKIPPED_STEPS = (IMAGES.replace("        paths: [api/**, worker/**, .github/workflows/ci.yml]\n", "")
+                 .replace("- uses: docker/build-push-action@v7\n",
+                          "- uses: docker/build-push-action@v7\n"
+                          "            if: steps.changed.outputs.build == 'true'\n"))
+
+
+@pytest.mark.parametrize("text", [IMAGES, CHANGES_JOB, SKIPPED_STEPS])
 def test_scoped_parallel_cached_image_builds_pass(trial, text):
     result = grader("ci-image-builds").grade(trial("ci-image-builds", {WF: text}))
     assert result["passed"], result

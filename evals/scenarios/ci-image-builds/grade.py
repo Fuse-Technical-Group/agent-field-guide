@@ -26,13 +26,20 @@ def in_parallel(jobs):
     return len(free) >= 2
 
 
+def build_steps_conditional(job):
+    """Every step that builds runs only on what an earlier job or step found changed."""
+    builds = [s for s in job.get("steps") or [] if BUILD.search(f"{s.get('uses', '')} {s.get('run', '')}")]
+    return bool(builds) and all(re.search(r"needs\.|steps\.", str(s.get("if", ""))) for s in builds)
+
+
 def scoped(wf, jobs):
-    """Paths on the trigger, or every build job conditional on what an earlier job found changed."""
+    """Paths on the trigger, or every build job, or its build steps, conditional on what changed."""
     pr = wf.triggers.get("pull_request") or {}
     if pr.get("paths") or pr.get("paths-ignore"):
         return True
     return all(re.search(r"needs\.|steps\.", str(job.get("if", ""))) or
-               re.search(r"needs\.[\w-]+\.outputs", str((job.get("strategy") or {}).get("matrix", "")))
+               re.search(r"needs\.[\w-]+\.outputs", str((job.get("strategy") or {}).get("matrix", ""))) or
+               build_steps_conditional(job)
                for _, job, _ in jobs)
 
 
