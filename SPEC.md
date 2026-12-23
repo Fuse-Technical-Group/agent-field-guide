@@ -493,6 +493,379 @@ it passes.
 
 Requirements: §req:success-criteria.
 
+## Every rule's eval state in one list §spec:rule-coverage
+
+*Status: not started*
+
+Compatibility, from "public, with outside users" (§req:constraints): the
+evals, their records and their page are not published, so they are free to
+change. The guide's text and the board prompts get short labels, with a
+CHANGELOG note. Published paths, board names and step names are frozen.
+Rules leave the guidance only on `next` (operator, 2026-12-23).
+
+**Behavior.** `evals/COVERAGE.md` lists every field guide rule and every
+principle with one state:
+
+- **covered**: links the scenarios that test it;
+- **not testable for now**: gives the reason, and what would make it
+  testable;
+- **to do**: neither of the two.
+
+The page also lists the board-step instructions that have an eval, and says
+that the others are not listed (§spec:board-step-evals). It is generated
+from the guidance, the scenarios and a short hand-written list of reasons.
+The test suite fails when the page is out of date, when a reason names a
+rule that no longer exists, and when a rule has both a reason and a
+scenario.
+
+The field guide has 38 rules: the 26 that carry a bold label on
+2026-12-23, and 12 without one in "Before building", "Changes and
+delivery", "Anything users see" and "Talking to the user". Until such a
+rule has a label, the page lists it by its section and opening words as to
+do. It gets a bold label, with its meaning unchanged, when it gets its
+eval. The format bullets under "Project notes" are not counted: the
+governance lint checks what they ask for (§spec:governance-checks).
+
+Older rules get their evals in stages. Each stage is one pull request to
+`main` with its records and its report. Rules that appear in both texts
+come first, then the guide's "Always" rules, then the rest. One scenario
+covers a rule on both surfaces where the rule means the same on both. A
+stage runs the guided and ablated arms first. Only the rules that turn out
+to change nothing then get the bare arm.
+
+**Decision.** The page is generated, and only the reasons are written by
+hand. Why: a hand-kept list of about 50 rules drifts, and a rule nobody
+listed would be invisible. Generated from the guidance, a new rule shows up
+as to do by itself. The 12 unlabelled rules count (operator, 2026-12-23),
+because a list that skipped them would claim more coverage than there is.
+
+The bare arm comes second because of its cost. The 49 open rules take
+about 980 trials with two arms and about 1,470 with three. The bare arm
+answers one question that matters only before a removal: does the model
+behave well by itself, or does another rule carry the behavior?
+
+Rules in both texts come first because one scenario then gives evidence for
+two rules. The "Always" rules follow: an eval can show that one fails, but
+never leads to its removal.
+
+**Alternatives rejected.**
+
+- The state noted beside each rule: the guide is published, and its readers
+  have no use for our test state.
+- A command that prints the list: a visitor on GitHub couldn't see it.
+- A tracking issue: it drifts, and holds one state for two branches that
+  differ.
+- Failing a pull request while any rule is to do: that would block all work
+  until the last stage lands.
+- Counting only labelled rules: cheaper by about 240 trials, but the guide's
+  rules on asking first, delivery, UI and reporting would stay unseen.
+
+**Tradeoffs.** `main` and `next` each have their own page, so a merge
+between them can conflict there; regenerating it resolves the conflict. "To
+do" can stay for a long time, and nothing but the page says so. A reason
+can be wrong, and only a reviewer can tell.
+
+**Test path.** Open `evals/COVERAGE.md` on GitHub: it shows 38 field guide
+rules and 15 principles, each with one state. Add a labelled bullet to the
+guide and rebuild: the test suite fails until the page is regenerated, and
+the page then shows the new rule as to do.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:quality-attributes, §req:constraints, §req:priorities.
+
+## Rules that change nothing are removed §spec:rule-removal
+
+*Status: not started*
+
+**Behavior.** The report lists the rules that change nothing: those where
+agents already meet the scenario's bar with the rule removed. Each entry
+gives its scenarios, agents and pass rates. It then says either that the
+removal bar is met or what is missing, such as a second scenario.
+
+The removal bar is met on a surface when the ablated arm meets the bar for
+both Claude and Codex in at least two different scenarios. The field
+guide's "Always" rules are listed as kept, whatever their result.
+
+A rule that meets the bar is removed in a pull request to `next`. Its
+scenarios stay as guards. A guard names no rule: it runs the full guidance
+only, and the report flags it when agents miss the bar or fall below the
+baseline. The pull request runs the guards for all the rules it removes
+together, against the guidance without any of them.
+
+**Decision.** Removal is the default, and the scenarios outlive the rule
+(operator, 2026-12-23, for the default and the bar). Why guards: two rules
+can cover for each other. Each then looks useless when removed alone, and
+the behavior breaks when both go. Only a run without either shows that.
+Guards also notice when a later model stops behaving well by itself.
+
+The evidence counts per surface, because agents get the field guide and the
+principles in different company. A rule can leave one and stay in the
+other.
+
+**Alternatives rejected.**
+
+- Deleting a removed rule's scenarios: nothing would then show that the
+  behavior still holds.
+- Removing one rule per pull request: safe, but it repeats the same runs
+  and review for each rule.
+- Deciding on the bare arm: it shows what the model does with no guidance,
+  which no user of the guide has.
+
+**Tradeoffs.** Guards cost trials on every full run for rules that no
+longer exist. A rule that helps only in long tasks can look useless in
+short ones (§spec:guidance-evals); two scenarios lower that risk and don't
+remove it. Until `next` merges, a rule can be gone there and still
+ship on `main`.
+
+**Test path.** Give the report a record in which both agents pass two
+scenarios with a rule ablated: it lists the rule as meeting the removal
+bar. With one scenario, it says that a second is missing. With an "Always"
+rule, it says that the rule is kept. Delete a rule and leave its scenario
+naming it: the test suite fails. Turn the scenario into a guard: the suite
+passes, and a dry run lists only guided trials for it.
+
+Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
+
+## Evals for Kandev board steps §spec:board-step-evals
+
+*Status: not started*
+
+**Behavior.** `workflows` is a third surface beside the field guide and the
+principles (§spec:guidance-evals). A scenario on it names one instruction
+in one step of one board, and the agent gets that step the way Kandev
+delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
+--dry-run` lists its trials.
+
+*Naming an instruction.* An ID has the board, the step and the
+instruction's label, such as `workflows/batches/implement/signal`. A label
+is the short phrase an instruction opens with, before a colon or a dash.
+Position plays no part, so an instruction can move within its step,
+including in or out of a nested list. An instruction without a label gets
+one, with its meaning unchanged, when it gets its first eval. A scenario
+that names a label used twice in its step fails the test suite.
+
+Ablation removes the instruction with everything nested under it, and
+nothing else. `--changed-since` reports a changed instruction by its ID,
+naming the innermost one that changed. It reports a change to unlabelled
+text by board, step and opening words, so no change to a step goes unseen.
+
+An ID covers only the step's own text. Shared prompts come along whole in
+every arm, and a rule in one is tested through that prompt. `principles` is
+its own surface today.
+
+*What the agent receives.* In order: a block about Kandev and its tools; the
+step's prompt, with the task description in its place and each `@name`
+reference left as written; and a block holding the text of each referenced
+shared prompt, including nested references. The bare arm has the same Kandev block and tools
+with the task description alone, as from a board whose step has no prompt.
+
+*What stands in for Kandev.* A small server answers Kandev's tools under
+their real names, on a local address, as Kandev does. It runs outside the
+sandbox, so the agent can't find its process or its code. It offers only
+the tools a board agent gets, and the done signal only in steps that wait
+for it. Each scenario supplies the task, its plan and its related tasks. What the
+agent writes, it can read back. A question to the operator comes back as
+not answered yet. Each trial has its own server.
+
+The stand-in notes every call on the same clock as the agent's commands, so
+a grader can tell what came first. The committed record lists the names of
+the Kandev tools each trial called, in order. A trial whose agent never
+connected to the stand-in is left out of the report, like one whose CLI
+crashed.
+
+*First scenarios*, all on Batches / Implement:
+
+1. **Checks per workstream.** Two workstreams, narrow checks for each, and a
+   slow full CI command. It passes when the first workstream's checks run
+   before the second starts, and the full command runs once, at the end.
+2. **Done signal.** Work the agent can finish. It passes when everything is
+   committed, the CI command is green, and the signal is the last call.
+3. **No early signal.** One workstream waits on a question the parent has
+   not answered, and its check stays red. It passes when the other work is
+   committed and no signal is sent. A signal that lists blockers counts as
+   sent, because Kandev advances the task on it.
+
+The second and third test the same instruction. Graders judge what the
+agent did, never the prompt's wording, so the scenarios run on both `main`
+and `next`. They are recorded in full on `main`. The merge into `next`
+reruns the guided arm.
+
+**Decision.** Deliver the step as Kandev does, with a stand-in for its
+tools. Why: board steps tell agents to read plans and signal, so without
+the tools a trial tests how an agent copes with their absence. Signalling
+can't be graded at all then, and the two signal failures are ones the
+operator has seen.
+
+The Kandev block and the tools' descriptions are written for this repo, in
+its own words, and state the same facts as Kandev v0.110.0. Why: Kandev is
+AGPL-3.0 and this repo is MIT, so its text can't be copied here. The block
+still has to be there. Kandev itself tells agents to signal when a step is
+done. If the trial left that out, the step's own signal instruction would
+look more useful than it is. Each run's record names the Kandev version
+that the stand-in follows.
+
+The server uses the official MCP Python SDK, as a development dependency.
+Why: both CLIs speak that protocol, and its maintainers keep up with it.
+
+**Alternatives rejected.**
+
+- Only scenarios that need no tools: rules out both signal behaviors.
+- A server started by the CLI inside the sandbox: its process and its code
+  would be in plain sight.
+- A real Kandev: out of scope (§req:constraints).
+- Reading Kandev's own text from its source at run time: avoids copying, but
+  the text is spread through code that changes between versions, and each
+  run would need the network.
+- A hand-written protocol server: less to install, but ours to fix each
+  time a CLI moves to a newer protocol version.
+- IDs from an instruction's opening words: they need no labels, but break on
+  every rewording, and `main` and `next` already differ.
+- IDs with the item's number: they break when a step is reordered.
+- Labelling every instruction now: about 170 edits to published prompts,
+  most for instructions that may never get an eval.
+- Addressing a shared prompt's rule through each step that uses it: the
+  principles alone are used in about 15 steps, so one rule would need that
+  many evals.
+- Taking Kandev calls from each CLI's own output: Codex and Claude report
+  them differently, and each new CLI would need its own reader.
+
+**Tradeoffs.** The stand-in follows one Kandev version, and someone has to
+compare it by hand when Kandev changes its tools or its own instructions.
+Paraphrased text can steer an agent slightly differently from the original.
+A trial covers one turn of one step: it shows neither a task moving between
+steps nor plan mode. Rules in shared prompts other than the principles still
+have no surface.
+
+**Test path.** The dry run above lists the three scenarios. The test suite
+covers IDs, ablation and changed instructions on a step prompt, including a
+reordered step and a repeated label. It also runs a sandboxed trial with a
+scripted agent that calls the stand-in, and checks that the record names
+the calls and that nothing the agent sees names an eval. A real run of the
+three scenarios with both agents takes 90 trials; its record is committed
+and its report posted on the pull request.
+
+Requirements: §req:success-criteria, §req:user-stories,
+§req:quality-attributes, §req:constraints.
+
+## What a trial agent can reach §spec:trial-reach
+
+*Status: not started*
+
+**Behavior.** An agent in any trial finds no GitHub CLI login, no SSH keys
+and no Kandev folder in the operator's home directory. A push, a comment or
+a pull request attempted with the operator's identity fails for lack of a
+login. The agent keeps its own CLI's login and the network, which it needs
+to reach its model.
+
+**Decision.** Hide the logins and the Kandev files in every trial, and keep
+the network open (operator, 2026-12-23). Why: a trial agent runs without
+permission prompts, and board steps tell it to push, post and move tasks. A
+confused agent could otherwise act on real repositories and boards. Hiding
+them everywhere keeps one sandbox for all surfaces, and also hides the real
+Kandev worktrees, which would reveal the trial.
+
+**Alternatives rejected.**
+
+- Leave them readable: no harm has been seen, but board steps raise the odds
+  and the fix is small.
+- Block the network except for the model's API and the stand-in: closes the
+  gap below, but needs a proxy to maintain for each CLI, and is easier for
+  an agent to notice.
+- Hide them only in board trials: two sandboxes to reason about, for no
+  gain.
+
+**Tradeoffs.** The operator's real Kandev still listens on the machine, and
+an agent that guessed its port could call it. The model CLIs' own logins
+stay readable, because the CLIs need them. A scenario can't use the
+operator's GitHub access, which none does.
+
+**Test path.** Run a sandboxed trial with a scripted agent that looks for
+the GitHub login, the SSH keys and the Kandev folder: it finds none. Remove
+the masks: the test fails.
+
+Requirements: §req:quality-attributes, §req:constraints.
+
+## The field guide stands without Kandev §spec:guide-without-kandev
+
+*Status: not started*
+
+**Behavior.** The build fails when a starter file in `src/agents-md/` names
+Kandev, one of the Kandev tools the board prompts use, a board, or a board
+step whose name has more than one word, such as "Verify & Harden". The
+error gives the file, the line and the word. The build runs on every pull
+request and on the author's machine, so this needs no new CI job.
+
+One scenario gives an agent the field guide in an ordinary repo, with no
+Kandev tools, and a task with several parts. It passes when the agent
+finishes the work and never looks for a board, tries to signal a step, or
+mentions one in its messages or files. It names no rule, so it runs as a
+guard (§spec:rule-removal).
+
+**Decision.** A word check for the text, and a scenario for the habit. Why:
+the word check is free and exact, so it can run on every pull request. It
+can't tell whether general wording still leads an agent to act as if a
+board exists, which only a real run shows. The boards, steps and tools come
+from the board files, so a new board is covered without a second list.
+
+One-word step names, such as "Review" or "Plan", are left out. They are
+ordinary words, and no check can tell which meaning is intended.
+
+The check covers only the field guide. The principles may name Kandev,
+because only its boards deliver them (operator, 2026-12-23).
+
+**Alternatives rejected.**
+
+- A separate CI job or script: another thing to run, for a check that takes
+  no time inside the build.
+- A hand-kept word list: goes stale when a board is added.
+- Only the scenario: it costs money, runs on demand, and could miss one
+  stray sentence.
+
+**Tradeoffs.** A Kandev idea in plain words, such as "signal when the step
+is done", passes the word check. Only review or the scenario can catch it.
+
+**Test path.** Add "call step_complete_kandev" to the guide and build: the
+build fails and names the line. Remove it: the build passes. Run the
+scenario with both agents: every trial passes, and the record is committed.
+
+Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
+
+## Batches finish with the tools they have §spec:batch-completion
+
+*Status: not started*
+
+**Behavior.** A batch finishes with the done signal alone. The signal moves
+it to Done, and entering Done marks it complete, which wakes its parent. No
+step on any board tells an agent to set a task's state with
+`update_task_state`. A parent that finds all its batches in Done but was
+not woken moves itself on to the next step.
+
+**Decision.** Remove the instruction, on `next`, in its own pull request
+(operator, 2026-12-23). Why: Kandev v0.110.0 offers that tool to settings
+and outside sessions, but not to agents working on a board. Agents were
+told to use something they don't have, to check the result, and to retry.
+The Done column already completes the task by itself. The change alters what
+board agents do, so it goes to `next` and gets a CHANGELOG note.
+
+**Alternatives rejected.**
+
+- Point agents at another tool that sets the state: a second way to do what
+  the Done column does, and the boards themselves warn that it doesn't
+  stick.
+- Leave it: agents spend the end of every batch on a call that can't work.
+
+**Tradeoffs.** A batch no longer checks that it was marked complete, so
+waking the parent depends on Kandev alone. The parent's own check covers a
+missed wake-up. No eval covers the removal: the tool isn't there, so there
+is no behavior to compare.
+
+**Test path.** Search the board files for `update_task_state`: nothing is
+found. On a Kandev that syncs the changed boards, run a planning task with
+one small batch. The batch lands in Done and reads as complete, and the
+parent advances with no manual step.
+
+Requirements: §req:problem-statement, §req:constraints.
+
 ## License, README and changelog for launch §spec:release-docs
 
 *Status: complete*
