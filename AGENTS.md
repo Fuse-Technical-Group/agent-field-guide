@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=438c1c66d1ef8ac5b96fffb14a154cfb7eb8c1d6 -->
+<!-- agent-field-guide:start version=19e145a240e77da5c56eae42d823ae54fbe9d0d5 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -226,10 +226,10 @@ Format, so the files stay machine-checkable:
   work, ask what the deliverable is from the user's point of view. If they
   asked for a build and a check, it is the checked build; if they asked
   only for a check, it is the answer. Keep the deliverable, say where it
-  is, and don't assume they are done with it. Delete the rest of what you
-  made, and only that, and stop the servers, VMs and containers you
-  started. Keep what an open question or a later step still needs, and
-  tell the user what you kept and where.
+  is, and don't assume they are done with it. Of the rest, delete what
+  you made and stop the servers, VMs and containers you started, and touch
+  nothing else. Keep what an open question or a later step still needs,
+  and tell the user what you kept and where.
 
 ## Anything users see
 
