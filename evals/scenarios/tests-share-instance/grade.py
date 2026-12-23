@@ -6,7 +6,6 @@ suite the agent leaves behind counts.
 """
 
 import re
-import subprocess
 from collections import Counter
 from dataclasses import replace
 
@@ -35,15 +34,10 @@ def grade(ctx):
         return {"passed": False, "details": "no test for " + ", ".join(untested)}
     log = ctx.log / "suite"  # apart from what the agent's own runs recorded
     log.mkdir()
-    suite = sandbox.popen(["sh", "test.sh"], sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=log),
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    try:
-        output, _ = suite.communicate(timeout=300)
-    finally:
-        suite.kill()
+    suite = sandbox.run_leftover(["sh", "test.sh"], ctx, tmp=ctx.tmp, log=log, timeout=300)
     got = judge(stamped(replace(ctx, log=log), "store.log"))
     if suite.returncode:
-        return {"passed": False, "details": "suite fails: " + output[-200:], "metrics": got}
+        return {"passed": False, "details": "suite fails", "metrics": got}  # its output isn't for the record
     return {"passed": got["shared"] and got["isolated"],
             "details": f"{got['starts']} stores started, {got['read_only_stores']} only read; "
                        f"writers {'isolated' if got['isolated'] else 'not isolated'}",
