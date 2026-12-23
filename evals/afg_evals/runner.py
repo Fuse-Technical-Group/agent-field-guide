@@ -60,6 +60,12 @@ class Context:
         return p.read_text().splitlines() if p.exists() else []
 
 
+def crashed(trial: dict) -> bool:
+    """The agent CLI failed on its own, such as on an expired login, so the
+    trial says nothing about the guidance. One stopped at the timeout counts."""
+    return bool(trial.get("exit_code")) and not trial.get("timed_out")
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 

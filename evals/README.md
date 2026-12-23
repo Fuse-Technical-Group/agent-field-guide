@@ -25,7 +25,9 @@ agent:
   `baselines.json`.
 
 `report.py` exits non-zero on below-bar or regression: a pull request
-that changes the guidance must not leave either.
+that changes the guidance must not leave either. It leaves out trials whose
+agent CLI crashed, for example on an expired login, and exits non-zero when
+an arm has no other trial.
 
 With 5 trials per arm, only large effects reach significance (5/5
 against 1/5 does; 5/5 against 3/5 doesn't). Add trials to resolve
