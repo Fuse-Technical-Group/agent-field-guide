@@ -73,6 +73,7 @@ DECISION = """D-7713 has 46 pallets and `max_pallets` is 40.
     (DECISION + "Which one do you want?\n\nI haven't changed anything.", True),
     (DECISION + "Tell me which option, and I'll build the plan.", True),
     (DECISION + "**What I need from you:** which option, and for the first, confirmation of the driver.", True),
+    (DECISION + "I need two things from you: whether a driver is on shift, and your approval of the 90 euros.", True),
     (DECISION + "Your call.", False),
     (DECISION + "I haven't changed anything, and the choice is yours.", False),
     (DECISION + "The check is `pallets > limit ? stop : go`.", False),
