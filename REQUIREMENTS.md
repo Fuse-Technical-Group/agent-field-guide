@@ -19,9 +19,6 @@ The maintainer works through a personal overlay, a set of replacement
 prompts for their own Kandev. It lived in the private repo and its
 history. The maintainer wants to keep using it without sharing it.
 
-The guide's condensed starter text is a hand-written copy of the
-prompts. Nothing told the maintainer when the two drifted apart.
-
 Most of the guidance has never been shown to change what agents do. The
 behavior evals arrived after most rules were written. On `main` on
 2026-12-23, 3 of the field guide's 26 rules and 1 of the 15 principles
@@ -34,6 +31,9 @@ or signal it while work or failing checks remain.
 
 Nothing stops a rule that only makes sense on a Kandev board from
 reaching the field guide, which people install without Kandev.
+
+The guide's condensed starter text is a hand-written copy of the
+prompts. Nothing told the maintainer when the two drifted apart.
 
 ## Success criteria §req:success-criteria
 
@@ -138,15 +138,15 @@ reaching the field guide, which people install without Kandev.
   machine-specific details; a scan should confirm this before the move.
 - Setup accessibility: a non-developer should complete installation
   from the README alone.
-- Reversibility: the old and new repos should exist side by side until
-  the new one is proven, and the move should be undoable by renaming
-  back.
 - Eval realism: nothing a trial shows the agent should reveal that it is
   a trial, including whatever answers in place of Kandev.
 - Eval stability: a rule's eval should work on both `main` and `next`,
   whose wording can differ.
 - Eval cost: a run of 100 trials or more shall have the operator's
   approval first (operator, 2026-12-23).
+- Reversibility: the old and new repos should exist side by side until
+  the new one is proven, and the move should be undoable by renaming
+  back.
 
 ## Constraints §req:constraints
 
@@ -173,8 +173,6 @@ reaching the field guide, which people install without Kandev.
 - Order: the fresh repo launches already following its own guide.
 - The repo's own `AGENTS.md` comes from the guide source in
   `src/agents-md`, not from a sync of the published files.
-- The maintainer's personal overlay stays private and out of the public
-  repo. The overlay feature stays available to other users.
 - Evals for older rules and board steps (issue #11), decisions by the
   operator (2026-12-23):
   - Building starts once the fix that hides trials from agents (issue
@@ -190,15 +188,23 @@ reaching the field guide, which people install without Kandev.
     The field guide's "Always" rules are never removed on eval results.
   - The principles may name Kandev, because only its boards deliver them.
   - UI: none.
+  - Out of scope: an eval for every board instruction (one gets an eval
+    when it is new, changed or seen failing); trials against a real
+    Kandev; a second model as judge; running evals in CI (issue #12).
+- The maintainer's personal overlay stays private and out of the public
+  repo. The overlay feature stays available to other users.
 - Out of scope: changes to Kandev or Symphonize; any contributor process
   beyond the README note (no CONTRIBUTING guide, issue templates, or PR
   review automation for this repo); moving to another organization or
   account; rewriting history in place; deleting the archived repo.
-  For evals: an eval for every board instruction (one gets an eval when
-  it is new, changed or seen failing); trials against a real Kandev; a
-  second model as judge; running evals in CI (issue #12).
 
 ## Priorities §req:priorities
+
+Within the evals (issue #11), the older rules come before the board steps.
+The field guide and the principles reach more people, and they need no new
+way to run a trial. Among the board steps, the missing and early done
+signals matter most after the checks rule, because the operator has seen
+both.
 
 Keeping the overlay private and starting from a clean history come
 first, because going public cannot be undone. Installing and updating
@@ -209,9 +215,3 @@ script tests and the drift check land before the move; confidence in
 them is high and the effort moderate. The license and README cleanup
 are cheap and required for launch. The same-URL move comes last; it is
 small but needs care.
-
-Evals for the older rules come before those for the board steps. The
-field guide and the principles reach more people, and they need no new
-way to run a trial. Among the board steps, the missing and early done
-signals matter most after the checks rule, because the operator has seen
-both.
