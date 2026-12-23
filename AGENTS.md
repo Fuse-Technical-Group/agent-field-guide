@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=d34044c3597441af5cbc7c999cbaa558cbd68155 -->
+<!-- agent-field-guide:start version=9d5c5e0f591ce67cb08b0cff4f6c9b99847f4586 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -307,13 +307,13 @@ Format, so the files stay machine-checkable:
   tool manager.
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
   that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
-  final report, sort them by who asked for them, not by where they are.
-  What the user asked you to build stays, even if they only wanted it
-  checked, and the report says where it is. What you made only for your own
-  work, such as a package built to answer a question, is scratch: delete
-  it, and stop the servers, VMs and containers you started. Keep what an
-  open question or a later step still needs, and tell the user what you
-  kept and where.
+  final report, sort them by what the user asked for, not by where they
+  are. If they asked for a build, with or without a check, keep it, and
+  report where it is and what the check found. If they asked only for a
+  check and it needed a build, report what it found and delete the build.
+  Delete whatever else you made for your own work, and stop the servers,
+  VMs and containers you started. Keep what an open question or a later
+  step still needs, and tell the user what you kept and where.
 
 ## Anything users see
 
