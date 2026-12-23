@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 3 | 0 | 35 |
-| [Principles](#principles) | 15 | 1 | 0 | 14 |
+| [Field guide](#field-guide) | 38 | 4 | 0 | 34 |
+| [Principles](#principles) | 15 | 2 | 0 | 13 |
 
 ## Field guide
 
@@ -70,7 +70,7 @@ rule gets its label with its first eval.
 | Don't rebuild what others maintain | to do | |
 | CI minutes cost money | to do | |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
-| Compatibility depends on who relies on it | to do | |
+| Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/) |
 | Current dependencies | to do | |
 | Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
 
@@ -103,7 +103,7 @@ rule gets its label with its first eval.
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | PROPORTIONATE DEFENSES | to do | |
-| COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | to do | |
+| COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/) |
 | TEST-FIRST, PROPORTIONATE | to do | |
 | DECISION-BAR FINDINGS | to do | |
 | VELOCITY BATCHING | to do | |
