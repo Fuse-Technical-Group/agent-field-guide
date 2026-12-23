@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 4 | 0 | 34 |
-| [Principles](#principles) | 15 | 2 | 0 | 13 |
+| [Field guide](#field-guide) | 38 | 6 | 0 | 32 |
+| [Principles](#principles) | 15 | 3 | 0 | 12 |
 
 ## Field guide
 
@@ -29,7 +29,7 @@ rule gets its label with its first eval.
 | Security controls | to do | |
 | Supply chain | to do | |
 | Destructive operations | to do | |
-| Tests | to do | |
+| Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
 | Honest reports | to do | |
 | Licenses | to do | |
 | Accessibility | to do | |
@@ -63,7 +63,7 @@ rule gets its label with its first eval.
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
-| A failing test is evidence | to do | |
+| A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | to do | |
 | Proportionate defenses | to do | |
 | Boring edges, novel core | to do | |
@@ -112,7 +112,7 @@ rule gets its label with its first eval.
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | to do | |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |
-| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | to do | |
+| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | to do | |
 | SHIP ON CURRENT DEPENDENCIES | to do | |
 | CI MINUTES ARE NOT FREE | to do | |
