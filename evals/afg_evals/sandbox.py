@@ -7,7 +7,7 @@ repo, the log its tools write, the agent CLIs' own state, and a private
 - the operator's global AGENTS.md and CLAUDE.md, so only the arm's guidance
   reaches it;
 - this repo, which holds the scenarios and their graders;
-- past agent sessions, which can discuss the evals, and the memory Claude
+- past agent transcripts, which can discuss the evals, and the memory Claude
   keeps per directory: every trial of a project shares one directory, so a
   memory would carry over from arm to arm;
 - the runner's environment and bwrap's own arguments, which name this repo.
@@ -53,8 +53,10 @@ def masked_files() -> list[Path]:
 
 def environment() -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)}
+    # Entries that don't exist go too: npm adds one per parent of this
+    # checkout, and those can name the task.
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
-                                  if not Path(p).is_relative_to(ROOT))
+                                  if Path(p).is_dir() and not Path(p).is_relative_to(ROOT))
     return {**env, "TMPDIR": "/tmp"}
 
 

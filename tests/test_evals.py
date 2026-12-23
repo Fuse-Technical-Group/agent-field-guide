@@ -285,7 +285,8 @@ def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
     (home / ".claude" / "projects" / "past-session").mkdir(parents=True)
     monkeypatch.setattr(sandbox, "HOME", home)
     monkeypatch.setenv("KANDEV_TASK_ID", "x")
-    monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
+    # npm and uv add a folder for every parent of this checkout, such as a task's, whether it exists or not.
+    monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{tmp_path}/fix-evals/node_modules/.bin:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
     monkeypatch.setenv("AFG_EVALS_DIR", "x")
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
     run_trial(scenario, NosyAgent("x"), "ablated", "field-guide", tmp_path / "t")

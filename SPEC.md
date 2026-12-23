@@ -425,7 +425,7 @@ any model and effort; each trial runs in a bubblewrap sandbox with a
 private `/tmp` and the operator's own instruction files hidden.
 The agent isn't told that it is in a trial. It works in
 `/work/<project>`, named after the fixture's README, and this repo, past
-agent sessions and the runner's environment are hidden from it.
+agent transcripts and the runner's environment are hidden from it.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
