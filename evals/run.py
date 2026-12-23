@@ -13,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import ARMS, git_identity_set, run_trial, utc_now  # noqa: E402
+from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, utc_now  # noqa: E402
 from afg_evals.scenario import load_all, rule_for_surface, validate  # noqa: E402
 
 EVALS = Path(__file__).resolve().parent
@@ -121,7 +121,7 @@ def main(argv=None) -> int:
                 done.append(r)
                 f.write(json.dumps(r) + "\n")
                 f.flush()
-                mark = "PASS" if r["passed"] else "FAIL"
+                mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
                 print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
                       f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
         complete = True

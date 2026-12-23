@@ -135,6 +135,38 @@ def test_report_fails_when_guided_misses_the_bar(tmp_path):
     assert "below-bar" in json.loads(out.stdout)[0]["signals"]
 
 
+def crashed(records):
+    return [{**r, "exit_code": 1, "timed_out": False} for r in records]
+
+
+def test_report_leaves_out_trials_whose_agent_crashed(tmp_path):
+    # An expired login ends the CLI at once: neither a pass nor a fail says anything.
+    out = report(tmp_path, trials("guided", 4, 4) + crashed(trials("guided", 1, 3)))
+    assert out.returncode == 0, out.stdout
+    guided = json.loads(out.stdout)[0]["arms"]["guided"]
+    assert (guided["k"], guided["n"]) == (4, 4)
+
+
+def test_report_fails_when_every_trial_of_an_arm_crashed(tmp_path):
+    out = report(tmp_path, trials("ablated", 1, 5) + crashed(trials("guided", 0, 5)))
+    assert out.returncode == 1
+    assert "no result: clean-up-scratch field-guide claude:sonnet guided" in out.stderr
+
+
+def test_a_crashed_rerun_does_not_replace_an_earlier_run(tmp_path):
+    old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
+    old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 5, 5)))
+    new.write_text("".join(json.dumps(r) + "\n" for r in crashed(trials("guided", 0, 5))))
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(old), str(new), "--json"],
+                         capture_output=True, text=True)
+    assert out.returncode == 0 and json.loads(out.stdout)[0]["arms"]["guided"]["k"] == 5
+
+
+def test_an_agent_stopped_at_the_timeout_still_counts(tmp_path):
+    out = report(tmp_path, [{**r, "exit_code": -9, "timed_out": True} for r in trials("guided", 0, 5)])
+    assert out.returncode == 1 and json.loads(out.stdout)[0]["arms"]["guided"]["n"] == 5
+
+
 def test_a_later_results_file_replaces_the_same_scenario(tmp_path):
     old, new = tmp_path / "old.jsonl", tmp_path / "new.jsonl"
     old.write_text("".join(json.dumps(r) + "\n" for r in trials("guided", 0, 5)))

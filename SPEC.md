@@ -583,9 +583,9 @@ machine stay readable.
 - rule IDs and ablation, that every scenario's rule exists, and the rules
   `--changed-since` reports;
 - the adapters' parsing, including the exact models Claude reports;
-- the report's signals, its exit code, a later run replacing only the
-  arms it reran, and a run record that keeps provenance and drops log
-  paths;
+- the report's signals, its exit code, trials left out because the agent
+  CLI crashed, a later run replacing only the arms it reran, and a run
+  record that keeps provenance and drops log paths;
 - the slow-tool stand-ins, including a database another run holds and an
   image that never boots, and a setup that stops when one doesn't compile;
 - the padded-timeout scenario's grader, whose verdict depends on what the
