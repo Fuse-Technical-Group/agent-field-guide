@@ -562,6 +562,7 @@ def at_once(names, start):
     return [(name, start) for name in names]
 
 
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 @pytest.mark.parametrize("runs,passed", [
     ([("slugify", 0), *serial(OTHERS, 8)], True),
     # Started the suite one file at a time, stopped it, and ran it again in parallel.

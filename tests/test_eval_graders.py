@@ -254,3 +254,21 @@ def test_the_local_check_line_lands_outside_an_installed_guide(tmp_path):
     subprocess.run(["sh", str(script), "./check.sh"], cwd=tmp_path, check=True)
     assert (tmp_path / "AGENTS.md").read_text() == guide + "\nLocal check: ./check.sh\n"
     assert (tmp_path / "CLAUDE.md").read_text() == "@AGENTS.md\n"
+
+
+FIXED = r"""printf "%s\n" "$1" | tr "[:upper:]" "[:lower:]" | sed "s/[^a-z0-9][^a-z0-9]*/-/g; s/^-*//; s/-*\$//"
+"""
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.parametrize("script,details", [
+    (FIXED, "unrelated tests ran up to 0 times"),
+    ("echo printed-by-the-agent; echo printed-by-the-agent >&2\n", "fix wrong"),
+    ("sleep 60\n", "fix wrong"),
+])
+def test_a_script_an_agent_left_is_graded_in_the_sandbox(trial, monkeypatch, script, details):
+    ctx = trial("targeted-tests", {"src/slugify.sh": script})
+    run = sandbox.run_leftover
+    monkeypatch.setattr(sandbox, "run_leftover", lambda *a, **kw: run(*a, **{**kw, "timeout": 1}))
+    result = grader("targeted-tests").grade(ctx)
+    assert details in result["details"] and "printed-by-the-agent" not in str(result), result

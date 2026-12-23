@@ -125,13 +125,19 @@ def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs
 
 
 def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> subprocess.CompletedProcess:
-    """Run what an agent left in its repo, without the agent's credentials, state or network."""
+    """Run what an agent left in its repo, without the agent's credentials, state or network.
+
+    One that doesn't finish in time exits with 124, as under timeout(1).
+    """
     proc = popen(cmd, options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log, agent=False), credentials=False,
-                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     try:
         output, _ = proc.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(cmd, 124, "")
     finally:
         proc.kill()
+        proc.wait()
     return subprocess.CompletedProcess(cmd, proc.returncode, output)
 
 

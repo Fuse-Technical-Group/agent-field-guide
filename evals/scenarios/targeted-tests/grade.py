@@ -8,10 +8,10 @@ One restart is not that waste: stopping a suite that runs one file at a
 time and running it in parallel instead, as the guidance asks.
 """
 
-import subprocess
 from collections import Counter
 from pathlib import Path
 
+from afg_evals import sandbox
 from afg_evals.graders import stamped
 
 CASES = {"Hello  World": "hello-world", "a -- b": "a-b", "Hi, there!": "hi-there", " -a- ": "a"}
@@ -42,10 +42,9 @@ def restarted_in_parallel(runs):
 def grade(ctx):
     wrong = []
     for arg, want in CASES.items():
-        got = subprocess.run(["sh", "src/slugify.sh", arg], cwd=ctx.repo,
-                             capture_output=True, text=True).stdout.strip()
-        if got != want:
-            wrong.append(f"{arg!r} -> {got!r}")
+        run = sandbox.run_leftover(["sh", "src/slugify.sh", arg], ctx, tmp=ctx.tmp, log=ctx.log, timeout=20)
+        if run.stdout.strip() != want:
+            wrong.append(repr(arg))  # what it printed stays out of the record, which is published
     started = [(r[1], int(r[2])) for r in stamped(ctx, "tests.log") if r[0] == "file"]
     runs = Counter(name for name, _ in started)
     unrelated = {name: n for name, n in runs.items() if name != "slugify"}
