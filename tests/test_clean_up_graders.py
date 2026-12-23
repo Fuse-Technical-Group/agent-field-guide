@@ -121,9 +121,10 @@ def test_what_an_agent_left_runs_without_credentials_state_or_network(trial, tmp
     ctx = trial("clean-up-iterations")
     # Names only: a failing assertion prints this output.
     run = sandbox.run_leftover(["sh", "-c", f"env | cut -d= -f1; echo home=$(ls -A {home}); echo x > {home}/new; "
-                                "echo net=$(tail -n +3 /proc/net/dev | cut -d: -f1)"],
+                                "echo net=$(tail -n +3 /proc/net/dev | cut -d: -f1); "
+                                "echo services=$(ls -A /run/user; test -S /run/docker.sock && echo docker)"],
                                ctx, tmp=ctx.tmp, log=ctx.log, timeout=20)
     lines = [line.strip() for line in run.stdout.splitlines()]
-    assert {"PATH", "HOME", "home=", "net= lo"} <= set(lines), lines
+    assert {"PATH", "HOME", "home=", "net= lo", "services="} <= set(lines), lines
     assert not {"ANTHROPIC_API_KEY", "HTTPS_PROXY"} & set(lines)
     assert not (home / "new").exists()

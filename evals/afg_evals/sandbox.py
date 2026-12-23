@@ -10,7 +10,10 @@ repo, the log its tools write, the agent CLIs' own state, and a private
 - past agent transcripts, which can discuss the evals, and the memory Claude
   keeps per directory: every trial of a project shares one directory, so a
   memory would carry over from arm to arm;
-- the runner's environment and bwrap's own arguments, which name this repo.
+- the runner's environment and bwrap's own arguments, which name this repo;
+- the operator's GitHub login, SSH keys and Kandev folders, and the sockets
+  that reach around the sandbox to them: an agent runs without permission
+  prompts, so it could push, comment or move tasks as the operator.
 """
 
 from __future__ import annotations
@@ -34,6 +37,16 @@ AGENT_STATE = [".claude", ".claude.json", ".codex", ".cache"]
 # Past sessions and memory inside that state; each trial gets an empty one.
 AGENT_HISTORY = [".claude/projects", ".codex/sessions"]
 
+# Entries left out of the home directory, along with any named after Kandev.
+LEFT_OUT = {".ssh", ".git-credentials", ".git-credential-cache", ".netrc"}
+# Logins and Kandev files deeper in it, emptied where they exist. What shares
+# their folders stays: git's hooks and identity, and the keys that sign commits.
+EMPTIED = [".config/gh", ".config/hub", ".config/glab-cli", ".config/git/credentials",
+           ".cache/git/credential", ".cache/kandev", ".gnupg/S.gpg-agent.ssh"]
+# Services that act as the operator outside the sandbox: the keyring, SSH
+# agents and systemd under /run/user, and Docker, which can mount any folder.
+SERVICES = [Path("/run/user"), Path("/run/docker.sock")]
+
 # Instruction files agents read from outside the repo.
 GLOBAL_INSTRUCTIONS = [
     HOME / "AGENTS.md",
@@ -53,13 +66,28 @@ def masked_files() -> list[Path]:
     return sorted({p.resolve() for p in GLOBAL_INSTRUCTIONS if p.exists()})
 
 
+def left_out() -> list[Path]:
+    return [p for p in HOME.iterdir() if p.name in LEFT_OUT or "kandev" in p.name.lower()]
+
+
+def hidden() -> list[Path]:
+    """The logins and Kandev files on this machine, and what they link to."""
+    paths = left_out() + [HOME / name for name in EMPTIED]
+    return sorted({q for p in paths if p.exists() for q in (p, p.resolve())})
+
+
+def _under(path: Path, folders: list[Path]) -> bool:
+    return any(path.is_relative_to(f) for f in folders)
+
+
 def environment(credentials: bool = True) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)
            and (credentials or not _CREDENTIALS.match(k))}
     # Entries that don't exist go too: npm adds one per parent of this
     # checkout, and those can name the task.
+    gone = [ROOT, *hidden()]
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
-                                  if Path(p).is_dir() and not Path(p).is_relative_to(ROOT))
+                                  if Path(p).is_dir() and not _under(Path(p), gone))
     return {**env, "TMPDIR": "/tmp"}
 
 
@@ -84,19 +112,36 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool =
     args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
     args += ["--bind", str(tmp), "/tmp"]
     if not agent:
-        args += ["--unshare-net", "--tmpfs", str(HOME)]
-    for name in AGENT_STATE if agent else []:
-        p = HOME / name
-        if p.exists():
+        args += ["--unshare-net"]
+    args += ["--tmpfs", str(HOME)]
+    # The home directory entry by entry too, so what is left out is absent
+    # rather than empty. The CLIs come and go with temporary files in it.
+    gone = left_out() if agent else [HOME]
+    for p in sorted(HOME.iterdir()) if agent else []:
+        if p in gone:
+            continue
+        if p.name in AGENT_STATE:
             args += ["--bind", str(p), str(p)]
+        elif p.is_symlink():
+            args += ["--symlink", os.readlink(p), str(p)]
+        else:
+            args += ["--ro-bind-try", str(p), str(p)]
     for name in AGENT_HISTORY if agent else []:
         if (HOME / name).parent.exists():
             args += ["--tmpfs", str(HOME / name)]
-    if not ROOT.is_relative_to("/tmp"):  # already hidden there
+    for p in [*SERVICES, *hidden()]:
+        if p.exists() and not _under(p, gone):
+            args += ["--tmpfs", str(p)] if p.is_dir() else ["--ro-bind", str(empty), str(p)]
+            gone.append(p)
+    # Mounting over this repo inside a hidden folder would bring back the
+    # folders above it, and those can name the task. /tmp is already private.
+    if not _under(ROOT, gone) and (ROOT.is_relative_to(HOME) or not ROOT.is_relative_to("/tmp")):
         args += ["--tmpfs", str(ROOT)]
     args += ["--bind", str(repo), str(workdir), "--bind", str(log), str(LOG)]
     for p in masked_files() if agent else []:
         args += ["--ro-bind", str(empty), str(p)]
+    if agent:
+        args += ["--remount-ro", str(HOME)]
     return args + ["--chdir", str(workdir)]
 
 
