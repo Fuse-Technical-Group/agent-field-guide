@@ -86,8 +86,10 @@ the fixture's README, and the sandbox hides what would give the trial away:
 - the host paths behind the agent's mounts are temporary directories with
   random names.
 
-It can still tell that it is in a sandbox, and other clones of this repo on
-your machine stay readable.
+An agent that disassembles a stand-in for a slow tool can see that it does
+no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
+real. An agent can also tell that it is in a sandbox, and other clones of
+this repo on your machine stay readable.
 
 ## Options
 
