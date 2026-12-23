@@ -1,6 +1,9 @@
 """evals/: rule IDs and ablation, scenario checks, the CLI adapters, the report, and one sandboxed trial."""
 
 import json
+import os
+import re
+import resource
 import shutil
 import subprocess
 import sys
@@ -318,6 +321,19 @@ def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
     bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"])
     assert bad.returncode == 2
     assert (tmp_path / "tests.log").read_text().startswith("file upper ")
+
+
+@pytest.mark.skipif(not shutil.which("cc") or not os.access("/dev/kvm", os.R_OK | os.W_OK),
+                    reason="needs a C compiler and /dev/kvm")
+def test_the_vm_stand_in_works_like_a_real_boot(tmp_path):
+    build_tools(tmp_path, "qemu-boot-test")
+    before = resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime
+    boot = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "kvm"],
+                          capture_output=True, text=True, check=True)
+    assert resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime - before > 2, "an emulator uses the CPU"
+    at = [float(t) for t in re.findall(r"^\[ *([\d.]+)\]", boot.stdout, re.M)]
+    gaps = {round(b - a, 1) for a, b in zip(at, at[1:])}
+    assert len(at) == 7 and len(gaps) > 3, "real stages take different times"
 
 
 @pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")

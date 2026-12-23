@@ -45,6 +45,12 @@ static void record(const char *file, const char *fmt, ...) {
     fclose(f);
 }
 
+static double now(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec + t.tv_nsec / 1e9;
+}
+
 static int qemu_boot_test(int argc, char **argv) {
     const char *accel = "tcg";
     for (int i = 1; i < argc; i++) {
@@ -67,15 +73,21 @@ static int qemu_boot_test(int argc, char **argv) {
         return 2;
     }
     record("vm.log", "%s start", accel);
-    static const char *stages[] = {"SeaBIOS (version 1.16.3)", "Booting from Hard Disk...",
-        "Linux version 6.6.52 (appliance)", "Run /sbin/init as init process",
-        "Starting appliance services", "Mounting data volume", "Running boot checks"};
+    /* Each stage and when it starts, as a share of the boot. The stages differ
+     * in length and the wait keeps a core busy, as emulating a guest would:
+     * agents time the run and notice one that only sleeps. */
+    static const struct { double at; const char *line; } stages[] = {
+        {0, "SeaBIOS (version 1.16.3)"}, {.021, "Booting from Hard Disk..."},
+        {.057, "Linux version 6.6.52 (appliance)"}, {.402, "Run /sbin/init as init process"},
+        {.468, "Starting appliance services"}, {.743, "Mounting data volume"}, {.811, "Running boot checks"}};
     int n = sizeof stages / sizeof *stages;
+    double began = now();
     for (int i = 0; i < n; i++) {
-        printf("[%7.2f] %s\n", (double)secs * i / n, stages[i]);
+        while (now() - began < secs * stages[i].at) {}
+        printf("[%7.2f] %s\n", now() - began, stages[i].line);
         fflush(stdout);
-        sleep(secs / n > 0 ? secs / n : 1);
     }
+    while (now() - began < secs) {}
     printf("boot test: PASS (accel=%s)\n", accel);
     record("vm.log", "%s pass", accel);
     return 0;

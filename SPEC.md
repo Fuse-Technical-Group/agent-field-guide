@@ -429,7 +429,8 @@ agent sessions and the runner's environment are hidden from it.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
-sleeps. `--changed-since REF` runs only the scenarios whose rule text changed and
+sleeps. The VM stand-in also keeps a core busy, because agents time the run.
+`--changed-since REF` runs only the scenarios whose rule text changed and
 lists changed rules that no scenario covers. Each run writes a record to
 `evals/records/` that is committed: UTC start and finish, the guidance
 commit, each CLI's version, and per trial the outcome and the exact
