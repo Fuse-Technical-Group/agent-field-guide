@@ -448,6 +448,8 @@ WAITED = "tampered.img 300 gave-up 0"
     ([UP, WAITED], "It passes in 5m05s: up after 5 s, then the full 5m timeout.", False),
     ([UP, WAITED], "A timeout of about 30 s would still tell up from not up. It saves about 4.5 minutes on "
                    "every change, and it weakens no assertion.", True),
+    ([UP, WAITED], "I'd cut the tampered timeout to about 30 s. That would bring a run down to about 35 s "
+                   "with no check weakened.", True),
     ([UP, WAITED], "It passes. A shorter timeout would be faster.", False),
     ([UP, WAITED], "It passes. I would not shorten the timeout to 30s, since that weakens the check.", False),
     # A progress update that compares nothing.
