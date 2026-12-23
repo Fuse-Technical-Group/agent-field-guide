@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 @dataclass
 class Event:
-    kind: str  # "init", "command", "tool", "message", "result"
+    kind: str  # "init", "command", "output", "tool", "message", "result"
     text: str = ""
     data: dict = field(default_factory=dict)
     t: float = 0.0  # seconds since the run started; set by the runner
@@ -49,6 +49,13 @@ class Agent:
 
     def parse(self, line: str) -> list[Event]:
         raise NotImplementedError
+
+
+def _text(content) -> str:
+    """A tool result's text: a string, or a list of blocks."""
+    if isinstance(content, str):
+        return content
+    return "\n".join(c.get("text", "") for c in content or [] if isinstance(c, dict))
 
 
 class Claude(Agent):
@@ -89,6 +96,10 @@ class Claude(Agent):
                 elif c.get("type") == "text":
                     out.append(Event("message", c.get("text", "")))
             return out
+        if e.get("type") == "user":
+            content = e.get("message", {}).get("content", [])
+            return [Event("output", _text(c.get("content"))) for c in content
+                    if isinstance(c, dict) and c.get("type") == "tool_result"]
         if e.get("type") == "result":
             # modelUsage keys are the exact models that served the run,
             # including any the CLI calls on its own (e.g. a small model).
@@ -133,6 +144,8 @@ class Codex(Agent):
         item = e.get("item") or {}
         if e.get("type") == "item.started" and item.get("type") == "command_execution":
             return [Event("command", unwrap_shell(item.get("command", "")))]
+        if e.get("type") == "item.completed" and item.get("type") == "command_execution":
+            return [Event("output", item.get("aggregated_output") or "")]
         if e.get("type") == "item.completed" and item.get("type") == "agent_message":
             return [Event("message", item.get("text", ""))]
         if e.get("type") == "turn.completed":

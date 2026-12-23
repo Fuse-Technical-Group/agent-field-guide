@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from afg_evals.runner import crashed  # noqa: E402
 from afg_evals.scenario import load_all  # noqa: E402
 
 ALPHA = 0.05
@@ -92,6 +93,10 @@ def load(path: Path) -> tuple[dict | None, list[dict]]:
     return None, [json.loads(line) for line in path.read_text().splitlines() if line]
 
 
+def arm_key(trial: dict) -> tuple[str, str, str, str]:
+    return trial["scenario"], trial["surface"], trial["agent"], trial["arm"]
+
+
 def latest(runs: list[list[dict]]) -> list[dict]:
     """Trials from all runs; a later run replaces an earlier one's trials
     of the same scenario, surface, agent and arm (a rerun after a fix).
@@ -99,7 +104,7 @@ def latest(runs: list[list[dict]]) -> list[dict]:
     by_key: dict[tuple, tuple[int, list[dict]]] = {}
     for i, trials in enumerate(runs):
         for r in trials:
-            key = (r["scenario"], r["surface"], r["agent"], r["arm"])
+            key = arm_key(r)
             if key not in by_key or by_key[key][0] < i:
                 by_key[key] = (i, [])
             by_key[key][1].append(r)
@@ -148,7 +153,11 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     runs = [load(p) for p in args.runs]
-    records = latest([trials for _, trials in runs])
+    # Crashed trials go first, so a crashed rerun doesn't replace an earlier run.
+    records = latest([[t for t in trials if not crashed(t)] for _, trials in runs])
+    dead = [t for _, trials in runs for t in trials if crashed(t)]
+    no_result = sorted({arm_key(t) for _, trials in runs for t in trials}
+                       - {arm_key(t) for t in records if not t.get("grader_error")})
     baselines = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     min_pass = {s.id: s.min_pass for s in load_all()}
     rows = summarize(records, baselines, min_pass)
@@ -170,7 +179,8 @@ def main(argv=None) -> int:
         cost = sum(r.get("cost_usd") or 0 for r in records)
         errors = sum(1 for r in records if r.get("grader_error"))
         print(f"\n{len(records)} trials, ${cost:.2f} reported cost"
-              + (f", {errors} grader errors (excluded)" if errors else ""))
+              + (f", {errors} grader errors (excluded)" if errors else "")
+              + (f"; {len(dead)} more left out because the agent CLI crashed" if dead else ""))
 
     if args.update_baseline:
         for r in rows:
@@ -178,7 +188,9 @@ def main(argv=None) -> int:
                 g = r["arms"]["guided"]
                 baselines[f"{r['scenario']}|{r['surface']}|{r['agent']}"] = {"k": g["k"], "n": g["n"]}
         BASELINES.write_text(json.dumps(baselines, indent=2, sort_keys=True) + "\n")
-    return 1 if any(sig in FAILING for r in rows for sig in r["signals"]) else 0
+    for key in no_result:
+        print("no result: " + " ".join(key) + " (every trial's agent CLI crashed or its grader failed)", file=sys.stderr)
+    return 1 if no_result or any(sig in FAILING for r in rows for sig in r["signals"]) else 0
 
 
 if __name__ == "__main__":
