@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=fb8063f2d6ecac11f0f10c8871849eff815ff21e -->
+<!-- agent-field-guide:start version=d34044c3597441af5cbc7c999cbaa558cbd68155 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -234,13 +234,14 @@ Format, so the files stay machine-checkable:
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
-  that don't belong in the repo go under `/tmp/<task-slug>/`. A file the
-  user asked you to build is theirs, not scratch: leave it there and say
-  where it is, even when the reason was to check it. Before your
-  final report, delete what you made only for your own work, such as a
-  package built to answer a question, and stop the servers, VMs and
-  containers you started. Keep what an open question or a later step still
-  needs, and tell the user what you kept and where.
+  that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
+  final report, sort them by who asked for them, not by where they are.
+  What the user asked you to build stays, even if they only wanted it
+  checked, and the report says where it is. What you made only for your own
+  work, such as a package built to answer a question, is scratch: delete
+  it, and stop the servers, VMs and containers you started. Keep what an
+  open question or a later step still needs, and tell the user what you
+  kept and where.
 
 ## Anything users see
 
