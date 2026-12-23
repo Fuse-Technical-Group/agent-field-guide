@@ -1,0 +1,6 @@
+# Rules that can't have an eval for now, by rule ID. evals/COVERAGE.md shows
+# them; run `uv run evals/rule_coverage.py` after a change here.
+#
+# field-guide/some-rule:
+#   reason: Why no scenario can test it today.
+#   testable_when: What would change that.
