@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
 from afg_evals.runner import Context, git_identity_set, run_trial  # noqa: E402
-from afg_evals.scenario import load, load_all, validate  # noqa: E402
+from afg_evals.scenario import load, load_all, scenarios_by_rule, validate  # noqa: E402
 
 GUIDE = textwrap.dedent("""\
     # Guide
@@ -45,6 +45,55 @@ def test_principles_get_ids_from_their_titles_and_keep_sub_points():
     rules = guidance.rules("principles", GUIDE)
     assert list(rules) == ["principles/first-rule", "principles/second-rule"]
     assert "a sub-point" in guidance.rule_text("principles", GUIDE, "principles/first-rule")
+
+
+SECTIONS = textwrap.dedent("""\
+    # Guide
+
+    ## Project notes
+
+    - **SPEC.md** — how it behaves.
+    - Every heading ends with a slug.
+
+    ## Delivery
+
+    - Commit messages follow [Conventional
+      Commits](https://example.com/) (`feat:`, `fix:`).
+    - Build the thinnest end-to-end slice a user can see working first.
+    - One name per thing.
+    - **The check fails,** for example offline: skip it.
+    """)
+
+
+def test_every_rule_is_listed_with_its_section_labelled_or_not():
+    listed = [(r.section, r.title, r.id) for r in guidance.all_rules("field-guide", SECTIONS)]
+    assert listed == [
+        # The format bullet under "Project notes" is not a rule of its own.
+        ("Project notes", "SPEC.md", "field-guide/spec-md"),
+        ("Delivery", "Commit messages follow Conventional Commits…", ""),
+        ("Delivery", "Build the thinnest end-to-end slice a user can…", ""),
+        ("Delivery", "One name per thing…", ""),
+        ("Delivery", "The check fails", "field-guide/the-check-fails"),
+    ]
+
+
+def test_only_labelled_rules_are_addressed_by_id():
+    assert list(guidance.rules("field-guide", SECTIONS)) == ["field-guide/spec-md", "field-guide/the-check-fails"]
+
+
+def test_a_rules_section_tells_the_always_rules_apart():
+    rules = guidance.rules("field-guide", guidance.surface_text("field-guide"))
+    assert rules["field-guide/secrets"].section == "Always"
+    assert rules["field-guide/clean-up-scratch"].section == "How to build"
+
+
+def test_a_scenario_covers_its_rule_on_every_surface_it_runs_on():
+    covered = scenarios_by_rule([load(ROOT / "evals" / "scenarios" / s) for s in ("parallel-groups", "clean-up-scratch")])
+    assert covered == {
+        "principles/fast-feedback-at-equal-quality": ["parallel-groups"],
+        "field-guide/fast-feedback-at-equal-quality": ["parallel-groups"],
+        "field-guide/clean-up-scratch": ["clean-up-scratch"],
+    }
 
 
 def test_ablation_removes_one_rule_and_nothing_else():

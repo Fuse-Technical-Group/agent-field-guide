@@ -70,6 +70,15 @@ def rule_for_surface(scenario: Scenario, surface: str) -> str:
     return (data.get("rules_by_surface") or {}).get(surface, f"{surface}/{slug}")
 
 
+def scenarios_by_rule(scenarios: list[Scenario]) -> dict[str, list[str]]:
+    """The scenario IDs that test each rule, by rule ID."""
+    covered: dict[str, list[str]] = {}
+    for s in scenarios:
+        for surface in s.surfaces:
+            covered.setdefault(rule_for_surface(s, surface), []).append(s.id)
+    return covered
+
+
 def validate(scenario: Scenario) -> list[str]:
     errors = []
     for s in scenario.surfaces:

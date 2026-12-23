@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
 from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, utc_now  # noqa: E402
-from afg_evals.scenario import load_all, rule_for_surface, validate  # noqa: E402
+from afg_evals.scenario import load_all, rule_for_surface, scenarios_by_rule, validate  # noqa: E402
 
 EVALS = Path(__file__).resolve().parent
 RESULTS = EVALS / "results"  # logs; gitignored
@@ -59,7 +59,7 @@ def main(argv=None) -> int:
         scenarios = [s for s in scenarios if s.id in args.scenario]
     if args.changed_since:
         changed = guidance.changed_rules(args.changed_since)
-        covered = {rule_for_surface(s, surf) for s in scenarios for surf in s.surfaces}
+        covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
             if rid not in covered and how != "removed":
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
