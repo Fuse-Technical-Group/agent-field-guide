@@ -119,13 +119,15 @@ sandbox also hides what would let it act as you:
 - your GitHub, GitLab and SSH logins, and git's stored credentials;
 - your logins for AWS, Azure, Docker, Google Cloud, Kubernetes, npm, Railway,
   Supabase and Talos, at their usual places in your home directory;
-- `~/.kandev` and anything else in your home directory named after Kandev;
+- `~/.kandev`, anything else at the top level of your home directory named
+  after Kandev, and `~/.cache/kandev`;
 - Docker, and everything under `/run/user`: the desktop keyring, SSH agents
   and systemd. These run or sign things for you outside the sandbox.
 
 `LEFT_OUT` and `EMPTIED` in `afg_evals/sandbox.py` list the paths. Add yours
 there if you keep a login somewhere else. A fixture that needs Docker needs a
-stand-in for it.
+stand-in for it. If your git signs every commit, an agent's commits can fail
+in a trial, because the SSH keys and the running agents that sign are hidden.
 
 What an agent can still reach: the network, including a Kandev server running
 on your machine; the model CLIs' own logins and state, which hold their

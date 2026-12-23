@@ -816,6 +816,9 @@ outside the sandbox, so they reach what the sandbox hides. A container can
 mount any folder, and `/run/user` holds the sockets of the desktop keyring,
 which can hold the GitHub login, of SSH agents and of systemd.
 
+Kandev folders are those at the top level of the home directory with Kandev
+in their name, and Kandev's cache.
+
 The sandbox builds the home directory entry by entry, and leaves out its
 hidden entries rather than covering them; hidden files deeper in it are
 covered. Why: an agent finds no trace of the Kandev folder, and a checkout
@@ -843,13 +846,15 @@ an agent that guessed its port could call it. Clones of this repo outside
 the Kandev folder stay readable. The model CLIs' own logins
 stay readable, because the CLIs need them; so does the rest of the CLIs'
 state, which names folders the operator worked in. A login kept somewhere
-the sandbox doesn't list stays readable until someone adds it. A scenario can't use Docker or the
+the sandbox doesn't list stays readable until someone adds it. Where git
+signs every commit, an agent's commit can fail, because the SSH keys and the
+running agents that sign are hidden. A scenario can't use Docker or the
 operator's GitHub access, which none does.
 
 **Test path.** `tests/test_evals.py` runs sandboxed trials with a scripted
 agent that looks for the logins, the sockets and the Kandev folders, in a
 made-up home directory and in the real one: it finds none. The made-up home
-has this repo inside its Kandev folder, then outside it. Remove the masks
+links some folders, as dotfile managers do, and has this repo inside its Kandev folder, then outside it. Remove the masks
 from `evals/afg_evals/sandbox.py`: the tests fail. Restore them: they pass.
 
 Requirements: §req:quality-attributes, §req:constraints.
