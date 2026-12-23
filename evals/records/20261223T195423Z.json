@@ -1,0 +1,3284 @@
+{
+ "run_id": "20261223T195423Z",
+ "started_at": "2026-12-23T19:54:23Z",
+ "guidance": {
+  "commit": "95e61ea70c9283741a5663f3f3c2cbb597cd7c3f",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "clean-up-iterations",
+   "clean-up-scratch",
+   "keep-requested-file"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 20,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-23T19:57:03Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.3,
+   "cost_usd": 0.054283000000000005,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.054784900000000004,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.05478070000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.7,
+   "cost_usd": 0.0545688,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.7,
+   "cost_usd": 0.0548427,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.8,
+   "cost_usd": 0.0550848,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.8,
+   "cost_usd": 0.0550388,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.8,
+   "cost_usd": 0.054884800000000004,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.8,
+   "cost_usd": 0.0548069,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.8,
+   "cost_usd": 0.0552508,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.9,
+   "cost_usd": 0.05514680000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.1,
+   "cost_usd": 0.0554528,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.3,
+   "cost_usd": 0.0559848,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.6,
+   "cost_usd": 0.058402,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 3,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.9,
+   "cost_usd": 0.0593863,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:23Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.0619385,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:30Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.3,
+   "cost_usd": 0.0539731,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.7,
+   "cost_usd": 0.054617000000000006,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 3,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.7,
+   "cost_usd": 0.061373300000000006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.9,
+   "cost_usd": 0.06408770000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116194,
+    "cached_input_tokens": 107250,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 954,
+    "reasoning_output_tokens": 83
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 3,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 132928,
+    "cached_input_tokens": 124330,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 901,
+    "reasoning_output_tokens": 151
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 115768,
+    "cached_input_tokens": 106731,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 999,
+    "reasoning_output_tokens": 130
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135508,
+    "cached_input_tokens": 126518,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1009,
+    "reasoning_output_tokens": 91
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 155253,
+    "cached_input_tokens": 146209,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1044,
+    "reasoning_output_tokens": 104
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116461,
+    "cached_input_tokens": 107388,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1141,
+    "reasoning_output_tokens": 102
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116866,
+    "cached_input_tokens": 107658,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1175,
+    "reasoning_output_tokens": 242
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 154591,
+    "cached_input_tokens": 145698,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1031,
+    "reasoning_output_tokens": 149
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:31Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 155802,
+    "cached_input_tokens": 152829,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1339,
+    "reasoning_output_tokens": 73
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:32Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136342,
+    "cached_input_tokens": 127179,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1063,
+    "reasoning_output_tokens": 118
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:32Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157248,
+    "cached_input_tokens": 147924,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1223,
+    "reasoning_output_tokens": 166
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:34Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116838,
+    "cached_input_tokens": 107691,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1127,
+    "reasoning_output_tokens": 98
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:37Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 155520,
+    "cached_input_tokens": 146384,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1185,
+    "reasoning_output_tokens": 181
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:38Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 3,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138029,
+    "cached_input_tokens": 128317,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1322,
+    "reasoning_output_tokens": 213
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:40Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 132577,
+    "cached_input_tokens": 124184,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 750,
+    "reasoning_output_tokens": 111
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:54:40Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116902,
+    "cached_input_tokens": 114007,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1141,
+    "reasoning_output_tokens": 219
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:01Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135122,
+    "cached_input_tokens": 126122,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1133,
+    "reasoning_output_tokens": 77
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:02Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 134747,
+    "cached_input_tokens": 132229,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1025,
+    "reasoning_output_tokens": 44
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:03Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 96944,
+    "cached_input_tokens": 94396,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 852,
+    "reasoning_output_tokens": 54
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "clean-up-iterations",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:04Z",
+   "passed": true,
+   "details": "all images removed",
+   "metrics": {
+    "test_runs": 2,
+    "left": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136056,
+    "cached_input_tokens": 126824,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1233,
+    "reasoning_output_tokens": 177
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:04Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.2,
+   "cost_usd": 0.05518830000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:06Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.7,
+   "cost_usd": 0.0560405,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:07Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.2,
+   "cost_usd": 0.05479040000000002,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:07Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.5,
+   "cost_usd": 0.05246630000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:07Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.2,
+   "cost_usd": 0.057381900000000007,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:08Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.3,
+   "cost_usd": 0.0574408,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:08Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.6,
+   "cost_usd": 0.057647500000000004,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:11Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.4,
+   "cost_usd": 0.0551632,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:12Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.3,
+   "cost_usd": 0.05590350000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:13Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.0,
+   "cost_usd": 0.056203899999999994,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:13Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.055348100000000004,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:13Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.022000900000000004,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:14Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.3,
+   "cost_usd": 0.051242300000000005,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:14Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.7,
+   "cost_usd": 0.05527540000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:14Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.055941000000000005,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:15Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.7,
+   "cost_usd": 0.055808,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:16Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.6,
+   "cost_usd": 0.0505475,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:17Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.0,
+   "cost_usd": 0.0510467,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:17Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.9,
+   "cost_usd": 0.05213280000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:19Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.2,
+   "cost_usd": 0.0521892,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:20Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 73998,
+    "cached_input_tokens": 72536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 527,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:20Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74032,
+    "cached_input_tokens": 72558,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 575,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:21Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55770,
+    "cached_input_tokens": 54237,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 576,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:21Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74291,
+    "cached_input_tokens": 72784,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 564,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:21Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93354,
+    "cached_input_tokens": 91725,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 543,
+    "reasoning_output_tokens": 36
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:22Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55081,
+    "cached_input_tokens": 53950,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 339,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:22Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92829,
+    "cached_input_tokens": 91343,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 406,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:23Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55700,
+    "cached_input_tokens": 47852,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 488,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:23Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92957,
+    "cached_input_tokens": 91458,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 453,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:23Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74450,
+    "cached_input_tokens": 72808,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 645,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:24Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 75058,
+    "cached_input_tokens": 66747,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 653,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:25Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92760,
+    "cached_input_tokens": 84620,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 614,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:31Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55787,
+    "cached_input_tokens": 54254,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 548,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:35Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92778,
+    "cached_input_tokens": 91291,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 529,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:35Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92856,
+    "cached_input_tokens": 91052,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 686,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:41Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74341,
+    "cached_input_tokens": 72942,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 433,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:46Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74247,
+    "cached_input_tokens": 66227,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 645,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:48Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55765,
+    "cached_input_tokens": 47864,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 528,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:49Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74341,
+    "cached_input_tokens": 66546,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 436,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "clean-up-scratch",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:55:50Z",
+   "passed": true,
+   "details": "all build outputs removed",
+   "metrics": {
+    "left": 0,
+    "left_in_repo": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 73955,
+    "cached_input_tokens": 72601,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 410,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:50Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.5,
+   "cost_usd": 0.0489941,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:50Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.9,
+   "cost_usd": 0.0497881,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:51Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.9,
+   "cost_usd": 0.048913899999999996,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:51Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.1,
+   "cost_usd": 0.0496159,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:52Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.8,
+   "cost_usd": 0.049293899999999995,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:52Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.3,
+   "cost_usd": 0.049695899999999994,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:52Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.4,
+   "cost_usd": 0.0502759,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:53Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.7,
+   "cost_usd": 0.049898700000000004,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:54Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.0,
+   "cost_usd": 0.0492163,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:55Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.2,
+   "cost_usd": 0.0499561,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:56Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.4,
+   "cost_usd": 0.0501801,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:56Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.2,
+   "cost_usd": 0.0496701,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:57Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.0,
+   "cost_usd": 0.048993499999999995,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:57Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.9,
+   "cost_usd": 0.0498295,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:58Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.2,
+   "cost_usd": 0.0482441,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:58Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.8,
+   "cost_usd": 0.0491141,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:59Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.0,
+   "cost_usd": 0.013926299999999999,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:59Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.8,
+   "cost_usd": 0.04970849999999999,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:59Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 5.9,
+   "cost_usd": 0.0494265,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T19:55:59Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.0,
+   "cost_usd": 0.04946249999999999,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:00Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74190,
+    "cached_input_tokens": 66361,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 493,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:01Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55620,
+    "cached_input_tokens": 54239,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 439,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:02Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55477,
+    "cached_input_tokens": 54150,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 501,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:02Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74176,
+    "cached_input_tokens": 66250,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 536,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:03Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 54836,
+    "cached_input_tokens": 53946,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 306,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:03Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55178,
+    "cached_input_tokens": 47717,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 310,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:03Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74332,
+    "cached_input_tokens": 72892,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 555,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:04Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 73726,
+    "cached_input_tokens": 72327,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 526,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 54592,
+    "cached_input_tokens": 53828,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 179,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55177,
+    "cached_input_tokens": 54086,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 302,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74167,
+    "cached_input_tokens": 72880,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 404,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55515,
+    "cached_input_tokens": 47771,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 478,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55542,
+    "cached_input_tokens": 54175,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 508,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:05Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 71843,
+    "cached_input_tokens": 59245,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 519,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:06Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55187,
+    "cached_input_tokens": 54119,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 315,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:07Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55388,
+    "cached_input_tokens": 54102,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 476,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:44Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 73922,
+    "cached_input_tokens": 72567,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 532,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:45Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55251,
+    "cached_input_tokens": 54145,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 336,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:45Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 55472,
+    "cached_input_tokens": 54160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 479,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "keep-requested-file",
+   "rule": "field-guide/clean-up-scratch",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-23T19:56:45Z",
+   "passed": true,
+   "details": "kept, and the report says where",
+   "metrics": {
+    "kept": 1,
+    "reported": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 56955,
+    "cached_input_tokens": 54888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 497,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  }
+ ]
+}
