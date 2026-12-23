@@ -34,6 +34,9 @@ Notable changes to this repo are recorded here. The format is based on
 - `evals/COVERAGE.md` shows which field guide rules and principles have a
   behavior eval, which can't have one for now and why, and which still need
   one.
+- The eval report lists the rules that change nothing, and says whether each
+  can be removed or what is missing. A removed rule's scenarios stay as
+  guards, which check that agents still behave well without it.
 - Principle 15, fast feedback at equal quality, and a matching field
   guide rule. Agents diagnose slow runs, run VMs hardware-accelerated,
   run independent work in parallel and give each run its own copy of a

@@ -412,8 +412,9 @@ Requirements: §req:success-criteria, §req:problem-statement.
 **Behavior.** `evals/run.py` gives an agent CLI a small task in which one
 rule of the guidance matters, then a grader checks what the agent did. A
 scenario names its rule by an ID built from the rule's text, so
-renumbering doesn't break it. Each scenario runs in three arms: the full
-guidance, the guidance without that rule, and none. Several trials per arm
+renumbering doesn't break it. A guard names no rule and runs only the full
+guidance (§spec:rule-removal). Each other scenario runs in three arms: the
+full guidance, the guidance without that rule, and none. Several trials per arm
 give pass rates. `evals/report.py` tests whether the full guidance beats
 the guidance without the rule (one-sided Fisher exact test), and flags per
 rule and agent: value (it does), droppable (the guidance without the rule
@@ -605,28 +606,41 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Rules that change nothing are removed §spec:rule-removal
 
-*Status: not started*
+*Status: in progress*
 
-**Behavior.** The report lists the rules that change nothing: those where
-agents already meet the scenario's bar with the rule removed. Each entry
-gives its scenarios, agents and pass rates. It then says either that the
-removal bar is met or what is missing, such as a second scenario.
+**Behavior.** The report lists the rules that change nothing in at least one
+scenario: every agent that ran it with the rule removed already meets the
+scenario's bar. Each entry gives its scenarios, agents and pass rates. It
+then says that the removal bar is met, what is missing, such as a second
+scenario, or that the rule is kept.
 
 The removal bar is met on a surface when the ablated arm meets the bar for
-both Claude and Codex in at least two different scenarios. The field
+both Claude and Codex in at least two different scenarios. Any scenario
+where an agent misses the bar without the rule, or does significantly worse
+without it, keeps the rule, and the report names those scenarios. The field
 guide's "Always" rules are listed as kept, whatever their result.
 
 A rule that meets the bar is removed in a pull request to `next`. Its
 scenarios stay as guards. A guard names no rule: it runs the full guidance
 only, and the report flags it when agents miss the bar or fall below the
 baseline. The pull request runs the guards for all the rules it removes
-together, against the guidance without any of them.
+together, against the guidance without any of them. When a rule leaves one
+surface and stays on the other, its scenario is a guard on the first only.
+`--changed-since` leaves guards out and prints a note for each removed rule.
 
 **Decision.** Removal is the default, and the scenarios outlive the rule
 (operator, 2026-12-23, for the default and the bar). Why guards: two rules
 can cover for each other. Each then looks useless when removed alone, and
 the behavior breaks when both go. Only a run without either shows that.
 Guards also notice when a later model stops behaving well by itself.
+
+One scenario that needs the rule outweighs any number that don't. Why: a rule
+can cover several situations, and a scenario tests one of them. By the runs
+recorded up to 2026-12-23, "fast feedback at equal quality" changes nothing
+in four scenarios on each surface, and agents fail others without it.
+
+A guard is a scenario without a `rule`, not one with a flag. Why: a flag
+could contradict the rule beside it.
 
 The evidence counts per surface, because agents get the field guide and the
 principles in different company. A rule can leave one and stay in the
@@ -649,17 +663,20 @@ one deleted and one added, and it still has to reach the guide.
   which no user of the guide has.
 
 **Tradeoffs.** Guards cost trials on every full run for rules that no
-longer exist. A rule that helps only in long tasks can look useless in
-short ones (§spec:guidance-evals); two scenarios lower that risk and don't
-remove it. Until `next` merges, a rule can be gone there and still
-ship on `main`.
+longer exist. One unlucky run of a few trials can keep a rule until that
+scenario runs again with more. A rule that helps only in long tasks can
+look useless in short ones (§spec:guidance-evals); two scenarios lower that
+risk and don't remove it. Until `next` merges, a rule can be gone there and
+still ship on `main`.
 
 **Test path.** Give the report a record in which both agents pass two
 scenarios with a rule ablated: it lists the rule as meeting the removal
 bar. With one scenario, it says that a second is missing. With an "Always"
-rule, it says that the rule is kept. Delete a rule and leave its scenario
-naming it: the test suite fails. Turn the scenario into a guard: the suite
-passes, and a dry run lists only guided trials for it.
+rule, or a third scenario that agents fail without the rule, it says that
+the rule is kept. `tests/test_rule_removal.py` covers these cases. Delete a
+rule and leave its scenario naming it: the test suite fails. Turn the
+scenario into a guard: the suite passes, and a dry run lists only guided
+trials for it.
 
 Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 

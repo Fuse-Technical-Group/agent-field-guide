@@ -18,7 +18,8 @@ agent:
 - **value**: guided passes significantly more often than ablated
   (p < 0.05). Deleting the rule would make agents worse.
 - **droppable**: ablated already meets the scenario's `min_pass` and isn't
-  significantly worse than guided. Consider deleting the rule.
+  significantly worse than guided. The rule changes nothing in this
+  scenario (see "Rules that change nothing").
 - **native**: the bare agent meets `min_pass` with no guidance at all.
 - **below-bar**: guided misses the scenario's `min_pass`.
 - **regression**: guided is significantly below the rate recorded in
@@ -57,6 +58,39 @@ stays in the pull request's history next to the commit it tested.
 `--changed-since` also prints the changed rules that no scenario covers.
 A new rule should come with a scenario. Run everything after a model
 upgrade to see which rules broke or became redundant.
+
+## Rules that change nothing
+
+After the main table, the report lists each rule that agents do without in at
+least one scenario: every agent that ran the ablated arm there meets
+`min_pass`, and none does significantly worse than with the rule. An entry
+shows the pass rates without the rule in all its scenarios, then one of these:
+
+- **meets the removal bar**: both Claude and Codex do without the rule in at
+  least two different scenarios, and no scenario shows that an agent needs
+  it. Remove the rule in a pull request to `next`.
+- **missing**: what the bar still lacks, such as Codex's trials in a
+  scenario, or a second scenario.
+- **kept**: some scenario shows that an agent needs the rule, or it is one of
+  the field guide's "Always" rules, which are never removed on eval results.
+  If an agent only just missed the bar, rerun that scenario with more trials.
+
+The bar counts per surface, so a rule can leave one and stay in the other.
+The list has no effect on the exit code.
+
+A removed rule's scenarios stay, as guards. A **guard** names no rule and runs
+the guided arm only. It shows that the behavior holds without the rule, and
+the report flags it with below-bar or regression when it stops holding. To
+turn a scenario into a guard, edit its `scenario.yaml`:
+
+- when the rule is gone from every surface the scenario runs on, delete `rule`
+  and `rules_by_surface`, and list the `surfaces`;
+- when the rule stays on one surface, let `rule` name it there, and set the
+  other surface to null: `rules_by_surface: {principles: null}`.
+
+`--changed-since` can't pick guards, because they name no rule. It prints a
+note for each removed rule instead. Run the guards for all the rules a pull
+request removes together, with `--scenario`.
 
 ## Which rules have an eval
 
@@ -186,8 +220,9 @@ doesn't change an ID; renaming a rule does, and the scenario must follow.
 
 Create `evals/scenarios/<id>/` with:
 
-- `scenario.yaml`: `id`, `rule`, `prompt`, and optionally `surfaces` (default:
-  the rule's own), `rules_by_surface` (the rule's ID on another surface),
+- `scenario.yaml`: `id`, `rule` (none for a guard, see "Rules that change
+  nothing"), `prompt`, and optionally `surfaces` (default: the rule's own; a
+  guard needs it), `rules_by_surface` (the rule's ID on another surface),
   `timeout` in seconds, `min_pass` (default 0.8) and
   `sandbox: {hide_kvm: true}`.
 - `fixture/`: the repo the agent starts in. The harness commits it with
