@@ -470,9 +470,10 @@ arms share one path, so Claude's per-directory memory is private to each
 trial.
 
 The order of edits comes from the files' modification times, read from
-outside the sandbox. Why: Codex's events leave file edits out, a fixture that
-logged them would show the agent that something watches, and one command can
-write a test, run it and change the code. What an agent left runs with the
+outside the sandbox. Why: the events the harness reads from Codex hold only
+its commands and messages, a fixture that logged edits would show the agent
+that something watches, and one command can write a test, run it and change
+the code. What an agent left runs with the
 harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.

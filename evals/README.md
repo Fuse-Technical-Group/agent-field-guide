@@ -254,8 +254,8 @@ Create `evals/scenarios/<id>/` with:
   three, for finding what it left), the parsed events
   (`ctx.commands`, `ctx.output`, `ctx.final_message`), `ctx.log_lines(name)`
   and `ctx.changes`: each change to a file in the repo as `(seconds, path)`,
-  oldest first. Use it for the order of edits, because Codex's events leave
-  edits out.
+  oldest first. Use it for the order of edits, because the events the
+  harness reads from Codex hold only its commands and messages.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on
