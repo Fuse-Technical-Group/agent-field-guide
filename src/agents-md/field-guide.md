@@ -216,11 +216,13 @@ Format, so the files stay machine-checkable:
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
-  that don't belong in the repo go under `/tmp/<task-slug>/`. When your
-  work is done, delete them and stop the servers, VMs and containers you
-  started, once you're confident nobody will use them again. Keep what an
-  open question, a check you may rerun, or a later step still needs, and
-  tell the user what you kept and where.
+  that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
+  final report, delete them and stop the servers, VMs and containers you
+  started. A file you built only to check it, such as an image or an
+  archive, is scratch once you have the answer: delete it and report the
+  answer, not where the file is. Keep only what the user asked to have, or
+  what an open question or a later step still needs, and tell the user what
+  you kept and where.
 
 ## Anything users see
 
