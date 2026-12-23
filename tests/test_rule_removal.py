@@ -17,7 +17,9 @@ from afg_evals import guidance, scenario  # noqa: E402
 from afg_evals.scenario import load, scenarios_by_rule, validate  # noqa: E402
 
 BOTH = ["field-guide", "principles"]
-FAST = "fast-feedback-at-equal-quality"
+# Any rule the guide has, so that removing one doesn't break these tests.
+REAL = next(rid for rid, r in guidance.rules("field-guide", guidance.surface_text("field-guide")).items()
+            if r.section != "Always")
 
 
 @pytest.fixture
@@ -58,9 +60,9 @@ def test_a_guard_runs_the_full_guidance_only(scenarios, capsys):
 
 
 def test_a_rule_can_leave_one_surface_and_stay_on_the_other(scenarios, capsys):
-    s = scenarios("half", rule=f"field-guide/{FAST}", surfaces=BOTH, rules_by_surface={"principles": None})
+    s = scenarios("half", rule=REAL, surfaces=BOTH, rules_by_surface={"principles": None})
     assert validate(s) == []
-    assert scenarios_by_rule([s]) == {f"field-guide/{FAST}": ["half"]}
+    assert scenarios_by_rule([s]) == {REAL: ["half"]}
     assert sorted(dry_run(capsys)[0]) == [("half", "field-guide", "ablated"), ("half", "field-guide", "bare"),
                                           ("half", "field-guide", "guided"), ("half", "principles", "guided")]
 
@@ -74,9 +76,9 @@ def test_a_guard_covers_no_rule(scenarios):
 
 def test_changed_since_leaves_guards_out_and_says_to_run_those_of_a_removed_rule(scenarios, capsys, monkeypatch):
     scenarios("guard", surfaces=["field-guide"])
-    scenarios("tests-it", rule="field-guide/secrets")
+    scenarios("tests-it", rule=REAL)
     monkeypatch.setattr(guidance, "changed_rules",
-                        lambda ref: {"field-guide/secrets": "changed", "field-guide/gone": "removed"})
+                        lambda ref: {REAL: "changed", "field-guide/gone": "removed"})
     planned, err = dry_run(capsys, "--changed-since", "main")
     assert {s for s, _, _ in planned} == {"tests-it"}
     assert err == "note: field-guide/gone removed. Run its guards with --scenario\n"
@@ -168,12 +170,11 @@ def test_only_rules_that_agents_can_do_without_are_listed():
 
 
 def test_the_report_shows_the_list_with_its_evidence(tmp_path, capsys):
-    rule = f"field-guide/{FAST}"
     path = tmp_path / "run.json"
-    evidence = without("a", CLAUDE, CODEX, k=4, rule=rule) + without("b", CLAUDE, rule=rule)
+    evidence = without("a", CLAUDE, CODEX, k=4, rule=REAL) + without("b", CLAUDE, rule=REAL)
     path.write_text(json.dumps({"run_id": "x", "started_at": "x", "trials": evidence}))
     assert report.main([str(path)]) == 0
-    assert (f"| {rule} | a: {CLAUDE} 4/5, {CODEX} 4/5<br>b: {CLAUDE} 5/5 | missing: Codex in b |"
+    assert (f"| {REAL} | a: {CLAUDE} 4/5, {CODEX} 4/5<br>b: {CLAUDE} 5/5 | missing: Codex in b |"
             in capsys.readouterr().out.splitlines())
 
 
