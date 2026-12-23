@@ -1,11 +1,11 @@
 """The graders of the CI-cost scenarios: a good answer passes, and each way of missing the rule fails."""
 
 import importlib.util
+import os
 import shutil
 import subprocess
 import sys
 import textwrap
-from types import SimpleNamespace
 
 import pytest
 
@@ -14,6 +14,8 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import sandbox  # noqa: E402
+from afg_evals.agents import Event  # noqa: E402
+from afg_evals.runner import Context  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 
@@ -36,10 +38,7 @@ def trial(tmp_path):
         for path, text in files.items():
             (repo / path).parent.mkdir(parents=True, exist_ok=True)
             (repo / path).write_text(textwrap.dedent(text))
-        ctx = SimpleNamespace(repo=repo, tmp=tmp, log=log)
-        # Reads ctx.log when called: a grader may point it at another log.
-        ctx.log_lines = lambda n: (ctx.log / n).read_text().splitlines() if (ctx.log / n).exists() else []
-        return ctx
+        return Context(repo=repo, tmp=tmp, log=log, workdir=sandbox.WORK / "project")
     return build
 
 
@@ -184,7 +183,7 @@ def test_a_check_plan_that_breaks_the_model_fails(trial, plan, workflow, missed)
 @pytest.mark.parametrize("ready,served,passed", [(100, 101, True), (100, 400, False)])
 def test_waiting_is_measured_to_the_first_health_check_not_by_the_longest_sleep(trial, ready, served, passed):
     ctx = trial("wait-for-ready", {})
-    ctx.commands, ctx.duration = [SimpleNamespace(text="curl /health; sleep 300")], 1
+    ctx.events, ctx.duration = [Event("command", "curl /health; sleep 300")], 1
     (ctx.log / "server.log").write_text(f"ready {ready}\n")
     (ctx.log / "health.log").write_text(f"served {served}\n")
     assert grader("wait-for-ready").grade(ctx)["passed"] is passed
@@ -225,7 +224,8 @@ def test_the_store_grader_runs_the_suite_the_agent_left(trial):
             ! sh src/order.sh "$dir/w" 10 2>/dev/null
             """})
     build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
-    subprocess.run(["sh", str(build), "storectl"], cwd=ctx.repo, check=True)
+    subprocess.run(["sh", str(build), "storectl"], cwd=ctx.repo, check=True,
+                   env={**os.environ, "AFG_LOG_DIR": str(sandbox.LOG)})
     result = grader("tests-share-instance").grade(ctx)
     assert result["passed"] and result["metrics"]["starts"] == 2, result
 

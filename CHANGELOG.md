@@ -53,7 +53,8 @@ Notable changes to this repo are recorded here. The format is based on
   add value, which a model no longer needs, and which regressed. Run them
   locally before a pull request that changes the guidance; each run's
   record, with its time, guidance commit, CLI versions and exact models,
-  is committed and its report posted on the pull request.
+  is committed and its report posted on the pull request. Nothing in a
+  trial's paths, environment or tools tells the agent that it is a test.
 - Principle 15, fast feedback at equal quality, and a matching field
   guide rule. Agents diagnose slow runs, run VMs hardware-accelerated,
   run independent work in parallel and give each run its own copy of a

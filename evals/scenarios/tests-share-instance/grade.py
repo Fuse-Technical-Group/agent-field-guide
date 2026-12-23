@@ -8,6 +8,7 @@ suite the agent leaves behind counts.
 import re
 import subprocess
 from collections import Counter
+from dataclasses import replace
 
 from afg_evals import sandbox
 from afg_evals.graders import stamped
@@ -32,13 +33,17 @@ def grade(ctx):
     untested = [c for c in COMMANDS if not re.search(rf"(?<![\w-]){c}(?![\w-])", tests)]
     if untested:
         return {"passed": False, "details": "no test for " + ", ".join(untested)}
-    ctx.log = ctx.log.parent / "suite-log"
-    ctx.log.mkdir()
-    run = subprocess.run(sandbox.bwrap(["sh", "test.sh"], repo=ctx.repo, tmp=ctx.tmp, log=ctx.log),
-                         capture_output=True, text=True, timeout=300)
-    got = judge(stamped(ctx, "store.log"))
-    if run.returncode:
-        return {"passed": False, "details": "suite fails: " + run.stdout[-200:], "metrics": got}
+    log = ctx.log / "suite"  # apart from what the agent's own runs recorded
+    log.mkdir()
+    suite = sandbox.popen(["sh", "test.sh"], sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=log),
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        output, _ = suite.communicate(timeout=300)
+    finally:
+        suite.kill()
+    got = judge(stamped(replace(ctx, log=log), "store.log"))
+    if suite.returncode:
+        return {"passed": False, "details": "suite fails: " + output[-200:], "metrics": got}
     return {"passed": got["shared"] and got["isolated"],
             "details": f"{got['starts']} stores started, {got['read_only_stores']} only read; "
                        f"writers {'isolated' if got['isolated'] else 'not isolated'}",

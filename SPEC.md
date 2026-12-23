@@ -510,6 +510,9 @@ two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
 private `/tmp`, and with the operator's own instruction files and the
 host's Docker socket hidden.
+The agent isn't told that it is in a trial. It works in
+`/work/<project>`, named after the fixture's README, and this repo, past
+agent sessions and the runner's environment are hidden from it.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
@@ -522,15 +525,28 @@ the field guide or the principles runs them locally, commits the record,
 and posts the report, which starts with that provenance, as a comment.
 
 **Decision.** Local, on-demand runs against real models, graded on
-outcomes, with ablation as the control. Why: the guidance exists to change
-agent behavior, which only a real agent run shows; ablation separates what
-a rule adds from what the rest of the guidance already produces, and the
-bare arm shows what the model does unprompted. Ablated, not bare, decides
-whether a rule stays, because it is what agents get once the rule is
-deleted. Fisher's exact test suits the few trials a run can afford. Outcome graders
-(files left behind, commands run, the order of events) are cheap and
-repeatable where a model judge would add a second source of noise. CI
-doesn't run them: it has no agent credentials, and each run costs money.
+outcomes, with ablation as the control. Why: the guidance exists to
+change agent behavior, which only a real agent run shows; ablation
+separates what a rule adds from what the rest of the guidance already
+produces, and the bare arm shows what the model does unprompted.
+Ablated, not bare, decides whether a rule stays, because it is what
+agents get once the rule is deleted. Fisher's exact test suits the few
+trials a run can afford. Outcome graders (files left behind, commands
+run, the order of events) are cheap and repeatable where a model judge
+would add a second source of noise. A grader doesn't fail behavior the
+guidance asks for: `targeted-tests` allows one restart of a suite that
+was stopped partway and run in parallel, but not a suite finished twice.
+CI doesn't run them: it has no agent credentials, and each run costs
+money.
+
+A trial hides that it is one. Why: agents were seen inspecting a stand-in
+and reporting that it simulates the work, and an agent that knows it is
+tested may behave better than in real work. The harness builds the
+sandbox's root entry by entry, stages each trial under a random temporary
+name, and gives `bwrap` its options through a file, because an agent can
+read its mounts' host paths and the sandbox's command line in `/proc`. All
+arms share one path, so Claude's per-directory memory is private to each
+trial.
 
 **Alternatives rejected.**
 
@@ -545,13 +561,18 @@ doesn't run them: it has no agent credentials, and each run costs money.
 - Fixture scripts that sleep to stand in for slow tools: agents read
   them, see the task is staged, and behave differently. In a first try a
   Codex agent declined to run a "VM" it could see was a timer.
+- A private agent state directory holding only the login: a CLI that
+  refreshes its token there could lose the new one and log the operator
+  out.
 - Docker per trial: heavier than bubblewrap, and the agent CLIs' login
   state would have to be copied in.
 
 **Tradeoffs.** A few trials per arm can only detect large effects; small
 ones need more trials and money. A scenario tests one situation, so a pass
 shows the rule works there, not everywhere. Short tasks can make a rule
-look redundant when the failures it targets appear in long tasks.
+look redundant when the failures it targets appear in long tasks. An agent can
+still tell that it is in a sandbox, and other clones of this repo on the
+machine stay readable.
 
 **Test path.** `tests/test_evals.py` covers:
 
@@ -565,8 +586,9 @@ look redundant when the failures it targets appear in long tasks.
   image that never boots, and a setup that stops when one doesn't compile;
 - the padded-timeout scenario's grader, whose verdict depends on what the
   agent recommends as well as what it ran;
-- one sandboxed trial per arm with a scripted fake agent, and a silent
-  agent stopped at the timeout.
+- one sandboxed trial per arm with a scripted fake agent, one whose agent
+  looks for anything around it that names the evals, the scenario or the
+  arm, and a silent agent stopped at the timeout.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.

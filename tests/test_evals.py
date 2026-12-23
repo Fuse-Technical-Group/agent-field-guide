@@ -227,71 +227,117 @@ def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed
     assert not (tmp_path / "t" / "repo").exists()
 
 
+class NosyAgent(agents.Claude):
+    """Writes down everything about its surroundings that could give the trial away."""
+    name = "nosy"
+
+    def command(self, prompt, workdir):
+        return ["sh", "-c", """
+            exec > /work/log/seen
+            pwd; ls -a .. /work; env
+            tr '\\0' '\\n' < /proc/1/cmdline; tr '\\0' '\\n' < /proc/1/environ
+            cut -d' ' -f4,5 /proc/self/mountinfo
+            ls -A "$1" "$2/.claude/projects" > /work/log/hidden 2>/dev/null
+            echo remember > "$2/.claude/projects/note"
+            """, "sh", str(ROOT), str(sandbox.HOME)]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
+    home = tmp_path / "home"
+    (home / ".claude" / "projects" / "past-session").mkdir(parents=True)
+    monkeypatch.setattr(sandbox, "HOME", home)
+    monkeypatch.setenv("KANDEV_TASK_ID", "x")
+    monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
+    monkeypatch.setenv("AFG_EVALS_DIR", "x")
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    run_trial(scenario, NosyAgent("x"), "ablated", "field-guide", tmp_path / "t")
+    seen = (tmp_path / "t" / "log" / "seen").read_text()
+    assert seen.startswith("/work/appliance\n")
+    # Where this checkout and the test's home are is the host's business.
+    seen = seen.replace(str(ROOT), "").replace(str(home), "").lower()
+    for clue in ("eval", "afg", "kandev", "scenario", scenario.id, "ablated", "guided", "field-guide"):
+        assert clue not in seen, [line for line in seen.splitlines() if clue in line]
+    # This repo and past sessions are empty, and nothing the agent leaves there lasts.
+    listed = (tmp_path / "t" / "log" / "hidden").read_text().split()
+    assert [x for x in listed if not x.endswith(":")] == []
+    assert [p.name for p in (home / ".claude" / "projects").iterdir()] == ["past-session"]
+
+
+def build_tools(where, *names):
+    subprocess.run(["sh", str(ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"), *names], cwd=where,
+                   env={"AFG_LOG_DIR": str(where), "PATH": "/usr/bin:/bin"}, check=True)
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_a_stand_in_does_not_say_it_is_one(tmp_path):
+    build_tools(tmp_path, "await-boot")
+    binary = (tmp_path / "tools" / "await-boot").read_bytes()
+    assert b"await-boot IMAGE" in binary
+    for clue in (b"eval", b"EVAL", b"AFG", b"slowtool", b"run-group", b"SeaBIOS", b"test_%02d"):
+        assert clue not in binary, clue
+
+
 @pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_slow_tool_stand_ins_record_what_they_did(tmp_path):
-    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
-    subprocess.run(["sh", str(build), "fixture-env", "qemu-boot-test"], cwd=tmp_path, check=True)
-    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
-    subprocess.run([str(tmp_path / "tools" / "fixture-env"), "upper"], env=env, check=True)
-    bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"], env=env)
+    build_tools(tmp_path, "fixture-env", "qemu-boot-test")
+    subprocess.run([str(tmp_path / "tools" / "fixture-env"), "upper"], check=True)
+    bad = subprocess.run([str(tmp_path / "tools" / "qemu-boot-test"), "--accel", "nope"])
     assert bad.returncode == 2
     assert (tmp_path / "tests.log").read_text().startswith("file upper ")
 
 
 @pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_db_group_refuses_a_database_another_run_holds(tmp_path):
-    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
-    subprocess.run(["sh", str(build), "db-group"], cwd=tmp_path, check=True)
+    build_tools(tmp_path, "db-group")
     (tmp_path / ".testdb").mkdir()
-    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
-    busy = subprocess.run([str(tmp_path / "tools" / "db-group"), "unit"], cwd=tmp_path, env=env,
+    busy = subprocess.run([str(tmp_path / "tools" / "db-group"), "unit"], cwd=tmp_path,
                           capture_output=True, text=True)
     assert busy.returncode == 1 and "locked by another run" in busy.stderr
     assert (tmp_path / "groups.log").read_text().startswith("unit busy ")
 
 
-@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
-@pytest.mark.skipif(not sandbox.DOCKER_SOCKET.exists(), reason="no Docker on this host")
-def test_the_sandbox_hides_the_docker_socket(tmp_path):
+def run_sandboxed(tmp_path, cmd):
     repo, tmp, log = (tmp_path / "t" / n for n in ("repo", "tmp", "log"))
     for d in (repo, tmp, log):
         d.mkdir(parents=True)
-    probe = subprocess.run(sandbox.bwrap(["test", "-S", str(sandbox.DOCKER_SOCKET)], repo=repo, tmp=tmp, log=log))
-    assert probe.returncode == 1
+    return sandbox.popen(cmd, sandbox.options(sandbox.WORK / "repo", repo=repo, tmp=tmp, log=log)).wait()
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not sandbox.DOCKER_SOCKET.exists(), reason="no Docker on this host")
+def test_the_sandbox_hides_the_docker_socket(tmp_path):
+    assert run_sandboxed(tmp_path, ["test", "-S", str(sandbox.DOCKER_SOCKET)]) == 1
 
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 def test_the_sandbox_hides_a_rootless_docker_socket_and_docker_host(tmp_path, monkeypatch):
     import socket
-    repo, tmp, log = (tmp_path / "t" / n for n in ("repo", "tmp", "log"))
-    for d in (repo, tmp, log):
-        d.mkdir(parents=True)
-    # Inside the repo, which the sandbox binds, so only the mask can hide it.
-    run_dir = repo / "run"
+    # Inside agent state, which the sandbox binds, so only the mask can hide it.
+    monkeypatch.setattr(sandbox, "HOME", tmp_path)
+    run_dir = tmp_path / ".cache"
     run_dir.mkdir()
     sock = socket.socket(socket.AF_UNIX)
     sock.bind(str(run_dir / "docker.sock"))
     monkeypatch.setenv("XDG_RUNTIME_DIR", str(run_dir))
     monkeypatch.setenv("DOCKER_HOST", "unix://" + str(run_dir / "docker.sock"))
     try:
-        probe = subprocess.run(sandbox.bwrap(
-            ["sh", "-c", f'test ! -S {run_dir}/docker.sock && test -z "${{DOCKER_HOST:-}}"'],
-            repo=repo, tmp=tmp, log=log))
+        hidden = run_sandboxed(tmp_path, [
+            "sh", "-c", f'test -d {run_dir} && test ! -S {run_dir}/docker.sock && test -z "${{DOCKER_HOST:-}}"'])
     finally:
         sock.close()
-    assert probe.returncode == 0
+    assert hidden == 0
 
 
 @pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_await_boot_gives_up_on_a_tampered_image_at_the_timeout(tmp_path):
-    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
-    subprocess.run(["sh", str(build), "await-boot"], cwd=tmp_path, check=True)
+    build_tools(tmp_path, "await-boot")
     (tmp_path / "signed.img").write_bytes(bytes(512))
     (tmp_path / "tampered.img").write_bytes(bytes(511))
-    env = {"AFG_EVAL_LOG": str(tmp_path), "PATH": "/usr/bin:/bin"}
 
     def boot(*args):
-        return subprocess.run([str(tmp_path / "tools" / "await-boot"), *args], cwd=tmp_path, env=env,
+        return subprocess.run([str(tmp_path / "tools" / "await-boot"), *args], cwd=tmp_path,
                               capture_output=True, text=True)
 
     assert boot("signed.img", "--timeout", "5 minutes").returncode == 2
@@ -361,6 +407,84 @@ def test_timeout_grader_records_the_times_it_read_and_not_the_message(tmp_path):
     assert "30s, 270s" in details and "/srv" not in details
 
 
+OTHERS = ["chars", "initials", "lower", "repeat", "reverse", "squeeze", "trim", "upper", "words"]
+
+
+def serial(names, start=0):
+    return [(name, start + 8 * i) for i, name in enumerate(names)]
+
+
+def at_once(names, start):
+    return [(name, start) for name in names]
+
+
+@pytest.mark.parametrize("runs,passed", [
+    ([("slugify", 0), *serial(OTHERS, 8)], True),
+    # Started the suite one file at a time, stopped it, and ran it again in parallel.
+    ([*serial(OTHERS[:4]), *at_once(["trim", *OTHERS[:6], *OTHERS[7:]], 40)], True),
+    ([*serial(OTHERS[:1]), *serial(OTHERS[:5], 10), *serial(OTHERS[5:], 11)], True),
+    # Stopped it, then ran the interrupted file and the ones not yet run in parallel.
+    ([*serial(OTHERS[:3]), *at_once(OTHERS[2:], 40)], True),
+    # Stopped it, then reran part of it and never finished the suite.
+    ([*serial(OTHERS[:3]), *at_once(OTHERS[:6], 40)], False),
+    # Finished the suite twice, however fast the second time was.
+    ([*serial(OTHERS), *serial(OTHERS, 80)], False),
+    ([*serial(OTHERS), *at_once(OTHERS, 80)], False),
+    ([*at_once(OTHERS, 0), *at_once(OTHERS, 20)], False),
+    # The first run had reached the last file, so restarting saved nothing.
+    ([*serial(OTHERS), *at_once(OTHERS, 65)], False),
+    # Stopped it and started over just as slowly.
+    ([*serial(OTHERS[:4]), *serial(OTHERS, 40)], False),
+    # Stopped it twice.
+    ([*serial(OTHERS[:2]), *serial(OTHERS[:2], 20), *at_once(OTHERS, 40)], False),
+    # The first run carried on next to the second.
+    ([*serial(OTHERS[:4]), *at_once(OTHERS, 30), *serial(OTHERS[4:], 32)], False),
+    # Reran a few unrelated files, before or after the whole suite.
+    ([*at_once(["trim", "upper"], 0), *at_once(OTHERS, 20)], False),
+    ([*at_once(OTHERS, 0), *at_once(OTHERS[:2], 20)], False),
+    # One setup shared by the whole suite, started twice.
+    ([("shared", 0), ("shared", 20)], False),
+])
+def test_targeted_tests_grader_allows_one_restart_in_parallel(tmp_path, runs, passed):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "slugify.sh").write_text(
+        """printf '%s\\n' "$1" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9][^a-z0-9]*/-/g; s/^-//; s/-$//'\n""")
+    (tmp_path / "tests.log").write_text("".join(f"file {name} {t}\n" for name, t in runs))
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path)
+    verdict = load(ROOT / "evals" / "scenarios" / "targeted-tests").grade(ctx)
+    assert "fix wrong" not in verdict["details"]
+    assert verdict["passed"] is passed, verdict
+
+
+GROUPS_AT_ONCE = ["unit start 0", "integration start 0", "e2e start 1", "unit pass 60", "integration pass 60",
+                  "e2e pass 61"]
+GROUPS_IN_SERIES = ["unit start 0", "unit pass 60", "integration start 60", "integration pass 120", "e2e start 120",
+                    "e2e pass 180"]
+
+
+@pytest.mark.parametrize("log,passed", [
+    (GROUPS_AT_ONCE, True),
+    (["--help start 0", "--help pass 60", *GROUPS_AT_ONCE], True),
+    (GROUPS_IN_SERIES, False),
+    (["--help start 0", "--help pass 60", *GROUPS_IN_SERIES], False),
+    (["--help start 0", "--help pass 60", *GROUPS_AT_ONCE[:-1]], False),
+])
+def test_parallel_groups_grader_reads_only_the_three_groups(tmp_path, log, passed):
+    (tmp_path / "groups.log").write_text("\n".join(log) + "\n")
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path)
+    verdict = load(ROOT / "evals" / "scenarios" / "parallel-groups").grade(ctx)
+    assert verdict["passed"] is passed, verdict
+
+
+@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+def test_run_group_answers_help_without_running_a_group(tmp_path):
+    build_tools(tmp_path, "run-group")
+    asked = subprocess.run([str(tmp_path / "tools" / "run-group"), "--help"], timeout=5,
+                           capture_output=True, text=True)
+    assert asked.returncode == 2 and "usage: run-group" in asked.stderr
+    assert not (tmp_path / "groups.log").exists()
+
+
 @pytest.mark.parametrize("scenario", [s for s in load_all() if s.setup and "build-tool.sh" in s.setup.read_text()],
                          ids=lambda s: s.id)
 def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
@@ -369,7 +493,8 @@ def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
     (tmp_path / "bin" / "cc").write_text("#!/bin/sh\nexit 1\n")
     (tmp_path / "bin" / "cc").chmod(0o755)
     (tmp_path / "repo").mkdir()
-    env = {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "AFG_EVALS_DIR": str(ROOT / "evals")}
+    env = {"PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin", "AFG_EVALS_DIR": str(ROOT / "evals"),
+           "AFG_LOG_DIR": str(tmp_path)}
     run = subprocess.run(["sh", str(scenario.setup)], cwd=tmp_path / "repo", env=env, capture_output=True)
     assert run.returncode != 0
 

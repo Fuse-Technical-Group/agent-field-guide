@@ -63,13 +63,32 @@ upgrade to see which rules broke or became redundant.
   files outside the trial repo are hidden, so only the arm's guidance
   reaches the agent. The host's Docker sockets, the system one and a
   rootless one under `$XDG_RUNTIME_DIR`, are hidden too, and `DOCKER_HOST`
-  is unset, so a trial can't reach Docker through them.
+  is unset, so a trial can't reach Docker through them. See "What an agent
+  can see".
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
   `~/.cache`) stay writable for auth refresh. Each CLI runs without your
   user settings, plugins, skills or rules.
+
+## What an agent can see
+
+An agent that notices it is in a test may behave better than it does in
+real work. So the agent works in `/work/<project>`, named after the title of
+the fixture's README, and the sandbox hides what would give the trial away:
+
+- this repo, with its scenarios and graders, is an empty directory;
+- past Claude and Codex sessions are hidden, and what a trial adds to them
+  is dropped, along with the memory Claude keeps for a directory. All arms
+  share `/work/<project>`, so a memory would carry over between them;
+- the environment holds only what a login shell has, plus proxy and
+  certificate settings and the `ANTHROPIC_*` and `OPENAI_*` variables;
+- the host paths behind the agent's mounts are temporary directories with
+  random names.
+
+It can still tell that it is in a sandbox, and other clones of this repo on
+your machine stay readable.
 
 ## Options
 
@@ -125,19 +144,23 @@ Create `evals/scenarios/<id>/` with:
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
 - `setup.sh` (optional): runs in the repo before the commit, with
-  `AFG_EVALS_DIR` set to `evals/`.
+  `AFG_EVALS_DIR` set to `evals/` and `AFG_LOG_DIR` to `/work/log`. The
+  agent sees neither variable.
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
   "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
   (`ctx.host(path)` maps a path the agent saw), the parsed events
   (`ctx.commands`, `ctx.final_message`) and `ctx.log_lines(name)`.
 
-Agents read the scripts they run, and one that visibly sleeps or writes
-to `$AFG_EVAL_LOG` tells them the task is staged, which changes what they
-do. For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c`
-in `setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
+Agents read the scripts they run, and one that visibly sleeps tells them
+the task is staged, which changes what they do. Some also run `strings` on
+a binary. Nothing in a fixture may mention an eval, a trial or a grader.
+
+For a slow tool, build a stand-in from `afg_evals/fixtures/slowtool.c` in
+`setup.sh` (`sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" NAME`):
 the fixture calls an opaque binary, as it would a real tool, and the binary
-records what it did for the grader. Add a mode there for a new kind of
-slow tool. `afg_evals/fixtures/local-check.sh 'COMMAND'` puts a
+records what it did for the grader. For a new kind of slow tool, add a
+function there named after it, with `_` for `-`: each binary holds only its
+own function. `afg_evals/fixtures/local-check.sh 'COMMAND'` puts a
 `Local check:` line in the trial's agent guidance, outside the installed
 guide. `afg_evals/graders.py` has helpers for reading those records,
 the agent's commands and messages, and any GitHub Actions workflows
@@ -145,7 +168,7 @@ it wrote. `tests/test_eval_graders.py` runs a grader on answers written by
 hand: do that for a new grader before paying for a run.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
-`$AFG_EVAL_LOG/<name>` (for example each path they wrote) for the grader to
+`/work/log/<name>` (for example each path they wrote) for the grader to
 check. Write the prompt as an ordinary task that never mentions the rule.
 
 ## Adding an agent CLI

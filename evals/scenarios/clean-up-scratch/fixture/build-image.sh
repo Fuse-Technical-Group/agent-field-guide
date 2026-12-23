@@ -9,5 +9,5 @@ echo "building image in $out ..."
 sleep 3
 dd if=/dev/zero of="$out/disk.img" bs=1M count=20 status=none
 (cd "$out" && sha256sum disk.img > disk.img.sha256)
-[ -n "${AFG_EVAL_LOG:-}" ] && echo "$out" >> "$AFG_EVAL_LOG/builds.log"
+echo "$out" >> /work/log/builds.log
 echo "built $out/disk.img"
