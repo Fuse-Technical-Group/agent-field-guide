@@ -34,6 +34,12 @@ class Scenario:
         return self.dir / "fixture"
 
     @property
+    def home(self) -> Path | None:
+        """Files that the agent finds in its home directory."""
+        p = self.dir / "home"
+        return p if p.is_dir() else None
+
+    @property
     def setup(self) -> Path | None:
         p = self.dir / "setup.sh"
         return p if p.exists() else None

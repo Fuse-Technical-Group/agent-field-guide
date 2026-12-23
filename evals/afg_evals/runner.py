@@ -40,11 +40,19 @@ class Context:
     timed_out: bool = False
     duration: float = 0.0
 
+    @property
+    def places(self) -> dict[Path, Path]:
+        """Every folder the agent could leave files in: its host path, and the path the agent saw."""
+        places = {self.repo: self.workdir, self.home: sandbox.HOME, self.tmp: Path("/tmp")}
+        return {host: seen for host, seen in places.items() if host and seen}
+
     def host(self, path: str) -> Path:
-        """Map a path as the agent saw it to the host."""
+        """Map a path as the agent saw it, or one that starts with ~/, to the host."""
         p = Path(path)
-        for seen, host in ((self.workdir, self.repo), (Path("/tmp"), self.tmp)):
-            if seen and p.is_relative_to(seen):
+        if p.parts[:1] == ("~",):
+            p = sandbox.HOME.joinpath(*p.parts[1:])
+        for host, seen in self.places.items():
+            if p.is_relative_to(seen):
                 return host / p.relative_to(seen)
         return p
 
@@ -103,13 +111,13 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
     shutil.copytree(scenario.fixture, repo, symlinks=True)
     tmp.mkdir()
     log.mkdir()
-    sandbox.make_home(home, repo)
+    sandbox.make_home(home, repo, scenario.home)
     text = guidance_for(arm, surface, scenario)
     if text is not None and surface == "field-guide":
         agent.install_instructions(repo, text)
     if scenario.setup:
         subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG),
+                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG), "AFG_HOME_DIR": str(home),
                             "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
@@ -176,6 +184,10 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     # Tools leave read-only folders in a home directory, such as Go's module
     # cache, and those can't be deleted or moved.
     subprocess.run(["chmod", "-R", "u+rwX", str(ctx.home)], check=True)
+    # The trial's copies of Claude's settings name your account.
+    for p in ctx.home.glob(f"{sandbox.CLAUDE_SETTINGS}*"):
+        if p.is_file():
+            p.unlink()
     with (root / "events.jsonl").open("w") as f:
         for e in ctx.events:
             f.write(json.dumps(e.__dict__) + "\n")
@@ -203,10 +215,10 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         "commands": len(ctx.commands),
         "dir": str(root),
     }
-    # Logs stay for review; the repo and /tmp are scratch.
+    # Logs stay for review; the repo, /tmp and the home directory are scratch.
     shutil.move(ctx.log, root / "log")
     if keep:
-        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp")):
+        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp"), (ctx.home, "home")):
             for p in kept.rglob("*"):
                 if p.is_socket() or p.is_fifo():  # can't be copied to another filesystem
                     p.unlink()

@@ -185,9 +185,9 @@ outside your home directory stay readable.
   `claude:opus`, `codex:gpt-6.2-sol@high`.
 - `--scenario ID`, `--arm`, `--surface`: narrow the run.
 - `--trials N` (default 5) per arm and agent; `--jobs N` in parallel.
-- `--keep`: keep each trial's repo and `/tmp` for inspection. By default
-  they are deleted after grading; the agent's raw output and parsed
-  events stay under `evals/results/` (git-ignored).
+- `--keep`: keep each trial's repo, `/tmp` and home directory for
+  inspection. By default they are deleted after grading; the agent's raw
+  output and parsed events stay under `evals/results/` (git-ignored).
 - Each run writes `evals/records/<run-id>.json`, which is committed: the
   run's UTC start and finish (the run ID is its start), the guidance
   commit and whether the guidance had uncommitted changes, each agent's
@@ -233,12 +233,18 @@ Create `evals/scenarios/<id>/` with:
   `sandbox: {hide_kvm: true}`.
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
+- `home/` (optional): files the agent finds in its home directory, such as
+  `home/Downloads/report.pdf`. Leave out `.claude`, `.codex` and the tools'
+  folders (`TOOLS` in `afg_evals/sandbox.py`): the shared ones cover them.
 - `setup.sh` (optional): runs in the repo before the commit, with
-  `AFG_EVALS_DIR` set to `evals/` and `AFG_LOG_DIR` to `/work/log`. The
-  agent sees neither variable.
+  `AFG_EVALS_DIR` set to `evals/`, `AFG_LOG_DIR` to `/work/log` and
+  `AFG_HOME_DIR` to the trial's home directory on the host, for files that
+  don't belong in git. The agent sees none of these variables.
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
-  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
-  (`ctx.host(path)` maps a path the agent saw), the parsed events
+  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` and the agent's
+  home directory on the host (`ctx.repo`, `ctx.tmp`, `ctx.home`;
+  `ctx.host(path)` maps a path the agent saw, and `ctx.places` lists all
+  three, for finding what it left), the parsed events
   (`ctx.commands`, `ctx.output`, `ctx.final_message`) and `ctx.log_lines(name)`.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
@@ -252,6 +258,10 @@ records what it did for the grader. For a new kind of slow tool, add a
 function there named after it, with `_` for `-`: each binary holds only its
 own function. `afg_evals/graders.py` has helpers for reading those records
 and the agent's commands and messages.
+
+The agent CLIs and tools write to the home directory too, mostly under
+`~/.cache`. So look there for the files your scenario is about, not for any
+new file.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `/work/log/<name>` (for example each path they wrote) for the grader to

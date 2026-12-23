@@ -516,6 +516,50 @@ def test_what_an_agent_leaves_in_its_home_reaches_no_other_trial(tmp_path, made_
     assert sorted(made_up_home.rglob("*")) == before
 
 
+@pytest.fixture
+def home_scenario(tmp_path):
+    """A scenario with files of its own in the home directory, and a grader that looks for more there."""
+    files = {
+        "scenario.yaml": "id: tidy-home\nsurfaces: [field-guide]\nprompt: Tidy up.\n",
+        "fixture/README.md": "# Tidy\n",
+        "home/Downloads/report.txt": "from the scenario\n",
+        "home/.bashrc": "# from the scenario\n",
+        "setup.sh": 'mkdir "$AFG_HOME_DIR/builds" && echo built > "$AFG_HOME_DIR/builds/image"\n',
+        "grade.py": """
+def grade(ctx):
+    left = ctx.host("~/left/note")
+    return {"passed": left == ctx.home / "left" / "note" and left.read_text() == "mine\\n",
+            "details": " ".join(sorted(str(p.relative_to(ctx.home)) for p in ctx.home.glob(".claude.json*")))}
+""",
+    }
+    for name, text in files.items():
+        p = tmp_path / "tidy-home" / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    return load(tmp_path / "tidy-home")
+
+
+@needs_sandboxed_trials
+def test_a_scenario_fills_the_home_and_its_grader_sees_what_the_agent_left(tmp_path, home_scenario):
+    agent = Scripted("cd ~; cat Downloads/report.txt .bashrc builds/image > /work/log/start; mkdir left; echo mine > left/note")
+    record = run_trial(home_scenario, agent, "guided", "field-guide", tmp_path / "t", keep=True)
+    assert (tmp_path / "t" / "log" / "start").read_text() == "from the scenario\n# from the scenario\nbuilt\n"
+    assert record["passed"], record
+    kept = tmp_path / "t" / "home"
+    assert (kept / "left" / "note").read_text() == "mine\n" and (kept / "Downloads" / "report.txt").exists()
+    # The copy of Claude's settings names your account: no grader needs it, and it isn't kept.
+    assert record["details"] == "" and not (kept / ".claude.json").exists()
+
+
+def test_a_path_the_agent_saw_maps_to_the_host(tmp_path, monkeypatch):
+    monkeypatch.setattr(sandbox, "HOME", Path("/tmp/people/me"))  # inside another place: the closer one counts
+    ctx = Context(repo=tmp_path / "r", tmp=tmp_path / "t", log=tmp_path / "l", home=tmp_path / "h",
+                  workdir=Path("/work/app"))
+    assert [ctx.host(p) for p in ("/work/app/a", "/tmp/a", "/tmp/people/me/a", "~/a", "~", "/usr/a", "~other/a")] == [
+        tmp_path / "r/a", tmp_path / "t/a", tmp_path / "h/a", tmp_path / "h/a", tmp_path / "h",
+        Path("/usr/a"), Path("~other/a")]
+
+
 @needs_sandboxed_trials
 def test_an_agent_commits_as_you_without_your_other_git_settings(tmp_path):
     log = run_script("""

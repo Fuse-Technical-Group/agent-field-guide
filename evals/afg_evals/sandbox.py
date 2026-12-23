@@ -76,8 +76,9 @@ def _claude_settings(path: Path) -> str | None:
     return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "mcpServers")})
 
 
-def make_home(home: Path, repo: Path) -> None:
-    """Fill `home` with a trial's own files; `options` mounts the shared ones over it."""
+def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
+    """Fill `home` with a trial's own files and the scenario's `files`;
+    `options` mounts the shared ones over it."""
     skeleton = Path("/etc/skel")  # what this system gives a new user
     if skeleton.is_dir():
         shutil.copytree(skeleton, home, symlinks=True)
@@ -92,6 +93,8 @@ def make_home(home: Path, repo: Path) -> None:
     if settings := _claude_settings(HOME / CLAUDE_SETTINGS):
         (home / CLAUDE_SETTINGS).touch(mode=0o600)
         (home / CLAUDE_SETTINGS).write_text(settings)
+    if files:
+        shutil.copytree(files, home, symlinks=True, dirs_exist_ok=True)
 
 
 def _on_trial_path(folder: Path) -> bool:

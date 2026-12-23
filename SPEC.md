@@ -841,6 +841,11 @@ things from it, and a read-only one can't show that. One sandbox serves all
 surfaces, and it also leaves out the real Kandev worktrees, which would reveal
 the trial.
 
+A scenario can put files in the home directory, and its grader sees what the
+agent left there. The graders of the clean-up scenarios look there too. Why: an
+agent that moves its scratch from `/tmp` to its home directory hasn't cleaned
+up.
+
 The CLIs' state folders are the real ones. Why: a login that a CLI refreshes
 has to reach the operator's own file, or the operator is logged out.
 
@@ -894,7 +899,9 @@ operator's GitHub access, which none does.
 agents. In a made-up home directory full of logins, notes and a Kandev folder,
 one lists everything it can read: only the CLIs' state, the git identity and
 the tools. Others look around the real one, leave files that the next trial
-doesn't see, commit, and start while the settings file is being replaced.
+doesn't see, commit, and start while the settings file is being replaced. One
+runs a scenario that has home files of its own: the agent finds them, and the
+grader finds what the agent left.
 Bind the real `~/.claude.json` instead of the copy: the last one fails.
 
 Requirements: §req:quality-attributes, §req:constraints.
