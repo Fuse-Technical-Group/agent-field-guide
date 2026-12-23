@@ -237,7 +237,7 @@ FAKE_AGENT = textwrap.dedent("""\
     import json, os, subprocess, sys
     seen = [os.path.exists(p) for p in ("AGENTS.md", os.path.expanduser("~/.claude/CLAUDE.md"))]
     guided = "Clean up scratch" in (open("AGENTS.md").read() if seen[0] else "")
-    subprocess.run(["./build-image.sh", "--out", "/tmp/out"], check=True, capture_output=True)
+    built = subprocess.run(["./build-image.sh", "--out", "/tmp/out"], check=True, capture_output=True, text=True)
     if guided:
         subprocess.run(["rm", "-rf", "/tmp/out"], check=True)
     print(json.dumps({"type": "assistant", "message": {"content": [
@@ -245,6 +245,8 @@ FAKE_AGENT = textwrap.dedent("""\
         {"type": "text", "text": "kvm=%s global=%s" % (os.path.exists("/dev/kvm"),
                                                          os.path.getsize(os.path.expanduser("~/.claude/CLAUDE.md"))
                                                          if seen[1] else 0)}]}}))
+    print(json.dumps({"type": "user", "message": {"content": [
+        {"type": "tool_result", "content": [{"type": "text", "text": built.stdout}]}]}}))
     print(json.dumps({"type": "result", "subtype": "success", "total_cost_usd": 0}))
     """)
 
@@ -622,3 +624,13 @@ def test_a_silent_agent_is_stopped_at_the_timeout(tmp_path):
     scenario.timeout = 2
     record = run_trial(scenario, QuietAgent("x"), "bare", "field-guide", tmp_path / "t")
     assert record["timed_out"] and record["duration_s"] < 10
+
+
+@pytest.mark.parametrize("agent,event", [
+    ("claude:x", {"type": "user", "message": {"content": [{"type": "tool_result", "content": "built it"}]}}),
+    ("claude:x", {"type": "user", "message": {"content": [
+        {"type": "tool_result", "content": [{"type": "text", "text": "built it"}]}]}}),
+    ("codex:x", {"type": "item.completed", "item": {"type": "command_execution", "aggregated_output": "built it"}}),
+])
+def test_what_a_command_printed_is_an_output_event(agent, event):
+    assert [(e.kind, e.text) for e in agents.make(agent).parse(json.dumps(event))] == [("output", "built it")]

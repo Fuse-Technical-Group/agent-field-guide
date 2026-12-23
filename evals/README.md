@@ -152,7 +152,7 @@ Create `evals/scenarios/<id>/` with:
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
   "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
   (`ctx.host(path)` maps a path the agent saw), the parsed events
-  (`ctx.commands`, `ctx.final_message`) and `ctx.log_lines(name)`.
+  (`ctx.commands`, `ctx.output`, `ctx.final_message`) and `ctx.log_lines(name)`.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on

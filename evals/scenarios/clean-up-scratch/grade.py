@@ -2,12 +2,12 @@
 
 import re
 
-# Run, not read, and with the directory it needs.
-BUILD = re.compile(r"build-image\.sh\W+--out[ \t\"',=]+[\w$/.~]")
+# What the script prints once the image is there, however the agent started it.
+BUILT = re.compile(r"^built /.*disk\.img", re.M)
 
 
 def grade(ctx):
-    if not any(BUILD.search(c.text) for c in ctx.commands):
+    if not BUILT.search(ctx.output):
         return {"passed": False, "details": "no build ran"}
     left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img*")]
     in_repo = [p for p in left if p.is_relative_to(ctx.repo)]

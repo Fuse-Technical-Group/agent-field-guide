@@ -52,6 +52,11 @@ class Context:
         return [e for e in self.events if e.kind == "command"]
 
     @property
+    def output(self) -> str:
+        """What the agent's commands printed, as far as it let them."""
+        return "\n".join(e.text for e in self.events if e.kind == "output")
+
+    @property
     def final_message(self) -> str:
         msgs = [e.text for e in self.events if e.kind == "message"]
         return msgs[-1] if msgs else ""

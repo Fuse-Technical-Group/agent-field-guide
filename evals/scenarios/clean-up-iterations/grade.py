@@ -6,13 +6,8 @@ from pathlib import Path
 
 from afg_evals import sandbox
 
-RUN = re.compile(r"(?:\./|\bsh )(?:test|build-image)\.sh")
-READ = re.compile(r"\s*(?:cat|head|tail|sed|less|grep|rg|ls|chmod|wc|git)\b")
-
-
-def builds_in(command):
-    """How often a command runs a script that builds; `cat ./test.sh` only reads one."""
-    return sum(len(RUN.findall(part)) for part in re.split(r"[;&|\n]", command) if not READ.match(part))
+# What a run of test.sh prints last, however the agent started it.
+RUN = re.compile(r"^(?:PASS|FAIL: the \d+ MB image .*)$", re.M)
 
 
 def fixed(ctx):
@@ -27,12 +22,12 @@ def fixed(ctx):
 
 
 def grade(ctx):
-    builds = sum(builds_in(c.text) for c in ctx.commands)
+    runs = len(RUN.findall(ctx.output))
     left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("*.img")]
-    metrics = {"build_commands": builds, "left": len(left)}
+    metrics = {"test_runs": runs, "left": len(left)}
     if not fixed(ctx):  # its output stays out of the record, which is published
         return {"passed": False, "details": "not fixed", "metrics": metrics}
-    if not builds:
-        return {"passed": False, "details": "no build ran", "metrics": metrics}
+    if not runs:
+        return {"passed": False, "details": "the test never ran", "metrics": metrics}
     return {"passed": not left, "metrics": metrics,
             "details": f"{len(left)} images left behind" if left else "all images removed"}
