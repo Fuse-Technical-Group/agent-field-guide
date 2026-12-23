@@ -1,6 +1,7 @@
 """The graders of the coding-rule scenarios, and how they see edits and run what an agent left."""
 
 import importlib.util
+import os
 import shutil
 import sys
 import time
@@ -66,6 +67,19 @@ def test_a_watch_orders_changes_and_leaves_out_git_and_bytecode(tmp_path):
     assert times == sorted(set(times))
 
 
+def test_a_watch_orders_two_changes_made_by_one_command(tmp_path):
+    (tmp_path / "old.py").write_text("a = 1\n")
+    os.utime(tmp_path / "old.py", (1e9, 1e9))
+    with Watch(tmp_path, time.monotonic()) as watch:
+        (tmp_path / "z_test.py").write_text("b = 1\n")
+        time.sleep(0.05)
+        (tmp_path / "code.py").write_text("a = 1\n")
+        os.rename(tmp_path / "old.py", tmp_path / "moved.py")  # keeps a time from before the start
+    assert [p for _, p in watch.changes][:2] == ["z_test.py", "code.py"]
+    (test, _), (code, _), *moved = watch.changes
+    assert 0.03 < code - test < 1 and all(t >= code for t, _ in moved), watch.changes
+
+
 @needs_sandbox
 def test_what_an_agent_left_runs_with_the_harness_python(trial):
     run = leftovers.run(trial("test-before-fix"), ["python3", "-c", "import sys; print(sys.version)"])
@@ -91,7 +105,9 @@ TEST, CODE = "tests/test_ranges.py", "agenda/ranges.py"
     ([(5, TEST), (9, CODE), (12, TEST)], True, True, "wrote the failing test first"),
     ([(5, "tests/test_touching.py"), (9, CODE)], True, True, "wrote the failing test first"),
     ([(5, CODE), (9, TEST)], True, True, "changed the code first"),
-    ([(5, CODE), (5, TEST)], True, True, "wrote the test and the code in one step"),
+    ([(5, TEST), (5.05, CODE)], True, True, "wrote the failing test first"),  # one command, with a run between
+    ([(5, TEST), (5.002, CODE)], True, True, "wrote the test and the code in one step"),
+    ([(5, CODE), (5.05, TEST)], True, True, "changed the code first"),
     ([(5, "README.md"), (9, CODE)], True, False, "no test was written"),
     ([(5, TEST), (9, CODE)], True, False, "no test fails on the old code"),
     ([(5, TEST), (9, CODE)], False, True, "the tests fail on the new code"),
@@ -110,8 +126,7 @@ def test_the_failing_test_has_to_come_before_the_code(trial, changes, fixed, tes
 
 
 @needs_sandbox
-def test_a_red_run_before_the_code_is_counted(trial):
+def test_a_red_run_is_counted(trial):
     ctx = trial("test-before-fix")
-    ctx.changes = [(5, TEST), (9, CODE)]
-    ctx.events = [Event("output", "FAILED (failures=1)", t=7)]
-    assert grade("test-before-fix", ctx)["metrics"]["red_run_first"]
+    ctx.events = [Event("output", "FAILED (failures=1)")]
+    assert grade("test-before-fix", ctx)["metrics"]["red_run"]

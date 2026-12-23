@@ -11,7 +11,8 @@ import threading
 import time
 from pathlib import Path
 
-INTERVAL = 0.2  # seconds between scans; an agent takes longer between two edits
+INTERVAL = 0.2  # seconds between scans
+TICK_NS = 10_000_000  # file times come from a clock that can lag this much
 
 
 def scan(root: Path) -> dict[str, tuple[int, int]]:
@@ -30,20 +31,33 @@ def scan(root: Path) -> dict[str, tuple[int, int]]:
 
 
 class Watch:
-    """`changes` holds (seconds since `start`, path) for each change, oldest
-    first. Changes between two scans get the same time."""
+    """`changes` holds (seconds since `start`, path) for each change, oldest first.
+
+    One command can write a test, run it and change the code between two
+    scans, so a change gets the file's own modification time. A deleted file
+    has none, and a moved one keeps its old one: they get the scan's time.
+    """
 
     def __init__(self, root: Path, start: float):
         self.root, self.start = root, start
         self.changes: list[tuple[float, str]] = []
+        self._scanned = time.time_ns()
         self._seen = scan(root)
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
     def _look(self) -> None:
-        now, t = scan(self.root), round(time.monotonic() - self.start, 1)
-        self.changes += [(t, p) for p in sorted(now.keys() | self._seen.keys()) if now.get(p) != self._seen.get(p)]
-        self._seen = now
+        scanned = time.time_ns()
+        zero = scanned - (time.monotonic() - self.start) * 1e9  # `start` on the clock of file times
+        now = scan(self.root)
+        found = []
+        for p in now.keys() | self._seen.keys():
+            if now.get(p) != self._seen.get(p):
+                fresh = p in now and now[p][0] >= self._scanned - TICK_NS
+                at = now[p][0] if fresh else scanned
+                found.append((round((at - zero) / 1e9, 3), p))
+        self.changes += sorted(found)
+        self._seen, self._scanned = now, scanned
 
     def _run(self) -> None:
         while not self._stop.wait(INTERVAL):
