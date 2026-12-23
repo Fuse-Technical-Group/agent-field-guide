@@ -25,7 +25,7 @@ Notable changes to this repo are recorded here. The format is based on
   infrastructure or hardware, and enforcing a check where a bad merge would
   break production. Everything else runs in the repo's local check command.
   Six wasteful patterns need a recorded reason, and PR review lens B flags
-  them.
+  them. That a check is required to merge is not such a reason.
 - Principle 15 and "Fast feedback at equal quality" say to share one
   instance across tests that only read, isolate tests that write, and cache
   slow installs and builds. New tests don't copy one that starts its own

@@ -667,7 +667,10 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   check the local check command already ran; and a check that tests a person's
   process instead of the code, such as a label or a line in the pull
   request body. Each is allowed only with a reason recorded in SPEC.md
-  or in a comment in the workflow file. None is an absolute ban.
+  or in a comment in the workflow file. None is an absolute ban. A check
+  being required to merge is no reason to run it on every change: a job
+  skipped by its `if:` counts as passing, and only a workflow skipped by its
+  path filter stays pending.
 - A check on a change decides only from repo contents, which includes
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
@@ -807,7 +810,9 @@ The plan is a Markdown table with these columns, in this order:
 | Tier | how often: every change / every push / once per PR on the final tree / nightly, in CI only / before release |
 | Location | CI / local / local gate |
 
-An agent's guess carries "(default)" in its cell, and a cell the
+A deploy is a CI job, so it has a row too. An agent's guess, meaning
+anything it inferred rather than read in the repo or heard from the
+operator, carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 

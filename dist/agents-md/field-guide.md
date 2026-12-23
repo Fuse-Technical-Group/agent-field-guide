@@ -132,12 +132,14 @@ Format, so the files stay machine-checkable:
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
-  check plan rates material. Don't write any of these six unless you
-  record a reason in SPEC.md or a comment in the workflow: a job that runs
-  whatever changed (a docs-only change shouldn't boot a VM), a test
-  resource rebuilt when tests could share it, a suite run in series that
-  could run in parallel, a long build with no cache, CI re-running a local
-  check that the check plan doesn't put in CI, or a check on people's
+  check plan rates material. Don't write any of these six unless you record
+  a reason in SPEC.md or a comment in the workflow: a job that runs
+  whatever changed (a docs-only change shouldn't boot a VM; that a check is
+  required to merge is no reason, since a job skipped by its `if:` counts
+  as passing where a workflow skipped by its path filter stays pending), a
+  test resource rebuilt when tests could share it, a suite run in series
+  that could run in parallel, a long build with no cache, CI re-running a
+  local check that the check plan doesn't put in CI, or a check on people's
   process, such as a label or a line in the pull request body. A check on a
   change decides only from what is in the repo, such as whether it adds a
   changelog entry. Push all your fixes at once rather than one at a time.
@@ -146,26 +148,28 @@ Format, so the files stay machine-checkable:
   tree that already passed it, unless the check plan has CI enforce it.
   Give a flaky job one re-run of just that job, not a new push.
 - **Check plan.** When you add or change CI or an expensive check, record a
-  row for it in a table under `### Check plan` in REQUIREMENTS.md's
-  Constraints, or, without that file, under `## Check plan` next to the
-  `Local check:` line. The columns are always Check, Guards, Impact
-  (material / lost time / cosmetic), Evidence (a user hit it / a real bug
-  the check caught / plausible / speculative), Tier (every change / every
-  push / once per PR on the final tree / nightly, in CI only / before
-  release) and Location (CI / local / local gate). Material means lost data
-  that can't be replaced, a security hole, or damage a revert can't undo:
-  that goes in CI, on every push if cheap and otherwise once per PR on the
-  final tree. When CI can't reach what it needs, it is a local gate: report
-  its result and commit in the pull request, say nothing enforces it, and
-  name what would. Lost time and cosmetic checks stay local, before-release
-  ones included, unless they need a platform this machine lacks. Deploys
-  run in CI. An expensive lost-time check runs less often, not somewhere
-  else: once per PR when a user or a real bug has hit it, otherwise before
+  row for each CI job, deploys included, and each expensive check, in a
+  table under `### Check plan` in REQUIREMENTS.md's Constraints, or,
+  without that file, under `## Check plan` next to the `Local check:` line.
+  The columns are always Check, Guards, Impact (material / lost time /
+  cosmetic), Evidence (a user hit it / a real bug the check caught /
+  plausible / speculative), Tier (every change / every push / once per PR
+  on the final tree / nightly, in CI only / before release) and Location
+  (CI / local / local gate). Material means lost data that can't be
+  replaced, a security hole, or damage a revert can't undo: that goes in
+  CI, on every push if cheap and otherwise once per PR on the final tree.
+  When CI can't reach what it needs, it is a local gate: report its result
+  and commit in the pull request, say nothing enforces it, and name what
+  would. Lost time and cosmetic checks stay local, before-release ones
+  included, unless they need a platform this machine lacks. Deploys run in
+  CI. An expensive lost-time check runs less often, not somewhere else:
+  once per PR when a user or a real bug has hit it, otherwise before
   release, never nightly on a local machine. Don't write an expensive
   cosmetic check. Count unknown impact as lost time and unknown evidence as
-  speculative, and end each cell you guessed with "(default)". Ask the user, in one round, only about rows you can't
-  settle, and always about checks that guard disks, stored data or
-  security.
+  speculative, and end each cell you inferred, rather than read in the repo
+  or heard from the user, with "(default)". Ask the user, in one round,
+  only about rows you can't settle, and always about checks that guard
+  disks, stored data or security.
 - **Fast feedback at equal quality.** When something takes more than a few
   minutes, find out where the time goes before running it again. Never buy
   speed by dropping a check.
