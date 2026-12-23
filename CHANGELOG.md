@@ -28,7 +28,9 @@ Notable changes to this repo are recorded here. The format is based on
   them.
 - Principle 15 and "Fast feedback at equal quality" say to share one
   instance across tests that only read, isolate tests that write, and cache
-  slow installs and builds.
+  slow installs and builds. New tests don't copy one that starts its own
+  slow instance, and runs the docs keep apart go in parallel when each can
+  have its own copy of what they share.
 - Governance setup offers a pre-push hook that runs the local check command
   for the pushed files, in place of the pre-commit hook. An existing
   pre-commit hook stays, and a `Governance setup:` line that names one now

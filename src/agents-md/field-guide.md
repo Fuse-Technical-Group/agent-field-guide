@@ -167,27 +167,37 @@ Format, so the files stay machine-checkable:
   settle, and always about checks that guard disks, stored data or
   security.
 - **Fast feedback at equal quality.** When something takes more than a few
-  minutes, find out where the time goes before running it again. Run VMs
-  and emulators with hardware acceleration (`/dev/kvm`) when the machine
-  has it and the guest shares its CPU architecture. Start one instance of a
-  stack, database or container that is slow to start and share it across
-  every test that only reads from it, even where the existing tests each
-  start their own: a few seconds in every test is minutes in every run.
-  Group those tests, or have the test runner start it. Do this for the
-  tests you add or change, and propose converting the rest. Give each test
-  that writes, or might, its own instance or an isolated space such as a
-  schema, transaction or directory. Run independent tests, jobs and proofs in
-  parallel. When runs that write share a port, directory or database, look
-  for the option that gives each its own before running them one at a time.
-  Cache dependency installs, toolchains, container layers and built
-  binaries, keyed by what they are built from. Size timeouts from how long
-  things actually take. A check that passes by timing out waits out its whole
-  timeout on every run: shorten that timeout to a few times what the working
-  case takes, or tell the user, unprompted, the shorter value and the time it
-  saves. If a small change on the user's side, like enabling
-  hardware virtualization, adding disk, or a second instance of something
-  runs queue for, would make a long wait much shorter, tell them right
-  away. Never buy speed by dropping a check.
+  minutes, find out where the time goes before running it again. Never buy
+  speed by dropping a check.
+  - Run independent tests, jobs and proofs in parallel. A port, directory
+    or database they share is usually a default, not a limit, even where
+    the docs say to run them one at a time. Before you queue them, look for
+    the option that gives each run its own, such as a flag in `--help` or
+    an environment variable, and use it.
+  - Time how long a stack, database or container takes to start before you
+    write tests that need it. When it takes a second or more, don't copy a
+    test that starts its own into more tests like it. Put all the tests you
+    add that only read in one file that starts one instance, or have the
+    test runner start it, and give each test that writes, or might, its own
+    instance or an isolated space such as a schema, transaction or
+    directory. This beats matching the existing tests, even where each
+    starts its own or there is one file per command: a few seconds in every
+    test is minutes in every run. Leave those as they are and offer to
+    convert them.
+  - Run VMs and emulators with hardware acceleration (`/dev/kvm`) when the
+    machine has it and the guest shares its CPU architecture.
+  - Cache dependency installs, toolchains, container layers and built
+    binaries, keyed by what they are built from.
+  - Size timeouts from how long things actually take. A check that passes
+    by timing out waits out its whole timeout on every run: shorten that
+    timeout to a few times what the working case takes. Asked only to run
+    it, end your report with the shorter value and the time it saves.
+  - When you report on a run that took minutes, add what would make the
+    next one much shorter and the time it saves, even if it passed and
+    nobody asked: hardware virtualization to enable on this machine, a
+    shorter value for a timeout the run waited out, more disk, a second
+    instance of something runs queue for. If it is still running, tell them
+    right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

@@ -734,10 +734,21 @@ quality" bullet state these rules, which apply to local runs and to CI:
   such as a schema, a transaction or a directory. This holds even where
   the existing tests each start their own. It covers the tests the agent
   adds or changes; converting the existing ones is a proposal to the
-  operator, not part of the change (operator, 2026-12-22).
-- Run independent tests and jobs in parallel.
+  operator, not part of the change (operator, 2026-12-22). The rule says
+  outright not to copy a test that starts its own. Why: asked only to
+  share, agents knew the tests could and still copied the existing pattern.
+  It applies when a start takes a second or more, and has the agent time it,
+  because one that didn't guessed milliseconds for a 5-second start.
+- Run independent tests and jobs in parallel, giving each run its own copy
+  of what they share, even where the repo's docs say to run them one at a
+  time.
 - Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from.
+
+The field guide's bullet lists each rule on its own line, and has the agent
+end its report on a slow run with what would make the next one shorter.
+Why: as one paragraph, and without naming the report, agents ran the check,
+said it passed, and left the saving out.
 
 Principle 14's default-no patterns for rebuilt resources, serial suites
 and uncached builds point to principle 15 for how to fix them.
