@@ -30,6 +30,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -58,6 +59,10 @@ TOOLS = [".local/share/mise", ".config/mise/config.toml", ".local/share/uv/pytho
 # Services that act as the operator outside the sandbox: the keyring, SSH
 # agents and systemd under /run/user, and Docker, which can mount any folder.
 SERVICES = [Path("/run/user"), Path("/run/docker.sock")]
+
+# The Python that runs the harness. What an agent left runs with it too, because
+# the agent's own usually sits in the home directory, which is empty then.
+PYTHON = Path(sys.base_prefix).resolve()
 
 # What a login shell has, plus what the CLIs need to reach their API.
 _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(ANTHROPIC|OPENAI)_\w+"
@@ -171,8 +176,8 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | Non
     """bwrap's options: `repo` on the host becomes `workdir` for the agent, and
     `home`, filled by `make_home`, its home directory.
 
-    Without `home`, for running what an agent left behind: no network, and an
-    empty home directory without the agent CLIs' state.
+    Without `home`, for running what an agent left behind: no network, and a
+    home directory without anything but the harness's Python.
     """
     # Masks are an empty regular file: a bound /dev/null reads as EACCES.
     empty = repo.parent / "empty"
@@ -188,6 +193,8 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | Non
     args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
     args += ["--bind", str(tmp), "/tmp"]
     args += _home_mounts(home, empty) if home else ["--unshare-net", "--tmpfs", str(HOME)]
+    if home is None and PYTHON.is_relative_to(HOME):
+        args += ["--ro-bind", str(PYTHON), str(PYTHON)]
     for p in [q.resolve() for q in SERVICES]:
         if p.exists() and not p.is_relative_to(HOME):
             args += ["--tmpfs", str(p)] if p.is_dir() else ["--ro-bind", str(empty), str(p)]
@@ -210,8 +217,13 @@ def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs
 
 
 def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> subprocess.CompletedProcess:
-    """Run what an agent left in its repo, without the agent's credentials, state or network."""
-    proc = popen(cmd, options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log), credentials=False,
+    """Run what an agent left in its repo, without the agent's credentials, state or network.
+
+    Its `python3` is the harness's.
+    """
+    path = f"{PYTHON / 'bin'}{os.pathsep}{environment(credentials=False)['PATH']}"
+    proc = popen(["env", f"PATH={path}", *cmd],
+                 options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log), credentials=False,
                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         output, _ = proc.communicate(timeout=timeout)

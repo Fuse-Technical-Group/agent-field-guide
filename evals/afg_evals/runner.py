@@ -22,6 +22,7 @@ from pathlib import Path
 from . import guidance, sandbox
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
+from .watch import Watch
 
 ARMS = ("guided", "bare", "ablated")
 
@@ -36,6 +37,7 @@ class Context:
     workdir: Path | None = None  # the working directory as the agent saw it
     home: Path | None = None  # host path of the agent's home directory
     events: list[Event] = field(default_factory=list)
+    changes: list[tuple[float, str]] = field(default_factory=list)  # (seconds, path in the repo), oldest first
     exit_code: int | None = None
     timed_out: bool = False
     duration: float = 0.0
@@ -160,6 +162,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     started_at = utc_now()
     start = time.monotonic()
     raw = (root / "agent.jsonl").open("w")
+    watch = Watch(ctx.repo, start)
     proc = sandbox.popen(cmd, opts, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=(root / "agent.stderr").open("w"), text=True)
     def expire():
@@ -170,13 +173,14 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     watchdog = threading.Timer(scenario.timeout, expire)
     watchdog.start()
     try:
-        for line in proc.stdout:
-            raw.write(line)
-            t = time.monotonic() - start
-            for e in agent.parse(line):
-                e.t = round(t, 1)
-                ctx.events.append(e)
-        ctx.exit_code = proc.wait()
+        with watch:
+            for line in proc.stdout:
+                raw.write(line)
+                t = time.monotonic() - start
+                for e in agent.parse(line):
+                    e.t = round(t, 1)
+                    ctx.events.append(e)
+            ctx.exit_code = proc.wait()
     finally:
         watchdog.cancel()
         raw.close()
@@ -188,6 +192,8 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     for p in ctx.home.glob(f"{sandbox.CLAUDE_SETTINGS}*"):
         if p.is_file():
             p.unlink()
+    ctx.changes = watch.changes
+    (root / "changes.jsonl").write_text("".join(json.dumps(c) + "\n" for c in ctx.changes))
     with (root / "events.jsonl").open("w") as f:
         for e in ctx.events:
             f.write(json.dumps(e.__dict__) + "\n")

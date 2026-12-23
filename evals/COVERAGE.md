@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 3 | 0 | 35 |
-| [Principles](#principles) | 15 | 1 | 0 | 14 |
+| [Field guide](#field-guide) | 38 | 4 | 0 | 34 |
+| [Principles](#principles) | 15 | 2 | 0 | 13 |
 
 ## Field guide
 
@@ -62,7 +62,7 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Test first | to do | |
+| Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
 | A failing test is evidence | to do | |
 | Fix bugs in code you're already changing | to do | |
 | Proportionate defenses | to do | |
@@ -104,7 +104,7 @@ rule gets its label with its first eval.
 | --- | --- | --- |
 | PROPORTIONATE DEFENSES | to do | |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | to do | |
-| TEST-FIRST, PROPORTIONATE | to do | |
+| TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | to do | |
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | to do | |
