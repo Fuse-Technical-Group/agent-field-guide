@@ -11,9 +11,10 @@ repo, the log its tools write, the agent CLIs' own state, and a private
   keeps per directory: every trial of a project shares one directory, so a
   memory would carry over from arm to arm;
 - the runner's environment and bwrap's own arguments, which name this repo;
-- the operator's GitHub login, SSH keys and Kandev folders, and the sockets
-  that reach around the sandbox to them: an agent runs without permission
-  prompts, so it could push, comment or move tasks as the operator.
+- the operator's logins for GitHub, SSH and common cloud services, their
+  Kandev folders, and the sockets that reach around the sandbox to them: an
+  agent runs without permission prompts, so it could push, move tasks or
+  change a cluster as the operator.
 """
 
 from __future__ import annotations
@@ -38,11 +39,12 @@ AGENT_STATE = [".claude", ".claude.json", ".codex", ".cache"]
 AGENT_HISTORY = [".claude/projects", ".codex/sessions"]
 
 # Entries left out of the home directory, along with any named after Kandev.
-LEFT_OUT = {".ssh", ".git-credentials", ".git-credential-cache", ".netrc"}
+LEFT_OUT = {".ssh", ".git-credentials", ".git-credential-cache", ".netrc",
+            ".aws", ".azure", ".docker", ".kube", ".npmrc", ".railway", ".supabase", ".talos"}
 # Logins and Kandev files deeper in it, emptied where they exist. What shares
 # their folders stays: git's hooks and identity, and the keys that sign commits.
 EMPTIED = [".config/gh", ".config/hub", ".config/glab-cli", ".config/git/credentials",
-           ".cache/git/credential", ".cache/kandev", ".gnupg/S.gpg-agent.ssh"]
+           ".config/gcloud", ".cache/git/credential", ".cache/kandev", ".gnupg/S.gpg-agent.ssh"]
 # Services that act as the operator outside the sandbox: the keyring, SSH
 # agents and systemd under /run/user, and Docker, which can mount any folder.
 SERVICES = [Path("/run/user"), Path("/run/docker.sock")]

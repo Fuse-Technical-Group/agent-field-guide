@@ -795,8 +795,10 @@ Requirements: §req:success-criteria, §req:user-stories,
 **Behavior.** An agent in any trial finds no GitHub CLI login, no SSH keys
 and no Kandev folder in the operator's home directory. A push, a comment or
 a pull request attempted with the operator's identity fails for lack of a
-login. The agent keeps its own CLI's login and the network, which it needs
-to reach its model.
+login. It also finds no login for Kubernetes, Talos, Supabase, Railway, AWS,
+Azure, Google Cloud, Docker or npm at its usual place, and can't reach
+Docker or the operator's user services. The agent keeps its own CLI's login
+and the network, which it needs to reach its model.
 
 **Decision.** Hide the logins and the Kandev files in every trial, and keep
 the network open (operator, 2026-12-23). Why: a trial agent runs without
@@ -805,6 +807,20 @@ confused agent could otherwise act on real repositories and boards. Hiding
 them everywhere keeps one sandbox for all surfaces, and also hides the real
 Kandev worktrees, which would reveal the trial.
 
+Other services' logins are hidden too (operator, 2026-12-23). Why: with the
+network open, a confused agent could change a real cluster or project, and
+no scenario needs them.
+
+Docker's socket and `/run/user` are hidden. Why: both act as the operator
+outside the sandbox, so they reach what the sandbox hides. A container can
+mount any folder, and `/run/user` holds the sockets of the desktop keyring,
+which can hold the GitHub login, of SSH agents and of systemd.
+
+The sandbox builds the home directory entry by entry, and leaves out its
+hidden entries rather than covering them; hidden files deeper in it are
+covered. Why: an agent finds no trace of the Kandev folder, and a checkout inside the Kandev folder needs no mount of its own, which would
+bring back the names of the folders above it. Those can name the task.
+
 **Alternatives rejected.**
 
 - Leave them readable: no harm has been seen, but board steps raise the odds
@@ -812,18 +828,25 @@ Kandev worktrees, which would reveal the trial.
 - Block the network except for the model's API and the stand-in: closes the
   gap below, but needs a proxy to maintain for each CLI, and is easier for
   an agent to notice.
+- Show only what a trial needs of the home directory: hides logins nobody
+  listed, but toolchains live in many places there, and a missed one breaks
+  trials.
 - Hide them only in board trials: two sandboxes to reason about, for no
   gain.
 
 **Tradeoffs.** The operator's real Kandev still listens on the machine, and
 an agent that guessed its port could call it. Clones of this repo outside
 the Kandev folder stay readable. The model CLIs' own logins
-stay readable, because the CLIs need them. A scenario can't use the
+stay readable, because the CLIs need them; so does the rest of the CLIs'
+state, which names folders the operator worked in. A login kept somewhere
+the sandbox doesn't list stays readable. A scenario can't use Docker or the
 operator's GitHub access, which none does.
 
-**Test path.** Run a sandboxed trial with a scripted agent that looks for
-the GitHub login, the SSH keys and the Kandev folder: it finds none. Remove
-the masks: the test fails.
+**Test path.** `tests/test_evals.py` runs sandboxed trials with a scripted
+agent that looks for the logins, the sockets and the Kandev folders, in a
+made-up home directory and in the real one: it finds none. The made-up home
+has this repo inside its Kandev folder, then outside it. Remove the masks
+from `evals/afg_evals/sandbox.py`: the tests fail. Restore them: they pass.
 
 Requirements: §req:quality-attributes, §req:constraints.
 
