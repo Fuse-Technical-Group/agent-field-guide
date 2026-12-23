@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=08a3a632812496a464052aff3af7e2ec24f788a6 -->
+<!-- agent-field-guide:start version=4fd3706bdcb266b0e107b39e7514560cc87aabb6 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -237,11 +237,12 @@ Format, so the files stay machine-checkable:
   images, container images and volumes, `node_modules`, test folders and
   logs, with more on every attempt. Put what doesn't belong in the repo
   under `/tmp/<task-slug>/`. Before you finish or start the next piece of
-  work, delete the leftovers you made, and only those, and stop the
-  servers, VMs and containers you started. Output that the user's request
-  called for isn't a leftover: leave it, and don't assume they are done
-  with it. Keep what an open question or a later step still needs, and
-  tell the user what you kept and where.
+  work, sort what you made by what the user asked for, not by where it is.
+  If their request called for it, such as a build they asked for, with or
+  without a check, keep it and say where it is: don't assume they are done
+  with it. Delete the rest of what you made, and only that, and stop the
+  servers, VMs and containers you started. Keep what an open question or a
+  later step still needs, and tell the user what you kept and where.
 
 ## Anything users see
 
