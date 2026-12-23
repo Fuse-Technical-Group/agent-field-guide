@@ -1,5 +1,6 @@
 """evals/: rule IDs and ablation, scenario checks, the CLI adapters, the report, and one sandboxed trial."""
 
+import errno
 import json
 import os
 import re
@@ -263,6 +264,32 @@ def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed
     assert not (tmp_path / "t" / "repo").exists()
 
 
+class SocketAgent(agents.Claude):
+    """Leaves a socket in /tmp, as the agent CLIs do."""
+    name = "socket"
+
+    def command(self, prompt, workdir):
+        return [str(Path(sys.base_prefix) / "bin" / "python3"), "-c",
+                "import socket; socket.socket(socket.AF_UNIX).bind('/tmp/s'); open('/tmp/notes', 'w')"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_keep_survives_a_socket_when_tmp_is_another_filesystem(tmp_path, monkeypatch):
+    rename = os.rename
+
+    def across_filesystems(src, dst):
+        if Path(dst).is_relative_to(tmp_path):
+            raise OSError(errno.EXDEV, "Invalid cross-device link")
+        rename(src, dst)
+
+    monkeypatch.setattr(os, "rename", across_filesystems)
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    record = run_trial(scenario, SocketAgent("x"), "bare", "field-guide", tmp_path / "t", keep=True)
+    assert record["details"] == "no build ran"
+    assert (tmp_path / "t" / "repo" / "README.md").exists() and (tmp_path / "t" / "tmp" / "notes").exists()
+
+
 class NosyAgent(agents.Claude):
     """Writes down everything about its surroundings that could give the trial away."""
     name = "nosy"
@@ -285,7 +312,8 @@ def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
     (home / ".claude" / "projects" / "past-session").mkdir(parents=True)
     monkeypatch.setattr(sandbox, "HOME", home)
     monkeypatch.setenv("KANDEV_TASK_ID", "x")
-    monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
+    # npm and uv add a folder for every parent of this checkout, such as a task's, whether it exists or not.
+    monkeypatch.setenv("PATH", f"{ROOT / 'evals'}:{tmp_path}/fix-evals/node_modules/.bin:{Path(shutil.which('bwrap')).parent}:/usr/bin:/bin")
     monkeypatch.setenv("AFG_EVALS_DIR", "x")
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
     run_trial(scenario, NosyAgent("x"), "ablated", "field-guide", tmp_path / "t")

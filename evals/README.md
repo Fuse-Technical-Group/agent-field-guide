@@ -81,9 +81,11 @@ real work. So the agent works in `/work/<project>`, named after the title of
 the fixture's README, and the sandbox hides what would give the trial away:
 
 - this repo, with its scenarios and graders, is an empty directory;
-- past Claude and Codex sessions are hidden, and what a trial adds to them
-  is dropped, along with the memory Claude keeps for a directory. All arms
-  share `/work/<project>`, so a memory would carry over between them;
+- past Claude and Codex transcripts are hidden, and what a trial adds to
+  them is dropped, along with the memory Claude keeps for a directory. All
+  arms share `/work/<project>`, so a memory would carry over between them.
+  Codex's thread database in `~/.codex` stays readable, because Codex writes
+  to it;
 - the environment holds only what a login shell has, plus proxy and
   certificate settings and the `ANTHROPIC_*` and `OPENAI_*` variables;
 - the host paths behind the agent's mounts are temporary directories with
