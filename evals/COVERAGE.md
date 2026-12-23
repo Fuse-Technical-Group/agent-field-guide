@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 6 | 0 | 32 |
-| [Principles](#principles) | 15 | 3 | 0 | 12 |
+| [Field guide](#field-guide) | 38 | 7 | 0 | 31 |
+| [Principles](#principles) | 15 | 4 | 0 | 11 |
 
 ## Field guide
 
@@ -64,7 +64,7 @@ rule gets its label with its first eval.
 | --- | --- | --- |
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
 | A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
-| Fix bugs in code you're already changing | to do | |
+| Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | to do | |
 | Boring edges, novel core | to do | |
 | Don't rebuild what others maintain | to do | |
@@ -113,7 +113,7 @@ rule gets its label with its first eval.
 | DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
-| LEAVE IT BETTER THAN YOU FOUND IT | to do | |
+| LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | to do | |
 | CI MINUTES ARE NOT FREE | to do | |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
