@@ -27,7 +27,7 @@ from pathlib import Path
 
 from .guidance import ROOT
 
-HOME = Path.home()
+HOME = Path.home().resolve()  # bwrap can't mount on a link
 
 # Where the agent works. Not on the host, so the paths name nothing.
 WORK = Path("/work")
@@ -42,7 +42,7 @@ AGENT_HISTORY = [".claude/projects", ".codex/sessions"]
 LEFT_OUT = {".ssh", ".git-credentials", ".git-credential-cache", ".netrc",
             ".aws", ".azure", ".docker", ".kube", ".npmrc", ".railway", ".supabase", ".talos"}
 # Logins and Kandev files deeper in it, emptied where they exist. What shares
-# their folders stays: git's hooks and identity, and the keys that sign commits.
+# their folders stays, such as git's hooks and identity.
 EMPTIED = [".config/gh", ".config/hub", ".config/glab-cli", ".config/git/credentials",
            ".config/gcloud", ".cache/git/credential", ".cache/kandev", ".gnupg/S.gpg-agent.ssh"]
 # Services that act as the operator outside the sandbox: the keyring, SSH
@@ -50,11 +50,7 @@ EMPTIED = [".config/gh", ".config/hub", ".config/glab-cli", ".config/git/credent
 SERVICES = [Path("/run/user"), Path("/run/docker.sock")]
 
 # Instruction files agents read from outside the repo.
-GLOBAL_INSTRUCTIONS = [
-    HOME / "AGENTS.md",
-    HOME / ".claude" / "CLAUDE.md",
-    HOME / ".codex" / "AGENTS.md",
-]
+GLOBAL_INSTRUCTIONS = ["AGENTS.md", ".claude/CLAUDE.md", ".codex/AGENTS.md"]
 
 # What a login shell has, plus what the CLIs need to reach their API.
 _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(ANTHROPIC|OPENAI)_\w+"
@@ -65,7 +61,7 @@ _CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 def masked_files() -> list[Path]:
     # Bind over the target a symlink points to, not the link itself.
-    return sorted({p.resolve() for p in GLOBAL_INSTRUCTIONS if p.exists()})
+    return sorted({(HOME / name).resolve() for name in GLOBAL_INSTRUCTIONS if (HOME / name).exists()})
 
 
 def left_out() -> list[Path]:
@@ -120,18 +116,19 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool =
     # rather than empty. The CLIs come and go with temporary files in it.
     gone = left_out() if agent else [HOME]
     for p in sorted(HOME.iterdir()) if agent else []:
-        if p in gone:
-            continue
-        if p.name in AGENT_STATE:
+        if p not in gone:
+            args += ["--symlink", os.readlink(p), str(p)] if p.is_symlink() else ["--ro-bind-try", str(p), str(p)]
+    # From here on, mount on what a path links to: dotfile managers link
+    # folders such as ~/.claude, and bwrap can't mount on a link.
+    for name in AGENT_STATE if agent else []:
+        p = (HOME / name).resolve()
+        if p.exists():
             args += ["--bind", str(p), str(p)]
-        elif p.is_symlink():
-            args += ["--symlink", os.readlink(p), str(p)]
-        else:
-            args += ["--ro-bind-try", str(p), str(p)]
     for name in AGENT_HISTORY if agent else []:
-        if (HOME / name).parent.exists():
-            args += ["--tmpfs", str(HOME / name)]
-    for p in [*SERVICES, *hidden()]:
+        p = (HOME / name).resolve()
+        if p.parent.exists():
+            args += ["--tmpfs", str(p)]
+    for p in [q.resolve() for q in (*SERVICES, *hidden())]:
         if p.exists() and not _under(p, gone):
             args += ["--tmpfs", str(p)] if p.is_dir() else ["--ro-bind", str(empty), str(p)]
             gone.append(p)

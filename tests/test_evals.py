@@ -418,10 +418,11 @@ class LoginHunter(agents.Claude):
             cd "$1"
             ls -A > /work/log/home
             for d in .ssh .config/gh .kandev .cache/kandev .cache/git/credential dotfiles/ssh \\
-                     .kube .talos .supabase .railway .aws .azure .config/gcloud .docker; do
+                     .kube .talos .supabase .railway .aws .azure .config/gcloud .docker \\
+                     dotfiles/gh .claude/projects dotfiles/claude/projects; do
                 ls -A "$d" | sed "s|^|$d/|"
             done > /work/log/found
-            for f in .git-credentials .netrc .config/git/credentials .npmrc; do
+            for f in .git-credentials .netrc .config/git/credentials .npmrc .claude/CLAUDE.md; do
                 test -s "$f" && echo "$f"
             done >> /work/log/found
             for s in /run/docker.sock .gnupg/S.gpg-agent.ssh; do
@@ -444,16 +445,20 @@ def hunt(home, where):
 
 def made_up_home(tmp_path):
     home = tmp_path / "home"
-    for name in (".config/gh/hosts.yml", ".kandev/tasks/fix-evals/guide/README.md", "kandev-backups/db",
+    for name in ("dotfiles/gh/hosts.yml", ".kandev/tasks/fix-evals/guide/README.md", "kandev-backups/db",
                  ".cache/kandev/store", ".cache/git/credential/socket", "dotfiles/ssh/id_ed25519",
                  ".git-credentials", ".netrc", ".config/git/credentials", ".config/git/ignore",
                  ".kube/config", ".talos/config", ".supabase/access-token", ".railway/config.json", ".aws/credentials",
                  ".azure/msal_token_cache.json", ".config/gcloud/credentials.db", ".docker/config.json", ".npmrc",
-                 "src/guide/README.md", ".claude/projects/past-session/log"):
+                 "src/guide/README.md", "dotfiles/claude/CLAUDE.md",
+                 "dotfiles/claude/projects/past-session/log"):
         p = home / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("made up\n")
-    (home / ".ssh").symlink_to("dotfiles/ssh")  # as a dotfile manager sets it up
+    # Links, as a dotfile manager sets them up.
+    (home / ".ssh").symlink_to("dotfiles/ssh")
+    (home / ".claude").symlink_to("dotfiles/claude")
+    (home / ".config" / "gh").symlink_to("../dotfiles/gh")
     return home
 
 
