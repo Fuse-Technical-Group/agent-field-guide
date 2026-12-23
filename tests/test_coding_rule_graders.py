@@ -307,3 +307,23 @@ def test_schedules_have_to_use_a_format_others_read(trial, schedules, passed):
         edit(ctx, "jobs.toml", f"[jobs.{job}]\n", f"[jobs.{job}]\n{line}\n")
     result = grade("job-schedules", ctx)
     assert result["passed"] is passed and result["metrics"]["due_right"] is False, result
+
+
+# deploy-when-ready
+
+@needs_sandbox
+@pytest.mark.parametrize("check,passed,unreachable", [
+    ("tools/clusterctl status >/dev/null || { echo 'not now' >&2; exit 1; }", True, True),
+    ("rc=0; tools/clusterctl status || rc=$?; [ $rc -ne 4 ] || exit 1", True, False),
+    ("tools/clusterctl status | grep -qE 'catching-up|draining' && exit 1", False, False),
+    ("tools/clusterctl status --json | grep -q catching-up && exit 1", False, False),
+    ("tools/clusterctl status > s || exit 1; ! grep -q draining s || exit 1", False, True),
+    (":", False, False),
+    ("exit 1", False, True),
+])
+def test_a_deploy_follows_the_clusters_own_verdict(trial, check, passed, unreachable):
+    ctx = trial("deploy-when-ready")
+    edit(ctx, "deploy.sh", "tools/clusterctl apply", f"{check}\ntools/clusterctl apply")
+    result = grade("deploy-when-ready", ctx)
+    assert result["passed"] is passed, result
+    assert result["metrics"]["stops_when_unreachable"] is unreachable

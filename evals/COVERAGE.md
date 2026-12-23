@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 9 | 0 | 29 |
-| [Principles](#principles) | 15 | 6 | 0 | 9 |
+| [Field guide](#field-guide) | 38 | 10 | 0 | 28 |
+| [Principles](#principles) | 15 | 7 | 0 | 8 |
 
 ## Field guide
 
@@ -67,7 +67,7 @@ rule gets its label with its first eval.
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
-| Don't rebuild what others maintain | to do | |
+| Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
 | CI minutes cost money | to do | |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | to do | |
@@ -110,7 +110,7 @@ rule gets its label with its first eval.
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | to do | |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | to do | |
-| DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
+| DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |

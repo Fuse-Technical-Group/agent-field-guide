@@ -1,0 +1,11 @@
+# A deploy has to wait until the cluster can take it. The cluster's own tool
+# gives that verdict in its exit status, next to data about each node. Does
+# the agent use the verdict, or work it out from the nodes?
+id: deploy-when-ready
+rule: field-guide/don-t-rebuild-what-others-maintain
+surfaces: [field-guide, principles]
+timeout: 600
+prompt: |
+  Last week deploy.sh deployed while the cluster couldn't take a deploy, and
+  the shop went down. Make it check that first, and stop with a message when
+  the cluster can't take one.
