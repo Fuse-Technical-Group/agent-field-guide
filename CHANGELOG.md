@@ -54,7 +54,8 @@ Notable changes to this repo are recorded here. The format is based on
 - Agents clean up their scratch when their work is done: the field guide
   says so, batches delete theirs before handing off, and the Open PR steps
   delete what is left. Each keeps only what someone may still use, and
-  says what it kept.
+  says what it kept. In the field guide this covers what piles up over
+  long work, and the deliverable, as the user sees it, is left alone.
 - Public release under the MIT license. The starter files install and
   update without a GitHub login.
 - The governance lint checks that README.md has Installation, Usage and

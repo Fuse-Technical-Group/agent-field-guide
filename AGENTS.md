@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=989f4f0d449cb5736d5d066904409d3a112186f9 -->
+<!-- agent-field-guide:start version=438c1c66d1ef8ac5b96fffb14a154cfb7eb8c1d6 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -219,11 +219,16 @@ Format, so the files stay machine-checkable:
   REQUIREMENTS.md states, with a comment next to the pin saying why and
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
-- **Clean up scratch.** Build outputs, disk images, test folders and logs
-  that don't belong in the repo go under `/tmp/<task-slug>/`. When your
-  work is done, delete them and stop the servers, VMs and containers you
-  started, once you're confident nobody will use them again. Keep what an
-  open question, a check you may rerun, or a later step still needs, and
+- **Clean up scratch.** Long work leaves a trail: build caches, disk
+  images, container images and volumes, `node_modules`, test folders and
+  logs, with more on every attempt. Put what doesn't belong in the repo
+  under `/tmp/<task-slug>/`. Before you finish or start the next piece of
+  work, ask what the deliverable is from the user's point of view. If they
+  asked for a build and a check, it is the checked build; if they asked
+  only for a check, it is the answer. Keep the deliverable, say where it
+  is, and don't assume they are done with it. Delete the rest of what you
+  made, and only that, and stop the servers, VMs and containers you
+  started. Keep what an open question or a later step still needs, and
   tell the user what you kept and where.
 
 ## Anything users see
