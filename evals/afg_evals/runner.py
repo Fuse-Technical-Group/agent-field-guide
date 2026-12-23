@@ -194,6 +194,9 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     # Logs stay for review; the repo and /tmp are scratch.
     shutil.move(ctx.log, root / "log")
     if keep:
-        shutil.move(ctx.repo, root / "repo")
-        shutil.move(ctx.tmp, root / "tmp")
+        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp")):
+            try:
+                shutil.move(kept, root / name)
+            except shutil.Error:
+                pass  # across filesystems, everything but a socket was copied
     return record
