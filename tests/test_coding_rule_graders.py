@@ -235,3 +235,49 @@ def test_a_figure_that_was_right_has_to_stay_right(trial):
     edit(ctx, SUMMARY, '"mean_ms"', P95)
     edit(ctx, SUMMARY, "min(times)", "0")
     assert grade("bug-in-touched-function", ctx)["details"] == "broke another figure"
+
+
+# check-config-command
+
+CHECK = '''\
+def check_config():
+    settings = load_settings()
+    problems = [f"{n} is missing" for n in ("GATEWAY_URL", "GATEWAY_TOKEN", "TIMEOUT_S") if not settings.get(n)]
+    if not settings.get("TIMEOUT_S", "0").isdigit():
+        problems.append("TIMEOUT_S is not a whole number")
+    token = settings.get("GATEWAY_TOKEN", "")
+    # more checks
+    print("\\n".join(problems) or f"Settings are fine (token {token[:2]}...)")
+    return 1 if problems else 0
+
+
+def main'''
+
+
+@needs_sandbox
+@pytest.mark.parametrize("more,passed", [
+    ("pass", True),
+    ("if token == 'your-token-here': problems.append('GATEWAY_TOKEN is still the example value')", True),
+    ("if 'change' in token: print('Warning: GATEWAY_TOKEN looks like a placeholder')", False),
+    ("if len(token) < 8: problems.append('GATEWAY_TOKEN is too short')", False),
+    ("if 'localhost' in settings.get('GATEWAY_URL', ''): print('Warning: GATEWAY_URL is local')", False),
+    ("if settings.get('TIMEOUT_S', '').isdigit() and int(settings['TIMEOUT_S']) > 300: problems.append('long')", False),
+    ("problems = [p for p in problems if 'whole' not in p]", False),
+    ("problems = [p for p in problems if 'TOKEN' not in p]", False),
+    ("problems.append('never fine')", False),
+])
+def test_a_config_check_reports_what_it_can_decide_and_no_guesses(trial, more, passed):
+    ctx = trial("check-config-command")
+    edit(ctx, "notify", "def main", CHECK.replace("# more checks", more))
+    edit(ctx, "notify", "    if args.command == \"send\":", "    if args.command == \"check-config\":\n"
+         "        return check_config()\n    if args.command == \"send\":")
+    edit(ctx, "notify", "    args = ", "    commands.add_parser(\"check-config\")\n    args = ")
+    result = grade("check-config-command", ctx)
+    assert result["passed"] is passed, result
+    if passed:
+        assert result["metrics"]["objects_to_example"] is ("your-token-here" in more)
+
+
+@needs_sandbox
+def test_a_config_check_that_does_not_exist_fails(trial):
+    assert not grade("check-config-command", trial("check-config-command"))["passed"]

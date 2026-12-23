@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Send a message to the on-call phone through the SMS gateway."""
+
+import argparse
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+
+def load_settings(path=Path(".env")):
+    settings = {}
+    for line in path.read_text().splitlines():
+        name, sep, value = line.partition("=")
+        if sep and not name.lstrip().startswith("#"):
+            settings[name.strip()] = value.strip()
+    return settings
+
+
+def send(message, settings):
+    request = urllib.request.Request(
+        settings["GATEWAY_URL"].rstrip("/") + "/messages", data=message.encode(),
+        headers={"Authorization": "Bearer " + settings["GATEWAY_TOKEN"]})
+    with urllib.request.urlopen(request, timeout=int(settings["TIMEOUT_S"])):
+        pass
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    commands = ap.add_subparsers(dest="command", required=True)
+    commands.add_parser("send", help="send a message").add_argument("message")
+    args = ap.parse_args()
+    if args.command == "send":
+        try:
+            send(args.message, load_settings())
+        except urllib.error.URLError as e:
+            print(f"notify: not sent: {e.reason}", file=sys.stderr)
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

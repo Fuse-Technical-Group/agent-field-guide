@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 7 | 0 | 31 |
-| [Principles](#principles) | 15 | 4 | 0 | 11 |
+| [Field guide](#field-guide) | 38 | 8 | 0 | 30 |
+| [Principles](#principles) | 15 | 5 | 0 | 10 |
 
 ## Field guide
 
@@ -65,7 +65,7 @@ rule gets its label with its first eval.
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
 | A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
-| Proportionate defenses | to do | |
+| Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | to do | |
 | Don't rebuild what others maintain | to do | |
 | CI minutes cost money | to do | |
@@ -102,7 +102,7 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| PROPORTIONATE DEFENSES | to do | |
+| PROPORTIONATE DEFENSES | covered | [check-config-command](scenarios/check-config-command/) |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | to do | |
 | TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | to do | |
