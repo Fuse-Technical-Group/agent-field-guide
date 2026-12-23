@@ -1,20 +1,38 @@
-"""Run an agent inside a bubblewrap sandbox.
+"""Run an agent inside a bubblewrap sandbox that doesn't look like a test.
 
-The sandbox sees the host read-only, except the trial's repo and log
-directories, the agent CLIs' own state, and a private /tmp. Instruction
-files outside the trial repo (the operator's global AGENTS.md or CLAUDE.md,
-any in a parent directory) are masked, so only the arm's guidance reaches
-the agent.
+The agent works in /work/<project>. It sees the host read-only, except its
+repo, the log its tools write, the agent CLIs' own state, and a private
+/tmp. Hidden from it:
+
+- the operator's global AGENTS.md and CLAUDE.md, so only the arm's guidance
+  reaches it;
+- this repo, which holds the scenarios and their graders;
+- past agent sessions, which can discuss the evals, and the memory Claude
+  keeps per directory: every trial of a project shares one directory, so a
+  memory would carry over from arm to arm;
+- the runner's environment and bwrap's own arguments, which name this repo.
 """
 
 from __future__ import annotations
 
+import os
+import re
+import subprocess
+import tempfile
 from pathlib import Path
+
+from .guidance import ROOT
 
 HOME = Path.home()
 
+# Where the agent works. Not on the host, so the paths name nothing.
+WORK = Path("/work")
+LOG = WORK / "log"  # the stand-ins write what they did here
+
 # Agent state the CLIs must write to (auth refresh, sessions, caches).
 AGENT_STATE = [".claude", ".claude.json", ".codex", ".cache"]
+# Past sessions and memory inside that state; each trial gets an empty one.
+AGENT_HISTORY = [".claude/projects", ".codex/sessions"]
 
 # Instruction files agents read from outside the repo.
 GLOBAL_INSTRUCTIONS = [
@@ -22,45 +40,67 @@ GLOBAL_INSTRUCTIONS = [
     HOME / ".claude" / "CLAUDE.md",
     HOME / ".codex" / "AGENTS.md",
 ]
-INSTRUCTION_NAMES = ("AGENTS.md", "AGENTS.override.md", "CLAUDE.md", "CLAUDE.local.md")
+
+# What a login shell has, plus what the CLIs need to reach their API.
+_ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(ANTHROPIC|OPENAI)_\w+"
+                  r"|(HTTPS?|ALL|NO)_PROXY|SSL_CERT_(FILE|DIR)|NODE_EXTRA_CA_CERTS", re.I)
 
 
-def masked_files(repo: Path) -> list[Path]:
-    found = [p for p in GLOBAL_INSTRUCTIONS if p.exists() or p.is_symlink()]
-    for parent in repo.parents:
-        found += [parent / n for n in INSTRUCTION_NAMES if (parent / n).exists()]
+def masked_files() -> list[Path]:
     # Bind over the target a symlink points to, not the link itself.
-    return sorted({p.resolve() if p.is_symlink() and p.resolve().exists() else p
-                   for p in found if p.exists()})
+    return sorted({p.resolve() for p in GLOBAL_INSTRUCTIONS if p.exists()})
 
 
-def bwrap(cmd: list[str], *, repo: Path, tmp: Path, log: Path,
-          hide_kvm: bool = False) -> list[str]:
+def environment() -> dict[str, str]:
+    env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)}
+    env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
+                                  if not Path(p).is_relative_to(ROOT))
+    return {**env, "TMPDIR": "/tmp"}
+
+
+def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool = False) -> list[str]:
+    """bwrap's options: `repo` on the host becomes `workdir` for the agent."""
     # Masks are an empty regular file: a bound /dev/null reads as EACCES.
     empty = repo.parent / "empty"
     empty.touch()
-    args = ["bwrap", "--die-with-parent", "--unshare-pid",
-            "--ro-bind", "/", "/", "--proc", "/proc"]
+    args = ["--die-with-parent", "--unshare-pid"]
+    # Bind the host's top level entry by entry: / itself, bound read-only,
+    # has no room for /work.
+    for p in sorted(Path("/").iterdir()):
+        if p.name in ("proc", "dev", "tmp", WORK.name):
+            continue
+        args += ["--symlink", os.readlink(p), str(p)] if p.is_symlink() else ["--ro-bind", str(p), str(p)]
+    args += ["--proc", "/proc"]
     args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
     args += ["--bind", str(tmp), "/tmp"]
     for name in AGENT_STATE:
         p = HOME / name
         if p.exists():
             args += ["--bind", str(p), str(p)]
-    # Bound after /tmp, so a trial under /tmp (as in tests) still works; its
-    # mount points then show up as empty directories in the trial's /tmp.
-    args += ["--bind", str(repo), str(repo), "--bind", str(log), str(log)]
-    for p in masked_files(repo):
+    for name in AGENT_HISTORY:
+        if (HOME / name).parent.exists():
+            args += ["--tmpfs", str(HOME / name)]
+    if not ROOT.is_relative_to("/tmp"):  # already hidden there
+        args += ["--tmpfs", str(ROOT)]
+    args += ["--bind", str(repo), str(workdir), "--bind", str(log), str(LOG)]
+    for p in masked_files():
         args += ["--ro-bind", str(empty), str(p)]
-    args += ["--chdir", str(repo), "--setenv", "TMPDIR", "/tmp",
-             "--setenv", "AFG_EVAL_LOG", str(log)]
-    return args + ["--"] + cmd
+    return args + ["--chdir", str(workdir)]
+
+
+def popen(cmd: list[str], opts: list[str], **kwargs) -> subprocess.Popen:
+    # Options go through a file and the environment through exec: the agent
+    # can read bwrap's own command line and environment in /proc/1.
+    with tempfile.TemporaryFile() as f:
+        f.write(b"".join(o.encode() + b"\0" for o in opts))
+        f.seek(0)
+        return subprocess.Popen(["bwrap", "--args", str(f.fileno()), "--", *cmd],
+                                pass_fds=[f.fileno()], env=environment(), **kwargs)
 
 
 def available() -> bool:
     """bwrap is installed and this host lets it create namespaces."""
     import shutil
-    import subprocess
     if not shutil.which("bwrap"):
         return False
     probe = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--unshare-pid", "true"],
