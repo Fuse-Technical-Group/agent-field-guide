@@ -97,6 +97,12 @@ def does_without(row: dict) -> bool:
     return row["arms"]["ablated"]["rate"] >= row["bar"] and "value" not in row["signals"]
 
 
+def fails_either_way(row: dict) -> bool:
+    """The agent misses the bar with the rule too, and does no better for it."""
+    guided = row["arms"].get("guided")
+    return bool(guided) and guided["rate"] < row["bar"] and "value" not in row["signals"]
+
+
 def changes_nothing(rows: list[dict], sections: dict[str, str]) -> list[dict]:
     """The rules that some scenario shows agents can do without, each with
     its evidence and a verdict on the removal bar. A rule ID names its
@@ -114,8 +120,13 @@ def changes_nothing(rows: list[dict], sections: dict[str, str]) -> list[dict]:
 def verdict(tested: dict[str, list[dict]], section: str) -> str:
     if section == KEPT_SECTION:
         return f'kept: an "{KEPT_SECTION}" rule'
-    if need_it := [s for s, ran in tested.items() if not all(map(does_without, ran))]:
-        return f"kept: agents need it in {', '.join(need_it)}"
+    failing = {s: [r for r in ran if not does_without(r)] for s, ran in tested.items()}
+    either_way = [s for s, ran in failing.items() if ran and all(map(fails_either_way, ran))]
+    need_it = [s for s, ran in failing.items() if ran and s not in either_way]
+    kept = [f"agents {what} in {', '.join(where)}" for what, where in
+            (("need it", need_it), ("miss the bar with or without it", either_way)) if where]
+    if kept:
+        return "kept: " + "; ".join(kept)
     # Every agent that ran does without the rule. Did both run, in enough scenarios?
     absent = {s: [cli for cli in REMOVAL_CLIS if cli not in {r["agent"].split(":")[0] for r in ran}]
               for s, ran in tested.items()}

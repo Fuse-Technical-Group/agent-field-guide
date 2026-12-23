@@ -67,13 +67,15 @@ least one scenario: every agent that ran the ablated arm there meets
 shows the pass rates without the rule in all its scenarios, then one of these:
 
 - **meets the removal bar**: both Claude and Codex do without the rule in at
-  least two different scenarios, and no scenario shows that an agent needs
-  it. Remove the rule in a pull request to `next`.
+  least two different scenarios, and no agent misses the bar or does
+  significantly worse without it in any other. Remove the rule in a pull request to `next`.
 - **missing**: what the bar still lacks, such as Codex's trials in a
   scenario, or a second scenario.
-- **kept**: some scenario shows that an agent needs the rule, or it is one of
-  the field guide's "Always" rules, which are never removed on eval results.
-  If an agent only just missed the bar, rerun that scenario with more trials.
+- **kept**: some scenario shows that an agent needs the rule, or that it
+  misses the bar with or without it, so the scenario doesn't show whether the
+  rule helps. If an agent only just missed the bar, rerun that scenario with
+  more trials. The field guide's "Always" rules are also kept, because they
+  are never removed on eval results.
 
 The bar counts per surface, so a rule can leave one and stay in the other.
 The list has no effect on the exit code.

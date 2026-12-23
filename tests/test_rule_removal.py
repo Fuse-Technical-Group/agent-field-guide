@@ -150,6 +150,20 @@ def test_a_rule_that_still_makes_agents_significantly_better_is_kept():
         RULE: "kept: agents need it in b"}
 
 
+def test_a_scenario_agents_fail_with_or_without_the_rule_does_not_say_they_need_it():
+    def both_arms(scenario, agent, guided, ablated):
+        return trials(scenario, RULE, agent, "guided", guided) + trials(scenario, RULE, agent, "ablated", ablated)
+
+    fine = without("a", CLAUDE, CODEX) + without("b", CLAUDE, CODEX)
+    either_way = both_arms("c", CLAUDE, 5, 5) + both_arms("c", CODEX, 2, 1)
+    assert verdicts(fine, either_way) == {RULE: "kept: agents miss the bar with or without it in c"}
+    # One agent that needs it is enough, and so is a rule that helps without reaching the bar.
+    needed = both_arms("d", CLAUDE, 5, 1) + both_arms("d", CODEX, 2, 1)
+    helps = trials("e", RULE, CLAUDE, "guided", 14, 20) + trials("e", RULE, CLAUDE, "ablated", 0, 20)
+    assert verdicts(fine, either_way, needed, helps) == {
+        RULE: "kept: agents need it in d, e; agents miss the bar with or without it in c"}
+
+
 def test_an_always_rule_is_kept_whatever_its_result():
     rule = "field-guide/secrets"
     assert verdicts(without("a", CLAUDE, CODEX, rule=rule), without("b", CLAUDE, CODEX, rule=rule)) == {

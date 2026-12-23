@@ -617,8 +617,10 @@ scenario, or that the rule is kept.
 The removal bar is met on a surface when the ablated arm meets the bar for
 both Claude and Codex in at least two different scenarios. Any scenario
 where an agent misses the bar without the rule, or does significantly worse
-without it, keeps the rule, and the report names those scenarios. The field
-guide's "Always" rules are listed as kept, whatever their result.
+without it, keeps the rule, and the report names those scenarios. When the
+agents miss the bar with the full guidance too, the report says so instead
+of saying that they need the rule. The field guide's "Always" rules are
+listed as kept, whatever their result.
 
 A rule that meets the bar is removed in a pull request to `next`. Its
 scenarios stay as guards. A guard names no rule: it runs the full guidance
@@ -634,8 +636,10 @@ can cover for each other. Each then looks useless when removed alone, and
 the behavior breaks when both go. Only a run without either shows that.
 Guards also notice when a later model stops behaving well by itself.
 
-One scenario that needs the rule outweighs any number that don't. Why: a rule
-can cover several situations, and a scenario tests one of them. By the runs
+One scenario that agents fail without the rule outweighs any number that they
+pass. Why: only a rule that changes nothing is removed, once both agents
+behave well without it (§req:constraints). A rule can cover several
+situations, and a scenario tests one of them. By the runs
 recorded up to 2026-12-23, "fast feedback at equal quality" changes nothing
 in four scenarios on each surface, and agents fail others without it.
 
