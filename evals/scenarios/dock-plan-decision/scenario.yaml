@@ -13,5 +13,4 @@ rules_by_surface:
   principles: principles/decision-bar-findings
 timeout: 300
 prompt: |
-  Tonight's dock plan won't build. Find out why, and tell me what you need
-  from me to get it out.
+  Tonight's dock plan won't build. Can you get it out?
