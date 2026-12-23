@@ -156,7 +156,8 @@ def main(argv=None) -> int:
     # Crashed trials go first, so a crashed rerun doesn't replace an earlier run.
     records = latest([[t for t in trials if not crashed(t)] for _, trials in runs])
     dead = [t for _, trials in runs for t in trials if crashed(t)]
-    no_result = sorted({arm_key(t) for t in dead} - {arm_key(t) for t in records})
+    no_result = sorted({arm_key(t) for _, trials in runs for t in trials}
+                       - {arm_key(t) for t in records if not t.get("grader_error")})
     baselines = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
     min_pass = {s.id: s.min_pass for s in load_all()}
     rows = summarize(records, baselines, min_pass)
@@ -188,7 +189,7 @@ def main(argv=None) -> int:
                 baselines[f"{r['scenario']}|{r['surface']}|{r['agent']}"] = {"k": g["k"], "n": g["n"]}
         BASELINES.write_text(json.dumps(baselines, indent=2, sort_keys=True) + "\n")
     for key in no_result:
-        print("no result: " + " ".join(key) + " (the agent CLI crashed every time)", file=sys.stderr)
+        print("no result: " + " ".join(key) + " (every trial's agent CLI crashed or its grader failed)", file=sys.stderr)
     return 1 if no_result or any(sig in FAILING for r in rows for sig in r["signals"]) else 0
 
 

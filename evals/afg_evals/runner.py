@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -195,8 +196,11 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     shutil.move(ctx.log, root / "log")
     if keep:
         for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp")):
+            for p in kept.rglob("*"):
+                if p.is_socket() or p.is_fifo():  # can't be copied to another filesystem
+                    p.unlink()
             try:
                 shutil.move(kept, root / name)
-            except shutil.Error:
-                pass  # across filesystems, everything but a socket was copied
+            except (shutil.Error, OSError) as exc:  # the graded trial still counts
+                print(f"--keep: {root / name} is incomplete: {exc}", file=sys.stderr)
     return record

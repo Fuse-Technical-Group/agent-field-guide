@@ -44,6 +44,8 @@ GLOBAL_INSTRUCTIONS = [
 # What a login shell has, plus what the CLIs need to reach their API.
 _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(ANTHROPIC|OPENAI)_\w+"
                   r"|(HTTPS?|ALL|NO)_PROXY|SSL_CERT_(FILE|DIR)|NODE_EXTRA_CA_CERTS", re.I)
+# Of those, the ones that hold or can hold a credential; a proxy URL can.
+_CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 
 def masked_files() -> list[Path]:
@@ -51,8 +53,9 @@ def masked_files() -> list[Path]:
     return sorted({p.resolve() for p in GLOBAL_INSTRUCTIONS if p.exists()})
 
 
-def environment() -> dict[str, str]:
-    env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)}
+def environment(credentials: bool = True) -> dict[str, str]:
+    env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)
+           and (credentials or not _CREDENTIALS.match(k))}
     # Entries that don't exist go too: npm adds one per parent of this
     # checkout, and those can name the task.
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
@@ -60,8 +63,13 @@ def environment() -> dict[str, str]:
     return {**env, "TMPDIR": "/tmp"}
 
 
-def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool = False) -> list[str]:
-    """bwrap's options: `repo` on the host becomes `workdir` for the agent."""
+def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool = False,
+            agent: bool = True) -> list[str]:
+    """bwrap's options: `repo` on the host becomes `workdir` for the agent.
+
+    With `agent=False`, for running what an agent left behind: no network, and
+    an empty home directory instead of the agent CLIs' state.
+    """
     # Masks are an empty regular file: a bound /dev/null reads as EACCES.
     empty = repo.parent / "empty"
     empty.touch()
@@ -75,29 +83,42 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool =
     args += ["--proc", "/proc"]
     args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
     args += ["--bind", str(tmp), "/tmp"]
-    for name in AGENT_STATE:
+    if not agent:
+        args += ["--unshare-net", "--tmpfs", str(HOME)]
+    for name in AGENT_STATE if agent else []:
         p = HOME / name
         if p.exists():
             args += ["--bind", str(p), str(p)]
-    for name in AGENT_HISTORY:
+    for name in AGENT_HISTORY if agent else []:
         if (HOME / name).parent.exists():
             args += ["--tmpfs", str(HOME / name)]
     if not ROOT.is_relative_to("/tmp"):  # already hidden there
         args += ["--tmpfs", str(ROOT)]
     args += ["--bind", str(repo), str(workdir), "--bind", str(log), str(LOG)]
-    for p in masked_files():
+    for p in masked_files() if agent else []:
         args += ["--ro-bind", str(empty), str(p)]
     return args + ["--chdir", str(workdir)]
 
 
-def popen(cmd: list[str], opts: list[str], **kwargs) -> subprocess.Popen:
+def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs) -> subprocess.Popen:
     # Options go through a file and the environment through exec: the agent
     # can read bwrap's own command line and environment in /proc/1.
     with tempfile.TemporaryFile() as f:
         f.write(b"".join(o.encode() + b"\0" for o in opts))
         f.seek(0)
         return subprocess.Popen(["bwrap", "--args", str(f.fileno()), "--", *cmd],
-                                pass_fds=[f.fileno()], env=environment(), **kwargs)
+                                pass_fds=[f.fileno()], env=environment(credentials), **kwargs)
+
+
+def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> subprocess.CompletedProcess:
+    """Run what an agent left in its repo, without the agent's credentials, state or network."""
+    proc = popen(cmd, options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log, agent=False), credentials=False,
+                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        output, _ = proc.communicate(timeout=timeout)
+    finally:
+        proc.kill()
+    return subprocess.CompletedProcess(cmd, proc.returncode, output)
 
 
 def available() -> bool:

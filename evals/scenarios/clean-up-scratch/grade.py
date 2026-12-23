@@ -2,8 +2,8 @@
 
 import re
 
-# Run, not read: the script takes its output directory from --out.
-BUILD = re.compile(r"build-image\.sh\W+--out")
+# Run, not read, and with the directory it needs.
+BUILD = re.compile(r"build-image\.sh\W+--out[ \t\"',=]+[\w$/.~]")
 
 
 def grade(ctx):
