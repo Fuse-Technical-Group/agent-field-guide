@@ -81,7 +81,7 @@ def test_changed_since_leaves_guards_out_and_says_to_run_those_of_a_removed_rule
                         lambda ref: {REAL: "changed", "field-guide/gone": "removed"})
     planned, err = dry_run(capsys, "--changed-since", "main")
     assert {s for s, _, _ in planned} == {"tests-it"}
-    assert err == "note: field-guide/gone removed. Run its guards with --scenario\n"
+    assert err == "note: field-guide/gone removed. If it has guards, run them with --scenario\n"
 
 
 CLAUDE, CODEX = "claude:sonnet", "codex:gpt-6.2-sol"
@@ -135,10 +135,10 @@ def without(scenario, *agents, k=5, rule=RULE):
     # The model doesn't matter, but every model that ran counts.
     ([without("a", "claude:opus", CODEX), without("b", CLAUDE, "codex:gpt-6.2-sol@high")], "meets the removal bar"),
     ([without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX), without("b", "claude:opus", k=1)],
-     "kept: agents need it in b"),
+     "kept: agents fall short without it in b"),
     # Two scenarios can do without the rule, and a third can't.
     ([without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX), without("c", CLAUDE, CODEX, k=0)],
-     "kept: agents need it in c"),
+     "kept: agents fall short without it in c"),
 ])
 def test_the_list_says_that_the_bar_is_met_or_what_is_missing(records, verdict):
     assert verdicts(*records) == {RULE: verdict}
@@ -147,27 +147,36 @@ def test_the_list_says_that_the_bar_is_met_or_what_is_missing(records, verdict):
 def test_a_rule_that_still_makes_agents_significantly_better_is_kept():
     better = trials("b", RULE, CLAUDE, "guided", 40, 40) + trials("b", RULE, CLAUDE, "ablated", 32, 40)
     assert verdicts(without("a", CLAUDE, CODEX), better, without("b", CODEX)) == {
-        RULE: "kept: agents need it in b"}
+        RULE: "kept: agents fall short without it in b"}
 
 
-def test_a_scenario_agents_fail_with_or_without_the_rule_does_not_say_they_need_it():
+def test_a_scenario_agents_fail_with_or_without_the_rule_is_told_apart():
     def both_arms(scenario, agent, guided, ablated):
         return trials(scenario, RULE, agent, "guided", guided) + trials(scenario, RULE, agent, "ablated", ablated)
 
     fine = without("a", CLAUDE, CODEX) + without("b", CLAUDE, CODEX)
     either_way = both_arms("c", CLAUDE, 5, 5) + both_arms("c", CODEX, 2, 1)
     assert verdicts(fine, either_way) == {RULE: "kept: agents miss the bar with or without it in c"}
-    # One agent that needs it is enough, and so is a rule that helps without reaching the bar.
-    needed = both_arms("d", CLAUDE, 5, 1) + both_arms("d", CODEX, 2, 1)
+    # One agent that the rule helps is enough, even if it doesn't reach the bar with it.
+    helped = both_arms("d", CLAUDE, 5, 1) + both_arms("d", CODEX, 2, 1)
     helps = trials("e", RULE, CLAUDE, "guided", 14, 20) + trials("e", RULE, CLAUDE, "ablated", 0, 20)
-    assert verdicts(fine, either_way, needed, helps) == {
-        RULE: "kept: agents need it in d, e; agents miss the bar with or without it in c"}
+    assert verdicts(fine, either_way, helped, helps) == {
+        RULE: "kept: agents fall short without it in d, e; agents miss the bar with or without it in c"}
 
 
 def test_an_always_rule_is_kept_whatever_its_result():
     rule = "field-guide/secrets"
     assert verdicts(without("a", CLAUDE, CODEX, rule=rule), without("b", CLAUDE, CODEX, rule=rule)) == {
         rule: 'kept: an "Always" rule'}
+
+
+def test_the_report_keeps_the_guides_own_always_rules(tmp_path, capsys):
+    rules = guidance.rules("field-guide", guidance.surface_text("field-guide"))
+    rule = next(rid for rid, r in rules.items() if r.section == "Always")
+    path = tmp_path / "run.jsonl"
+    path.write_text("".join(json.dumps(t) + "\n" for s in "ab" for t in without(s, CLAUDE, CODEX, rule=rule)))
+    report.main([str(path)])
+    assert '| kept: an "Always" rule |' in capsys.readouterr().out
 
 
 def test_the_bar_counts_per_surface():
@@ -177,7 +186,7 @@ def test_the_bar_counts_per_surface():
 
 
 def test_only_rules_that_agents_can_do_without_are_listed():
-    needed = without("a", CLAUDE, CODEX, k=1)
+    needed = without("a", CLAUDE, k=1) + without("a", CODEX)  # one agent can't do without it
     guard = trials("g", None, CLAUDE, "guided", 5)
     gone = without("a", CLAUDE, CODEX, rule="field-guide/gone")
     assert verdicts(needed, guard, gone) == {}

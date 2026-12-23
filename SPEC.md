@@ -609,18 +609,18 @@ Requirements: §req:success-criteria, §req:user-stories,
 *Status: in progress*
 
 **Behavior.** The report lists the rules that change nothing in at least one
-scenario: every agent that ran it with the rule removed already meets the
-scenario's bar. Each entry gives its scenarios, agents and pass rates. It
-then says that the removal bar is met, what is missing, such as a second
-scenario, or that the rule is kept.
+scenario: every agent that ran it with the rule removed meets the scenario's
+bar, and none does significantly worse than with the rule. Each entry gives
+its scenarios, agents and pass rates. It then says that the removal bar is
+met, what is missing, such as a second scenario, or that the rule is kept.
 
 The removal bar is met on a surface when the ablated arm meets the bar for
 both Claude and Codex in at least two different scenarios. Any scenario
 where an agent misses the bar without the rule, or does significantly worse
 without it, keeps the rule, and the report names those scenarios. When the
-agents miss the bar with the full guidance too, the report says so instead
-of saying that they need the rule. The field guide's "Always" rules are
-listed as kept, whatever their result.
+agents miss the bar with the full guidance too, the report says so, because
+that doesn't show that the rule helps. A field guide "Always" rule on the
+list is always kept.
 
 A rule that meets the bar is removed in a pull request to `next`. Its
 scenarios stay as guards. A guard names no rule: it runs the full guidance

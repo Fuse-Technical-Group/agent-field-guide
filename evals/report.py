@@ -122,15 +122,14 @@ def verdict(tested: dict[str, list[dict]], section: str) -> str:
         return f'kept: an "{KEPT_SECTION}" rule'
     failing = {s: [r for r in ran if not does_without(r)] for s, ran in tested.items()}
     either_way = [s for s, ran in failing.items() if ran and all(map(fails_either_way, ran))]
-    need_it = [s for s, ran in failing.items() if ran and s not in either_way]
+    without = [s for s, ran in failing.items() if ran and s not in either_way]
     kept = [f"agents {what} in {', '.join(where)}" for what, where in
-            (("need it", need_it), ("miss the bar with or without it", either_way)) if where]
+            (("fall short without it", without), ("miss the bar with or without it", either_way)) if where]
     if kept:
         return "kept: " + "; ".join(kept)
     # Every agent that ran does without the rule. Did both run, in enough scenarios?
-    absent = {s: [cli for cli in REMOVAL_CLIS if cli not in {r["agent"].split(":")[0] for r in ran}]
-              for s, ran in tested.items()}
-    lacking = [f"{' and '.join(map(str.capitalize, clis))} in {s}" for s, clis in absent.items() if clis]
+    lacking = [f"{cli.capitalize()} in {s}" for s, ran in tested.items() for cli in REMOVAL_CLIS
+               if cli not in {r["agent"].split(":")[0] for r in ran}]
     needed = REMOVAL_SCENARIOS - (len(tested) - len(lacking))
     if needed <= 0:
         return "meets the removal bar"

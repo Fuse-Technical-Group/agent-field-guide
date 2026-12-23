@@ -63,7 +63,7 @@ def main(argv=None) -> int:
         covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
             if how == "removed":
-                print(f"note: {rid} removed. Run its guards with --scenario", file=sys.stderr)
+                print(f"note: {rid} removed. If it has guards, run them with --scenario", file=sys.stderr)
             elif rid not in covered:
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
         scenarios = [s for s in scenarios
