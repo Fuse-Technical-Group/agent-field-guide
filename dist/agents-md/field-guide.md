@@ -134,21 +134,24 @@ Format, so the files stay machine-checkable:
   holds, use special infrastructure or hardware, or enforce a check the
   check plan rates material. Give every job a path filter, so that it runs
   only when a change touches what it covers: a docs-only change shouldn't
-  boot a VM. That a check is required to merge, or that a failure got
-  through before, is no reason to run it every time: a job skipped by its
-  `if:` counts as passing, where a workflow skipped by its path filter
-  stays pending. Don't write any of these six unless you record a reason in
-  SPEC.md or a comment in the workflow: a job that runs whatever changed, a
-  test resource rebuilt when tests could share it, a suite run in series
-  that could run in parallel, a long build with no cache, CI re-running a
-  local check that the check plan doesn't put in CI, or a check on people's
-  process, such as a label or a line in the pull request body. A check on a
-  change decides only from what is in the repo, such as whether it adds a
-  changelog entry. Push all your fixes at once rather than one at a time.
-  Check secrets and other inputs a run needs before you start it, and
-  validate them in the workflow's first step. Don't re-run a check on a
-  tree that already passed it, unless the check plan has CI enforce it.
-  Give a flaky job one re-run of just that job, not a new push.
+  boot a VM. That a check is required to merge is no reason to run it every
+  time: a job skipped by its `if:` counts as passing, while a workflow
+  skipped by its path filter stays pending and blocks the merge. Require
+  one last job that `needs` the others, runs with `if: always()` and fails
+  if any of them failed: a job skipped because one it needs failed counts
+  as passing too, and a skipped matrix job may never report. Don't write
+  any of these six unless you record a reason in SPEC.md or a comment in
+  the workflow: a job that runs whatever changed, a test resource rebuilt
+  when tests could share it, a suite run in series that could run in
+  parallel, a long build with no cache, CI re-running a local check that
+  the check plan doesn't put in CI, or a check on people's process, such as
+  a label or a line in the pull request body. A check on a change decides
+  only from what is in the repo, such as whether it adds a changelog entry.
+  Push all your fixes at once rather than one at a time. Check secrets and
+  other inputs a run needs before you start it, and validate them in the
+  workflow's first step. Don't re-run a check on a tree that already passed
+  it, unless the check plan has CI enforce it. Give a flaky job one re-run
+  of just that job, not a new push.
 - **Check plan.** When you add or change CI or an expensive check, record a
   row for each CI job, deploys included, and each expensive check, in a
   table under `### Check plan` in REQUIREMENTS.md's Constraints, or,
@@ -178,24 +181,23 @@ Format, so the files stay machine-checkable:
   - Run independent tests, jobs and proofs in parallel; in a shell loop,
     the `&` goes on each run, inside the loop. A port, directory or
     database they share is usually a default, not a limit, even where the
-    docs say to run them one at a time. Before you queue them, look for the
-    option that gives each run its own, such as a flag in `--help` or an
-    environment variable, and use it for this run; telling the user that it
-    exists isn't enough.
+    docs give it as the reason to run one at a time. Before you queue them,
+    look for the option that gives each run its own, such as a flag in
+    `--help` or an environment variable, and use it for this run; telling
+    the user that it exists isn't enough.
   - Run only the tests that cover your change while you work, and the full
-    suite once, at the end. A suite that is fast in parallel is no reason
-    to run it again, and neither is a check command you just added: make it
-    the one full run.
+    suite once, on the final tree; a fix after that makes a new tree. A
+    suite that is fast in parallel is no reason to run it again, and
+    neither is a check command you just added: make it the one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
-    add that only read in one file that starts one instance, or have the
-    test runner start it, and give each test that writes, or might, its own
-    instance or an isolated space such as a schema, transaction or
-    directory. This beats matching the existing tests, even where each
-    starts its own or there is one file per command: a few seconds in every
-    test is minutes in every run. Leave those as they are and offer to
-    convert them.
+    add or change that only read in one file that starts one instance, or
+    have the test runner start it, and give each test that writes, or
+    might, its own instance or an isolated space such as a schema,
+    transaction or directory. This beats matching the existing tests, even
+    where each starts its own: a few seconds in every test is minutes in
+    every run. Leave the others as they are and offer to convert them.
   - Run VMs and emulators with hardware acceleration (`/dev/kvm`) when the
     machine has it and the guest shares its CPU architecture.
   - Cache dependency installs, toolchains, container layers and built
@@ -226,8 +228,8 @@ Format, so the files stay machine-checkable:
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
   that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
   final report, delete them and stop the servers, VMs and containers you
-  started. A file you built only to check it, such as an image or an
-  archive, is scratch once you have the answer: delete it and report the
+  started. A file you built only to check it, such as a package or a test
+  export, is scratch once you have the answer: delete it and report the
   answer, not where the file is. Keep only what the user asked to have, or
   what an open question or a later step still needs, and tell the user what
   you kept and where.

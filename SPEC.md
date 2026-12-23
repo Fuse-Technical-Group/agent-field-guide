@@ -669,8 +669,11 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   request body. Each is allowed only with a reason recorded in SPEC.md
   or in a comment in the workflow file. None is an absolute ban. A check
   being required to merge is no reason to run it on every change: a job
-  skipped by its `if:` counts as passing, and only a workflow skipped by its
-  path filter stays pending.
+  skipped by its `if:` counts as passing, while a workflow skipped by a path
+  filter stays pending. The check to require is a last job that runs with
+  `if: always()` and fails if any job it needs failed. Why: a job skipped
+  because its dependency failed counts as passing too, and GitHub evaluates
+  `if:` before it expands a matrix, so a skipped leg may never report.
 - A check on a change decides only from repo contents, which includes
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
@@ -743,8 +746,9 @@ quality" bullet state these rules, which apply to local runs and to CI:
   It applies when a start takes a second or more, and has the agent time it,
   because one that didn't guessed milliseconds for a 5-second start.
 - Run independent tests and jobs in parallel, giving each run its own copy
-  of what they share, even where the repo's docs say to run them one at a
-  time.
+  of what they share, even where the repo's docs give that copy as the
+  reason to run them one at a time. A repo's other reasons for running in
+  series stand.
 - Cache dependency installs, toolchains, container layers and built
   binaries, keyed by what they are built from.
 
