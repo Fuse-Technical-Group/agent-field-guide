@@ -5,12 +5,14 @@ Signals, per scenario, surface and agent:
   test, p < 0.05). Removing the rule would make agents worse.
 - droppable: ablated already meets the scenario's min_pass and is not
   significantly worse than guided. The rest of the guidance, or the
-  model, covers it; consider removing the rule.
+  model, covers it in this scenario.
 - native: the bare agent meets min_pass with no guidance at all.
 - below-bar: guided misses the scenario's min_pass. The run fails.
 - regression: guided is significantly below the rate recorded in
   baselines.json. The run fails.
 
+A second table lists the rules that change nothing in some scenario, and
+says whether each one meets the removal bar.
 """
 from __future__ import annotations
 
@@ -23,11 +25,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from afg_evals import guidance  # noqa: E402
 from afg_evals.runner import crashed  # noqa: E402
 from afg_evals.scenario import load_all  # noqa: E402
 
 ALPHA = 0.05
 FAILING = ("below-bar", "regression")
+# The removal bar (§spec:rule-removal): both CLIs, in this many scenarios.
+REMOVAL_CLIS = ("claude", "codex")
+REMOVAL_SCENARIOS = 2
+KEPT_SECTION = "Always"
 BASELINES = Path(__file__).resolve().parent / "baselines.json"
 
 
@@ -60,13 +67,13 @@ def summarize(records: list[dict], baselines: dict, min_pass: dict) -> list[dict
     rows = []
     for (scenario, rule, surface, agent), arms in sorted(
             groups.items(), key=lambda g: tuple(part or "" for part in g[0])):  # a guard's rule is None
+        bar = min_pass.get(scenario, 0.8)
         row = {"scenario": scenario, "rule": rule, "surface": surface, "agent": agent,
-               "arms": {}, "signals": []}
+               "bar": bar, "arms": {}, "signals": []}
         for arm, passes in arms.items():
             k, n = sum(passes), len(passes)
             row["arms"][arm] = {"k": k, "n": n, "rate": k / n, "ci": wilson(k, n)}
         g, b, a = (row["arms"].get(x) for x in ("guided", "bare", "ablated"))
-        bar = min_pass.get(scenario, 0.8)
         if g and a:
             row["p_value_vs_ablated"] = fisher_greater(g["k"], g["n"], a["k"], a["n"])
             if row["p_value_vs_ablated"] < ALPHA:
@@ -83,6 +90,49 @@ def summarize(records: list[dict], baselines: dict, min_pass: dict) -> list[dict
                 row["signals"].append("regression")
         rows.append(row)
     return rows
+
+
+def does_without(row: dict) -> bool:
+    """The agent behaves as well with the rule removed."""
+    return row["arms"]["ablated"]["rate"] >= row["bar"] and "value" not in row["signals"]
+
+
+def changes_nothing(rows: list[dict], sections: dict[str, str]) -> list[dict]:
+    """The rules that some scenario shows agents can do without, each with
+    its evidence and a verdict on the removal bar. A rule ID names its
+    surface, so the bar counts per surface. `sections` has the rules the
+    guidance has now; one that is gone needs no verdict."""
+    by_rule: dict[str, dict[str, list[dict]]] = defaultdict(lambda: defaultdict(list))
+    for row in rows:
+        if row["rule"] in sections and "ablated" in row["arms"]:
+            by_rule[row["rule"]][row["scenario"]].append(row)
+    return [{"rule": rule, "scenarios": tested, "verdict": verdict(tested, sections[rule])}
+            for rule, tested in sorted(by_rule.items())
+            if any(all(map(does_without, ran)) for ran in tested.values())]
+
+
+def verdict(tested: dict[str, list[dict]], section: str) -> str:
+    if section == KEPT_SECTION:
+        return f'kept: an "{KEPT_SECTION}" rule'
+    if need_it := [s for s, ran in tested.items() if not all(map(does_without, ran))]:
+        return f"kept: agents need it in {', '.join(need_it)}"
+    # Every agent that ran does without the rule. Did both run, in enough scenarios?
+    absent = {s: [cli for cli in REMOVAL_CLIS if cli not in {r["agent"].split(":")[0] for r in ran}]
+              for s, ran in tested.items()}
+    lacking = [f"{' and '.join(map(str.capitalize, clis))} in {s}" for s, clis in absent.items() if clis]
+    needed = REMOVAL_SCENARIOS - (len(tested) - len(lacking))
+    if needed <= 0:
+        return "meets the removal bar"
+    missing = ", ".join(lacking)
+    if len(lacking) > needed:
+        missing = f"{needed} of {missing}"
+    elif len(lacking) < needed:
+        missing = ", ".join([*lacking, "a second scenario"])
+    return f"missing: {missing}"
+
+
+def pass_rates(ran: list[dict]) -> str:
+    return ", ".join(f"{r['agent']} {r['arms']['ablated']['k']}/{r['arms']['ablated']['n']}" for r in ran)
 
 
 def load(path: Path) -> tuple[dict | None, list[dict]]:
@@ -177,6 +227,15 @@ def main(argv=None) -> int:
                      *(fmt(r["arms"].get(x)) for x in ("guided", "ablated", "bare")),
                      pv, ", ".join(r["signals"]) or "-"]
             print("| " + " | ".join(cells) + " |")
+        sections = {rid: rule.section for s in guidance.SURFACES
+                    for rid, rule in guidance.rules(s, guidance.surface_text(s)).items()}
+        if listed := changes_nothing(rows, sections):
+            print("\nRules that change nothing in at least one scenario:\n")
+            print("| rule | pass rates without it | removal bar |")
+            print("|---|---|---|")
+            for e in listed:
+                evidence = "<br>".join(f"{s}: {pass_rates(ran)}" for s, ran in e["scenarios"].items())
+                print(f"| {e['rule']} | {evidence} | {e['verdict']} |")
         cost = sum(r.get("cost_usd") or 0 for r in records)
         errors = sum(1 for r in records if r.get("grader_error"))
         print(f"\n{len(records)} trials, ${cost:.2f} reported cost"

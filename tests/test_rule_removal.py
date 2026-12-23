@@ -1,5 +1,6 @@
 """Rules that change nothing (§spec:rule-removal): the guards their scenarios become, and the report's list."""
 
+import json
 import sys
 
 import pytest
@@ -104,3 +105,79 @@ def test_records_from_before_and_after_a_scenario_became_a_guard_load_together()
     guard, old = report.summarize(used, {}, {})
     assert (guard["rule"], guard["signals"]) == (None, ["below-bar"])
     assert (old["rule"], list(old["arms"])) == ("field-guide/gone", ["ablated"])
+
+
+RULE = "field-guide/some-rule"
+SECTIONS = {RULE: "How to build", "principles/some-rule": "", "field-guide/secrets": "Always"}
+
+
+def verdicts(*records):
+    rows = report.summarize([t for ts in records for t in ts], {}, {})
+    return {e["rule"]: e["verdict"] for e in report.changes_nothing(rows, SECTIONS)}
+
+
+def without(scenario, *agents, k=5, rule=RULE):
+    """Trials with the rule removed."""
+    return [t for a in agents for t in trials(scenario, rule, a, "ablated", k, surface=rule.split("/")[0])]
+
+
+@pytest.mark.parametrize("records,verdict", [
+    ([without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX)], "meets the removal bar"),
+    ([without("a", CLAUDE, CODEX)], "missing: a second scenario"),
+    ([without("a", CLAUDE), without("b", CLAUDE)], "missing: Codex in a, Codex in b"),
+    ([without("a", CLAUDE)], "missing: Codex in a, a second scenario"),
+    ([without("a", CLAUDE, CODEX), without("b", CLAUDE)], "missing: Codex in b"),
+    ([without("a", CLAUDE), without("b", CODEX)], "missing: Codex in a, Claude in b"),
+    # Any one of the two would do.
+    ([without("a", CLAUDE, CODEX), without("b", CLAUDE), without("c", CLAUDE)], "missing: 1 of Codex in b, Codex in c"),
+    # The model doesn't matter, but every model that ran counts.
+    ([without("a", "claude:opus", CODEX), without("b", CLAUDE, "codex:gpt-6.2-sol@high")], "meets the removal bar"),
+    ([without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX), without("b", "claude:opus", k=1)],
+     "kept: agents need it in b"),
+    # Two scenarios can do without the rule, and a third can't.
+    ([without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX), without("c", CLAUDE, CODEX, k=0)],
+     "kept: agents need it in c"),
+])
+def test_the_list_says_that_the_bar_is_met_or_what_is_missing(records, verdict):
+    assert verdicts(*records) == {RULE: verdict}
+
+
+def test_a_rule_that_still_makes_agents_significantly_better_is_kept():
+    better = trials("b", RULE, CLAUDE, "guided", 40, 40) + trials("b", RULE, CLAUDE, "ablated", 32, 40)
+    assert verdicts(without("a", CLAUDE, CODEX), better, without("b", CODEX)) == {
+        RULE: "kept: agents need it in b"}
+
+
+def test_an_always_rule_is_kept_whatever_its_result():
+    rule = "field-guide/secrets"
+    assert verdicts(without("a", CLAUDE, CODEX, rule=rule), without("b", CLAUDE, CODEX, rule=rule)) == {
+        rule: 'kept: an "Always" rule'}
+
+
+def test_the_bar_counts_per_surface():
+    other = "principles/some-rule"
+    assert verdicts(without("a", CLAUDE, CODEX), without("b", CLAUDE, CODEX), without("a", CLAUDE, CODEX, rule=other)) == {
+        RULE: "meets the removal bar", other: "missing: a second scenario"}
+
+
+def test_only_rules_that_agents_can_do_without_are_listed():
+    needed = without("a", CLAUDE, CODEX, k=1)
+    guard = trials("g", None, CLAUDE, "guided", 5)
+    gone = without("a", CLAUDE, CODEX, rule="field-guide/gone")
+    assert verdicts(needed, guard, gone) == {}
+
+
+def test_the_report_shows_the_list_with_its_evidence(tmp_path, capsys):
+    rule = f"field-guide/{FAST}"
+    path = tmp_path / "run.json"
+    evidence = without("a", CLAUDE, CODEX, k=4, rule=rule) + without("b", CLAUDE, rule=rule)
+    path.write_text(json.dumps({"run_id": "x", "started_at": "x", "trials": evidence}))
+    assert report.main([str(path)]) == 0
+    assert (f"| {rule} | a: {CLAUDE} 4/5, {CODEX} 4/5<br>b: {CLAUDE} 5/5 | missing: Codex in b |"
+            in capsys.readouterr().out.splitlines())
+
+
+@pytest.mark.parametrize("path", sorted((ROOT / "evals" / "records").glob("*.json")), ids=lambda p: p.stem)
+def test_a_committed_record_still_gives_a_report(path, capsys):
+    report.main([str(path)])
+    assert "| scenario | surface | agent |" in capsys.readouterr().out
