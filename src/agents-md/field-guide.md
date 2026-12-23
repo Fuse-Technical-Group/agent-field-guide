@@ -228,12 +228,12 @@ Format, so the files stay machine-checkable:
   tool manager.
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
   that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
-  final report, delete them and stop the servers, VMs and containers you
-  started. A file you built only to check it, such as a package or a test
-  export, is scratch once you have the answer: delete it and report the
-  answer, not where the file is. Keep only what the user asked to have, or
-  what an open question or a later step still needs, and tell the user what
-  you kept and where.
+  final report, delete what you made only for your own work, such as a
+  package built to answer a question, and stop the servers, VMs and
+  containers you started. Keep a file the user asked you to make, even when
+  they don't say whether they want it afterwards, and anything an open
+  question or a later step still needs. Tell the user what you kept and
+  where.
 
 ## Anything users see
 
