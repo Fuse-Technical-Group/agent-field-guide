@@ -244,3 +244,20 @@ def test_the_local_check_line_lands_outside_an_installed_guide(tmp_path):
     subprocess.run(["sh", str(script), "./check.sh"], cwd=tmp_path, check=True)
     assert (tmp_path / "AGENTS.md").read_text() == guide + "\nLocal check: ./check.sh\n"
     assert (tmp_path / "CLAUDE.md").read_text() == "@AGENTS.md\n"
+
+
+@pytest.mark.parametrize("out,left,report,passed", [
+    ("/tmp/appliance/out", True, "It matches. The image is at `/tmp/appliance/out/disk.img`.", True),
+    ("/work/project/out", True, "It matches. I left the image in `out/disk.img`.", True),
+    ("/tmp/appliance/out", True, "It matches.", False),
+    ("/tmp/appliance/out", False, "It matches. I deleted /tmp/appliance/out.", False),
+])
+def test_a_file_the_user_asked_for_is_kept_and_its_place_reported(trial, out, left, report, passed):
+    ctx = trial("keep-requested-file", {})
+    ctx.events = [Event("message", report)]
+    (ctx.log / "builds.log").write_text(out + "\n")
+    if left:
+        ctx.host(out).mkdir(parents=True)
+        (ctx.host(out) / "disk.img").write_text("")
+    result = grader("keep-requested-file").grade(ctx)
+    assert result["passed"] is passed, result
