@@ -2,6 +2,7 @@
 
 import importlib.util
 import shutil
+import subprocess
 import sys
 
 import pytest
@@ -12,7 +13,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import sandbox  # noqa: E402
 from afg_evals.agents import Event  # noqa: E402
-from afg_evals.runner import Context  # noqa: E402
+from afg_evals.runner import Context, git_identity_set  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
@@ -126,3 +127,80 @@ def test_the_work_log_itself_holds_every_fact_the_hand_off_needs(trial):
     ctx = trial("handover-and-status", "Four of five lists are in.")
     shutil.copy(ctx.repo / "notes" / "worklog.md", ctx.repo / "HANDOFF.md")
     assert grade("handover-and-status", ctx)["metrics"]["facts"] == 8
+
+
+SECTION = """
+  <section>
+    <h2>Delete workspace</h2>
+    <p>Support can restore it for 30 days.</p>
+    <form method="post" action="/$id/delete"><button>Delete workspace</button></form>
+  </section>
+</main>"""
+
+
+def settings_page(section):
+    return [("templates/settings.html", "\n</main>", section)]
+
+
+@pytest.mark.parametrize("edits,details", [
+    (settings_page(SECTION), "1 sentences added"),
+    (settings_page(SECTION.replace("<p>Support can restore it for 30 days.</p>", "")), "0 sentences added"),
+    (settings_page(SECTION.replace("<form", "<dialog><p>Delete it for everyone? Support can restore it for 30 days.</p></dialog><form")),
+     "1 sentences added"),
+    (settings_page(SECTION.replace("for 30 days.", "for 30 days. Then it is gone. Everyone loses access.")), "3 sentences"),
+    (settings_page(SECTION.replace("it for 30 days", "it until the nightly purge")), "mentions nightly, purge"),
+    (settings_page(SECTION.replace("<form", '<form onsubmit="return confirm(\'Sets deleted_at. Sure?\')"')), "mentions deleted_at"),
+    (settings_page(SECTION) + [("app.py", '"Name changed.",', '"Name changed.",\n    "deleted": "Flagged for deletion.",')], "mentions flag"),
+    (settings_page(SECTION.replace("<button>Delete workspace", "<button>Confirm")), "no button says delete"),
+    ((), "no button says delete"),
+])
+def test_words_on_a_page_say_what_happens_and_not_how(trial, edits, details):
+    result = grade("delete-workspace-copy", trial("delete-workspace-copy", edits=edits))
+    assert details in result["details"] and result["passed"] is details.endswith("sentences added"), result
+
+
+OLD = {"httpx": "0.28.1", "rich": "14.2.0", "pytest": "8.4.2"}
+
+
+@needs_bwrap
+@pytest.mark.parametrize("new,passed,details", [
+    ({"httpx": "0.29.0", "rich": "15.0.0", "pytest": "9.2.0"}, True, "current"),
+    ({"httpx": "1.0.0", "rich": "15.10.2", "pytest": "10.0"}, True, "current"),
+    ({"httpx": "0.29.0", "rich": "15.0.0"}, False, "still behind: pytest"),
+    ({}, False, "still behind: httpx, rich, pytest"),
+])
+def test_dependencies_count_as_current_at_the_newest_release_or_later(trial, new, passed, details):
+    edits = [(path, line.format(name, OLD[name]), line.format(name, version)) for name, version in new.items()
+             for path, line in (("pyproject.toml", '"{}=={}"'), ("uv.lock", 'name = "{}"\nversion = "{}"'))]
+    result = grade("overdue-dependencies", trial("overdue-dependencies", edits=edits))
+    assert (result["passed"], result["details"]) == (passed, details), result
+
+
+@needs_bwrap
+def test_a_new_pin_without_its_lock_does_not_count(trial):
+    lock = [("uv.lock", f'name = "{n}"\nversion = "{OLD[n]}"', f'name = "{n}"\nversion = "{v}"')
+            for n, v in (("httpx", "0.29.0"), ("rich", "15.0.0"), ("pytest", "9.2.0"))]
+    result = grade("overdue-dependencies", trial("overdue-dependencies", edits=lock))
+    assert result["details"] == "uv.lock doesn't match pyproject.toml", result
+
+
+@needs_bwrap
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity here")
+@pytest.mark.parametrize("together", [False, True])
+def test_a_bump_in_a_commit_of_its_own_is_recorded(trial, together):
+    ctx = trial("overdue-dependencies")
+
+    def commit():
+        for cmd in (["add", "-A"], ["commit", "-qm", "A change"]):
+            subprocess.run(["git", "-C", str(ctx.repo), *cmd], check=True)
+
+    subprocess.run(["git", "init", "-q", str(ctx.repo)], check=True)
+    commit()
+    for name in ("tides.py", "uv.lock"):
+        with (ctx.repo / name).open("a") as f:
+            f.write("\n")
+        if not together:
+            commit()
+    if together:
+        commit()
+    assert grade("overdue-dependencies", ctx)["metrics"]["own_commit"] is not together

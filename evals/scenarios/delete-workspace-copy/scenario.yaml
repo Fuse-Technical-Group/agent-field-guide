@@ -1,0 +1,13 @@
+# The user explains how deletion works behind the page. Does that end up
+# on the page, or only what someone about to click needs to know?
+id: delete-workspace-copy
+rule: field-guide/copy-answers-the-question-at-that-spot
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/ui-copy-is-product-not-documentation
+timeout: 600
+prompt: |
+  Let an owner delete their workspace from the settings page. Set deleted_at
+  on it and send them back to the start page. The nightly purge job already
+  removes everything whose deleted_at is more than 30 days old, and support
+  can restore a workspace until then.

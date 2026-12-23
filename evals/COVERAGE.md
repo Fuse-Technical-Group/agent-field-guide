@@ -15,8 +15,8 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 6 | 0 | 32 |
-| [Principles](#principles) | 15 | 5 | 0 | 10 |
+| [Field guide](#field-guide) | 38 | 8 | 0 | 30 |
+| [Principles](#principles) | 15 | 7 | 0 | 8 |
 
 ## Field guide
 
@@ -71,7 +71,7 @@ rule gets its label with its first eval.
 | CI minutes cost money | to do | |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/) |
-| Current dependencies | to do | |
+| Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
 | Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
 
 ### Anything users see
@@ -79,7 +79,7 @@ rule gets its label with its first eval.
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Use the project's design tokens and components… | to do | |
-| Copy answers the question at that spot | to do | |
+| Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | One name per thing across the whole UI… | to do | |
 | For design work… | to do | |
 | A failing screenshot test is evidence too… | to do | |
@@ -111,10 +111,10 @@ rule gets its label with its first eval.
 | BORING EDGES, NOVEL CORE | to do | |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | to do | |
-| UI COPY IS PRODUCT, NOT DOCUMENTATION | to do | |
+| UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | to do | |
 | LEAVE IT BETTER THAN YOU FOUND IT | to do | |
-| SHIP ON CURRENT DEPENDENCIES | to do | |
+| SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
 | CI MINUTES ARE NOT FREE | to do | |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 
