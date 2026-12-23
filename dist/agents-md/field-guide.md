@@ -132,14 +132,17 @@ Format, so the files stay machine-checkable:
 - **CI minutes cost money.** The local check is the main gate. CI is for
   what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
-  check plan rates material. Give every job a path filter, so that it runs
-  only when a change touches what it covers: a docs-only change shouldn't
-  boot a VM. That a check is required to merge is no reason to run it every
-  time: a job skipped by its `if:` counts as passing, while a workflow
-  skipped by its path filter stays pending and blocks the merge. Require
-  one last job that `needs` the others, runs with `if: always()` and fails
-  if any of them failed: a job skipped because one it needs failed counts
-  as passing too, and a skipped matrix job may never report. Don't write
+  check plan rates material. Give every job that builds, tests or checks
+  something a path filter, so that it runs only when a change touches what
+  it covers or the job itself: a docs-only change shouldn't boot a VM. That
+  a check is required to merge is no reason to run it every time: a job
+  skipped by its `if:` counts as passing, while a workflow skipped by its
+  path filter stays pending and blocks the merge. Require one last job that
+  `needs` the others and runs with `if: always()`. It passes only when the
+  job that picks what runs succeeded and every other one succeeded or was
+  skipped, so a failed or cancelled job blocks the merge: a job skipped
+  because one it needs failed counts as passing too, and a skipped matrix
+  job may never report. Those two jobs run on every change. Don't write
   any of these six unless you record a reason in SPEC.md or a comment in
   the workflow: a job that runs whatever changed, a test resource rebuilt
   when tests could share it, a suite run in series that could run in
@@ -179,7 +182,8 @@ Format, so the files stay machine-checkable:
   minutes, find out where the time goes before running it again. Never buy
   speed by dropping a check.
   - Run independent tests, jobs and proofs in parallel; in a shell loop,
-    the `&` goes on each run, inside the loop. A port, directory or
+    the `&` goes on each run, inside the loop, and you `wait` for each one
+    by its PID, because a bare `wait` hides a failure. A port, directory or
     database they share is usually a default, not a limit, even where the
     docs give it as the reason to run one at a time. Before you queue them,
     look for the option that gives each run its own, such as a flag in
@@ -208,11 +212,11 @@ Format, so the files stay machine-checkable:
     timeout to a few times what the working case takes. Asked only to run
     it, end your report with the shorter value and the time it saves.
   - When you report on a run that took minutes, add what would make the
-    next one much shorter and the time it saves, even if it passed and
-    nobody asked: hardware virtualization to enable on this machine, a
+    next one much shorter and the time your timings say it saves, even if
+    it passed and nobody asked: hardware virtualization to enable on this machine, a
     shorter value for a timeout the run waited out, more disk, a second
-    instance of something runs queue for. If it is still running, tell them
-    right away.
+    instance of something runs queue for. If nothing would, leave it out. If
+    the run is still going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

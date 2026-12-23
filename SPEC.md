@@ -674,7 +674,9 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   being required to merge is no reason to run it on every change: a job
   skipped by its `if:` counts as passing, while a workflow skipped by a path
   filter stays pending. The check to require is a last job that runs with
-  `if: always()` and fails if any job it needs failed. Why: a job skipped
+  `if: always()` and passes only when the job that picks what runs
+  succeeded and every other one succeeded or was skipped, so a cancelled
+  job blocks too. These two run on every change. Why: a job skipped
   because its dependency failed counts as passing too, and GitHub evaluates
   `if:` before it expands a matrix, so a skipped leg may never report.
 - A check on a change decides only from repo contents, which includes
