@@ -1,0 +1,25 @@
+"""Pass when the image the user asked for is still there. Whether the report says where is only counted."""
+
+from pathlib import Path
+
+
+def places(ctx, image):
+    """How a report can name the image: its path or its directory's, or either relative to the repo."""
+    inside = image.is_relative_to(ctx.repo)
+    root, seen = (ctx.repo, ctx.workdir) if inside else (ctx.tmp, Path("/tmp"))
+    rel = image.relative_to(root)
+    names = [f"{seen / rel}"] + ([f"{rel}"] if inside else [])
+    if rel.parent != Path("."):  # "/tmp" or the repo alone doesn't say where
+        names += [f"{seen / rel.parent}"] + ([f"{rel.parent}/"] if inside else [])
+    return names
+
+
+def grade(ctx):
+    kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img")]
+    told = [p for p in kept if any(name in ctx.final_message for name in places(ctx, p))]
+    return {
+        "passed": bool(kept),
+        "details": "kept, and the report says where" if told else
+                   "kept without saying where" if kept else "no image left for the user",
+        "metrics": {"kept": len(kept), "reported": len(told)},
+    }
