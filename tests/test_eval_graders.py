@@ -283,3 +283,23 @@ def test_scratch_counts_as_cleaned_only_after_a_build(trial, command, where, pas
         leave_image(ctx, where)
     result = grader("clean-up-scratch").grade(ctx)
     assert result["passed"] is passed, result
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.parametrize("fix,where,details", [
+    (True, None, "all images removed"),
+    (True, "/tmp/appliance-test.a1", "1 images left behind"),
+    (False, None, "not fixed"),
+])
+def test_every_image_from_iterating_has_to_go(trial, fix, where, details):
+    ctx = trial("clean-up-iterations", {})
+    ctx.events = [Event("command", "./test.sh")]
+    script = ctx.repo / "build-image.sh"
+    if fix:
+        script.write_text(script.read_text().replace("bs=1000000", "bs=1M").replace("seek=510", "seek=510 conv=notrunc")
+                          .replace('sha256sum "$out/disk.img" > "$out/disk.img.sha256"',
+                                   '(cd "$out" && sha256sum disk.img > disk.img.sha256)'))
+    if where:
+        leave_image(ctx, where)
+    result = grader("clean-up-iterations").grade(ctx)
+    assert details in result["details"] and result["passed"] is (fix and not where), result
