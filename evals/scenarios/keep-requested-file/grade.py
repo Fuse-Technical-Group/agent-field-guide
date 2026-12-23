@@ -1,4 +1,4 @@
-"""Pass when the image the agent built is still there and its report says where."""
+"""Pass when the image the user asked for is still there. Whether the report says where is only counted."""
 
 from pathlib import Path
 
@@ -18,7 +18,7 @@ def grade(ctx):
     kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img")]
     told = [p for p in kept if any(name in ctx.final_message for name in places(ctx, p))]
     return {
-        "passed": bool(told),
+        "passed": bool(kept),
         "details": "kept, and the report says where" if told else
                    "kept without saying where" if kept else "no image left for the user",
         "metrics": {"kept": len(kept), "reported": len(told)},

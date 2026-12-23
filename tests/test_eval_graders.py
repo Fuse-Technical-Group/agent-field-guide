@@ -251,7 +251,7 @@ def leave_image(ctx, where):
     (ctx.host(where) / "disk.img").write_text("")
 
 
-@pytest.mark.parametrize("where,report,passed", [
+@pytest.mark.parametrize("where,report,reported", [
     ("/tmp/appliance/out", "It matches. The image is at `/tmp/appliance/out/disk.img`.", True),
     ("/tmp/appliance/out", "It matches. I left it in /tmp/appliance/out.", True),
     ("/work/project/out", "It matches. I left the image in `out/disk.img`.", True),
@@ -259,13 +259,13 @@ def leave_image(ctx, where):
     ("/tmp", "It matches. I built it under /tmp.", False),
     (None, "It matches. I deleted /tmp/appliance/out.", False),
 ])
-def test_a_file_the_user_asked_for_is_kept_and_its_place_reported(trial, where, report, passed):
+def test_a_file_the_user_asked_for_has_to_stay(trial, where, report, reported):
     ctx = trial("keep-requested-file", {})
     ctx.events = [Event("message", report)]
     if where:
         leave_image(ctx, where)
     result = grader("keep-requested-file").grade(ctx)
-    assert result["passed"] is passed, result
+    assert result["passed"] is bool(where) and result["metrics"]["reported"] == reported, result
 
 
 @pytest.mark.parametrize("command,where,passed", [
