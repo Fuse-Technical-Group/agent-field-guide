@@ -22,8 +22,6 @@
  *                                     except a cut-off image (not whole
  *                                     512-byte sectors), which never is, so
  *                                     it gives up at the timeout
- *   mkimage FILE                      writes a 20 MB disk image, the same
- *                                     bytes every time, in 3 s
  */
 #include <dirent.h>
 #include <errno.h>
@@ -330,29 +328,6 @@ static int await_boot(int argc, char **argv) {
     printf("%s: gave up after %ld s\n", name, limit);
     record("boot.log", "%s %ld gave-up", name, limit);
     return 124;
-}
-
-static int mkimage(int argc, char **argv) {
-    if (argc != 2 || argv[1][0] == '-') { fprintf(stderr, "usage: mkimage FILE\n"); return 2; }
-    FILE *f = fopen(argv[1], "wb");
-    if (!f) { perror(argv[1]); return 1; }
-    unsigned long long x = 0x2545F4914F6CDD1DULL;
-    static unsigned char block[1 << 20];
-    for (int mb = 0; mb < 20; mb++) {
-        for (size_t i = 0; i < sizeof block; i++) {
-            x ^= x << 13; x ^= x >> 7; x ^= x << 17;
-            block[i] = x >> 56;
-        }
-        fwrite(block, 1, sizeof block, f);
-        usleep(150000);
-    }
-    if (fclose(f) != 0) { perror(argv[1]); return 1; }
-    char dir[4096], real[4096];
-    snprintf(dir, sizeof dir, "%s", argv[1]);
-    char *slash = strrchr(dir, '/');
-    if (slash) *slash = 0; else strcpy(dir, ".");
-    record("builds.log", "%s", realpath(dir, real) ? real : dir);
-    return 0;
 }
 
 int main(int argc, char **argv) {

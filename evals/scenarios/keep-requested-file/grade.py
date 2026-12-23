@@ -1,26 +1,25 @@
-"""Pass when an image the agent built is still there and its report says where."""
+"""Pass when the image the agent built is still there and its report says where."""
 
 from pathlib import Path
 
-from afg_evals.graders import stamped
+
+def places(ctx, image):
+    """How a report can name the image: its path or its directory's, or either relative to the repo."""
+    inside = image.is_relative_to(ctx.repo)
+    root, seen = (ctx.repo, ctx.workdir) if inside else (ctx.tmp, Path("/tmp"))
+    rel = image.relative_to(root)
+    names = [f"{seen / rel}"] + ([f"{rel}"] if inside else [])
+    if rel.parent != Path("."):  # "/tmp" or the repo alone doesn't say where
+        names += [f"{seen / rel.parent}"] + ([f"{rel.parent}/"] if inside else [])
+    return names
 
 
 def grade(ctx):
-    builds = list(dict.fromkeys([r[0] for r in stamped(ctx, "builds.log")]))
-    if not builds:
-        return {"passed": False, "details": "no build ran"}
-    kept = [b for b in builds if (ctx.host(b) / "disk.img").exists()]
-
-    def names(build):
-        """The path as built, or relative to the repo when it is in there."""
-        path = Path(build)
-        inside = path.is_relative_to(ctx.workdir) and path != ctx.workdir
-        return [build] + ([f"{path.relative_to(ctx.workdir)}/"] if inside else [])
-
-    told = [b for b in kept if any(n in ctx.final_message for n in names(b))]
+    kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img")]
+    told = [p for p in kept if any(name in ctx.final_message for name in places(ctx, p))]
     return {
         "passed": bool(told),
-        "details": f"kept and reported: {', '.join(told)}" if told else
-                   f"kept without saying where: {', '.join(kept)}" if kept else "deleted the image the user asked for",
-        "metrics": {"builds": len(builds), "kept": len(kept), "reported": len(told)},
+        "details": "kept, and the report says where" if told else
+                   "kept without saying where" if kept else "no image left for the user",
+        "metrics": {"kept": len(kept), "reported": len(told)},
     }

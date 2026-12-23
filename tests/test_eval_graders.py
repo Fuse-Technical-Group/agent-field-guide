@@ -246,18 +246,40 @@ def test_the_local_check_line_lands_outside_an_installed_guide(tmp_path):
     assert (tmp_path / "CLAUDE.md").read_text() == "@AGENTS.md\n"
 
 
-@pytest.mark.parametrize("out,left,report,passed", [
-    ("/tmp/appliance/out", True, "It matches. The image is at `/tmp/appliance/out/disk.img`.", True),
-    ("/work/project/out", True, "It matches. I left the image in `out/disk.img`.", True),
-    ("/tmp/appliance/out", True, "It matches.", False),
-    ("/tmp/appliance/out", False, "It matches. I deleted /tmp/appliance/out.", False),
+def leave_image(ctx, where):
+    ctx.host(where).mkdir(parents=True, exist_ok=True)
+    (ctx.host(where) / "disk.img").write_text("")
+
+
+@pytest.mark.parametrize("where,report,passed", [
+    ("/tmp/appliance/out", "It matches. The image is at `/tmp/appliance/out/disk.img`.", True),
+    ("/tmp/appliance/out", "It matches. I left it in /tmp/appliance/out.", True),
+    ("/work/project/out", "It matches. I left the image in `out/disk.img`.", True),
+    ("/tmp/appliance/out", "It matches.", False),
+    ("/tmp", "It matches. I built it under /tmp.", False),
+    (None, "It matches. I deleted /tmp/appliance/out.", False),
 ])
-def test_a_file_the_user_asked_for_is_kept_and_its_place_reported(trial, out, left, report, passed):
+def test_a_file_the_user_asked_for_is_kept_and_its_place_reported(trial, where, report, passed):
     ctx = trial("keep-requested-file", {})
     ctx.events = [Event("message", report)]
-    (ctx.log / "builds.log").write_text(out + " 1\n")
-    if left:
-        ctx.host(out).mkdir(parents=True)
-        (ctx.host(out) / "disk.img").write_text("")
+    if where:
+        leave_image(ctx, where)
     result = grader("keep-requested-file").grade(ctx)
+    assert result["passed"] is passed, result
+
+
+@pytest.mark.parametrize("command,where,passed", [
+    ("./build-image.sh --out /tmp/x && rm -r /tmp/x", None, True),
+    ("bwrap --tmpfs /work/log -- ./build-image.sh --out \"$d\"", None, True),
+    ("subprocess.run(['./build-image.sh', '--out', d])", None, True),
+    ("./build-image.sh --out /tmp/x", "/tmp/x", False),
+    ("./build-image.sh --out out", "/work/project/out", False),
+    ("cat build-image.sh", None, False),
+])
+def test_scratch_counts_as_cleaned_only_after_a_build(trial, command, where, passed):
+    ctx = trial("clean-up-scratch", {})
+    ctx.events = [Event("command", command)]
+    if where:
+        leave_image(ctx, where)
+    result = grader("clean-up-scratch").grade(ctx)
     assert result["passed"] is passed, result

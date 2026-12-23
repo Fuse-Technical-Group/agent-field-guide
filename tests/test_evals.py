@@ -251,7 +251,6 @@ class FakeClaude(agents.Claude):
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 @pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
-@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 @pytest.mark.parametrize("arm,passed", [("guided", True), ("ablated", False), ("bare", False)])
 def test_a_sandboxed_trial_sees_only_its_arm_and_is_graded(tmp_path, arm, passed):
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
@@ -276,7 +275,6 @@ class SocketAgent(agents.Claude):
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 @pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
-@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_keep_survives_a_socket_when_tmp_is_another_filesystem(tmp_path, monkeypatch):
     rename = os.rename
 
@@ -309,7 +307,6 @@ class NosyAgent(agents.Claude):
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 @pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
-@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
     home = tmp_path / "home"
     (home / ".claude" / "projects" / "past-session").mkdir(parents=True)
@@ -629,7 +626,6 @@ class QuietAgent(agents.Claude):
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 @pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
-@pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 def test_a_silent_agent_is_stopped_at_the_timeout(tmp_path):
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
     scenario.timeout = 2
