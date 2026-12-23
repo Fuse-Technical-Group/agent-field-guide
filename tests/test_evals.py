@@ -897,7 +897,8 @@ def test_run_group_answers_help_without_running_a_group(tmp_path):
     assert not (tmp_path / "groups.log").exists()
 
 
-@pytest.mark.parametrize("scenario", [s for s in load_all() if s.setup], ids=lambda s: s.id)
+@pytest.mark.parametrize("scenario", [s for s in load_all() if s.setup and "build-tool.sh" in s.setup.read_text()],
+                         ids=lambda s: s.id)
 def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
     # Otherwise paid trials start without the tool and count as agent failures.
     (tmp_path / "bin").mkdir()
