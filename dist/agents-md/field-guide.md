@@ -227,13 +227,13 @@ Format, so the files stay machine-checkable:
   when to lift it. Use the toolchain the repo already has; don't add a new
   tool manager.
 - **Clean up scratch.** Build outputs, disk images, test folders and logs
-  that don't belong in the repo go under `/tmp/<task-slug>/`. Before your
+  that don't belong in the repo go under `/tmp/<task-slug>/`. A file the
+  user asked you to build is theirs, not scratch: leave it there and say
+  where it is, even when the reason was to check it. Before your
   final report, delete what you made only for your own work, such as a
   package built to answer a question, and stop the servers, VMs and
-  containers you started. Keep a file the user asked you to make, even when
-  they don't say whether they want it afterwards, and anything an open
-  question or a later step still needs. Tell the user what you kept and
-  where.
+  containers you started. Keep what an open question or a later step still
+  needs, and tell the user what you kept and where.
 
 ## Anything users see
 
