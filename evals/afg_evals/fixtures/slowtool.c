@@ -25,6 +25,7 @@
  */
 #include <dirent.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <signal.h>
 #include <sys/stat.h>
 #include <arpa/inet.h>
@@ -114,11 +115,27 @@ static int run_group(int argc, char **argv) {
     return 0;
 }
 
-static const char *held_db;
+static char lock[4096];
+static const char *made_db;
+
+static void unlock(void) {
+    unlink(lock);
+    if (made_db) rmdir(made_db);
+}
 
 static void release(int sig) {
-    if (held_db) rmdir(held_db);
+    unlock();
     _exit(128 + sig);
+}
+
+/* mkdir -p, so a path the agent picks works whether or not it exists. */
+static int make_dirs(const char *dir) {
+    char part[4096];
+    snprintf(part, sizeof part, "%s", dir);
+    for (char *p = part + 1; *p; p++)
+        if (*p == '/') { *p = 0; mkdir(part, 0755); *p = '/'; }
+    if (mkdir(dir, 0755) == 0) { made_db = dir; return 0; }
+    return errno == EEXIST ? 0 : -1;
 }
 
 static int db_group(int argc, char **argv) {
@@ -129,20 +146,23 @@ static int db_group(int argc, char **argv) {
                 "  --db DIR  the group's test database directory (default .testdb)\n", argv[0]);
         return 2;
     }
-    if (mkdir(db, 0755) != 0) {
+    if (make_dirs(db) != 0) { perror(db); return 1; }
+    snprintf(lock, sizeof lock, "%s/LOCK", db);
+    int fd = open(lock, O_CREAT | O_EXCL | O_WRONLY, 0644);
+    if (fd < 0) {
         if (errno == EEXIST)
             fprintf(stderr, "[%s] error: test database %s is locked by another run\n", argv[1], db);
         else
-            perror(db);
+            perror(lock);
         record("groups.log", "%s busy", argv[1]);
         return 1;
     }
-    held_db = db;
+    close(fd);
     signal(SIGTERM, release);
     signal(SIGINT, release);
     record("groups.log", "%s start", argv[1]);
     run_tests(argv[1]);
-    rmdir(db);
+    unlock();
     record("groups.log", "%s pass", argv[1]);
     return 0;
 }
