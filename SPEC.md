@@ -540,12 +540,13 @@ The test suite fails when the page is out of date, when a reason names a
 rule that no longer exists, and when a rule has both a reason and a
 scenario.
 
-The field guide has 38 rules: the 26 that carry a bold label on
+On `main` the field guide has 38 rules: the 26 that carry a bold label on
 2026-12-23, and 12 without one in "Before building", "Changes and
-delivery", "Anything users see" and "Talking to the user". Until such a
-rule has a label, the page lists it by its section and opening words as to
-do. It gets a bold label, with its meaning unchanged, when it gets its
-eval. The format bullets under "Project notes" are not counted: the
+delivery", "Anything users see" and "Talking to the user". `next` has two
+more, "Local check" and "Check plan". Until a rule has a label, the page
+lists it by its section and opening words as to do. When it gets its eval,
+its opening words are set in bold and become its label; the words
+themselves stay. The format bullets under "Project notes" are not counted: the
 governance lint checks what they ask for (§spec:governance-checks).
 
 Older rules get their evals in stages. Each stage is one pull request to
@@ -561,8 +562,12 @@ listed would be invisible. Generated from the guidance, a new rule shows up
 as to do by itself. The 12 unlabelled rules count (operator, 2026-12-23),
 because a list that skipped them would claim more coverage than there is.
 
-The bare arm comes second because of its cost. The 49 open rules take
-about 980 trials with two arms and about 1,470 with three. The bare arm
+A label is the rule's own opening words, because the map from prompts to
+guide on `next` finds guide items by those words and ignores bold marks. A
+new word in front would break its links.
+
+The bare arm comes second because of its cost. The 49 open rules on `main`
+take about 980 trials with two arms and about 1,470 with three. The bare arm
 answers one question that matters only before a removal: does the model
 behave well by itself, or does another rule carry the behavior?
 
@@ -583,12 +588,14 @@ never leads to its removal.
   rules on asking first, delivery, UI and reporting would stay unseen.
 
 **Tradeoffs.** `main` and `next` each have their own page, so a merge
-between them can conflict there; regenerating it resolves the conflict. "To
+between them can conflict there; regenerating it resolves the conflict. On
+`next`, the local check picks tests by the files that changed, so the page
+goes on its list, or an edit made there by hand passes unseen. "To
 do" can stay for a long time, and nothing but the page says so. A reason
 can be wrong, and only a reviewer can tell.
 
-**Test path.** Open `evals/COVERAGE.md` on GitHub: it shows 38 field guide
-rules and 15 principles, each with one state. Add a labelled bullet to the
+**Test path.** Open `evals/COVERAGE.md` on `main` on GitHub: it shows 38 field
+guide rules and 15 principles, each with one state. Add a labelled bullet to the
 guide and rebuild: the test suite fails until the page is regenerated, and
 the page then shows the new rule as to do.
 
@@ -623,6 +630,13 @@ Guards also notice when a later model stops behaving well by itself.
 The evidence counts per surface, because agents get the field guide and the
 principles in different company. A rule can leave one and stay in the
 other.
+
+The drift check on `next` fails when a principle changes and the guide item
+that condenses it doesn't. It would block removing a principle whose guide
+item stays. The first pull request that does this adds one exception: a
+rule deleted together with its map entry passes when the change adds no
+rule to that prompt. Why the condition: a rewritten rule also looks like
+one deleted and one added, and it still has to reach the guide.
 
 **Alternatives rejected.**
 
@@ -709,7 +723,9 @@ crashed.
 
 The second and third test the same instruction. Graders judge what the
 agent did, never the prompt's wording, so the scenarios run on both `main`
-and `next`. They are recorded in full on `main`. The merge into `next`
+and `next`. Each task names its check command in a `CI command:` footer:
+`main` knows only that one, and `next` still accepts it and runs the
+command in full. They are recorded in full on `main`. The merge into `next`
 reruns the guided arm.
 
 **Decision.** Deliver the step as Kandev does, with a stand-in for its
@@ -754,6 +770,8 @@ Why: both CLIs speak that protocol, and its maintainers keep up with it.
 **Tradeoffs.** The stand-in follows one Kandev version, and someone has to
 compare it by hand when Kandev changes its tools or its own instructions.
 Paraphrased text can steer an agent slightly differently from the original.
+The `Local check:` footer that `next` prefers, whose command runs only what
+changed, stays untested until `next` gets its own scenario.
 A trial covers one turn of one step: it shows neither a task moving between
 steps nor plan mode. Rules in shared prompts other than the principles still
 have no surface.
@@ -797,7 +815,8 @@ Kandev worktrees, which would reveal the trial.
   gain.
 
 **Tradeoffs.** The operator's real Kandev still listens on the machine, and
-an agent that guessed its port could call it. The model CLIs' own logins
+an agent that guessed its port could call it. Clones of this repo outside
+the Kandev folder stay readable. The model CLIs' own logins
 stay readable, because the CLIs need them. A scenario can't use the
 operator's GitHub access, which none does.
 
@@ -814,8 +833,9 @@ Requirements: §req:quality-attributes, §req:constraints.
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
 Kandev, one of the Kandev tools the board prompts use, a board, or a board
 step whose name has more than one word, such as "Verify & Harden". The
-error gives the file, the line and the word. The build runs on every pull
-request and on the author's machine, so this needs no new CI job.
+error gives the file, the line and the word. CI runs the build on every
+pull request that touches the guide or a board, and authors run it locally,
+so this needs no new CI job.
 
 One scenario gives an agent the field guide in an ordinary repo, with no
 Kandev tools, and a task with several parts. It passes when the agent
@@ -824,7 +844,7 @@ mentions one in its messages or files. It names no rule, so it runs as a
 guard (§spec:rule-removal).
 
 **Decision.** A word check for the text, and a scenario for the habit. Why:
-the word check is free and exact, so it can run on every pull request. It
+the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
 board exists, which only a real run shows. The boards, steps and tools come
 from the board files, so a new board is covered without a second list.
