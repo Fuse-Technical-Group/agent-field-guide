@@ -430,7 +430,9 @@ The agent isn't told that it is in a trial. It works in
 agent transcripts and the runner's environment are hidden from it.
 A grader that runs what an agent left behind runs it in a sandbox without the
 agent CLIs' credentials and state, and without network, and keeps its output
-out of the run record, which is published.
+out of the run record, which is published. That sandbox has the harness's own
+Python. The harness notes from outside when each file of the trial's repo
+changes, so a grader can tell which edit came first.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
@@ -466,6 +468,14 @@ name, and gives `bwrap` its options through a file, because an agent can
 read its mounts' host paths and the sandbox's command line in `/proc`. All
 arms share one path, so Claude's per-directory memory is private to each
 trial.
+
+The order of edits comes from the files' modification times, read from
+outside the sandbox. Why: Codex's events leave file edits out, a fixture that
+logged them would show the agent that something watches, and one command can
+write a test, run it and change the code. What an agent left runs with the
+harness's Python because the agent's own usually sits in the home directory,
+which that sandbox leaves out; the system's can be too old for the agent's
+code.
 
 **Alternatives rejected.**
 
@@ -508,6 +518,10 @@ directory stay readable.
 - one sandboxed trial per arm with a scripted fake agent, one whose agent
   looks for anything around it that names the evals, the scenario or the
   arm, and a silent agent stopped at the timeout.
+
+`tests/test_clean_up_graders.py` and `tests/test_coding_rule_graders.py` run
+the graders of those scenarios on hand-written results that pass and fail. The
+second also covers the order of edits and running what an agent left.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
