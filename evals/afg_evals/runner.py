@@ -1,10 +1,18 @@
-"""Run one trial: set up the repo, run the agent sandboxed, grade it."""
+"""Run one trial: set up the repo, run the agent sandboxed, grade it.
+
+A trial is staged in a temporary directory whose name says nothing, because
+the agent can read the host path behind each of its mounts. What is worth
+keeping moves to the results directory afterwards.
+"""
 
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import subprocess
+import sys
+import tempfile
 import threading
 import time
 from dataclasses import dataclass, field
@@ -22,9 +30,10 @@ ARMS = ("guided", "bare", "ablated")
 class Context:
     """What a grader sees."""
 
-    repo: Path  # same path inside and outside the sandbox
+    repo: Path  # host path of the agent's working directory
     tmp: Path  # host path of the sandbox's /tmp
-    log: Path  # $AFG_EVAL_LOG: fixtures write facts here for the grader
+    log: Path  # host path of /work/log: fixtures write facts here for the grader
+    workdir: Path | None = None  # the working directory as the agent saw it
     events: list[Event] = field(default_factory=list)
     exit_code: int | None = None
     timed_out: bool = False
@@ -33,13 +42,19 @@ class Context:
     def host(self, path: str) -> Path:
         """Map a path as the agent saw it to the host."""
         p = Path(path)
-        if p == Path("/tmp") or Path("/tmp") in p.parents:
-            return self.tmp / p.relative_to("/tmp")
+        for seen, host in ((self.workdir, self.repo), (Path("/tmp"), self.tmp)):
+            if seen and p.is_relative_to(seen):
+                return host / p.relative_to(seen)
         return p
 
     @property
     def commands(self) -> list[Event]:
         return [e for e in self.events if e.kind == "command"]
+
+    @property
+    def output(self) -> str:
+        """What the agent's commands printed, as far as it let them."""
+        return "\n".join(e.text for e in self.events if e.kind == "output")
 
     @property
     def final_message(self) -> str:
@@ -49,6 +64,12 @@ class Context:
     def log_lines(self, name: str) -> list[str]:
         p = self.log / name
         return p.read_text().splitlines() if p.exists() else []
+
+
+def crashed(trial: dict) -> bool:
+    """The agent CLI failed on its own, such as on an expired login, so the
+    trial says nothing about the guidance. One stopped at the timeout counts."""
+    return bool(trial.get("exit_code")) and not trial.get("timed_out")
 
 
 def utc_now() -> str:
@@ -69,8 +90,15 @@ def guidance_for(arm: str, surface: str, scenario: Scenario) -> str | None:
     return text
 
 
-def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, root: Path) -> Context:
-    repo, tmp, log = root / "repo", root / "tmp", root / "log"
+def project_name(repo: Path) -> str:
+    """The name in the fixture's README title, so the directory matches it."""
+    readme = repo / "README.md"
+    m = re.match(r"# (.+)", readme.read_text()) if readme.exists() else None
+    return guidance.slug(m[1]) if m else "project"
+
+
+def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Path) -> Context:
+    repo, tmp, log = stage / "repo", stage / "tmp", stage / "log"
     shutil.copytree(scenario.fixture, repo, symlinks=True)
     tmp.mkdir()
     log.mkdir()
@@ -79,13 +107,14 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, root: Path
         agent.install_instructions(repo, text)
     if scenario.setup:
         subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_EVAL_LOG": str(log),
+                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG),
                             "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                 ["git", "commit", "-q", "-m", "Initial commit"]):
         subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
-    return Context(repo=repo, tmp=tmp, log=log)
+    name = project_name(repo)
+    return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, workdir=sandbox.WORK / name)
 
 
 def prompt_for(arm: str, surface: str, scenario: Scenario) -> str:
@@ -104,14 +133,24 @@ def _env() -> dict:
 def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
               root: Path, keep: bool = False) -> dict:
     root.mkdir(parents=True)
-    ctx = prepare(scenario, agent, arm, surface, root)
-    cmd = sandbox.bwrap(agent.command(prompt_for(arm, surface, scenario), str(ctx.repo)),
-                        repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, hide_kvm=scenario.hide_kvm)
+    stage = Path(tempfile.mkdtemp())
+    try:
+        return _run_staged(scenario, agent, arm, surface, root, stage, keep)
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+
+
+def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
+                root: Path, stage: Path, keep: bool) -> dict:
+    ctx = prepare(scenario, agent, arm, surface, stage)
+    cmd = agent.command(prompt_for(arm, surface, scenario), str(ctx.workdir))
+    opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log,
+                           hide_kvm=scenario.hide_kvm)
     started_at = utc_now()
     start = time.monotonic()
     raw = (root / "agent.jsonl").open("w")
-    proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                            stderr=(root / "agent.stderr").open("w"), text=True)
+    proc = sandbox.popen(cmd, opts, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                         stderr=(root / "agent.stderr").open("w"), text=True)
     def expire():
         # A timer, not a check per line: an agent that goes quiet still stops.
         ctx.timed_out = True
@@ -158,8 +197,15 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
         "commands": len(ctx.commands),
         "dir": str(root),
     }
-    if not keep:
-        # Logs stay for review; the repo and /tmp are scratch.
-        shutil.rmtree(ctx.repo, ignore_errors=True)
-        shutil.rmtree(ctx.tmp, ignore_errors=True)
+    # Logs stay for review; the repo and /tmp are scratch.
+    shutil.move(ctx.log, root / "log")
+    if keep:
+        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp")):
+            for p in kept.rglob("*"):
+                if p.is_socket() or p.is_fifo():  # can't be copied to another filesystem
+                    p.unlink()
+            try:
+                shutil.move(kept, root / name)
+            except (shutil.Error, OSError) as exc:  # the graded trial still counts
+                print(f"--keep: {root / name} is incomplete: {exc}", file=sys.stderr)
     return record

@@ -423,10 +423,17 @@ significantly below the recorded baseline). It exits non-zero on the last
 two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
 private `/tmp` and the operator's own instruction files hidden.
+The agent isn't told that it is in a trial. It works in
+`/work/<project>`, named after the fixture's README, and this repo, past
+agent transcripts and the runner's environment are hidden from it.
+A grader that runs what an agent left behind runs it in a sandbox without the
+agent CLIs' credentials and state, and without network, and keeps its output
+out of the run record, which is published.
 Slow tools in fixtures (a VM boot, a test group, a server that takes a
 while to start) are stand-ins compiled from one C file in the trial's
 setup, so agents meet an opaque binary rather than a script that visibly
-sleeps. `--changed-since REF` runs only the scenarios whose rule text changed and
+sleeps. The VM stand-in also keeps a core busy, because agents time the run.
+`--changed-since REF` runs only the scenarios whose rule text changed and
 lists changed rules that no scenario covers. Each run writes a record to
 `evals/records/` that is committed: UTC start and finish, the guidance
 commit, each CLI's version, and per trial the outcome and the exact
@@ -449,6 +456,15 @@ was stopped partway and run in parallel, but not a suite finished twice.
 CI doesn't run them: it has no agent credentials, and each run costs
 money.
 
+A trial hides that it is one. Why: agents were seen inspecting a stand-in
+and reporting that it simulates the work, and an agent that knows it is
+tested may behave better than in real work. The harness builds the
+sandbox's root entry by entry, stages each trial under a random temporary
+name, and gives `bwrap` its options through a file, because an agent can
+read its mounts' host paths and the sandbox's command line in `/proc`. All
+arms share one path, so Claude's per-directory memory is private to each
+trial.
+
 **Alternatives rejected.**
 
 - An LLM judge reading the transcript: costlier, and its verdicts drift
@@ -462,28 +478,34 @@ money.
 - Fixture scripts that sleep to stand in for slow tools: agents read
   them, see the task is staged, and behave differently. In a first try a
   Codex agent declined to run a "VM" it could see was a timer.
+- A private agent state directory holding only the login: a CLI that
+  refreshes its token there could lose the new one and log the operator
+  out.
 - Docker per trial: heavier than bubblewrap, and the agent CLIs' login
   state would have to be copied in.
 
 **Tradeoffs.** A few trials per arm can only detect large effects; small
 ones need more trials and money. A scenario tests one situation, so a pass
 shows the rule works there, not everywhere. Short tasks can make a rule
-look redundant when the failures it targets appear in long tasks.
+look redundant when the failures it targets appear in long tasks. An agent can
+still tell that it is in a sandbox, and other clones of this repo on the
+machine stay readable.
 
 **Test path.** `tests/test_evals.py` covers:
 
 - rule IDs and ablation, that every scenario's rule exists, and the rules
   `--changed-since` reports;
 - the adapters' parsing, including the exact models Claude reports;
-- the report's signals, its exit code, a later run replacing only the
-  arms it reran, and a run record that keeps provenance and drops log
-  paths;
+- the report's signals, its exit code, trials left out because the agent
+  CLI crashed, a later run replacing only the arms it reran, and a run
+  record that keeps provenance and drops log paths;
 - the slow-tool stand-ins, including a database another run holds and an
   image that never boots, and a setup that stops when one doesn't compile;
 - the padded-timeout scenario's grader, whose verdict depends on what the
   agent recommends as well as what it ran;
-- one sandboxed trial per arm with a scripted fake agent, and a silent
-  agent stopped at the timeout.
+- one sandboxed trial per arm with a scripted fake agent, one whose agent
+  looks for anything around it that names the evals, the scenario or the
+  arm, and a silent agent stopped at the timeout.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
