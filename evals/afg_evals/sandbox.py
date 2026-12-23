@@ -1,26 +1,34 @@
 """Run an agent inside a bubblewrap sandbox that doesn't look like a test.
 
 The agent works in /work/<project>. It sees the host read-only, except its
-repo, the log its tools write, the agent CLIs' own state, and a private
-/tmp. Hidden from it:
+repo, the log its tools write, a private /tmp and a home directory of its own.
+That home sits where the operator's does and looks like a new user's. From the
+operator's it holds only:
 
-- the operator's global AGENTS.md and CLAUDE.md, so only the arm's guidance
-  reaches it;
+- the agent CLIs' state, because a login they refresh has to reach the
+  operator's own file. Past transcripts, the memory Claude keeps per
+  directory, and the global CLAUDE.md and AGENTS.md are hidden in it: every
+  trial of a project shares one directory, so a memory would carry over from
+  arm to arm;
+- the name and email the operator commits with;
+- the installed tools.
+
+So no login, clone or Kandev folder there reaches a trial, whether anyone
+thought of it or not. Outside the home directory these are hidden:
+
 - this repo, which holds the scenarios and their graders;
-- past agent transcripts, which can discuss the evals, and the memory Claude
-  keeps per directory: every trial of a project shares one directory, so a
-  memory would carry over from arm to arm;
 - the runner's environment and bwrap's own arguments, which name this repo;
-- the operator's logins for GitHub, SSH and common cloud services, their
-  Kandev folders, and the sockets that reach around the sandbox to them: an
-  agent runs without permission prompts, so it could push, move tasks or
-  change a cluster as the operator.
+- the sockets that act as the operator outside the sandbox: an agent runs
+  without permission prompts.
 """
 
 from __future__ import annotations
 
+import functools
+import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -33,24 +41,23 @@ HOME = Path.home().resolve()  # bwrap can't mount on a link
 WORK = Path("/work")
 LOG = WORK / "log"  # the stand-ins write what they did here
 
-# Agent state the CLIs must write to (auth refresh, sessions, caches).
-AGENT_STATE = [".claude", ".claude.json", ".codex", ".cache"]
-# Past sessions and memory inside that state; each trial gets an empty one.
-AGENT_HISTORY = [".claude/projects", ".codex/sessions"]
+# State folders the CLIs must write to (auth refresh, sessions): the real ones.
+AGENT_STATE = [".claude", ".codex"]
+# Past sessions, memory and settings backups inside them; each trial gets empty ones.
+AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions"]
+# Instruction files in them that agents read from outside the repo.
+GLOBAL_INSTRUCTIONS = [".claude/CLAUDE.md", ".codex/AGENTS.md"]
+# Claude's settings file, next to its state folder. Each trial gets a copy: a
+# running Claude replaces the file, and bwrap can't bind one that goes away.
+CLAUDE_SETTINGS = ".claude.json"
 
-# Entries left out of the home directory, along with any named after Kandev.
-LEFT_OUT = {".ssh", ".git-credentials", ".git-credential-cache", ".netrc",
-            ".aws", ".azure", ".docker", ".kube", ".npmrc", ".railway", ".supabase", ".talos"}
-# Logins and Kandev files deeper in it, emptied where they exist. What shares
-# their folders stays, such as git's hooks and identity.
-EMPTIED = [".config/gh", ".config/hub", ".config/glab-cli", ".config/git/credentials",
-           ".config/gcloud", ".cache/git/credential", ".cache/kandev", ".gnupg/S.gpg-agent.ssh"]
+# Tools installed in the home directory, read-only in a trial. PATH keeps only
+# these of its folders there. No whole ~/.local/share/uv: uv keeps logins in it.
+TOOLS = [".local/share/mise", ".config/mise/config.toml", ".local/share/uv/python"]
+
 # Services that act as the operator outside the sandbox: the keyring, SSH
 # agents and systemd under /run/user, and Docker, which can mount any folder.
 SERVICES = [Path("/run/user"), Path("/run/docker.sock")]
-
-# Instruction files agents read from outside the repo.
-GLOBAL_INSTRUCTIONS = ["AGENTS.md", ".claude/CLAUDE.md", ".codex/AGENTS.md"]
 
 # What a login shell has, plus what the CLIs need to reach their API.
 _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(ANTHROPIC|OPENAI)_\w+"
@@ -59,23 +66,39 @@ _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(A
 _CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 
-def masked_files() -> list[Path]:
-    # Bind over the target a symlink points to, not the link itself.
-    return sorted({(HOME / name).resolve() for name in GLOBAL_INSTRUCTIONS if (HOME / name).exists()})
+@functools.cache
+def _claude_settings(path: Path) -> str | None:
+    """Claude's settings without the folders the operator worked in and their
+    MCP servers' logins. Read once, so every trial of a run starts the same."""
+    if not path.exists():
+        return None
+    settings = json.loads(path.read_text())
+    return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "mcpServers")})
 
 
-def left_out() -> list[Path]:
-    return [p for p in HOME.iterdir() if p.name in LEFT_OUT or "kandev" in p.name.lower()]
+def make_home(home: Path, repo: Path) -> None:
+    """Fill `home` with a trial's own files; `options` mounts the shared ones over it."""
+    skeleton = Path("/etc/skel")  # what this system gives a new user
+    if skeleton.is_dir():
+        shutil.copytree(skeleton, home, symlinks=True)
+    home.mkdir(exist_ok=True)
+    # The identity git already uses in `repo`, and none of the other settings:
+    # those can hold logins, private paths and hooks.
+    ident = subprocess.run(["git", "var", "GIT_COMMITTER_IDENT"], cwd=repo, check=True,
+                           capture_output=True, text=True).stdout
+    name, email = re.match(r"(.*) <(.*)> ", ident).groups()
+    quoted = [v.replace("\\", "\\\\").replace('"', '\\"') for v in (name, email)]
+    (home / ".gitconfig").write_text('[user]\n\tname = "{}"\n\temail = "{}"\n'.format(*quoted))
+    if settings := _claude_settings(HOME / CLAUDE_SETTINGS):
+        (home / CLAUDE_SETTINGS).touch(mode=0o600)
+        (home / CLAUDE_SETTINGS).write_text(settings)
 
 
-def hidden() -> list[Path]:
-    """The logins and Kandev files on this machine, and what they link to."""
-    paths = left_out() + [HOME / name for name in EMPTIED]
-    return sorted({q for p in paths if p.exists() for q in (p, p.resolve())})
-
-
-def _under(path: Path, folders: list[Path]) -> bool:
-    return any(path.is_relative_to(f) for f in folders)
+def _on_trial_path(folder: Path) -> bool:
+    if folder.is_relative_to(HOME):
+        tools = [HOME / name for name in TOOLS]
+        return any(folder.is_relative_to(t) or t.is_relative_to(folder) for t in tools)
+    return not folder.is_relative_to(ROOT)
 
 
 def environment(credentials: bool = True) -> dict[str, str]:
@@ -83,18 +106,43 @@ def environment(credentials: bool = True) -> dict[str, str]:
            and (credentials or not _CREDENTIALS.match(k))}
     # Entries that don't exist go too: npm adds one per parent of this
     # checkout, and those can name the task.
-    gone = [ROOT, *hidden()]
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
-                                  if Path(p).is_dir() and not _under(Path(p), gone))
-    return {**env, "TMPDIR": "/tmp"}
+                                  if Path(p).is_dir() and _on_trial_path(Path(p)))
+    return {**env, "HOME": str(HOME), "TMPDIR": "/tmp"}
 
 
-def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool = False,
-            agent: bool = True) -> list[str]:
-    """bwrap's options: `repo` on the host becomes `workdir` for the agent.
+def _home_mounts(home: Path, empty: Path) -> list[str]:
+    args = ["--bind", str(home), str(HOME)]
+    # What a folder links to goes at its plain path: dotfile managers link
+    # folders such as ~/.claude, and the target would name where they keep them.
+    state = {(HOME / name).resolve(): HOME / name for name in AGENT_STATE if (HOME / name).is_dir()}
+    for real, seen in state.items():
+        args += ["--bind", str(real), str(seen)]
 
-    With `agent=False`, for running what an agent left behind: no network, and
-    an empty home directory instead of the agent CLIs' state.
+    def in_state(name: str) -> Path | None:
+        """Where a trial sees `name`, or None if it links to a place the trial doesn't have."""
+        p = (HOME / name).resolve()
+        return next((seen / p.relative_to(real) for real, seen in state.items() if p.is_relative_to(real)), None)
+
+    for name in AGENT_HISTORY:
+        if p := in_state(name):
+            args += ["--tmpfs", str(p)]
+    for name in GLOBAL_INSTRUCTIONS:
+        if (HOME / name).exists() and (p := in_state(name)):
+            args += ["--ro-bind", str(empty), str(p)]
+    for name in TOOLS:
+        if (HOME / name).exists():
+            args += ["--ro-bind", str((HOME / name).resolve()), str(HOME / name)]
+    return args
+
+
+def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | None = None,
+            hide_kvm: bool = False) -> list[str]:
+    """bwrap's options: `repo` on the host becomes `workdir` for the agent, and
+    `home`, filled by `make_home`, its home directory.
+
+    Without `home`, for running what an agent left behind: no network, and an
+    empty home directory without the agent CLIs' state.
     """
     # Masks are an empty regular file: a bound /dev/null reads as EACCES.
     empty = repo.parent / "empty"
@@ -109,38 +157,15 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, hide_kvm: bool =
     args += ["--proc", "/proc"]
     args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
     args += ["--bind", str(tmp), "/tmp"]
-    if not agent:
-        args += ["--unshare-net"]
-    args += ["--tmpfs", str(HOME)]
-    # The home directory entry by entry too, so what is left out is absent
-    # rather than empty. The CLIs come and go with temporary files in it.
-    gone = left_out() if agent else [HOME]
-    for p in sorted(HOME.iterdir()) if agent else []:
-        if p not in gone:
-            args += ["--symlink", os.readlink(p), str(p)] if p.is_symlink() else ["--ro-bind-try", str(p), str(p)]
-    # From here on, mount on what a path links to: dotfile managers link
-    # folders such as ~/.claude, and bwrap can't mount on a link.
-    for name in AGENT_STATE if agent else []:
-        p = (HOME / name).resolve()
-        if p.exists():
-            args += ["--bind", str(p), str(p)]
-    for name in AGENT_HISTORY if agent else []:
-        p = (HOME / name).resolve()
-        if p.parent.exists():
-            args += ["--tmpfs", str(p)]
-    for p in [q.resolve() for q in (*SERVICES, *hidden())]:
-        if p.exists() and not _under(p, gone):
+    args += _home_mounts(home, empty) if home else ["--unshare-net", "--tmpfs", str(HOME)]
+    for p in [q.resolve() for q in SERVICES]:
+        if p.exists() and not p.is_relative_to(HOME):
             args += ["--tmpfs", str(p)] if p.is_dir() else ["--ro-bind", str(empty), str(p)]
-            gone.append(p)
-    # Mounting over this repo inside a hidden folder would bring back the
-    # folders above it, and those can name the task. /tmp is already private.
-    if not _under(ROOT, gone) and (ROOT.is_relative_to(HOME) or not ROOT.is_relative_to("/tmp")):
+    # Under the home directory or /tmp this repo is already gone, along with
+    # the folders above it, which can name the task.
+    if not ROOT.is_relative_to(HOME) and not ROOT.is_relative_to("/tmp"):
         args += ["--tmpfs", str(ROOT)]
     args += ["--bind", str(repo), str(workdir), "--bind", str(log), str(LOG)]
-    for p in masked_files() if agent else []:
-        args += ["--ro-bind", str(empty), str(p)]
-    if agent:
-        args += ["--remount-ro", str(HOME)]
     return args + ["--chdir", str(workdir)]
 
 
@@ -156,7 +181,7 @@ def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs
 
 def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> subprocess.CompletedProcess:
     """Run what an agent left in its repo, without the agent's credentials, state or network."""
-    proc = popen(cmd, options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log, agent=False), credentials=False,
+    proc = popen(cmd, options(ctx.workdir, repo=ctx.repo, tmp=tmp, log=log), credentials=False,
                  stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     try:
         output, _ = proc.communicate(timeout=timeout)
@@ -167,7 +192,6 @@ def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> 
 
 def available() -> bool:
     """bwrap is installed and this host lets it create namespaces."""
-    import shutil
     if not shutil.which("bwrap"):
         return False
     probe = subprocess.run(["bwrap", "--ro-bind", "/", "/", "--unshare-pid", "true"],

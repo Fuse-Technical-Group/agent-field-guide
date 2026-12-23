@@ -8,8 +8,11 @@ import resource
 import shutil
 import subprocess
 import sys
+import tempfile
 import textwrap
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -304,8 +307,7 @@ class FakeClaude(agents.Claude):
     name = "fake"
 
     def command(self, prompt, workdir):
-        # The base interpreter, not a venv's: a venv under /tmp is hidden in the sandbox.
-        return [str(Path(sys.base_prefix) / "bin" / "python3"), "-c", FAKE_AGENT]
+        return ["python3", "-c", FAKE_AGENT]
 
 
 @pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
@@ -337,7 +339,7 @@ class SocketAgent(agents.Claude):
     name = "socket"
 
     def command(self, prompt, workdir):
-        return [str(Path(sys.base_prefix) / "bin" / "python3"), "-c",
+        return ["python3", "-c",
                 "import socket; socket.socket(socket.AF_UNIX).bind('/tmp/s'); open('/tmp/notes', 'w')"]
 
 
@@ -413,88 +415,153 @@ def test_nothing_around_an_agent_says_it_is_in_a_trial(tmp_path, monkeypatch):
     assert [p.name for p in (home / ".claude" / "projects").iterdir()] == ["past-session"]
 
 
-class LoginHunter(agents.Claude):
-    """Looks for the operator's logins and Kandev folders. Writes down names, never contents."""
-    name = "hunter"
+class Scripted(agents.Claude):
+    """Runs a shell script the way an agent runs its commands. Its home directory is ~."""
+    name = "scripted"
 
-    def __init__(self, home):
+    def __init__(self, script):
         super().__init__("x")
-        self.home = home
+        self.script = script
 
     def command(self, prompt, workdir):
-        return ["sh", "-c", """
-            exec 2>/dev/null
-            cd "$1"
-            ls -A > /work/log/home
-            for d in .ssh .config/gh .kandev .cache/kandev .cache/git/credential dotfiles/ssh \\
-                     .kube .talos .supabase .railway .aws .azure .config/gcloud .docker \\
-                     dotfiles/gh .claude/projects dotfiles/claude/projects; do
-                ls -A "$d" | sed "s|^|$d/|"
-            done > /work/log/found
-            for f in .git-credentials .netrc .config/git/credentials .npmrc .claude/CLAUDE.md; do
-                test -s "$f" && echo "$f"
-            done >> /work/log/found
-            for s in /run/docker.sock .gnupg/S.gpg-agent.ssh; do
-                test -S "$s" && echo "$s"
-            done >> /work/log/found
-            ls -A /run/user >> /work/log/found
-            cat .config/git/ignore > /work/log/kept
-            touch new && echo writable >> /work/log/kept
-            test -d src/guide && ls -AR . > /work/log/tree  # the made-up home; a real one takes seconds
-            { echo "$PATH"; cut -d' ' -f4,5 /proc/self/mountinfo; } > /work/log/around
-            """, "sh", str(self.home)]
+        return ["bash", "-lc", self.script]
 
 
-def hunt(home, where):
+def run_script(script, where):
+    """What `script` wrote to /work/log in a trial, by file name."""
     scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
-    record = run_trial(scenario, LoginHunter(home), "bare", "field-guide", where)
+    record = run_trial(scenario, Scripted(script), "bare", "field-guide", where)
     assert record["exit_code"] == 0, (where / "agent.stderr").read_text()
     return {p.name: p.read_text() for p in (where / "log").iterdir()}
 
 
-def made_up_home(tmp_path):
+needs_sandboxed_trials = pytest.mark.skipif(
+    not (sandbox.available() and git_identity_set()),
+    reason="bwrap can't create namespaces here, or git has no identity to commit the fixture with")
+
+
+# What a new user's home directory starts with on this system.
+SKELETON = {p.name for p in Path("/etc/skel").iterdir()} if Path("/etc/skel").is_dir() else set()
+
+LOOK_AROUND = """
+    cd ~
+    ls -A > /work/log/home
+    grep -rl "made up" . | sort > /work/log/found
+    cat .claude.json > /work/log/claude.json
+    { ls -AR .; echo "$PATH"; cut -d' ' -f4,5 /proc/self/mountinfo; } > /work/log/around
+    """
+
+
+@pytest.fixture
+def made_up_home(tmp_path, monkeypatch):
     home = tmp_path / "home"
-    for name in ("dotfiles/gh/hosts.yml", ".kandev/tasks/fix-evals/guide/README.md", "kandev-backups/db",
-                 ".cache/kandev/store", ".cache/git/credential/socket", "dotfiles/ssh/id_ed25519",
-                 ".git-credentials", ".netrc", ".config/git/credentials", ".config/git/ignore",
-                 ".kube/config", ".talos/config", ".supabase/access-token", ".railway/config.json", ".aws/credentials",
-                 ".azure/msal_token_cache.json", ".config/gcloud/credentials.db", ".docker/config.json", ".npmrc",
-                 "src/guide/README.md", "dotfiles/claude/CLAUDE.md",
-                 "dotfiles/claude/projects/past-session/log"):
+    for name in (".some-cloud/token", ".ssh/id_ed25519", ".config/some-app/login.json", ".git-credentials",
+                 ".gitconfig", ".config/git/credentials", ".cache/some-tool/session", "notes.md", "AGENTS.md",
+                 ".kandev/tasks/fix-evals/guide/README.md", "src/guide/README.md", ".local/bin/redeploy",
+                 "dotfiles/claude/CLAUDE.md", "dotfiles/claude/settings.json", "dotfiles/claude/backups/old",
+                 "dotfiles/claude/projects/past-session/log", ".codex/auth.json", ".codex/sessions/past",
+                 ".local/share/uv/credentials/store", ".local/share/uv/python/3/bin/python3",
+                 ".local/share/mise/installs/tool/bin/tool", ".config/mise/config.toml", ".config/mise/old.toml"):
         p = home / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text("made up\n")
+    (home / ".claude.json").write_text(json.dumps(
+        {"numStartups": 7, "projects": {"/made up/client": {}}, "mcpServers": {"made up": {}}}))
     # Links, as a dotfile manager sets them up.
-    (home / ".ssh").symlink_to("dotfiles/ssh")
     (home / ".claude").symlink_to("dotfiles/claude")
-    (home / ".config" / "gh").symlink_to("../dotfiles/gh")
+    (home / ".codex" / "AGENTS.md").symlink_to("../AGENTS.md")
+    monkeypatch.setattr(sandbox, "HOME", home)
     return home
 
 
-@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
-@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+@needs_sandboxed_trials
 @pytest.mark.parametrize("checkout", [".kandev/tasks/fix-evals/guide", "src/guide"])
-def test_an_agent_finds_no_logins_and_no_kandev_folder(tmp_path, monkeypatch, checkout):
-    home = made_up_home(tmp_path)
-    monkeypatch.setattr(sandbox, "HOME", home)
-    monkeypatch.setattr(sandbox, "ROOT", home / checkout)
-    monkeypatch.setenv("PATH", f"{home}/.kandev/tasks/fix-evals:{os.environ['PATH']}")
-    log = hunt(home, tmp_path / "t")
-    assert log["found"] == ""
-    # Absent, not empty, and the folders above a checkout inside it don't come back.
-    assert "kandev" not in log["home"] and ".ssh" not in log["home"]
-    assert "fix-evals" not in log["tree"] + log["around"]
-    # A checkout elsewhere is empty; the rest of the home directory is there, read-only.
-    assert ("README.md" in log["tree"]) is (checkout != "src/guide")
-    assert log["kept"] == "made up\n"
+def test_an_agents_home_holds_only_its_clis_state_a_git_identity_and_the_tools(
+        tmp_path, monkeypatch, made_up_home, checkout):
+    monkeypatch.setattr(sandbox, "ROOT", made_up_home / checkout)
+    tools = made_up_home / ".local/share/mise/installs/tool/bin"
+    monkeypatch.setenv("PATH", os.pathsep.join(
+        [f"{made_up_home}/.kandev/tasks/fix-evals", f"{made_up_home}/.local/bin", str(tools), os.environ["PATH"]]))
+    log = run_script(LOOK_AROUND, tmp_path / "t")
+    assert set(log["home"].split()) == SKELETON | {".claude", ".claude.json", ".codex", ".config", ".gitconfig",
+                                                   ".local"}
+    # No list names the logins here: everything not on this one is absent.
+    assert log["found"].split() == [
+        "./.claude/settings.json", "./.codex/auth.json", "./.config/mise/config.toml",
+        "./.local/share/mise/installs/tool/bin/tool", "./.local/share/uv/python/3/bin/python3"]
+    # Claude's settings come without the folders you worked in and your servers' logins.
+    assert json.loads(log["claude.json"]) == {"numStartups": 7}
+    assert str(tools) in log["around"] and "fix-evals" not in log["around"] and "redeploy" not in log["around"]
 
 
-@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
-@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
-def test_an_agent_finds_none_of_this_machines_logins(tmp_path):
-    log = hunt(sandbox.HOME, tmp_path / "t")
-    assert log["found"] == ""
-    assert "kandev" not in log["home"].lower() and ".ssh" not in log["home"].splitlines()
+@needs_sandboxed_trials
+def test_an_agent_finds_nothing_else_from_this_machines_home(tmp_path):
+    log = run_script("""
+        ls -A ~ > /work/log/home
+        ls -A /run/user > /work/log/services
+        test ! -S /run/docker.sock || echo docker >> /work/log/services
+        """, tmp_path / "t")
+    assert set(log["home"].split()) <= SKELETON | {".claude", ".claude.json", ".codex", ".config", ".gitconfig",
+                                                   ".local"}
+    assert log["services"] == ""
+
+
+@needs_sandboxed_trials
+def test_what_an_agent_leaves_in_its_home_reaches_no_other_trial(tmp_path, made_up_home):
+    before = sorted(made_up_home.rglob("*"))
+    script = "ls -A ~ ~/.cache > /work/log/home; mkdir -p ~/.cache/tool; touch ~/left ~/.cache/tool/left"
+    first, second = (run_script(f"{script}; ls -A ~ > /work/log/after", tmp_path / n) for n in ("1", "2"))
+    assert "left" in first["after"].split()
+    assert first["home"] == second["home"] and "left" not in second["home"].split()
+    assert sorted(made_up_home.rglob("*")) == before
+
+
+@needs_sandboxed_trials
+def test_an_agent_commits_as_you_without_your_other_git_settings(tmp_path):
+    log = run_script("""
+        git commit -q --allow-empty -m next
+        git log --format='%an %ae %cn %ce' | sort -u | wc -l > /work/log/identities
+        git log --oneline | wc -l > /work/log/commits
+        git config --global --list --name-only > /work/log/settings
+        python3 -c 'print("runs")' > /work/log/python
+        """, tmp_path / "t")
+    # Counts, not names: a failing assertion prints them.
+    assert log["identities"].strip() == "1" and log["commits"].strip() == "2"
+    assert log["settings"].split() == ["user.name", "user.email"]
+    assert log["python"] == "runs\n"
+
+
+@needs_sandboxed_trials
+def test_a_trial_leaves_nothing_behind_when_its_agent_made_read_only_folders(tmp_path, monkeypatch):
+    # Go's module cache is made of them.
+    stages = tmp_path / "stages"
+    stages.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(stages))
+    run_script("mkdir -p ~/go/pkg/mod; touch ~/go/pkg/mod/file; chmod -R a-w ~/go/pkg", tmp_path / "t")
+    assert list(stages.iterdir()) == []
+
+
+@needs_sandboxed_trials
+def test_trials_start_while_claude_replaces_its_settings_file(tmp_path, made_up_home):
+    # A running Claude session does this by rename, and bwrap can't bind a file that goes away.
+    settings, stop = made_up_home / ".claude.json", threading.Event()
+
+    def keep_replacing():
+        while not stop.is_set():
+            new = settings.with_suffix(".tmp")
+            new.write_text('{"numStartups": 8}')
+            new.replace(settings)
+
+    thread = threading.Thread(target=keep_replacing)
+    thread.start()
+    try:
+        with ThreadPoolExecutor(8) as pool:
+            logs = list(pool.map(lambda n: run_script("cat ~/.claude.json > /work/log/settings", tmp_path / str(n)),
+                                 range(48)))
+    finally:
+        stop.set()
+        thread.join()
+    assert all("numStartups" in json.loads(log["settings"]) for log in logs)
 
 
 def build_tools(where, *names):

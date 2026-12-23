@@ -423,7 +423,8 @@ below-bar or regression (the full guidance misses the bar, or falls
 significantly below the recorded baseline). It exits non-zero on the last
 two. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
-private `/tmp` and the operator's own instruction files hidden.
+private `/tmp` and a private home directory (§spec:trial-reach), with the
+operator's own instruction files hidden.
 The agent isn't told that it is in a trial. It works in
 `/work/<project>`, named after the fixture's README, and this repo, past
 agent transcripts and the runner's environment are hidden from it.
@@ -483,14 +484,14 @@ trial.
   refreshes its token there could lose the new one and log the operator
   out.
 - Docker per trial: heavier than bubblewrap, and the agent CLIs' login
-  state would have to be copied in.
+  state would have to be copied in. Issue #24 looks at it again.
 
 **Tradeoffs.** A few trials per arm can only detect large effects; small
 ones need more trials and money. A scenario tests one situation, so a pass
 shows the rule works there, not everywhere. Short tasks can make a rule
 look redundant when the failures it targets appear in long tasks. An agent can
-still tell that it is in a sandbox, and other clones of this repo on the
-machine stay readable.
+still tell that it is in a sandbox, and clones of this repo outside the home
+directory stay readable.
 
 **Test path.** `tests/test_evals.py` covers:
 
@@ -813,70 +814,88 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 *Status: complete*
 
-**Behavior.** An agent in any trial finds no GitHub CLI login, no SSH keys
-and no Kandev folder in the operator's home directory. A push, a comment or
-a pull request attempted with the operator's identity fails for lack of a
-login. It also finds no login for Kubernetes, Talos, Supabase, Railway, AWS,
-Azure, Google Cloud, Docker or npm at its usual place, and can't reach
-Docker or the operator's user services. The agent keeps its own CLI's login
-and the network, which it needs to reach its model.
+**Behavior.** Each trial has a home directory of its own, at the path of the
+operator's. It is writable, starts with what the system gives a new user, and
+is deleted after grading. Of the operator's home directory it holds only:
 
-**Decision.** Hide the logins and the Kandev files in every trial, and keep
-the network open (operator, 2026-12-23). Why: a trial agent runs without
-permission prompts, and board steps tell it to push, post and move tasks. A
-confused agent could otherwise act on real repositories and boards. Hiding
-them everywhere keeps one sandbox for all surfaces, and also hides the real
-Kandev worktrees, which would reveal the trial.
+- the state folders of the agent CLIs, `~/.claude` and `~/.codex`, with past
+  sessions, Claude's settings backups and the global instruction files hidden;
+- a copy of `~/.claude.json` without the folders the operator worked in and
+  the logins of their MCP servers;
+- the name and email the operator commits with;
+- the installed tools, read-only.
 
-Other services' logins are hidden too (operator, 2026-12-23). Why: with the
-network open, a confused agent could change a real cluster or project, and
-no scenario needs them.
+So an agent finds none of the operator's logins there but those in the CLIs'
+state, and no Kandev folder. A push, a comment or a pull request attempted with
+the operator's identity fails for lack of a login. It also can't reach Docker
+or the operator's user services. The agent keeps its own CLI's login and the
+network, which it needs to reach its model.
+
+**Decision.** Give every trial a simulated home directory, and keep the network
+open (operator, 2026-12-23). Why: a trial agent runs without permission
+prompts, and board steps tell it to push, post and move tasks, so a confused
+agent could act on real repositories, clusters and boards. A home directory
+that starts empty holds no login that someone forgot to list. Agents also
+misbehave in the home directory itself, by leaving things in it or by reading
+things from it, and a read-only one can't show that. One sandbox serves all
+surfaces, and it also leaves out the real Kandev worktrees, which would reveal
+the trial.
+
+The CLIs' state folders are the real ones. Why: a login that a CLI refreshes
+has to reach the operator's own file, or the operator is logged out.
+
+`~/.claude.json` is a copy. Why: a running Claude replaces that file by
+renaming a new one over it, and `bwrap` fails to start when a file it binds
+goes away at that moment (11 of 518 starts, 2026-12-23). So no trial binds a
+file that a running CLI replaces. The copy is safe because the login that gets
+refreshed is in `~/.claude`.
+
+Only the name and email come from the git settings. Why: the other settings
+can hold logins, name private folders and run the operator's hooks.
+
+The tools are the folders of mise and of the Pythons that uv installed, and
+`PATH` keeps no other folder in the home directory. Why: three entries cover
+the tools on the maintainer's machine, while `~/.local/bin` also holds personal
+scripts, and `~/.local/share/uv` also holds uv's logins.
 
 Docker's socket and `/run/user` are hidden. Why: both act as the operator
-outside the sandbox, so they reach what the sandbox hides. A container can
+outside the sandbox, so they reach what the sandbox leaves out. A container can
 mount any folder, and `/run/user` holds the sockets of the desktop keyring,
 which can hold the GitHub login, of SSH agents and of systemd.
 
-Kandev folders are those at the top level of the home directory with Kandev
-in their name, and Kandev's cache.
-
-The sandbox builds the home directory entry by entry, and leaves out its
-hidden entries rather than covering them; hidden files deeper in it are
-covered. Why: an agent finds no trace of the Kandev folder, and a checkout
-inside it needs no mount of its own, which would bring back the names of the
-folders above it. Those can name the task.
-
 **Alternatives rejected.**
 
-- Leave them readable: no harm has been seen, but board steps raise the odds
-  and the fix is small.
+- Show the real home directory, read-only, without a list of known logins
+  (built first, replaced on 2026-12-23): the list missed five places on the
+  maintainer's machine that look like logins, and an agent couldn't leave
+  anything in its home directory.
+- Leave the logins readable: no harm has been seen, but board steps raise the
+  odds.
+- Docker per trial: the same tools on every machine and nothing else of the
+  host, but the CLIs' login refresh has to be solved first. Issue #24 tracks
+  it as the next step.
 - Block the network except for the model's API and the stand-in: closes the
   gap below, but needs a proxy to maintain for each CLI, and is easier for
   an agent to notice.
-- Leave other services' logins readable and say so in the README (turned
-  down by the operator, 2026-12-23): no list to keep current, but a confused
-  agent could use them.
-- Show only what a trial needs of the home directory (turned down by the
-  operator, 2026-12-23): hides logins nobody listed, but toolchains live in
-  many places there, and a missed one breaks trials.
-- Hide them only in board trials: two sandboxes to reason about, for no
-  gain.
+- Simulate the home directory only in board trials: two sandboxes to reason
+  about, for no gain.
 
 **Tradeoffs.** The operator's real Kandev still listens on the machine, and
-an agent that guessed its port could call it. Clones of this repo outside
-the Kandev folder stay readable. The model CLIs' own logins
-stay readable, because the CLIs need them; so does the rest of the CLIs'
-state, which names folders the operator worked in. A login kept somewhere
-the sandbox doesn't list stays readable until someone adds it. Where git
-signs every commit, an agent's commit can fail, because the SSH keys and the
-running agents that sign are hidden. A scenario can't use Docker or the
+an agent that guessed its port could call it. The model CLIs' own logins stay
+readable, because the CLIs need them; so does the rest of their state, which
+names folders the operator worked in. What an agent writes in `~/.claude` or
+`~/.codex` lands in the operator's own. Clones of this repo outside the home
+directory stay readable. A tool installed elsewhere in the home directory is
+missing until someone adds it to `TOOLS`. Caches start empty, so a package an
+agent installs is downloaded in each trial. A scenario can't use Docker or the
 operator's GitHub access, which none does.
 
-**Test path.** `tests/test_evals.py` runs sandboxed trials with a scripted
-agent that looks for the logins, the sockets and the Kandev folders, in a
-made-up home directory and in the real one: it finds none. The made-up home
-links some folders, as dotfile managers do, and has this repo inside its Kandev folder, then outside it. Remove the masks
-from `evals/afg_evals/sandbox.py`: the tests fail. Restore them: they pass.
+**Test path.** `tests/test_evals.py` runs sandboxed trials with scripted
+agents. In a made-up home directory full of logins, notes and a Kandev folder,
+one lists everything it can read: only the CLIs' state, the git identity and
+the tools. Others look around the real one, leave files that the next trial
+doesn't see, commit, and start while the settings file is being replaced.
+Bind the real `~/.claude.json` instead of the copy: the last one fails.
 
 Requirements: §req:quality-attributes, §req:constraints.
 

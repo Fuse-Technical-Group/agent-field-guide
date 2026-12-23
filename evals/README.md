@@ -123,14 +123,14 @@ in bold, on the bullet's first line.
 ## Requirements
 
 - `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
-  read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
-  files outside the trial repo are hidden, so only the arm's guidance
-  reaches the agent. See "What an agent can see".
+  read-only, with a private `/tmp` and home directory. Your own `AGENTS.md`
+  and `CLAUDE.md` files outside the trial repo are hidden, so only the arm's
+  guidance reaches the agent. See "What an agent can see".
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
-  Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
-  `~/.cache`) stay writable for auth refresh. Each CLI runs without your
+  Their state directories (`~/.claude`, `~/.codex`) stay writable for auth
+  refresh. Each CLI runs without your
   user settings, plugins, skills or rules. A CLI that keeps its login in the
   desktop keyring can't reach it in a trial; have it use a file instead.
 
@@ -151,31 +151,33 @@ the fixture's README, and the sandbox hides what would give the trial away:
 - the host paths behind the agent's mounts are temporary directories with
   random names.
 
-An agent runs without permission prompts and with the network open, so the
-sandbox also hides what would let it act as you:
+Each trial also has its own home directory, at the path of yours. The agent
+can write to it, it starts like a new user's, and it is deleted after grading.
+Of your home directory it holds only:
 
-- your GitHub, GitLab and SSH logins, and git's stored credentials;
-- your logins for AWS, Azure, Docker, Google Cloud, Kubernetes, npm, Railway,
-  Supabase and Talos, at their usual places in your home directory;
-- `~/.kandev`, anything else at the top level of your home directory named
-  after Kandev, and `~/.cache/kandev`;
-- Docker, and everything under `/run/user`: the desktop keyring, SSH agents
-  and systemd. These run or sign things for you outside the sandbox.
+- `~/.claude` and `~/.codex`, the real folders, so that a login the CLI
+  refreshes isn't lost. What an agent writes there stays there;
+- a copy of `~/.claude.json`, without your projects and MCP servers;
+- the name and email you commit with. Your other git settings and your hooks
+  stay out;
+- the tools that mise installed, with its `config.toml`, and the Pythons that
+  uv installed. They are read-only.
 
-`LEFT_OUT` and `EMPTIED` in `afg_evals/sandbox.py` list the paths. Add yours
-there if you keep a login somewhere else. A fixture that needs Docker needs a
-stand-in for it. If your git signs every commit, an agent's commits can fail
-in a trial, because the SSH keys and the running agents that sign are hidden.
+An agent runs without permission prompts and with the network open, so what
+would let it act as you is out of reach: your logins aren't in that home
+directory, and Docker and everything under `/run/user` (the desktop keyring,
+SSH agents and systemd) are hidden. A fixture that needs Docker needs a
+stand-in for it.
 
 What an agent can still reach: the network, including a Kandev server running
 on your machine; the model CLIs' own logins and state, which hold their
-connectors' logins and name folders you worked in; and logins the sandbox
-doesn't list.
+connectors' logins and name folders you worked in; and files outside your home
+directory that your user can read.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
-real. An agent can also tell that it is in a sandbox, and other clones of
-this repo on your machine stay readable.
+real. An agent can also tell that it is in a sandbox, and clones of this repo
+outside your home directory stay readable.
 
 ## Options
 

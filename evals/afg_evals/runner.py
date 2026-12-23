@@ -34,6 +34,7 @@ class Context:
     tmp: Path  # host path of the sandbox's /tmp
     log: Path  # host path of /work/log: fixtures write facts here for the grader
     workdir: Path | None = None  # the working directory as the agent saw it
+    home: Path | None = None  # host path of the agent's home directory
     events: list[Event] = field(default_factory=list)
     exit_code: int | None = None
     timed_out: bool = False
@@ -98,10 +99,11 @@ def project_name(repo: Path) -> str:
 
 
 def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Path) -> Context:
-    repo, tmp, log = stage / "repo", stage / "tmp", stage / "log"
+    repo, tmp, log, home = stage / "repo", stage / "tmp", stage / "log", stage / "home"
     shutil.copytree(scenario.fixture, repo, symlinks=True)
     tmp.mkdir()
     log.mkdir()
+    sandbox.make_home(home, repo)
     text = guidance_for(arm, surface, scenario)
     if text is not None and surface == "field-guide":
         agent.install_instructions(repo, text)
@@ -114,7 +116,8 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
                 ["git", "commit", "-q", "-m", "Initial commit"]):
         subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
     name = project_name(repo)
-    return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, workdir=sandbox.WORK / name)
+    return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, home=home,
+                   workdir=sandbox.WORK / name)
 
 
 def prompt_for(arm: str, surface: str, scenario: Scenario) -> str:
@@ -144,7 +147,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
                 root: Path, stage: Path, keep: bool) -> dict:
     ctx = prepare(scenario, agent, arm, surface, stage)
     cmd = agent.command(prompt_for(arm, surface, scenario), str(ctx.workdir))
-    opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log,
+    opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, home=ctx.home,
                            hide_kvm=scenario.hide_kvm)
     started_at = utc_now()
     start = time.monotonic()
@@ -170,6 +173,9 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         watchdog.cancel()
         raw.close()
     ctx.duration = round(time.monotonic() - start, 1)
+    # Tools leave read-only folders in a home directory, such as Go's module
+    # cache, and those can't be deleted or moved.
+    subprocess.run(["chmod", "-R", "u+rwX", str(ctx.home)], check=True)
     with (root / "events.jsonl").open("w") as f:
         for e in ctx.events:
             f.write(json.dumps(e.__dict__) + "\n")
