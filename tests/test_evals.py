@@ -607,6 +607,32 @@ def test_a_run_stops_when_a_trial_would_lack_the_agents_cli(tools_in_home, monke
     assert "claude" in capsys.readouterr().err
 
 
+def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
+    monkeypatch.setattr(sandbox, "available", lambda: True)
+    monkeypatch.setattr(sandbox, "has_command", lambda name: True)
+    monkeypatch.setattr(run, "git_identity_set", lambda: True)
+    started = []
+
+    def trial(scenario, agent, arm, surface, root, keep):
+        started.append(root)
+        if len(started) == 2:
+            raise KeyboardInterrupt  # reaches the run as Ctrl-C would
+        time.sleep(0.1)
+        return {**trials("guided", 1, 1)[0], "surface": surface, "started_at": "2026-12-24T00:00:00Z",
+                "duration_s": 0.1, "details": ""}
+
+    monkeypatch.setattr(run, "run_trial", trial)
+    with pytest.raises(KeyboardInterrupt):
+        run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided",
+                  "--trials", "20", "--jobs", "1"])
+    assert len(started) <= 3  # the next one may have started already
+    [record] = (tmp_path / "records").iterdir()
+    doc = json.loads(record.read_text())
+    assert doc["complete"] is False and len(doc["trials"]) == 1
+
+
 @needs_sandboxed_trials
 def test_an_agent_commits_as_you_without_your_other_git_settings(tmp_path):
     log = run_script("""

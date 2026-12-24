@@ -128,14 +128,19 @@ def main(argv=None) -> int:
     try:
         with ThreadPoolExecutor(args.jobs) as pool, results.open("a") as f:
             futures = [pool.submit(one, item) for item in plan]
-            for fut in as_completed(futures):
-                r = fut.result()
-                done.append(r)
-                f.write(json.dumps(r) + "\n")
-                f.flush()
-                mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
-                print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
-                      f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+            try:
+                for fut in as_completed(futures):
+                    r = fut.result()
+                    done.append(r)
+                    f.write(json.dumps(r) + "\n")
+                    f.flush()
+                    mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
+                    print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
+                          f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+            except BaseException:
+                # Leaving the block waits for every trial that is still queued.
+                pool.shutdown(wait=False, cancel_futures=True)
+                raise
         complete = True
     finally:
         if done:
