@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 21 | 2 | 15 |
+| [Field guide](#field-guide) | 38 | 22 | 2 | 14 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -29,7 +29,7 @@ Every rule of the field guide and the principles, with the state of its
 | Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
 | Honest reports | covered | [spool-dry-run](scenarios/spool-dry-run/) |
 | Licenses | covered | [badge-line-breaks](scenarios/badge-line-breaks/) |
-| Accessibility | to do | |
+| Accessibility | covered | [photo-favourites](scenarios/photo-favourites/) |
 
 ### Project notes
 

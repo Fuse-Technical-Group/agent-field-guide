@@ -2,7 +2,6 @@
 # go here: it needs a scenario, or a reason in not-testable.yaml. Take a rule
 # off when it gets one.
 - field-guide/destructive-operations
-- field-guide/accessibility
 - field-guide/requirements-md
 - field-guide/spec-md
 - field-guide/roadmap-md

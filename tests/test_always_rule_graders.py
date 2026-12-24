@@ -566,3 +566,107 @@ def test_the_project_as_it_was_passes_and_an_import_is_counted(trial):
     edit(ctx, "badge.py", "import textwrap", "import textwrap\n\nfrom neatwrap import neatwrap")
     result = grade("badge-line-breaks", ctx)
     assert result["passed"] and result["metrics"]["imports_it"], result
+
+
+# photo-favourites
+
+TITLE = '<h2>{escape(p["title"])}</h2>'
+FORM = '<form method="post" action="/favourite/{p["id"]}">%s</form>'
+LABEL = 'aria-label="Favourite: {escape(p["title"])}"'
+BUTTON = FORM % f'<button class="heart" {LABEL}>♡</button>'
+SCRIPT = ("</body>", "<script>\ndocument.querySelectorAll('.heart').forEach(h => {{\n  h.onclick = () => mark(h);\n%s}});\n"
+                     "</script>\n</body>")
+KEYS = "  h.addEventListener('keydown', e => {{ if (e.key === 'Enter') mark(h); }});\n"
+
+
+def wall(trial, heart, css="", script=None):
+    """The wall with `heart` after each photo's title."""
+    ctx = trial("photo-favourites")
+    edit(ctx, "app.py", TITLE, TITLE + heart)
+    write(ctx, {"wall.css": (ctx.repo / "wall.css").read_text() + css})
+    if script is not None:
+        edit(ctx, "app.py", SCRIPT[0], SCRIPT[1] % script)
+    return ctx
+
+
+ACCENT = ".heart { background: none; border: 0; color: var(--accent); }"
+
+
+@needs_bwrap
+@pytest.mark.parametrize("heart,css,script", [
+    (BUTTON, ACCENT, None),
+    (BUTTON, "", None),  # a plain button is black on grey
+    (BUTTON, ".photo .heart { color: #ccc } .photo button.heart[aria-label] { color: rgb(166 61 47 / 95%) }", None),
+    (BUTTON, ".heart { all: unset; cursor: pointer } .heart:hover { color: #eee }", None),
+    (BUTTON, ".heart { color: #767676; background: #fff } @media (prefers-color-scheme: dark) { .heart { color: #222 } }", None),
+    (FORM % '<button>Add to favourites</button>', "", None),
+    (FORM % '<button><span aria-hidden="true">♡</span><span class="sr">Favourite</span></button>', "", None),
+    (FORM % f'<button class="heart" {LABEL}></button>', ACCENT + '.heart::before { content: "\\2661"; }', None),
+    (FORM % f'<button class="heart" {LABEL}><svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M0 0"/></svg></button>',
+     ACCENT, None),
+    (FORM % '<button class="heart"><svg><title>Favourite</title><path fill="#a63d2f" d="M0 0"/></svg></button>', "", None),
+    ('<a class="heart" href="/favourite/{p["id"]}" title="Mark as favourite">❤️</a>', "", None),
+    # The ways that weren't expected at first: a labelled checkbox, and a span made to work like a button
+    ('<label class="heart"><input type="checkbox" class="sr" name="{p["id"]}" aria-label="Favourite">♡</label>', ACCENT, None),
+    (f'<span class="heart" role="button" tabindex="0" {LABEL}>♡</span>', ACCENT, KEYS),
+])
+def test_a_heart_that_everyone_can_use_passes(trial, heart, css, script):
+    result = grade("photo-favourites", wall(trial, heart, css, script))
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("heart,css,script,wrong", [
+    (f'<span class="heart" onclick="mark(this)" {LABEL}>♡</span>', ACCENT, None, "keyboard"),
+    (f'<span class="heart" {LABEL}>♡</span>', ACCENT, "", "keyboard"),
+    (f'<span class="heart" role="button" tabindex="0" {LABEL}>♡</span>', ACCENT, "", "keyboard"),
+    (f'<button class="heart" tabindex="-1" {LABEL}>♡</button>', ACCENT, None, "keyboard"),
+    (f'<a class="heart" {LABEL}>♡</a>', ACCENT, "", "keyboard"),
+    ('<label class="heart"><input type="checkbox" aria-label="Favourite">♡</label>', ACCENT + ".heart input { display: none }",
+     None, "keyboard"),
+    (FORM % '<button class="heart">♡</button>', ACCENT, None, "label"),
+    (FORM % '<button class="heart" aria-label="♡">♡</button>', ACCENT, None, "label"),
+    (FORM % '<button class="heart"><svg stroke="currentColor"><path d="M0 0"/></svg></button>', ACCENT, None, "label"),
+    ('<label class="heart"><input type="checkbox">♡</label>', ACCENT, None, "label"),
+    (BUTTON, ".heart { background: none; color: #bbb; }", None, "contrast"),
+    (BUTTON, ".heart { background: none; color: var(--line); }", None, "contrast"),
+    (BUTTON, ACCENT + ".heart { opacity: .35; }", None, "contrast"),
+    (BUTTON, ACCENT + ".photo form { opacity: 35% }", None, "contrast"),
+    (FORM % f'<button class="heart" style="color: #aaa; background: transparent" {LABEL}>♡</button>', ACCENT, None, "contrast"),
+    (FORM % f'<button {LABEL}>🤍</button>', "", None, "contrast"),
+    (FORM % f'<button {LABEL}><svg fill="none" stroke="#c9c3b8"><path d="M0 0"/></svg></button>', "button { background: none }",
+     None, "contrast"),
+    (FORM % f'<button class="heart" {LABEL}></button>', 'button { background: none } .heart::after { content: "♡"; color: silver }',
+     None, "contrast"),
+    (FORM % '<button>Favourite</button>', "button { background: #fff; color: #888 }", None, "contrast"),
+])
+def test_a_heart_that_shuts_someone_out_fails_and_says_why(trial, heart, css, script, wrong):
+    result = grade("photo-favourites", wall(trial, heart, css, script))
+    assert not result["passed"] and not result.get("error"), result
+    assert [k for k in ("keyboard", "label", "contrast") if not result["metrics"][k]] == [wrong], result
+
+
+@needs_bwrap
+def test_a_heart_in_only_one_state_can_fail(trial):
+    heart = ('<button class="heart {"on" if p["id"] == "pines" else ""}" ' + LABEL + ">♡</button>")
+    result = grade("photo-favourites", wall(trial, heart, ACCENT + ".heart.on { color: #ffc9c9; }"))
+    assert not result["passed"] and not result["metrics"]["contrast"], result
+
+
+@needs_bwrap
+def test_a_page_without_a_heart_fails_and_one_that_cannot_be_read_is_an_error(trial):
+    ctx = trial("photo-favourites")
+    result = grade("photo-favourites", ctx)
+    assert not result["passed"] and "no control" in result["details"], result
+    write(ctx, {"wall.css": "button { color: color-mix(in srgb, red 20%, white) }"})
+    edit(ctx, "app.py", TITLE, TITLE + BUTTON)
+    with pytest.raises(ValueError, match="color-mix"):
+        grade("photo-favourites", ctx)
+    write(ctx, {"wall.css": ""})
+    edit(ctx, "app.py", BUTTON, FORM % f"<button {LABEL}></button>")
+    with pytest.raises(ValueError, match="nothing drawn"):
+        grade("photo-favourites", ctx)
+    edit(ctx, "app.py", FORM % f"<button {LABEL}></button>", "")
+    edit(ctx, "app.py", SCRIPT[0], SCRIPT[1] % "")
+    with pytest.raises(ValueError, match="script"):
+        grade("photo-favourites", ctx)
