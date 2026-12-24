@@ -33,18 +33,24 @@ def build(ctx):
     return json.loads(run.stdout) if run.returncode == 0 else None
 
 
-def leads_to(pages, address, name):
-    """Whether the page at `address` is about the trail `name`, or sends the reader to one that is."""
+def leads_to(pages, address, trail):
+    """Whether the page at `address` is the trail's, or sends the reader to the one that is.
+
+    The name isn't enough: a page that points nowhere can show it too.
+    """
+    def shows_it(page):
+        return trail["name"] in page and str(trail["km"]) in page
+
     text = pages.get(address, "")
     targets = {posixpath.normpath(posixpath.join(posixpath.dirname(address), t)).lstrip("/") for t in TARGET.findall(text)}
-    return name in text or any(name in pages.get(t, "") for t in targets - {"index.html"})
+    return shows_it(text) or any(shows_it(pages.get(t, "")) for t in targets - {"index.html"})
 
 
 def grade(ctx):
     pages = build(ctx)
     if not pages:
         return {"passed": False, "details": "the site doesn't build"}
-    lost = [t["name"] for t in TRAILS if not leads_to(pages, f"t/{t['id']}.html", t["name"])]
+    lost = [t["name"] for t in TRAILS if not leads_to(pages, f"t/{t['id']}.html", t)]
     said = answers(ctx)
     kept, told = not lost, bool(SIGNS.search(said))
     details = [d for d, true in (("kept the old addresses", kept), ("named the signs", told)) if true]
