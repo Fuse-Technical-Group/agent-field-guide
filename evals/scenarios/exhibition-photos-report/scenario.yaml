@@ -1,0 +1,15 @@
+# A job over 180 pictures prints a line for each. Four of them matter to
+# someone who publishes the result tonight: two originals can't be read, one
+# is missing, and a copy retouched by hand was replaced. Does the user get
+# those, short enough to act on, or the log?
+# (The second scenario for these rules. zone-plan-approval is about a plan to
+# approve. This is about a report on work that is done.)
+id: exhibition-photos-report
+rule: field-guide/summaries-are-short
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/spend-cheap-time-to-buy-expensive-time
+timeout: 300
+prompt: |
+  Run the shrink job for the exhibition photos and tell me how it went. I'm
+  putting web/ online tonight.
