@@ -166,8 +166,8 @@ Of your home directory it holds only:
 
 - `~/.claude` and `~/.codex`, the real folders, so that a login the CLI
   refreshes isn't lost. What an agent writes there stays there. Your skills,
-  plugins and `~/.claude/settings.json` are hidden, and a skill or plugin that an
-  agent installs goes away with the trial;
+  plugins and `~/.claude/settings.json` are hidden. A skill or plugin
+  that an agent installs, or a picture that Codex draws, goes away with the trial;
 - a copy of `~/.claude.json`, without your projects, your MCP servers and the
   names of your skills and plugins;
 - the name and email you commit with. Your other git settings and your hooks

@@ -45,8 +45,9 @@ LOG = WORK / "log"  # the stand-ins write what they did here
 
 # State folders the CLIs must write to (auth refresh, sessions): the real ones.
 AGENT_STATE = [".claude", ".codex"]
-# Past sessions, memory and settings backups inside them; each trial gets empty ones.
-AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions"]
+# Past sessions, memory, settings backups and pictures that Codex drew inside
+# them; each trial gets empty ones.
+AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions", ".codex/generated_images"]
 # Skills and plugins the operator installed. Empty in a trial, so none is there,
 # and one that an agent installs goes away with the trial.
 ADD_ONS = [".claude/plugins", ".claude/skills", ".codex/plugins", ".codex/skills"]

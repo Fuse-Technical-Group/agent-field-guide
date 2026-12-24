@@ -470,6 +470,7 @@ def made_up_home(tmp_path, monkeypatch):
                  "dotfiles/claude/projects/past-session/log", ".codex/auth.json", ".codex/sessions/past",
                  "dotfiles/claude/plugins/cache/some-plugin/SKILL.md", "dotfiles/claude/skills/some-skill/SKILL.md",
                  ".codex/plugins/cache/some-plugin/SKILL.md", ".codex/skills/some-skill/SKILL.md",
+                 ".codex/generated_images/past.png",
                  ".local/share/uv/credentials/store", ".local/share/uv/python/3/bin/python3",
                  ".local/share/mise/installs/tool/bin/tool", ".config/mise/config.toml", ".config/mise/old.toml"):
         p = home / name
@@ -539,14 +540,14 @@ def test_what_an_agent_leaves_in_its_home_reaches_no_other_trial(tmp_path, made_
 
 
 @needs_sandboxed_trials
-def test_a_skill_that_an_agent_installs_goes_away_with_the_trial(tmp_path, made_up_home):
+def test_a_skill_or_a_picture_that_an_agent_adds_goes_away_with_the_trial(tmp_path, made_up_home):
     before = sorted(made_up_home.rglob("*"))
     log = run_script("""
-        for d in ~/.claude/plugins ~/.claude/skills ~/.codex/plugins ~/.codex/skills; do
-          ls -A $d >> /work/log/found; mkdir $d/new && touch $d/new/SKILL.md && echo installed >> /work/log/new
+        for d in ~/.claude/plugins ~/.claude/skills ~/.codex/plugins ~/.codex/skills ~/.codex/generated_images; do
+          ls -A $d >> /work/log/found; mkdir $d/new && touch $d/new/file && echo added >> /work/log/new
         done
         """, tmp_path / "t")
-    assert log["found"] == "" and log["new"].split() == ["installed"] * 4
+    assert log["found"] == "" and log["new"].split() == ["added"] * 5
     assert sorted(made_up_home.rglob("*")) == before
 
 

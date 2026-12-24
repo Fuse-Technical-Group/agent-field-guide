@@ -985,8 +985,8 @@ operator's. It is writable, starts with what the system gives a new user, and
 is deleted after grading. Of the operator's home directory it holds only:
 
 - the state folders of the agent CLIs, `~/.claude` and `~/.codex`, with past
-  sessions, Claude's settings and their backups, the global instruction files,
-  and the installed skills and plugins hidden;
+  sessions, pictures that Codex drew, Claude's settings and their backups, the
+  global instruction files, and the installed skills and plugins hidden;
 - a copy of `~/.claude.json` without the folders the operator worked in, the
   logins of their MCP servers and the names of their skills and plugins;
 - the name and email the operator commits with;
