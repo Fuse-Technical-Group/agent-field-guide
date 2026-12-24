@@ -163,6 +163,13 @@ def test_codex_json_becomes_unwrapped_commands_and_messages():
     assert a.parse("not json") == []
 
 
+def test_codex_says_which_messages_answer_the_user():
+    a = agents.make("codex:gpt-6.2-sol")
+    [event] = a.parse(json.dumps({"type": "item.completed", "item": {
+        "type": "agent_message", "text": "Which one?", "phase": "final_answer"}}))
+    assert event.data == {"phase": "final_answer"}
+
+
 def report(tmp_path, records, *args):
     results = tmp_path / "results.jsonl"
     results.write_text("".join(json.dumps(r) + "\n" for r in records))

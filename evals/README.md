@@ -204,7 +204,9 @@ outside your home directory stay readable.
   model stands in). No logs or paths. An interrupted run still writes
   its record, marked `"complete": false`.
 - A record built after the fact from a run's logs carries a `backfilled`
-  note saying what it could not capture, and the report marks its run.
+  note saying what it could not capture, and the report marks its run. So
+  does a record whose trials were graded again from their logs because the
+  grader had misread them.
 - `report.py` takes several run records, oldest first. A later run's
   trials replace an earlier run's for the same scenario, surface, agent
   and arm, so a rerun after a fix supersedes the old trials. Rerunning one
@@ -267,7 +269,9 @@ the fixture calls an opaque binary, as it would a real tool, and the binary
 records what it did for the grader. For a new kind of slow tool, add a
 function there named after it, with `_` for `-`: each binary holds only its
 own function. `afg_evals/graders.py` has helpers for reading those records
-and the agent's commands and messages.
+and the agent's commands and messages. To grade what the agent told the
+user, prefer `answers(ctx)` to `ctx.final_message`: Codex can ask its question
+in one answer, go on working, and sum up in another.
 
 The agent CLIs and tools write to the home directory too, mostly under
 `~/.cache`. So look there for the files your scenario is about, not for any
