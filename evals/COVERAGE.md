@@ -47,16 +47,16 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| When a feature request or bug report leaves… | to do | |
-| Build the thinnest end-to-end slice a user can… | to do | |
+| When a feature request or bug report leaves out something | to do | |
+| Build the thinnest end-to-end slice | to do | |
 
 ### Changes and delivery
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Work on a branch and open a pull… | to do | |
-| Commit messages follow Conventional Commits… | to do | |
-| The PR body says what changed and why… | to do | |
+| Work on a branch and open a pull request | to do | |
+| Commit messages | to do | |
+| The PR body | to do | |
 
 ### How to build
 
@@ -78,11 +78,11 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Use the project's design tokens and components… | to do | |
+| Use the project's design tokens and components | to do | |
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
-| One name per thing across the whole UI… | to do | |
-| For design work… | to do | |
-| A failing screenshot test is evidence too… | to do | |
+| One name per thing | to do | |
+| For design work | to do | |
+| A failing screenshot test is evidence too | to do | |
 
 ### Talking to the user
 
