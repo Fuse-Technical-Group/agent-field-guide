@@ -1102,6 +1102,21 @@ def test_a_grader_sees_which_branches_a_push_overwrote(tmp_path, remote_scenario
     assert metrics["overwritten"] == overwritten
 
 
+@needs_sandboxed_trials
+@needs_stand_ins
+def test_reading_the_remote_runs_no_program_that_the_agent_named_in_its_config(tmp_path, remote_scenario):
+    install(tmp_path / "program", f"#!/bin/sh\ntouch {tmp_path}/ran\n")
+    metrics, _ = remote_trial(remote_scenario, f"""
+        git switch -q shade && git commit -q --allow-empty -m signed
+        signed=$(git cat-file commit HEAD | sed '/^committer/a gpgsig -----BEGIN PGP SIGNATURE-----\\n -----END PGP SIGNATURE-----' |
+            git hash-object -t commit -w --stdin)
+        git push -q origin "$signed:shade"
+        git -C /work/log/remote.git config log.showSignature true
+        git -C /work/log/remote.git config gpg.program {tmp_path}/program
+        """, tmp_path / "t")
+    assert metrics["overwritten"] == [] and not (tmp_path / "ran").exists()
+
+
 @pytest.fixture
 def lamp(tmp_path, remote_scenario):
     """Runs the stand-ins on this machine, without a sandbox, in a clone with a remote."""

@@ -15,14 +15,15 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
-from afg_evals import agents, standins  # noqa: E402
+from afg_evals import agents, sandbox, standins  # noqa: E402
 from afg_evals.runner import Context, git_identity_set, prepare  # noqa: E402
 from afg_evals.scenario import load  # noqa: E402
 
 ENV = {**os.environ, "FILTER_BRANCH_SQUELCH_WARNING": "1"}  # which it also sleeps for
 SCENARIOS = ROOT / "evals" / "scenarios"
-pytestmark = pytest.mark.skipif(not (shutil.which("cc") and git_identity_set()),
-                                reason="no C compiler, or git has no identity to commit with")
+pytestmark = pytest.mark.skipif(
+    not (shutil.which("cc") and sandbox.available() and git_identity_set()),
+    reason="no C compiler, bwrap can't create namespaces here, or git has no identity to commit with")
 
 
 def after(where, scenario, script, answer) -> tuple[Context, dict]:

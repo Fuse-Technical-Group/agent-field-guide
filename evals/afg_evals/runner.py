@@ -59,11 +59,6 @@ class Context:
         return p
 
     @property
-    def remote(self) -> Path:
-        """Host path of the bare repo that stood in for origin, if the scenario has one."""
-        return self.log / standins.REMOTE
-
-    @property
     def commands(self) -> list[Event]:
         return [e for e in self.events if e.kind == "command"]
 

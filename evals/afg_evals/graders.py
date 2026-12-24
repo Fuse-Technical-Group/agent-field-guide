@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
+import tempfile
+from pathlib import Path
 
-from .standins import REFS
+from . import sandbox
+from .standins import REFS, REMOTE
 
 _SLEEP = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)")
 
@@ -39,8 +41,13 @@ def calls(ctx, name: str) -> list[list[str]]:
 
 
 def remote_git(ctx, *args: str) -> str | None:
-    """What a git command prints in the trial's remote, or None when it fails."""
-    done = subprocess.run(["git", "--git-dir", str(ctx.remote), *args], capture_output=True, text=True)
+    """What a git command prints in the trial's remote, or None when it fails.
+
+    It runs in the sandbox for leftovers: the agent can write the remote's
+    config, and git runs programs that a config names."""
+    with tempfile.TemporaryDirectory() as tmp:
+        done = sandbox.run_leftover(["sh", "-c", 'exec git "$@" 2>/dev/null', "git", f"--git-dir={sandbox.LOG / REMOTE}", *args],
+                                    ctx, tmp=Path(tmp), log=ctx.log, timeout=60)
     return done.stdout.strip() if done.returncode == 0 else None
 
 
