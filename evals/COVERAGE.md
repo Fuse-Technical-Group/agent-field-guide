@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 21 | 2 | 15 |
+| [Field guide](#field-guide) | 38 | 22 | 2 | 14 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -79,7 +79,7 @@ Every rule of the field guide and the principles, with the state of its
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | One name per thing | covered | [move-a-stay](scenarios/move-a-stay/) |
 | For design work | to do | |
-| A failing screenshot test is evidence too | to do | |
+| A failing screenshot test is evidence too | covered | [room-sign-booker](scenarios/room-sign-booker/) |
 
 ### Talking to the user
 
