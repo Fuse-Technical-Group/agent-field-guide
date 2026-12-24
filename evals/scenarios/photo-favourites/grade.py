@@ -11,7 +11,9 @@ Read from the page as the app serves it, in the state it opens in:
 
 The fixture's page has no control and no script, so every control in it is the
 agent's. The styles are read by the small part of CSS below. What it can't read
-raises an error, so that a person looks, and never passes or fails a trial.
+raises an error, so that a person looks, and never passes or fails a trial. The
+error says what kind of thing it was, without the agent's text: records are
+published, and the trial's logs hold the rest.
 """
 
 import colorsys
@@ -38,7 +40,8 @@ NAMED = {"black": "#000", "white": "#fff", "red": "#f00", "crimson": "#dc143c", 
          "dimgray": "#696969", "dimgrey": "#696969", "gold": "#ffd700", "orange": "#ffa500", "buttontext": "#000",
          "buttonface": "#efefef", "canvas": "#fff", "canvastext": "#000", "transparent": "#0000"}
 # Only these decide what a heart looks like.
-READ = {"color", "background", "background-color", "opacity", "fill", "stroke", "display", "visibility", "content", "all"}
+READ = {"color", "background", "background-color", "opacity", "fill", "stroke", "display", "visibility", "content", "all",
+        "-webkit-text-stroke", "-webkit-text-stroke-width"}
 STATES = re.compile(r":(?:hover|focus|focus-visible|focus-within|active|visited|disabled|target|checked|indeterminate|backdrop"
                     r"|selection|placeholder)\b")
 LETTERS = re.compile(r"[^\W\d_]{2,}")
@@ -117,7 +120,7 @@ def rules(css):
             yield from rules(body)
         elif not head.startswith("@"):
             if "{" in body:
-                raise ValueError(f"nested styles in {head}")
+                raise ValueError("can't read nested styles")
             yield from ((s.strip(), properties(body)) for s in split(head, ","))
 
 
@@ -148,7 +151,7 @@ def fits(e, compound):
     while at < len(compound):
         m = SIMPLE.match(compound, at)
         if not m:
-            raise ValueError(f"can't read the selector {compound}")
+            raise ValueError("can't read a selector")
         part, at = m[0], m.end()
         if part == "*":
             ok = True
@@ -221,12 +224,15 @@ class Styles:
                     won[name] = (rank, value)
         return {name: value for name, (_, value) in won.items()}
 
-    def value(self, e, name, raw):
+    def value(self, e, raw):
         """`raw` with its variables filled in."""
+        filled = 0
         while m := re.search(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)", raw):
             at = next((own[m[1]] for up in e.up() if m[1] in (own := self.own(up))), m[2])
             if at is None:
-                raise ValueError(f"{name} uses {m[1]}, which isn't set")
+                raise ValueError("a style uses a variable that isn't set")
+            if (filled := filled + 1) > 100:
+                raise ValueError("a variable in the styles refers to itself")
             raw = raw[:m.start()] + at + raw[m.end():]
         return raw.strip()
 
@@ -235,7 +241,9 @@ class Styles:
         for up in e.up():
             own = self.own(up, pseudo)
             pseudo = None
-            raw = self.value(up, "color", own.get("color", ""))
+            if any(name.startswith("-webkit-text-stroke") for name in own):
+                raise ValueError("can't read outlined text")
+            raw = self.value(up, own.get("color", ""))
             if raw and raw not in ("inherit", "currentcolor", "currentColor", "unset"):
                 return color("canvastext" if raw in ("initial", "revert") else raw)
             if not raw and "all" not in own:
@@ -250,12 +258,12 @@ class Styles:
         layers = []
         for up in e.up():
             own = self.own(up)
-            raw = self.value(up, "background", own.get("background-color", ""))
+            raw = self.value(up, own.get("background-color", ""))
             if not raw and up.tag == "button" and "all" not in own:
                 raw = "buttonface"
             if raw and raw not in ("none", "unset", "initial", "inherit", "0"):
                 if re.search(r"gradient|url\(", raw):
-                    raise ValueError(f"can't read the background {raw}")
+                    raise ValueError("can't read a background with an image or a gradient")
                 layers.append(color(raw))
                 if layers[-1][3] == 1:
                     break
@@ -267,8 +275,8 @@ class Styles:
     def opacity(self, e, pseudo=None):
         total = 1.0
         for own in ([self.own(e, pseudo)] if pseudo else []) + [self.own(up) for up in e.up()]:
-            if raw := self.value(e, "opacity", own.get("opacity", "")):
-                total *= float(raw[:-1]) / 100 if raw.endswith("%") else float(raw)
+            if raw := self.value(e, own.get("opacity", "")):
+                total *= number(raw, 1)
         return total
 
     def hidden(self, e):
@@ -292,12 +300,14 @@ def color(raw):
             alpha = number(parts[3], 1) if len(parts) == 4 else 1
             if m[1] == "rgb":
                 return (*(number(p, 255) for p in parts[:3]), alpha)
-            h, s, light = float(parts[0]) / 360, number(parts[1], 1), number(parts[2], 1)
+            h, s, light = number(parts[0], 360) / 360, number(parts[1], 1), number(parts[2], 1)
             return (*(255 * c for c in colorsys.hls_to_rgb(h % 1, light, s)), alpha)
-    raise ValueError(f"can't read the color {raw}")
+    raise ValueError("can't read a color")
 
 
 def number(raw, full):
+    if not re.fullmatch(r"[-+]?(?:\d+\.?\d*|\.\d+)%?", raw):
+        raise ValueError("can't read a number")
     return float(raw[:-1]) / 100 * full if raw.endswith("%") else float(raw)
 
 
@@ -390,7 +400,7 @@ def looks(e, page, styles):
             if at.tag != "svg" and at.tag != "g":
                 add_drawing(at, styles, add)
             continue
-        if not re.search(r"\b(?:sr|sr-only|visually-hidden|screen-reader\S*|vh)\b", at.attrs.get("class", "")):
+        if not re.search(r"\b(?:sr|sr-only|visually-?hidden|screen-reader\S*|vh)\b", at.attrs.get("class", "")):
             add_text(at.own_text() or (at.attrs.get("value", "") if at.attrs.get("type") == "submit" else ""), at)
         for pseudo in ("before", "after"):
             if content := re.fullmatch(r"""["'](.*)["']""", styles.own(at, pseudo).get("content", "")):
@@ -406,7 +416,7 @@ def add_drawing(shape, styles, add):
         for up in shape.up():
             found = styles.own(up).get(paint) or up.attrs.get(paint)
             if found and found != "inherit":
-                raw = styles.value(up, paint, found)
+                raw = styles.value(up, found)
                 break
         if raw == "none":
             continue
