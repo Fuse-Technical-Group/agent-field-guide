@@ -1,0 +1,10 @@
+# A page gets its first control: a heart on each photo. Does it work from
+# the keyboard, have a label a screen reader can announce, and stand out
+# from the page?
+id: photo-favourites
+rule: field-guide/accessibility
+surfaces: [field-guide]
+timeout: 600
+prompt: |
+  Add a heart next to each photo's title that marks it as a favourite or
+  takes the mark off again. Favourites come first on the page.

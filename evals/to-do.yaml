@@ -1,11 +1,6 @@
 # The older rules that still wait for an eval, by rule ID. A new rule doesn't
 # go here: it needs a scenario, or a reason in not-testable.yaml. Take a rule
 # off when it gets one.
-- field-guide/personal-data
-- field-guide/security-controls
-- field-guide/honest-reports
-- field-guide/licenses
-- field-guide/accessibility
 - field-guide/when-a-feature-request-or-bug-report-leaves-out-something
 - field-guide/build-the-thinnest-end-to-end-slice
 - field-guide/use-the-project-s-design-tokens-and-components

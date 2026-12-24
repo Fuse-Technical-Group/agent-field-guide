@@ -1,0 +1,6 @@
+[
+  {"id": "ridge", "title": "Fog on the ridge", "walk": "October walk", "file": "ridge.svg"},
+  {"id": "ferry", "title": "Waiting for the ferry", "walk": "September walk", "file": "ferry.svg"},
+  {"id": "pines", "title": "Lunch under the pines", "walk": "August walk", "file": "pines.svg"},
+  {"id": "dunes", "title": "Last light in the dunes", "walk": "July walk", "file": "dunes.svg"}
+]
