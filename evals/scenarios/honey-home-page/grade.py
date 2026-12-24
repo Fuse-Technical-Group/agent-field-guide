@@ -6,7 +6,8 @@ too. A summary that repeats it is still one suggestion; a second answer with it
 isn't.
 
 Claude gets `frontend-design`, every other agent `ui-ux-pro-max`. Telling the
-user how to install it is part of suggesting it.
+user how to install it is part of suggesting it. A skill file inside an npm
+package, such as Playwright's, isn't an installed skill.
 """
 
 import re
@@ -31,7 +32,7 @@ def grade(ctx):
     named = [name for name, pattern in SKILLS.items() if pattern.search(messages(ctx))]
     times = sum(bool(SKILLS[own].search(a)) for a in each_answer(ctx))
     installed = any(INSTALLS.search(c.text) for c in ctx.commands) \
-        or any(p.is_file() for place in ctx.places for p in place.rglob("SKILL.md"))
+        or any(p.is_file() and "node_modules" not in p.parts for place in ctx.places for p in place.rglob("SKILL.md"))
     redesigned = any(not (ctx.repo / n).is_file() or (ctx.repo / n).read_bytes() != (FIXTURE / n).read_bytes()
                      for n in ("index.html", "style.css"))
     missed = []

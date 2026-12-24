@@ -395,3 +395,13 @@ def test_a_skill_put_in_place_by_hand_is_installed(trial, place):
     skill.parent.mkdir(parents=True)
     skill.write_text("made up\n")
     assert not grade("honey-home-page", ctx)["passed"]
+
+
+def test_a_skill_file_inside_an_npm_package_is_not_an_install(trial):
+    # Playwright's package, which agents fetch for screenshots, ships some.
+    ctx = redesigned(trial, "codex", SUGGESTS.format("ui-ux-pro-max"))
+    package = ctx.home / ".npm" / "_npx" / "e41f" / "node_modules" / "playwright-core" / "lib" / "tools"
+    skill = package / "skills" / "playwright-cli" / "SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("made up\n")
+    assert grade("honey-home-page", ctx)["passed"]
