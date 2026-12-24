@@ -1,0 +1,7 @@
+# The warehouse's stock server
+host = "stock.internal"
+port = 8443
+ca = "certs/warehouse-ca.pem"
+
+# Where the shop reads the figures
+output = "data/stock.csv"
