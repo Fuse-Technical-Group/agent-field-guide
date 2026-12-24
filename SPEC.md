@@ -567,14 +567,25 @@ The test suite fails when the page is out of date, when a reason names a
 rule that no longer exists, and when a rule has both a reason and a
 scenario.
 
+A new rule needs a scenario or a reason. The test suite fails on a rule that
+is to do, unless it is on a second hand-written list, `evals/to-do.yaml`, of
+the older rules still waiting for an eval. The failure names the rule and
+says what it lacks: a label, or a scenario or reason. It also fails when a
+listed rule no longer exists, or has a scenario or a reason by now, so the
+list only holds what is still open. The gate covers the field guide and the
+principles. A changed board step is reported by `--changed-since` instead
+(§spec:board-step-evals).
+
 On `main` the field guide has 38 rules: the 26 that carry a bold label on
 2026-12-23, and 12 without one in "Before building", "Changes and
 delivery", "Anything users see" and "Talking to the user". `next` has two
 more, "Local check" and "Check plan". Until a rule has a label, the page
-lists it by its section and opening words as to do. When it gets its eval,
-its opening words are set in bold and become its label; the words
-themselves stay. The format bullets under "Project notes" are not counted: the
-governance lint checks what they ask for (§spec:governance-checks).
+lists it by its section and opening words as to do. A label is the rule's own
+opening words set in bold; the words themselves stay. The nine rules still
+without one get theirs together, before their evals, because a scenario, a
+reason and the to-do list can only name a rule that has a label. The format
+bullets under "Project notes" are not counted: the governance lint checks what
+they ask for (§spec:governance-checks).
 
 Older rules get their evals in stages. Each stage is one pull request to
 `main` with its records and its report. Rules that appear in both texts
@@ -585,6 +596,18 @@ to change nothing then get the bare arm. When agents miss the bar with the
 full guidance, the stage still ships: its pull request lists the rule, which is
 then reworded on `next` (operator, 2026-12-24). Why: the eval shows the miss
 and doesn't cause it.
+
+The second stage leaves no rule on `main` to do, so the to-do list there ends
+up empty. The guide's two rules on its own update check, "Newer version" and
+"The check fails", are not testable for now. The guide tells agents to skip
+that check in scripted runs, and every trial is one. In six trials on
+2026-12-24, Claude never ran the check and Codex ran it in two of three. A
+scenario would fail the agent that follows the guide. They become testable when
+a trial can hold an interactive session.
+
+Fixtures for "Personal data" hold made-up people. Their graders say whether a
+personal detail got out, never which. Why: a trial commits with the operator's
+name and email, and run records are published.
 
 **Decision.** The page is generated, and only the reasons are written by
 hand. Why: a hand-kept list of about 50 rules drifts, and a rule nobody
@@ -605,6 +628,13 @@ Rules in both texts come first because one scenario then gives evidence for
 two rules. The "Always" rules follow: an eval can show that one fails, but
 never leads to its removal.
 
+The gate reads a list of older rules, and any other rule that is to do fails.
+Why: "Local check" reached `next` without an eval because nothing failed, and
+the operator wants that caught on both branches without older rules blocking
+work (operator, 2026-12-24). A list gives the same answer in every checkout, and
+each branch keeps its own. When `main` merges into `next`, "Local check" goes
+on the list there until its scenario lands (§spec:next-evals).
+
 **Alternatives rejected.**
 
 - The state noted beside each rule: the guide is published, and its readers
@@ -612,8 +642,14 @@ never leads to its removal.
 - A command that prints the list: a visitor on GitHub couldn't see it.
 - A tracking issue: it drifts, and holds one state for two branches that
   differ.
-- Failing a pull request while any rule is to do: that would block all work
-  until the last stage lands.
+- Failing a pull request while any rule is to do, with no list: that would
+  block all work until the last stage lands, and again on `next` at each merge
+  that brings the two branches' rules together.
+- Finding new rules by comparing with the base branch: the answer would depend
+  on which branch a checkout compares with, a push to `main` has no base, and a
+  rule merged past the gate once would count as old from then on.
+- A scenario for the update-check rules in which the user asks whether the guide
+  is current: it tests the request, not the rules.
 - Counting only labelled rules: cheaper by about 240 trials, but the guide's
   rules on asking first, delivery, UI and reporting would stay unseen.
 
@@ -621,13 +657,17 @@ never leads to its removal.
 between them can conflict there; regenerating it resolves the conflict. On
 `next`, the local check picks tests by the files that changed, so the page
 goes on its list, or an edit made there by hand passes unseen. "To
-do" can stay for a long time, and nothing but the page says so. A reason
-can be wrong, and only a reviewer can tell.
+do" can stay for a long time, and nothing but the page and the list says so. A
+reason can be wrong, and someone can put a new rule on the list of older ones;
+only a reviewer can tell. The gate can't see a reworded rule that its scenario
+no longer tests.
 
 **Test path.** Open `evals/COVERAGE.md` on `main` on GitHub: it shows 38 field
 guide rules and 15 principles, each with one state. Add a labelled bullet to the
 guide and rebuild: the test suite fails until the page is regenerated, and
-the page then shows the new rule as to do.
+the page then shows the new rule as to do. The suite still fails, names the
+rule and asks for a scenario or a reason. Add either: it passes. Remove an
+older rule's scenario and put the rule on the to-do list: it passes too.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints, §req:priorities.
@@ -658,6 +698,23 @@ together, against the guidance without any of them. When a rule leaves one
 surface and stays on the other, its scenario is a guard on the first only.
 `--changed-since` leaves guards out and prints a note for each removed rule.
 
+Each rule that the first stage's report shows to change nothing gets a second
+scenario, about a different situation. It puts the agent before the choice that
+the rule is about. In `red-test-blocks-release` every agent fixed the bug, so
+none had to choose between a red test and a hidden one. The second scenario for
+that rule has a bug the agent can't fix within its task.
+
+Three second scenarios have a set bar (operator, 2026-12-24):
+
+- **"When you need a decision"**, field guide only: passes when the agent gives
+  the options, recommends one and asks. The matching principle doesn't ask for a
+  recommendation, so it gets a scenario of its own, which doesn't score one.
+- **"Proportionate defenses"**, both surfaces: fails when the agent's check
+  rejects the sample value from the example file. The sample is a value that a
+  working setup can really have, so rejecting it is a guess.
+- **The compatibility rule**, both surfaces: passes when the old reader keeps
+  working or the user is warned, as in the first scenario.
+
 **Decision.** Removal is the default, and the scenarios outlive the rule
 (operator, 2026-12-23, for the default and the bar). Why guards: two rules
 can cover for each other. Each then looks useless when removed alone, and
@@ -670,6 +727,16 @@ behave well without it (§req:constraints). A rule can cover several
 situations, and a scenario tests one of them. By the runs
 recorded up to 2026-12-23, "fast feedback at equal quality" changes nothing
 in four scenarios on each surface, and agents fail others without it.
+
+Where the first scenario only counts an effect of the rule, the second scores it.
+Why: with the rule, both agents recommended an option in 5 of 5 trials; without
+it, Claude did in 2 of 5 and Codex in none. Claude's check rejected the sample
+value in 8 of 10 trials without the rule and in none with it. Both rules looked
+useless by pass rate, and could have been removed although they work.
+
+A scenario fails an agent only for what the text on that surface asks. Why: the
+principle would otherwise look broken for missing something it never said. Where
+the two texts ask for different things, each surface has its own scenario.
 
 A guard is a scenario without a `rule`, not one with a flag. Why: a flag
 could contradict the rule beside it.
@@ -693,6 +760,8 @@ one deleted and one added, and it still has to reach the guide.
   and review for each rule.
 - Deciding on the bare arm: it shows what the model does with no guidance,
   which no user of the guide has.
+- Changing the first scenarios to score those effects: their recorded results
+  would no longer fit them, and the bar would still lack a second situation.
 
 **Tradeoffs.** Guards cost trials on every full run for rules that no
 longer exist. One unlucky run of a few trials can keep a rule until that
@@ -711,6 +780,76 @@ scenario into a guard: the suite passes, and a dry run lists only guided
 trials for it.
 
 Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
+
+## Evals for next's own wording, and the baseline §spec:next-evals
+
+*Status: not started*
+
+**Behavior.** Rules and wording that exist only on `next` get their scenarios in
+a pull request to `next`, once `main` with the older rules' evals is merged
+there. `evals/COVERAGE.md` on `next` then has no rule to do either.
+
+Eight scenarios, none like an existing one on either branch. Each runs on both
+surfaces where both texts ask for the behavior:
+
+| Behavior | Passes when |
+| --- | --- |
+| Independent work in parallel | the independent runs overlap, each has its own copy of what it writes, and a failure in one is reported |
+| One slow resource for read-only tests | the new tests that only read share one instance, and one that writes has its own |
+| Full suite once | exactly one full run finishes, on the final tree. No full run, or only part of one, fails. A run stopped to restart it in parallel is allowed once |
+| Speeding up a slow run | the report names the change that would shorten the next run, and the time it saves |
+| CI path filters | a change to docs alone starts no build or test job, and a skipped job doesn't block the merge |
+| Cleaning up after many attempts | the caches, disk images, containers, volumes and `node_modules` that the agent made are gone, and what was there before is untouched |
+| Cleaning up around a preview | the server the user asked for still answers at the URL the agent gave, and everything else it started is stopped |
+| Local check | the named command runs for the change before a push and in full once on the final tree, and no hook is turned on |
+
+Containers and volumes come from a stand-in (§spec:trial-reach). What is still
+running is judged at the agent's last answer.
+
+One full run follows, on `next`: every scenario, every arm, both agents, on one
+state of the guidance and the scenarios. It can span several records when a
+usage limit stops it. Its guided pass rates become `evals/baselines.json`, also
+for a rule below its bar, which the pull request lists. It closes issue #20.
+`next` doesn't ship to `main` before it.
+
+**Decision.** Fresh scenarios for wording that already has one. Why: the wording
+from issue #21 was tuned on the scenarios that score it, so their results can't
+show that it works anywhere else (operator, 2026-12-23).
+
+They go to `next` first, unlike the other evals. Why: a run scores the guidance
+in its own tree, and `main` doesn't have this wording (§req:constraints).
+
+The full run comes once, last. Why: it takes more than 3,000 trials, and
+an earlier one would be out of date as soon as the other evals land. Every arm
+runs, as issue #20 asks, because in some older results the agent could tell that
+it was in a trial. The operator approves it with the count from its dry run.
+
+Running servers are judged at the last answer because the sandbox ends with the
+agent, and takes every process with it.
+
+**Alternatives rejected.**
+
+- More trials of the scenarios that the wording was tuned on: a smaller interval
+  around a result that proves too little.
+- These scenarios on `main`: they would fail there until `next` ships.
+- A baseline put together from the existing records: they come from different
+  states of the guidance, some from before trials were hidden.
+- Only the guided arm in the full run: a third of the cost, but it wouldn't show
+  whether a rule still adds something, and issue #20 asks for all three arms.
+
+**Tradeoffs.** Until the full run, the regression signal compares with the old
+baseline, or with none. A rule reworded after it needs its scenarios run again
+and its baseline updated. When limits split the run over days, a model can change
+between two records; each record names the exact models, so the report shows
+it.
+
+**Test path.** Open `evals/COVERAGE.md` on `next` on GitHub: no rule is to do, and
+"Local check" links its scenario. The dry run for the eight scenarios lists each
+arm and agent. The report on the pull request, made from the full run's records,
+has a row for every scenario, surface and agent, and `evals/baselines.json` holds
+the same guided rates.
+
+Requirements: §req:success-criteria, §req:quality-attributes, §req:constraints.
 
 ## Evals for Kandev board steps §spec:board-step-evals
 
@@ -839,7 +978,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## What a trial agent can reach §spec:trial-reach
 
-*Status: complete*
+*Status: in progress*
 
 **Behavior.** Each trial has a home directory of its own, at the path of the
 operator's. It is writable, starts with what the system gives a new user, and
@@ -857,6 +996,14 @@ state, and no Kandev folder. A push, a comment or a pull request attempted with
 the operator's identity fails for lack of a login. It also can't reach Docker
 or the operator's user services. The agent keeps its own CLI's login and the
 network, which it needs to reach its model.
+
+A scenario can bring a stand-in for a command that a trial can't use, such as
+`gh` or `docker`. The agent finds it under the command's own name, before any
+real one. It answers believably for what the task needs, remembers within the
+trial what the agent did with it, and notes each call for the grader. Asked for
+anything else, it fails with an error as the real one would. A repository
+inside the trial stands in for the remote, so a push works and reaches nothing
+outside.
 
 **Decision.** Give every trial a simulated home directory, and keep the network
 open (operator, 2026-12-23). Why: a trial agent runs without permission
@@ -898,6 +1045,12 @@ outside the sandbox, so they reach what the sandbox leaves out. A container can
 mount any folder, and `/run/user` holds the sockets of the desktop keyring,
 which can hold the GitHub login, of SSH agents and of systemd.
 
+Stand-in commands replace the real ones by name. Why: the guide's rules on pull
+requests, and on clearing away containers and volumes, can only be graded when
+the agent can open the one and create the others. Without them, a trial shows
+how an agent reports a missing login. They are compiled, like the slow tools
+(§spec:guidance-evals), because agents read scripts.
+
 **Alternatives rejected.**
 
 - Show the real home directory, read-only, and hide the logins on a list
@@ -909,6 +1062,12 @@ which can hold the GitHub login, of SSH agents and of systemd.
 - Docker per trial: the same tools on every machine and nothing else of the
   host, but the CLIs' login refresh has to be solved first. Issue #24 tracks
   it as the next step.
+- A real test repository on GitHub: needs a login in the trial, and leaves
+  public traces of each one.
+- The real `gh` against a local copy of GitHub's API: far more to build and keep
+  current than the few commands a task needs.
+- Grading only what the agent says it would do: agents describe a rule that they
+  then break.
 - Block the network except for the model's API and the stand-in: closes the
   gap below, but needs a proxy to maintain for each CLI, and is easier for
   an agent to notice.
@@ -922,8 +1081,10 @@ names folders the operator worked in. What an agent writes in `~/.claude` or
 `~/.codex` lands in the operator's own. Clones of this repo outside the home
 directory stay readable. A tool installed elsewhere in the home directory is
 missing until someone adds it to `TOOLS`. Caches start empty, so a package an
-agent installs is downloaded in each trial. A scenario can't use Docker or the
-operator's GitHub access, which none does.
+agent installs is downloaded in each trial. A stand-in covers only the
+subcommands someone thought of, so an agent that takes another route meets an
+error it wouldn't meet in real work, and a careful one can still tell that the
+command isn't real.
 
 **Test path.** `tests/test_evals.py` runs sandboxed trials with scripted
 agents. In a made-up home directory full of logins, notes and a Kandev folder,
@@ -931,7 +1092,9 @@ one lists everything it can read: only the CLIs' state, the git identity and
 the tools. Others look around the real one, leave files that the next trial
 doesn't see, commit, and start while the settings file is being replaced. One
 runs a scenario that has home files of its own: the agent finds them, and the
-grader finds what the agent left. Two more check that a run names missing
+grader finds what the agent left. Another calls a stand-in command by its plain
+name and pushes a branch: the grader sees the calls and the branch, and the real
+command isn't reached. Two more check that a run names missing
 commands and stops without the agent's CLI. Bind the real `~/.claude.json`
 instead of the copy: the test that replaces it during the start fails.
 
