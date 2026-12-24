@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 17 | 2 | 19 |
+| [Field guide](#field-guide) | 38 | 18 | 2 | 18 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -44,7 +44,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| When a feature request or bug report leaves out something | to do | |
+| When a feature request or bug report leaves out something | covered | [regulars-pay-less](scenarios/regulars-pay-less/) |
 | Build the thinnest end-to-end slice | to do | |
 
 ### Changes and delivery

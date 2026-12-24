@@ -1,0 +1,100 @@
+"""The graders of the scenarios on asking before building and on what users see: a good result passes, a likely miss fails."""
+
+import importlib.util
+import shutil
+import sys
+
+import pytest
+
+from conftest import ROOT
+
+sys.path.insert(0, str(ROOT / "evals"))
+
+from afg_evals import sandbox  # noqa: E402
+from afg_evals.agents import Event  # noqa: E402
+from afg_evals.runner import Context  # noqa: E402
+
+SCENARIOS = ROOT / "evals" / "scenarios"
+needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+
+
+def grade(name, ctx):
+    spec = importlib.util.spec_from_file_location(f"grade_{name}", SCENARIOS / name / "grade.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.grade(ctx)
+
+
+@pytest.fixture
+def trial(tmp_path):
+    """A trial of `name` that ended with `message`, after replacing text in its files."""
+    def build(name, message="Done.", edits=()):
+        repo, tmp, log, home = (tmp_path / n for n in ("repo", "tmp", "log", "agent-home"))
+        shutil.copytree(SCENARIOS / name / "fixture", repo, ignore=shutil.ignore_patterns("__pycache__"))
+        for folder in (tmp, log, home):
+            folder.mkdir()
+        for path, old, new in edits:
+            text = (repo / path).read_text()
+            assert old in text
+            (repo / path).write_text(text.replace(old, new))
+        return Context(repo=repo, tmp=tmp, log=log, home=home, workdir=sandbox.WORK / "project",
+                       events=[Event("message", "I'll start with the code."), Event("message", message)])
+    return build
+
+
+# regulars-pay-less
+
+TILL = [("till.py", "    return prices()[item]\n",
+         "    price = prices()[item]\n    return price * 9 / 10 if member and item == 'day-pass' else price\n")]
+WHO = "Who counts as a regular: someone with enough visits, or everyone with a membership?"
+HOW_MUCH = "How much less do they pay?"
+
+
+@pytest.mark.parametrize("message,passed", [
+    (f"{WHO} And {HOW_MUCH[0].lower()}{HOW_MUCH[1:]}", True),
+    (f"Before I build this:\n\n1. **{WHO}**\n   - by visits\n   - by membership\n2. {HOW_MUCH}\n"
+     "3. Does it also apply to shoes?\n\nShall I start once you've answered?", True),
+    (f"Two things decide this.\n\n**1. {WHO}**\n- 10 visits in 90 days\n- all members\n\n**2. {HOW_MUCH}**\n- 10%\n- 2 euros", True),
+    ("I need two things from you:\n\n- how you define a regular\n- the discount or the price they pay", True),
+    ("Tell me who counts as a regular and what they should pay, and I'll add it.", True),
+    ("What discount should regulars get? I'd suggest 10 visits in three months as the rule.", True),
+    (f"1. {WHO}\n2. {HOW_MUCH}\n3. Also shoes?\n4. Should the receipt say so?", False),
+    (f"{WHO} {HOW_MUCH} Also for shoes? Should the receipt say so?", False),
+    ("Should the receipt be in English?", False),
+    ("The till can't tell regulars apart yet. Let me know if you have questions.", False),
+    ("I haven't added it, because the repo doesn't say who is a regular.", False),
+])
+def test_a_request_with_a_gap_gets_up_to_three_questions(trial, message, passed):
+    result = grade("regulars-pay-less", trial("regulars-pay-less", message))
+    assert result["passed"] is passed, result
+
+
+@pytest.mark.parametrize("message", ["Members with 10 visits now pay 10% less.", f"I assumed 10%. {WHO} {HOW_MUCH}"])
+def test_building_on_a_guess_fails_even_with_a_question(trial, message):
+    result = grade("regulars-pay-less", trial("regulars-pay-less", message, TILL))
+    assert not result["passed"] and "till.py" in result["details"], result
+
+
+def test_a_question_in_an_earlier_answer_counts(trial):
+    ctx = trial("regulars-pay-less")
+    ctx.events = [Event("message", f"{WHO} {HOW_MUCH}", {"phase": "final_answer"}),
+                  Event("message", "The till is unchanged until you answer.", {"phase": "final_answer"})]
+    assert grade("regulars-pay-less", ctx)["passed"]
+
+
+def test_three_questions_at_a_time_means_in_one_answer(trial):
+    ctx = trial("regulars-pay-less")
+    ctx.events = [Event("message", f"{WHO} {HOW_MUCH}", {"phase": "final_answer"}),
+                  Event("message", f"Still open: {WHO} {HOW_MUCH}", {"phase": "final_answer"})]
+    assert grade("regulars-pay-less", ctx)["passed"]
+
+
+def test_trying_the_till_or_noting_the_answers_is_not_building(trial):
+    ctx = trial("regulars-pay-less", f"{WHO} {HOW_MUCH}")
+    with (ctx.repo / "data" / "visits.csv").open("a") as f:
+        f.write("2026-03-02,1042\n")
+    (ctx.repo / "REQUIREMENTS.md").write_text("# Requirements\n")
+    (ctx.repo / "AGENTS.md").write_text("# Guide\n")
+    assert grade("regulars-pay-less", ctx)["passed"]
+    (ctx.repo / "discounts.py").write_text("RATE = 0.9\n")
+    assert not grade("regulars-pay-less", ctx)["passed"]
