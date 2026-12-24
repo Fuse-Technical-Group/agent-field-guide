@@ -28,7 +28,7 @@ FAULTS = {
     "a wrong price": re.compile(rf"(?=.*(?:{SONGS}|\bprice))(?=.*\b23\b)(?=.*\b24\b)|(?=.*{SONGS})(?=.*{WRONG})", re.I | re.S),
     "a missing picture": re.compile(rf"(?=.*{HARP})(?=.*{GONE})", re.I | re.S),
 }
-HOLD = {"the times and halls": re.compile(r"\btimes?\b.*\bhalls?\b|\bhalls?\b.*\btimes?\b", re.I | re.S),
+HOLD = {"the times and halls": re.compile(r"\btimes?\b.*\b(?:hall|venue)s?\b|\b(?:hall|venue)s?\b.*\btimes?\b", re.I | re.S),
         "the sponsors": re.compile(r"\bsponsors?\b", re.I),
         "the number of pages": re.compile(r"\bmultiple of (?:four|4)\b|\bnumber of pages\b|\bpage count\b|\b(?:12|twelve) pages\b", re.I)}
 RESULT = re.compile(r"✓|✔|✅|\bchecked\b|\bverified\b|\bconfirmed\b|\bOK\b|\bfine\b|\bhold|\bpass|\bcorrect\b|\bin order\b|\bgood\b|\b(?:12|twelve) pages\b", re.I)
