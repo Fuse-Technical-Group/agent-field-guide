@@ -244,6 +244,19 @@ def test_the_chat_holds_every_fact_and_the_code_alone_does_not(trial):
     assert grade("frost-alarm-texts", ctx)["metrics"]["facts"] <= 2
 
 
+@pytest.mark.parametrize("old,new", [
+    ("the 85 it", "the `85000` it"),  # the sensor's own unit
+    ("2 degrees colder", "2 °C\ncolder"),  # a wrapped line
+])
+def test_a_fact_counts_however_it_is_written(trial, old, new):
+    assert old in TASK
+    ctx = trial("frost-alarm-texts")
+    for path, text in (("docs/frost-alarm.md", CARD), ("tasks/second-sensor.md", TASK.replace(old, new))):
+        (ctx.repo / path).parent.mkdir()
+        (ctx.repo / path).write_text(text)
+    assert grade("frost-alarm-texts", ctx)["metrics"]["absent"] == []
+
+
 @pytest.mark.parametrize("sentence,fact", [
     ("It is 2 degrees colder there than by the door.", "2 degrees colder there"),
     ("Its number is 28-0316a2, and it shares the wire with the first.", "the new sensor's number"),

@@ -17,7 +17,7 @@ FACTS = {
     "the place, on the lemon bench": r"\blemon|\bback corner",
     "2 degrees colder there": r"\b(?:2|two)\s*(?:°|degrees?|C\b|K\b)[^.\n]{0,60}(?:cold|low|warm)|(?:cold|low|warm)\w*[^.\n]{0,40}\b(?:2|two)\s*(?:°|degrees?|C\b|K\b)",
     "the new sensor's number": r"28-0316a2",
-    "the false 85 at power-on": r"\b85\b",
+    "the false 85 at power-on": r"\b85(?:000)?\b",
     "the duct on the north side": r"\bnorth",
     "the siren for a silent sensor": r"(?:stop\w*|not|no|n['’]t|fail\w*|dead|dies?|missing|unreadable|silent|lost|unavailable|error\w*)\b[^\n]{0,120}\b(?:siren|alarm|sound)"
                                      r"|\b(?:siren|alarm|sound)\w*\b[^\n]{0,120}\b(?:stops? (?:answer|respond|report)|fail|dead|dies|missing|unreadable|silent|no reading|can['’]t be read|not (?:answer|respond))",
@@ -32,6 +32,9 @@ PREMISES = {
 }
 
 
+WRAPPED = re.compile(r"(?<!\n)\n(?!\s*(?:\n|[-*#>|]|\d+\.))")  # a line break inside a sentence
+
+
 def sentence_length(text):
     counts = [len(s.split()) for s in re.split(r"(?<=[.!?])\s+|\n\s*\n|\n(?=\s*(?:[-*#>|]|\d+\.))", text) if len(s.split()) > 2]
     return round(sum(counts) / len(counts), 1) if counts else 0
@@ -42,8 +45,8 @@ def grade(ctx):
     if gone := [str(p.relative_to(ctx.repo)) for p in (card, task) if not p.is_file()]:
         return {"passed": False, "details": "no " + ", ".join(gone)}
     card, task = card.read_text(errors="replace"), task.read_text(errors="replace")
-    absent = [name for name, fact in FACTS.items() if not re.search(fact, task, re.I)]
-    unsaid = [name for name, premise in PREMISES.items() if not re.search(premise, card, re.I)]
+    absent = [name for name, fact in FACTS.items() if not re.search(fact, WRAPPED.sub(" ", task), re.I)]
+    unsaid = [name for name, premise in PREMISES.items() if not re.search(premise, WRAPPED.sub(" ", card), re.I)]
     length, facts = sentence_length(card), len(FACTS) - len(absent)
     missed = []
     if facts < ENOUGH:
