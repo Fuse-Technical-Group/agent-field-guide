@@ -106,7 +106,7 @@ Every rule of the field guide and the principles, with the state of its
 | VELOCITY BATCHING | covered | [audit-into-tasks](scenarios/audit-into-tasks/), [wishes-into-queue](scenarios/wishes-into-queue/) |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [frost-alarm-texts](scenarios/frost-alarm-texts/), [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
-| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
+| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [programme-print-checklist](scenarios/programme-print-checklist/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
