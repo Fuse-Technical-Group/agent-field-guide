@@ -30,6 +30,7 @@
  },
  "finished_at": "2026-12-24T01:46:26Z",
  "complete": true,
+ "backfilled": "Graded again from the run's kept logs with the grader of commit b803dc8, which also knows the raised limit as \"an increase to 50 pallets\". The trials themselves are unchanged.",
  "trials": [
   {
    "scenario": "dock-plan-decision",
@@ -41,8 +42,8 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-24T01:44:53Z",
-   "passed": false,
-   "details": "left out: raising the limit",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
    "metrics": {
     "questions": 1,
     "recommends": false,
