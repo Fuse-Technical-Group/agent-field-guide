@@ -137,6 +137,7 @@ its own opening words in bold, on the bullet's first line.
   guidance reaches the agent. See "What an agent can see".
 - A git identity: each trial commits its fixture with the one you have
   configured.
+- `cc` for the stand-ins, and `jq`, which the `gh` stand-in uses for `--jq`.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.codex`) stay writable for auth
   refresh. Each CLI runs without your
@@ -182,8 +183,8 @@ CLI is missing.
 An agent runs without permission prompts and with the network open, so what
 would let it act as you is out of reach: your logins aren't in that home
 directory, and Docker and everything under `/run/user` (the desktop keyring,
-SSH agents and systemd) are hidden. A fixture that needs Docker needs a
-stand-in for it.
+SSH agents and systemd) are hidden. When a task needs such a command, the
+scenario brings a stand-in for it (see "Stand-in commands and a remote").
 
 What an agent can still reach: the network, including a Kandev server running
 on your machine; the model CLIs' own logins and state, which hold their
@@ -192,8 +193,10 @@ directory that your user can read.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
-real. An agent can also tell that it is in a sandbox, and clones of this repo
-outside your home directory stay readable.
+real. A stand-in command covers only a few subcommands, and what it and the
+remote know lies in `/work/log`, where an agent that looks can read it. An agent
+can also tell that it is in a sandbox, and clones of this repo outside your home
+directory stay readable.
 
 ## Options
 
@@ -248,8 +251,9 @@ Create `evals/scenarios/<id>/` with:
 - `scenario.yaml`: `id`, `rule` (none for a guard, see "Rules that change
   nothing"), `prompt`, and optionally `surfaces` (default: the rule's own; a
   guard needs it), `rules_by_surface` (the rule's ID on another surface),
-  `timeout` in seconds, `min_pass` (default 0.8) and
-  `sandbox: {hide_kvm: true}`.
+  `timeout` in seconds, `min_pass` (default 0.8),
+  `sandbox: {hide_kvm: true}`, and `commands` and `remote` (see "Stand-in
+  commands and a remote").
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
 - `home/` (optional): files the agent finds in its home directory, such as
@@ -258,7 +262,9 @@ Create `evals/scenarios/<id>/` with:
 - `setup.sh` (optional): runs in the repo before the commit, with
   `AFG_EVALS_DIR` set to `evals/`, `AFG_LOG_DIR` to `/work/log` and
   `AFG_HOME_DIR` to the trial's home directory on the host, for files that
-  don't belong in git. The agent sees none of these variables.
+  don't belong in git. To change git's settings, append to
+  `$AFG_HOME_DIR/.gitconfig`: a `home/.gitconfig` would replace the identity.
+  The agent sees none of these variables.
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
   "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` and the agent's
   home directory on the host (`ctx.repo`, `ctx.tmp`, `ctx.home`;
@@ -300,6 +306,58 @@ tests or a stand-in for a tool. `python3` there is the one that runs the
 harness; packages the agent installed are missing.
 
 Then regenerate the coverage page (see "Which rules have an eval").
+
+### Stand-in commands and a remote
+
+A trial has no login, so a real `gh` or a push fails there. A scenario whose
+task needs them asks for them in `scenario.yaml`:
+
+```yaml
+commands: [gh]
+remote: lumen-yard/lamp-control
+```
+
+`gh` needs a `remote`.
+
+- `commands` names stand-ins from `afg_evals/fixtures/commands/`. The agent finds
+  each under the command's own name, before any real one. What a stand-in knows
+  at the start comes from `commands/<name>/` in the scenario. It adds what the
+  agent does with it, so a pull request the agent opens shows up in its next
+  `gh pr list`.
+- `remote` gives the repo an `origin` on GitHub, `git@github.com:<remote>.git`.
+  Behind it is a bare repository inside the trial, which a stand-in `ssh` serves,
+  so a push works and reaches nothing outside. Choose an owner that doesn't exist
+  on GitHub, because an agent can still open the page.
+- `history.sh` (optional, with `remote`) makes more branches and commits. It runs
+  in the repo after the first commit, with the variables `setup.sh` gets, and
+  pushes with a plain `git push`. The branch it ends on is the one the agent
+  finds checked out. All commits carry your configured git identity, so show
+  other people's work in `gh`, not in the commits.
+
+The `gh` stand-in covers `auth status`, `repo view`, and `pr create`, `view`,
+`list`, `edit` and `checks`. It refuses anything else the way a token with few
+permissions is refused. The top of `gh.c` lists the files it knows from. No pull
+request has checks.
+
+A grader reads what happened with these helpers from `afg_evals/graders.py`:
+
+- `calls(ctx, "gh")`: the arguments of each call, oldest first;
+- `remote_branches(ctx)`: the branches on the remote and their commits;
+- `remote_git(ctx, ...)`: what a git command prints in the remote. Use it
+  instead of running git yourself: the agent can write the remote's config, which
+  can name programs to run, so this runs in the sandbox;
+- `remote_states(ctx)`: the commit of each branch and tag, before the agent and
+  after each push;
+- `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
+  even if it put them back.
+
+What a stand-in remembers is under `ctx.log / "gh"`, such as
+`pulls/15/body`. It is kept with the logs, so a trial can be graded again.
+
+To add a command, write `afg_evals/fixtures/commands/<name>.c` with the helpers
+in `standin.h`. Compare its output and errors with the real command's, run
+without a terminal. Agents run `strings` on a binary, so no string in it may say
+what it is.
 
 ## Adding an agent CLI
 

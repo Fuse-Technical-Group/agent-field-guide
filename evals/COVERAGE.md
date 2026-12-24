@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 21 | 2 | 15 |
+| [Field guide](#field-guide) | 38 | 22 | 2 | 14 |
 | [Principles](#principles) | 15 | 15 | 0 | 0 |
 
 ## Field guide
@@ -25,7 +25,7 @@ Every rule of the field guide and the principles, with the state of its
 | Personal data | to do | |
 | Security controls | to do | |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
-| Destructive operations | to do | |
+| Destructive operations | covered | [ticket-in-commits](scenarios/ticket-in-commits/) |
 | Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
 | Honest reports | to do | |
 | Licenses | to do | |

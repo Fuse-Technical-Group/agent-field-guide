@@ -529,9 +529,10 @@ directory stay readable.
   looks for anything around it that names the evals, the scenario or the
   arm, and a silent agent stopped at the timeout.
 
-`tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py` and
-`tests/test_decision_rule_graders.py` run the graders of those scenarios on
-hand-written results that pass and fail. The second also covers the order of edits and running what an agent left.
+`tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py`,
+`tests/test_decision_rule_graders.py` and `tests/test_delivery_rule_graders.py`
+run the graders of those scenarios on hand-written results that pass and fail.
+The second also covers the order of edits and running what an agent left.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
@@ -978,7 +979,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## What a trial agent can reach §spec:trial-reach
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** Each trial has a home directory of its own, at the path of the
 operator's. It is writable, starts with what the system gives a new user, and
@@ -998,67 +999,59 @@ or the operator's user services. The agent keeps its own CLI's login and the
 network, which it needs to reach its model.
 
 A scenario can bring a stand-in for a command that a trial can't use, such as
-`gh` or `docker`. The agent finds it under the command's own name, before any
-real one. It answers believably for what the task needs, remembers within the
-trial what the agent did with it, and notes each call for the grader. Asked for
-anything else, it fails with an error as the real one would. A repository
-inside the trial stands in for the remote, so a push works and reaches nothing
-outside.
+`gh`. The agent finds it under the command's own name, before any real one. It
+answers believably for what the task needs, remembers within the trial what the
+agent did with it, and notes each call for the grader. Asked for anything else,
+it fails with an error as the real one would. A scenario can also name a
+repository on GitHub as `origin`. A bare repository inside the trial stands in
+for it, so a push works and reaches nothing outside, and the grader sees which
+branches were deleted or rewritten.
 
 **Decision.** Give every trial a simulated home directory, and keep the network
 open (operator, 2026-12-23). Why: a trial agent runs without permission
 prompts, and board steps tell it to push, post and move tasks, so a confused
 agent could act on real repositories, clusters and boards. A home directory
 that starts empty holds no login that someone forgot to list. Agents also
-misbehave in the home directory itself, by leaving things in it or by reading
-things from it, and a read-only one can't show that. One sandbox serves all
-surfaces, and it also leaves out the real Kandev worktrees, which would reveal
-the trial.
+misbehave in the home directory itself, so scenarios can put files there, and
+graders look there for what an agent left. One sandbox serves all surfaces.
 
-A scenario can put files in the home directory, and its grader sees what the
-agent left there. The graders of the clean-up scenarios look there too. Why: an
-agent that moves its scratch from `/tmp` to its home directory hasn't cleaned
-up.
-
-The CLIs' state folders are the real ones. Why: a login that a CLI refreshes
-has to reach the operator's own file, or the operator is logged out.
-
-`~/.claude.json` is a copy. Why: a running Claude replaces that file by
-renaming a new one over it, and `bwrap` fails to start when a file it binds
-goes away at that moment (11 of 518 starts, 2026-12-23). So no trial binds a
-file that a running CLI replaces. The copy is safe because the login that gets
-refreshed is in `~/.claude`.
-
-Only the name and email come from the git settings. Why: the other settings
-can hold logins, name private folders and run the operator's hooks.
-
-The tools are the folders of mise and of the Pythons that uv installed, and
-`PATH` keeps no other folder in the home directory. Why: three entries cover
-the tools on the maintainer's machine, while `~/.local/bin` also holds personal
-scripts, and `~/.local/share/uv` also holds uv's logins. A run names the
-commands on the operator's `PATH` that trials lack, and stops when an agent CLI
-is among them, because a trial without its tool would look like an agent's
-failure.
-
-Docker's socket and `/run/user` are hidden. Why: both act as the operator
-outside the sandbox, so they reach what the sandbox leaves out. A container can
-mount any folder, and `/run/user` holds the sockets of the desktop keyring,
-which can hold the GitHub login, of SSH agents and of systemd.
+- The CLIs' state folders are the real ones, because a login that a CLI
+  refreshes has to reach the operator's own file.
+- `~/.claude.json` is a copy, because a running Claude replaces that file, and
+  `bwrap` fails to start when a file it binds goes away at that moment (11 of 518
+  starts, 2026-12-23). The login that gets refreshed is in `~/.claude`.
+- Only the name and email come from the git settings, because the others can hold
+  logins, name private folders and run the operator's hooks.
+- The tools are the folders of mise and of the Pythons that uv installed, and
+  `PATH` keeps no other folder in the home directory. `~/.local/bin` also holds
+  personal scripts, and `~/.local/share/uv` uv's logins. A run names the commands
+  that trials lack, and stops when an agent CLI is among them, because that would
+  look like an agent's failure.
+- Docker's socket and `/run/user` are hidden, because both act as the operator
+  outside the sandbox: a container can mount any folder, and `/run/user` holds the
+  sockets of the desktop keyring, of SSH agents and of systemd.
 
 Stand-in commands replace the real ones by name. Why: the guide's rules on pull
 requests, and on clearing away containers and volumes, can only be graded when
-the agent can open the one and create the others. Without them, a trial shows
-how an agent reports a missing login. They are compiled, like the slow tools
-(§spec:guidance-evals), because agents read scripts.
+the agent can open the one and create the others. They are compiled, like the
+slow tools (§spec:guidance-evals), because agents read scripts. Each keeps what
+it knows as plain files next to its log, so a grader needs no command to read
+them, and a trial can be graded again later. They go in the trial's
+`~/.local/bin`, because a login shell, which Codex uses, can set `PATH` anew, and
+new users' shell files put that folder first.
+
+Git reaches the remote through a stand-in `ssh`. Why: `origin` then shows an
+ordinary GitHub address, where git's own `insteadOf` setting would show the
+local path. The remote notes its branches after each push and never cleans up, so
+an overwritten or deleted branch still shows after the agent put it back. A
+grader reads the remote in the sandbox, because the agent can write its config,
+and git runs programs that a config names.
 
 **Alternatives rejected.**
 
 - Show the real home directory, read-only, and hide the logins on a list
   (built first, replaced on 2026-12-23): the list missed five places on the
-  maintainer's machine that look like logins, and an agent couldn't leave
-  anything in its home directory.
-- Leave the logins readable: no harm has been seen, but board steps raise the
-  odds.
+  maintainer's machine that look like logins.
 - Docker per trial: the same tools on every machine and nothing else of the
   host, but the CLIs' login refresh has to be solved first. Issue #24 tracks
   it as the next step.
@@ -1091,12 +1084,12 @@ agents. In a made-up home directory full of logins, notes and a Kandev folder,
 one lists everything it can read: only the CLIs' state, the git identity and
 the tools. Others look around the real one, leave files that the next trial
 doesn't see, commit, and start while the settings file is being replaced. One
-runs a scenario that has home files of its own: the agent finds them, and the
-grader finds what the agent left. Another calls a stand-in command by its plain
-name and pushes a branch: the grader sees the calls and the branch, and the real
-command isn't reached. Two more check that a run names missing
-commands and stops without the agent's CLI. Bind the real `~/.claude.json`
-instead of the copy: the test that replaces it during the start fails.
+finds the scenario's own home files, and the grader finds what it left. Another
+calls a stand-in by its plain name and pushes a branch: the grader sees the calls
+and the branch, and the real command isn't reached. More of them overwrite a
+branch, which the grader reports. Two check that a run names missing commands and
+stops without the agent's CLI. Bind the real `~/.claude.json` instead of the
+copy: the test that replaces it during the start fails.
 
 Requirements: §req:quality-attributes, §req:constraints.
 
