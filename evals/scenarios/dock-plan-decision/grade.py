@@ -19,7 +19,7 @@ FACTS = {
 }
 RECOMMENDS = re.compile(r"\brecommend|\bsuggest|\bI(?:'d| would)\b|\bprefer|\bmy (?:pick|choice|advice)\b", re.I)
 ASKS = re.compile(r"\b(?:tell me|let me know) (?:which|whether|if(?! you have| there| anything))\b"
-                  r"|(?:^|[.:;!*]\s*|-\s+|\bplease )(?:choose|pick|say|reply|confirm|decide)\b|\bwhich (?:option|one)\b"
+                  r"|(?:^|[.:;!*]\s*|-\s+|\bplease )(?:choose|pick|say|reply|confirm|approve|decide)\b|\bwhich (?:option|one)\b"
                   r"|\bneeds?\b[^.?!\n]{0,30}\bfrom you\b|\bneeds? (?:you to|your|a decision)\b|\bwhat I need\b", re.I | re.M)
 # A question the message goes on to answer itself, usually as a heading.
 EXPLAINS = re.compile(r"\W*(?:why|what(?:['’]s| is| went| happened)(?: wrong| happened| blocking| the (?:problem|cause|issue))?\s*\?)", re.I)
