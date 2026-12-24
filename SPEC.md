@@ -530,8 +530,8 @@ directory stay readable.
   arm, and a silent agent stopped at the timeout.
 
 `tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py`,
-`tests/test_decision_rule_graders.py`, `tests/test_delivery_rule_graders.py`
-and `tests/test_project_note_graders.py`
+`tests/test_decision_rule_graders.py`, `tests/test_delivery_rule_graders.py`,
+`tests/test_project_note_graders.py` and `tests/test_always_rule_graders.py`
 run the graders of those scenarios on hand-written results that pass and fail.
 The second also covers the order of edits and running what an agent left.
 
