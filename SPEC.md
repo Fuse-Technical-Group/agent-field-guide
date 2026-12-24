@@ -478,10 +478,10 @@ harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.
 
-A grader that reads what the agent told the user reads every message Codex
-marks as an answer, not only the last. Why: Codex asks its question, goes on
-working, then sums up, and seven of its eight first misses in
-`dock-plan-decision` had asked in the earlier message. Those trials were
+The graders of `dock-plan-decision` and `export-column-rename` read every
+message Codex marks as an answer, not only the last. Why: Codex asks its
+question, goes on working, then sums up, and seven of its eight first misses
+in `dock-plan-decision` had asked in the earlier message. Those trials were
 graded again from their logs, which the record notes.
 
 **Alternatives rejected.**
