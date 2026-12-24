@@ -72,10 +72,12 @@ def main(argv=None) -> int:
     arms = args.arm or list(ARMS)
     agent_list = [agents.make(a) for a in args.agent]
 
-    # A guard has no rule to remove, so it runs the full guidance only.
+    # A guard has no rule to remove, so it runs the full guidance only. It has
+    # none that can change either, on a surface where the scenario is a guard.
     plan = [(s, a, arm, surf, n)
             for s, a, arm in itertools.product(scenarios, agent_list, arms)
-            for surf in s.surfaces if surf in surfaces and (arm == "guided" or rule_for_surface(s, surf))
+            for surf in s.surfaces if surf in surfaces
+            and (rule_for_surface(s, surf) or (arm == "guided" and not args.changed_since))
             for n in range(args.trials)]
     if not plan:
         print("nothing to run", file=sys.stderr)
@@ -123,28 +125,35 @@ def main(argv=None) -> int:
         root = out / s.id / a.label.replace(":", "_").replace("@", "_") / surf / arm / str(n)
         return run_trial(s, a, arm, surf, root, keep=args.keep)
 
-    done: list[dict] = []
+    done: dict = {}  # the finished trials' results, by future
     complete = False
     try:
         with ThreadPoolExecutor(args.jobs) as pool, results.open("a") as f:
             futures = [pool.submit(one, item) for item in plan]
+
+            def keep(fut):
+                r = done[fut] = fut.result()
+                f.write(json.dumps(r) + "\n")
+                f.flush()
+                mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
+                print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
+                      f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+
             try:
                 for fut in as_completed(futures):
-                    r = fut.result()
-                    done.append(r)
-                    f.write(json.dumps(r) + "\n")
-                    f.flush()
-                    mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
-                    print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
-                          f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+                    keep(fut)
             except BaseException:
                 # Leaving the block waits for every trial that is still queued.
                 pool.shutdown(wait=False, cancel_futures=True)
+                # Those that run already are paid for, so wait for them.
+                for fut in as_completed([f for f in futures if f not in done and not f.cancelled()]):
+                    if not fut.exception():
+                        keep(fut)
                 raise
         complete = True
     finally:
         if done:
-            write_record(record, manifest, done, complete)
+            write_record(record, manifest, list(done.values()), complete)
     print(record)
     return 0
 

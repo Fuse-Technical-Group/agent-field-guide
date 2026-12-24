@@ -637,7 +637,36 @@ def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path,
     assert len(started) <= 3  # the next one may have started already
     [record] = (tmp_path / "records").iterdir()
     doc = json.loads(record.read_text())
+    assert doc["complete"] is False and len(doc["trials"]) == len(started) - 1
+
+
+def test_an_interrupted_run_keeps_the_results_of_trials_that_were_running(tmp_path, monkeypatch):
+    monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
+    monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
+    monkeypatch.setattr(sandbox, "available", lambda: True)
+    monkeypatch.setattr(sandbox, "has_command", lambda name: True)
+    monkeypatch.setattr(run, "git_identity_set", lambda: True)
+    both_run, started = threading.Barrier(2, timeout=30), []
+
+    def trial(scenario, agent, arm, surface, root, keep):
+        started.append(root)
+        first = len(started) == 1
+        both_run.wait()
+        if first:
+            raise KeyboardInterrupt  # before any trial has finished
+        time.sleep(0.3)
+        return {**trials("guided", 1, 1)[0], "surface": surface, "started_at": "2026-12-24T00:00:00Z",
+                "duration_s": 0.3, "details": ""}
+
+    monkeypatch.setattr(run, "run_trial", trial)
+    with pytest.raises(KeyboardInterrupt):
+        run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided",
+                  "--trials", "2", "--jobs", "2"])
+    [record] = (tmp_path / "records").iterdir()
+    doc = json.loads(record.read_text())
     assert doc["complete"] is False and len(doc["trials"]) == 1
+    [results] = (tmp_path / "results").glob("*/results.jsonl")
+    assert len(results.read_text().splitlines()) == 1
 
 
 @needs_sandboxed_trials

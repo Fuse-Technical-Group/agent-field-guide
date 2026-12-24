@@ -202,8 +202,9 @@ outside your home directory stay readable.
   CLI version, requested model and effort, and per trial its outcome,
   grader details, duration, cost, tokens, and the exact models the CLI
   says served it (Claude reports them; Codex doesn't, so the requested
-  model stands in). No logs or paths. An interrupted run still writes
-  its record, marked `"complete": false`.
+  model stands in). No logs or paths. An interrupted run waits for
+  the trials that are running and still writes its record, marked
+  `"complete": false`.
 - A record built after the fact from a run's logs carries a `backfilled`
   note saying what it could not capture, and the report marks its run. So
   does a record whose trials were graded again from their logs because the

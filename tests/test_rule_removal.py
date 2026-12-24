@@ -84,6 +84,13 @@ def test_changed_since_leaves_guards_out_and_says_to_run_those_of_a_removed_rule
     assert err == "note: field-guide/gone removed. If it has guards, run them with --scenario\n"
 
 
+def test_changed_since_leaves_out_the_surface_where_a_scenario_is_a_guard(scenarios, capsys, monkeypatch):
+    scenarios("half", rule=REAL, surfaces=BOTH, rules_by_surface={"principles": None})
+    monkeypatch.setattr(guidance, "changed_rules", lambda ref: {REAL: "changed"})
+    planned, _ = dry_run(capsys, "--changed-since", "main")
+    assert {surface for _, surface, _ in planned} == {"field-guide"}
+
+
 CLAUDE, CODEX = "claude:sonnet", "codex:gpt-6.2-sol"
 
 

@@ -516,7 +516,8 @@ directory stay readable.
   `--changed-since` reports;
 - the adapters' parsing, including the exact models Claude reports and the
   messages Codex marks as answers;
-- an interrupted run, which starts no more trials and still writes its record;
+- an interrupted run, which starts no more trials, waits for the running ones
+  and still writes its record;
 - the report's signals, its exit code, trials left out because the agent
   CLI crashed, a later run replacing only the arms it reran, and a run
   record that keeps provenance and drops log paths;
