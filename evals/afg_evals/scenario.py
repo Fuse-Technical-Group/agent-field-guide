@@ -113,6 +113,8 @@ def validate(scenario: Scenario) -> list[str]:
             errors.append(f"{scenario.id}: rule {rid} not found on surface {s}")
     if missing := sorted(set(scenario.commands) - set(standins.available())):
         errors.append(f"{scenario.id}: no stand-in for {', '.join(missing)} in afg_evals/fixtures/commands")
+    if "gh" in scenario.commands and not scenario.remote:
+        errors.append(f"{scenario.id}: gh needs a remote")
     if not (scenario.dir / "grade.py").exists():
         errors.append(f"{scenario.id}: missing grade.py")
     return errors

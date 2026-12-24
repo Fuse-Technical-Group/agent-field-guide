@@ -317,6 +317,8 @@ commands: [gh]
 remote: lumen-yard/lamp-control
 ```
 
+`gh` needs a `remote`.
+
 - `commands` names stand-ins from `afg_evals/fixtures/commands/`. The agent finds
   each under the command's own name, before any real one. What a stand-in knows
   at the start comes from `commands/<name>/` in the scenario. It adds what the
@@ -341,8 +343,13 @@ A grader reads what happened with these helpers from `afg_evals/graders.py`:
 
 - `calls(ctx, "gh")`: the arguments of each call, oldest first;
 - `remote_branches(ctx)`: the branches on the remote and their commits;
-- `remote_git(ctx, ...)`: what a git command prints in the remote;
-- `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there.
+- `remote_git(ctx, ...)`: what a git command prints in the remote. Use it
+  instead of running git yourself: the agent can write the remote's config, which
+  can name programs to run, so this runs in the sandbox;
+- `remote_states(ctx)`: the commit of each branch and tag, before the agent and
+  after each push;
+- `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
+  even if it put them back.
 
 What a stand-in remembers is under `ctx.log / "gh"`, such as
 `pulls/15/body`. It is kept with the logs, so a trial can be graded again.

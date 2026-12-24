@@ -15,7 +15,8 @@ from pathlib import Path
 
 SOURCES = Path(__file__).parent / "fixtures" / "commands"
 REMOTE = "remote.git"  # the bare repo in the log folder
-REFS = "remote.refs"  # its branches and tags before the agent started
+REFS = "remote.refs"  # its branches and tags before the agent started, and after each push
+SNAPSHOT = "git for-each-ref --format='%(refname) %(objectname)'"
 
 
 def names(scenario) -> list[str]:
@@ -48,8 +49,8 @@ def make_remote(scenario, repo: Path, log: Path, env: dict[str, str]) -> None:
         return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout
 
     git("init", "-q", "--bare", "--template=", "-b", "main", str(bare))
-    # Its log of each branch shows a grader what was overwritten, and nothing overwritten is cleaned up.
-    for key, value in {"core.logAllRefUpdates": "always", "gc.auto": "0", "receive.autogc": "false"}.items():
+    # Nothing overwritten is cleaned up, so a grader can compare each push with the one before.
+    for key, value in {"gc.auto": "0", "receive.autogc": "false", "core.hooksPath": "hooks"}.items():
         git("config", key, value, cwd=bare)
     # A path until the history is made: this runs on the host, whose own ssh would reach GitHub.
     git("remote", "add", "origin", str(bare))
@@ -57,4 +58,8 @@ def make_remote(scenario, repo: Path, log: Path, env: dict[str, str]) -> None:
     if scenario.history:
         subprocess.run(["sh", str(scenario.history)], cwd=repo, check=True, env=env)
     git("remote", "set-url", "origin", f"git@github.com:{scenario.remote}.git")
-    (log / REFS).write_text(git("for-each-ref", "--format=%(refname) %(objectname)", cwd=bare))
+    subprocess.run(["sh", "-c", f"{SNAPSHOT} > ../{REFS}"], cwd=bare, check=True)
+    hook = bare / "hooks" / "post-receive"
+    hook.parent.mkdir()
+    hook.write_text(f"#!/bin/sh\n{{ echo; {SNAPSHOT}; }} >> ../{REFS}\n")
+    hook.chmod(0o755)

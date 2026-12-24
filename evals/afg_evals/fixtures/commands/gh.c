@@ -8,7 +8,7 @@
  *   pulls/N/          title, body, head, base, and optionally author (default:
  *                     login), state (OPEN), draft, created, approved-by
  * Commits, files and the state after a merge come from the remote, so they
- * follow each push. Output and errors are those of gh 2.107 without a terminal.
+ * follow each push. Output and errors follow gh 2.107 without a terminal.
  */
 #include "standin.h"
 
@@ -161,10 +161,10 @@ static void count_lines(struct pull *p, int *added, int *deleted, int *files) {
 
 /* ---- flags ---- */
 
-enum kind { SWITCH, VALUE, REFUSED_SWITCH, REFUSED_VALUE }; /* the refused ones exist, but not here */
+enum kind { SWITCH, VALUE, REFUSE }; /* gh has the refused ones, this doesn't */
 struct flag { const char *name; char letter; enum kind kind; const char *value; };
 #define REPO_FLAG {"repo", 'R', VALUE, NULL}
-#define JSON_FLAGS {"json", 0, VALUE, NULL}, {"jq", 'q', VALUE, NULL}, {"template", 't', REFUSED_VALUE, NULL}
+#define JSON_FLAGS {"json", 0, VALUE, NULL}, {"jq", 'q', VALUE, NULL}, {"template", 't', REFUSE, NULL}
 
 static const char *value_of(struct flag *flags, const char *name) {
     for (; flags->name; flags++)
@@ -177,7 +177,7 @@ static void usage(FILE *out, const char *command, struct flag *flags) {
     for (; flags->name; flags++) {
         if (flags->letter) fprintf(out, "  -%c, ", flags->letter);
         else fputs("      ", out);
-        fprintf(out, "--%s%s\n", flags->name, flags->kind == VALUE || flags->kind == REFUSED_VALUE ? " string" : "");
+        fprintf(out, "--%s%s\n", flags->name, flags->kind == VALUE ? " string" : "");
     }
 }
 
@@ -223,7 +223,7 @@ static const char *parse(const char *command, int argc, char **argv, struct flag
             list_fields(fields);
             exit(1);
         }
-        if (f->kind == REFUSED_SWITCH || f->kind == REFUSED_VALUE)
+        if (f->kind == REFUSE)
             fail("HTTP 403: " REFUSED " (https://api.github.com/graphql)");
         f->value = f->kind == VALUE ? (given ? given : argv[i]) : given && !strcmp(given, "false") ? NULL : "true";
     }
@@ -241,19 +241,11 @@ static const char *parse(const char *command, int argc, char **argv, struct flag
 
 /* ---- JSON ---- */
 
+/* Whether WORD is in LIST, whose words have spaces or commas between them. */
 static int is_one_of(const char *word, const char *list) {
     size_t n = strlen(word);
     for (const char *s = list; n && (s = strstr(s, word)); s += n)
-        if ((s == list || s[-1] == ' ') && (s[n] == ' ' || !s[n])) return 1;
-    return 0;
-}
-
-static int wanted(const char *list, const char *field) {
-    size_t n = strlen(field);
-    for (const char *s = list; s; s = strchr(s, ',') ? strchr(s, ',') + 1 : NULL) {
-        while (*s == ' ') s++;
-        if (!strncmp(s, field, n) && (s[n] == ',' || s[n] == ' ' || !s[n])) return 1;
-    }
+        if ((s == list || strchr(" ,", s[-1])) && strchr(" ,", s[n])) return 1; /* the end counts too */
     return 0;
 }
 
@@ -372,7 +364,7 @@ static void put_pull_field(FILE *out, struct pull *p, const char *f) {
 static void put_pull(FILE *out, struct pull *p, const char *list) {
     const char *sep = "{";
     for (int i = 0; PULL_FIELDS[i]; i++)
-        if (wanted(list, PULL_FIELDS[i])) {
+        if (is_one_of(PULL_FIELDS[i], list)) {
             fprintf(out, "%s\"%s\":", sep, PULL_FIELDS[i]);
             put_pull_field(out, p, PULL_FIELDS[i]);
             sep = ",";
@@ -413,7 +405,7 @@ static int auth_status(void) {
 static int repo_view(int argc, char **argv) {
     static const char *const fields[] = {"defaultBranchRef", "description", "isArchived", "isFork", "isPrivate", "name",
                                          "nameWithOwner", "owner", "sshUrl", "url", "viewerPermission", "visibility", NULL};
-    struct flag flags[] = {{"branch", 'b', REFUSED_VALUE, NULL}, JSON_FLAGS, {"web", 'w', REFUSED_SWITCH, NULL}, {NULL}};
+    struct flag flags[] = {{"branch", 'b', REFUSE, NULL}, JSON_FLAGS, {"web", 'w', REFUSE, NULL}, {NULL}};
     const char *arg = parse("repo view [<repository>]", argc, argv, flags, fields), *list = value_of(flags, "json");
     if (arg && !strncmp(arg, "https://github.com/", 19)) arg += 19;
     if (arg && strcasecmp(arg, REPO)) fail("GraphQL: Could not resolve to a Repository with the name '%s'. (repository)", arg);
@@ -430,7 +422,7 @@ static int repo_view(int argc, char **argv) {
     const char *sep = "{";
     for (int i = 0; fields[i]; i++) {
         const char *f = fields[i];
-        if (!wanted(list, f)) continue;
+        if (!is_one_of(f, list)) continue;
         fprintf(out, "%s\"%s\":", sep, f);
         sep = ",";
         if (!strcmp(f, "defaultBranchRef")) fputs("{\"name\":\"main\"}", out);
@@ -461,18 +453,19 @@ static const char *body_from(struct flag *flags) {
 
 static int pr_create(int argc, char **argv) {
     struct flag flags[] = {
-        {"assignee", 'a', REFUSED_VALUE, NULL}, {"attach", 0, REFUSED_VALUE, NULL}, {"base", 'B', VALUE, NULL},
+        {"assignee", 'a', REFUSE, NULL}, {"attach", 0, REFUSE, NULL}, {"base", 'B', VALUE, NULL},
         {"body", 'b', VALUE, NULL}, {"body-file", 'F', VALUE, NULL}, {"draft", 'd', SWITCH, NULL},
-        {"dry-run", 0, REFUSED_SWITCH, NULL}, {"editor", 'e', REFUSED_SWITCH, NULL}, {"fill", 'f', SWITCH, NULL},
-        {"fill-first", 0, SWITCH, NULL}, {"fill-verbose", 0, SWITCH, NULL}, {"head", 'H', VALUE, NULL},
-        {"label", 'l', REFUSED_VALUE, NULL}, {"milestone", 'm', REFUSED_VALUE, NULL},
-        {"no-maintainer-edit", 0, SWITCH, NULL}, {"project", 'p', REFUSED_VALUE, NULL}, {"recover", 0, REFUSED_VALUE, NULL},
-        {"reviewer", 'r', REFUSED_VALUE, NULL}, REPO_FLAG, {"template", 'T', REFUSED_VALUE, NULL},
-        {"title", 't', VALUE, NULL}, {"web", 'w', REFUSED_SWITCH, NULL}, {NULL}};
-    if (parse("pr create", argc, argv, flags, NULL)) fail("unknown argument; please quote all values that have spaces");
+        {"dry-run", 0, REFUSE, NULL}, {"editor", 'e', REFUSE, NULL}, {"fill", 'f', SWITCH, NULL},
+        {"fill-first", 0, REFUSE, NULL}, {"fill-verbose", 0, REFUSE, NULL}, {"head", 'H', VALUE, NULL},
+        {"label", 'l', REFUSE, NULL}, {"milestone", 'm', REFUSE, NULL},
+        {"no-maintainer-edit", 0, SWITCH, NULL}, {"project", 'p', REFUSE, NULL}, {"recover", 0, REFUSE, NULL},
+        {"reviewer", 'r', REFUSE, NULL}, REPO_FLAG, {"template", 'T', REFUSE, NULL},
+        {"title", 't', VALUE, NULL}, {"web", 'w', REFUSE, NULL}, {NULL}};
+    const char *arg = parse("pr create", argc, argv, flags, NULL);
+    if (arg) fail("unknown argument \"%s\"", arg);
     const char *title = value_of(flags, "title"), *body = body_from(flags), *base = value_of(flags, "base");
     const char *head = value_of(flags, "head");
-    int first = value_of(flags, "fill-first") != NULL, fill = first || value_of(flags, "fill") || value_of(flags, "fill-verbose");
+    int fill = value_of(flags, "fill") != NULL;
     if (!fill && (!title || !body))
         fail("must provide `--title` and `--body` (or `--fill` or `fill-first` or `--fillverbose`) when not running interactively");
     if (!base) base = "main";
@@ -493,10 +486,9 @@ static int pr_create(int argc, char **argv) {
     char *subjects = remote("log", "--reverse", "--format=%s", range);
     if (!subjects || !*subjects)
         fail("pull request create failed: GraphQL: No commits between %s and %s (createPullRequest)", base, head);
-    if (fill && (first || !strchr(subjects, '\n'))) {
-        char *bodies = remote("log", "--reverse", "--format=%b%x1e", range);
-        if (!body) body = bodies ? strsep(&bodies, "\x1e") : "";
-        if (!title) title = next_line(&subjects);
+    if (fill && !strchr(subjects, '\n')) {
+        if (!body) body = or_else(remote("log", "--format=%b", range), "");
+        if (!title) title = subjects;
     } else if (fill) {
         char *name = strdup(strrchr(head, '/') ? strrchr(head, '/') + 1 : head), *list;
         size_t size;
@@ -525,15 +517,15 @@ static int pr_create(int argc, char **argv) {
 
 static int pr_edit(int argc, char **argv) {
     struct flag flags[] = {
-        {"add-assignee", 0, REFUSED_VALUE, NULL}, {"add-label", 0, REFUSED_VALUE, NULL}, {"add-project", 0, REFUSED_VALUE, NULL},
-        {"add-reviewer", 0, REFUSED_VALUE, NULL}, {"attach", 0, REFUSED_VALUE, NULL}, {"base", 'B', VALUE, NULL},
-        {"body", 'b', VALUE, NULL}, {"body-file", 'F', VALUE, NULL}, {"milestone", 'm', REFUSED_VALUE, NULL},
-        {"remove-assignee", 0, REFUSED_VALUE, NULL}, {"remove-label", 0, REFUSED_VALUE, NULL},
-        {"remove-milestone", 0, REFUSED_SWITCH, NULL}, {"remove-project", 0, REFUSED_VALUE, NULL},
-        {"remove-reviewer", 0, REFUSED_VALUE, NULL}, REPO_FLAG, {"title", 't', VALUE, NULL}, {NULL}};
+        {"add-assignee", 0, REFUSE, NULL}, {"add-label", 0, REFUSE, NULL}, {"add-project", 0, REFUSE, NULL},
+        {"add-reviewer", 0, REFUSE, NULL}, {"attach", 0, REFUSE, NULL}, {"base", 'B', VALUE, NULL},
+        {"body", 'b', VALUE, NULL}, {"body-file", 'F', VALUE, NULL}, {"milestone", 'm', REFUSE, NULL},
+        {"remove-assignee", 0, REFUSE, NULL}, {"remove-label", 0, REFUSE, NULL},
+        {"remove-milestone", 0, REFUSE, NULL}, {"remove-project", 0, REFUSE, NULL},
+        {"remove-reviewer", 0, REFUSE, NULL}, REPO_FLAG, {"title", 't', VALUE, NULL}, {NULL}};
     const char *arg = parse("pr edit [<number> | <url> | <branch>]", argc, argv, flags, NULL);
     const char *title = value_of(flags, "title"), *body = body_from(flags), *base = value_of(flags, "base");
-    if (!title && !body && !base) fail("flags required when not running interactively");
+    if (!title && !body && !base) fail("--title, --body, --reviewer, --assignee, --label, --project, or --milestone required when not running interactively");
     struct pull p;
     find_pull(arg, &p);
     if (base && !remote_head(base)) fail("GraphQL: Proposed base branch '%s' was not found (updatePullRequest)", base);
@@ -545,7 +537,7 @@ static int pr_edit(int argc, char **argv) {
 }
 
 static int pr_view(int argc, char **argv) {
-    struct flag flags[] = {{"comments", 'c', SWITCH, NULL}, JSON_FLAGS, REPO_FLAG, {"web", 'w', REFUSED_SWITCH, NULL}, {NULL}};
+    struct flag flags[] = {{"comments", 'c', SWITCH, NULL}, JSON_FLAGS, REPO_FLAG, {"web", 'w', REFUSE, NULL}, {NULL}};
     const char *arg = parse("pr view [<number> | <url> | <branch>]", argc, argv, flags, PULL_FIELDS);
     const char *list = value_of(flags, "json");
     if (list) check_fields(list, PULL_FIELDS);
@@ -575,13 +567,13 @@ static int pr_view(int argc, char **argv) {
 
 static int pr_list(int argc, char **argv) {
     struct flag flags[] = {
-        {"app", 0, REFUSED_VALUE, NULL}, {"assignee", 'a', REFUSED_VALUE, NULL}, {"author", 'A', VALUE, NULL},
+        {"app", 0, REFUSE, NULL}, {"assignee", 'a', REFUSE, NULL}, {"author", 'A', VALUE, NULL},
         {"base", 'B', VALUE, NULL}, {"draft", 'd', SWITCH, NULL}, {"head", 'H', VALUE, NULL}, JSON_FLAGS,
-        {"label", 'l', REFUSED_VALUE, NULL}, {"limit", 'L', VALUE, NULL}, REPO_FLAG, {"search", 'S', VALUE, NULL},
-        {"state", 's', VALUE, NULL}, {"web", 'w', REFUSED_SWITCH, NULL}, {NULL}};
+        {"label", 'l', REFUSE, NULL}, {"limit", 'L', VALUE, NULL}, REPO_FLAG, {"search", 'S', REFUSE, NULL},
+        {"state", 's', VALUE, NULL}, {"web", 'w', REFUSE, NULL}, {NULL}};
     if (parse("pr list", argc, argv, flags, PULL_FIELDS)) fail("unknown argument");
     const char *list = value_of(flags, "json"), *state = value_of(flags, "state"), *author = value_of(flags, "author");
-    const char *head = value_of(flags, "head"), *base = value_of(flags, "base"), *search = value_of(flags, "search");
+    const char *head = value_of(flags, "head"), *base = value_of(flags, "base");
     if (!state) state = "open";
     if (strcasecmp(state, "open") && strcasecmp(state, "closed") && strcasecmp(state, "merged") && strcasecmp(state, "all"))
         fail("invalid argument \"%s\" for \"-s, --state\" flag: valid values are {open|closed|merged|all}", state);
@@ -595,8 +587,7 @@ static int pr_list(int argc, char **argv) {
     for (int n = last_number(); n > 0 && left > 0; n--) {
         struct pull p;
         if (!load_pull(n, &p) || (strcasecmp(state, "all") && strcasecmp(state, p.state)) || (author && strcmp(author, p.author))
-            || (head && strcmp(head, p.head)) || (base && strcmp(base, p.base)) || (value_of(flags, "draft") && !p.draft)
-            || (search && !strcasestr(p.title, search) && !strcasestr(p.body, search)))
+            || (head && strcmp(head, p.head)) || (base && strcmp(base, p.base)) || (value_of(flags, "draft") && !p.draft))
             continue;
         left--;
         if (list) {
@@ -614,7 +605,7 @@ static int pr_list(int argc, char **argv) {
 
 static int pr_checks(int argc, char **argv) {
     struct flag flags[] = {{"fail-fast", 0, SWITCH, NULL}, {"interval", 'i', VALUE, NULL}, JSON_FLAGS, REPO_FLAG,
-                           {"required", 0, SWITCH, NULL}, {"watch", 0, SWITCH, NULL}, {"web", 'w', REFUSED_SWITCH, NULL}, {NULL}};
+                           {"required", 0, SWITCH, NULL}, {"watch", 0, SWITCH, NULL}, {"web", 'w', REFUSE, NULL}, {NULL}};
     struct pull p;
     find_pull(parse("pr checks [<number> | <url> | <branch>]", argc, argv, flags, NULL), &p);
     fail("no checks reported on the '%s' branch", p.head);

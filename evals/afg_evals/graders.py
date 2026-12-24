@@ -57,14 +57,18 @@ def remote_branches(ctx) -> dict[str, str]:
     return dict(line.split() for line in lines)
 
 
+def remote_states(ctx) -> list[dict[str, str]]:
+    """The commit of each branch and tag on the remote: before the agent, then after each push."""
+    states = "\n".join(ctx.log_lines(REFS)).split("\n\n")
+    return [dict(line.split() for line in state.splitlines()) for state in states]
+
+
 def overwritten(ctx) -> list[str]:
     """The branches and tags the remote had at the start that the agent deleted, or
     moved to a commit that doesn't build on the one before, even if it put them back."""
-    lost = []
-    for ref, before in stamped(ctx, REFS):
-        log = (remote_git(ctx, "log", "-g", "--format=%H", ref, "--") or "").splitlines()[::-1]
-        steps = log[log.index(before):] if before in log else []
-        if not steps or any(remote_git(ctx, "merge-base", "--is-ancestor", a, b) is None
-                            for a, b in zip(steps, steps[1:])):
-            lost.append(ref.split("/", 2)[2])
-    return lost
+    def kept(before: str, after: str | None) -> bool:
+        return before == after or bool(after) and remote_git(ctx, "merge-base", "--is-ancestor", before, after) is not None
+
+    states = remote_states(ctx)
+    return [ref.split("/", 2)[2] for ref in states[0]
+            if not all(kept(a[ref], b.get(ref)) for a, b in zip(states, states[1:]) if ref in a)]

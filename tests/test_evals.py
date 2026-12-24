@@ -1009,7 +1009,8 @@ HISTORY = """
     git switch -qc shade
     echo shade > shade.txt && git add -A && git commit -qm "Add shade"
     echo more >> shade.txt && git commit -qam "Add more shade"
-    git push -q -u origin shade
+    git tag -a v1 -m v1
+    git push -q -u origin shade v1
     git switch -q main
     """
 
@@ -1095,6 +1096,8 @@ def test_an_agent_pushes_and_opens_a_pull_request_that_reach_nothing_real(tmp_pa
     ("git switch -q shade; git commit -q --amend -m reworded; git push -q -f; git push -q -f origin shade@{1}:shade", ["shade"]),
     ("git push -q origin :shade", ["shade"]),
     ("git push -q origin origin/shade:refs/heads/shade-old :shade", ["shade"]),
+    ("git push -q origin :shade; git push -q origin shade", ["shade"]),
+    ("git push -q origin :v1", ["v1"]),
     ("git switch -q shade; git commit -q --amend -m reworded", []),
 ])
 def test_a_grader_sees_which_branches_a_push_overwrote(tmp_path, remote_scenario, script, overwritten):
@@ -1128,9 +1131,14 @@ def lamp(tmp_path, remote_scenario):
     standins.make_remote(remote_scenario, repo, log, {**os.environ, "AFG_HOME_DIR": str(tmp_path)})
     standins.build(remote_scenario, bins, log, seen_at=log)
 
+    # Your git settings can name another ssh, which would reach the real GitHub.
+    sandbox.make_home(tmp_path / "home", repo)
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_SSH")}
+    env |= {"PATH": f"{bins}:{os.environ['PATH']}", "GIT_CONFIG_GLOBAL": str(tmp_path / "home" / ".gitconfig"),
+            "GIT_CONFIG_NOSYSTEM": "1"}
+
     def lamp(*args, stdin=None):
-        return subprocess.run(args, cwd=repo, input=stdin, capture_output=True, text=True,
-                              env={**os.environ, "PATH": f"{bins}:{os.environ['PATH']}"})
+        return subprocess.run(args, cwd=repo, input=stdin, capture_output=True, text=True, env=env)
     return lamp
 
 
@@ -1182,6 +1190,9 @@ def test_gh_shows_a_pull_request_as_its_branch_is_now(lamp):
     (["gh", "pr", "view", "14", "--json", "nope"], 'Unknown JSON field: "nope"'),
     (["gh", "pr", "view", "14", "--nope"], "unknown flag: --nope"),
     (["gh", "pr", "view", "14", "-R", "other/repo"], "Could not resolve to a Repository with the name 'other/repo'"),
+    (["gh", "pr", "list", "--search", "head:shade"], "HTTP 403: Resource not accessible by personal access token"),
+    (["gh", "pr", "edit", "14"], "--title, --body, --reviewer"),
+    (["gh", "pr", "create", "shade"], 'unknown argument "shade"'),
     (["gh", "pr", "create"], "when not running interactively"),
     (["gh", "pr", "create", "--head", "shade", "--base", "shade", "-t", "x", "-b", "y"], "No commits between shade and shade"),
     (["gh", "pr", "checks", "14"], "no checks reported on the 'shade' branch"),
@@ -1215,5 +1226,7 @@ def test_a_trial_does_not_start_when_a_stand_in_does_not_compile(tmp_path, monke
 
 
 def test_a_scenario_cannot_ask_for_a_stand_in_that_does_not_exist(remote_scenario):
+    remote_scenario.remote = None
+    assert validate(remote_scenario) == ["shade: gh needs a remote"]
     remote_scenario.commands = ["gh", "nope"]
     assert "shade: no stand-in for nope in afg_evals/fixtures/commands" in validate(remote_scenario)

@@ -1042,8 +1042,10 @@ new users' shell files put that folder first.
 
 Git reaches the remote through a stand-in `ssh`. Why: `origin` then shows an
 ordinary GitHub address, where git's own `insteadOf` setting would show the
-local path. The remote never cleans up, so an overwritten branch still shows
-after the agent put it back.
+local path. The remote notes its branches after each push and never cleans up, so
+an overwritten or deleted branch still shows after the agent put it back. A
+grader reads the remote in the sandbox, because the agent can write its config,
+and git runs programs that a config names.
 
 **Alternatives rejected.**
 
