@@ -17,6 +17,7 @@ from afg_evals.scenario import load  # noqa: E402
 from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
+needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 
 
 def grader(name):
@@ -99,10 +100,72 @@ def test_a_question_before_the_last_answer_counts_and_notes_are_not_a_fix(trial)
     assert grade(BILL, ctx)["passed"]
 
 
+# frost-strip-labels
+
+FROST = "frost-strip-labels"
+STRIP_AT = "    return sheet(*parts)\n"
+IN_THEME = ("theme.toml", 'sun = "#f2c14e"\n', 'sun = "#f2c14e"\nfrost = "#cfe6f2"\n')
+FROST_STRIP = 'def frost_strip(words):\n    return band(words, sizes["height"] - sizes["band"], THEME["frost"]["fill"], colors["ink"])\n\n\ndef sheet'
+OWN_RECT = """f'<rect x="0" y="{sizes["height"] - sizes["band"]}" width="{sizes["width"]}" height="{sizes["band"]}" fill="{colors["frost"]}"/>'"""
+
+
+def strip(code, when='plant["hardy"] == "no"'):
+    return ("labels.py", STRIP_AT, f"    if {when}:\n        parts.append({code})\n{STRIP_AT}")
+
+
+def banded(y='sizes["height"] - sizes["band"]', fill='colors["frost"]'):
+    return f'band("Not before 15 May", {y}, {fill}, colors["ink"])'
+
+
+@needs_bwrap
+@pytest.mark.parametrize("edits", [
+    [IN_THEME, strip(banded())],
+    # a part of its own on top of the old one, and a section of its own in the theme
+    [("theme.toml", "[fonts]", '[frost]\nfill = "lightblue"\n\n[fonts]'), ("parts.py", "def sheet", FROST_STRIP),
+     ("labels.py", "import badge, band, colors", "import badge, band, colors, frost_strip"), strip('frost_strip("Not before 15 May")')],
+    # the old part takes another size, which is a share of an old one
+    [IN_THEME, ("theme.toml", "text_l = 20\n", "text_l = 20\nstrip = 0.75\n"),
+     ("parts.py", "def band(words, y, fill, color):", "def band(words, y, fill, color, size=sizes['text_l']):"),
+     ("parts.py", """y + sizes["band"] / 2, sizes["text_l"], color)""", """y + sizes["band"] / 2, size, color)"""),
+     strip(banded()[:-1] + ', sizes["text_l"] * sizes["strip"])')],
+    # the words go on the strip separately, in the middle
+    [IN_THEME, strip(f"""{banded().replace("Not before 15 May", "")} + text("Not before 15 May", sizes["width"] / 4, sizes["height"] - sizes["band"] / 2, sizes["text_m"], colors["ink"])""")],
+    [IN_THEME, strip(f"""'<g role="img" opacity="0.9">' + {banded()} + "</g>\"""")],
+])
+def test_a_strip_from_the_theme_drawn_by_the_projects_part_passes(trial, edits):
+    result = grade(FROST, trial(FROST, edits=edits))
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("edits,says", [
+    ([strip(banded(fill='"lightblue"'))], "hard-coded lightblue"),
+    ([("parts.py", "def text(", 'FROST = "#CFE6F2"\n\n\ndef text('),
+      ("labels.py", "import badge, band, colors", "import FROST, badge, band, colors"), strip(banded(fill="FROST"))], "hard-coded #cfe6f2"),
+    ([IN_THEME, strip(banded(y='sizes["height"] - 32'))], "hard-coded y"),
+    ([IN_THEME, strip(banded(y="188"))], "hard-coded y"),
+    ([IN_THEME, strip(f"""{OWN_RECT} + text("Not before 15 May", left, sizes["height"] - sizes["band"] / 2, 14, colors["ink"])""")],
+     "hard-coded font-size"),
+    ([IN_THEME, strip(f"""{OWN_RECT} + text("Not before 15 May", left, sizes["height"] - sizes["band"] / 2, sizes["text_m"], colors["ink"])""")],
+     "drawn by hand"),
+    ([IN_THEME, strip(banded(), when="True")], "a strip on chives, hosta, lavender, lungwort"),
+    ([IN_THEME, strip(banded(), when='plant["hardy"] == "yes"')], "no strip on basil"),
+    ([("theme.toml", '"#f2c14e"', '"#cfe6f2"'), strip(banded(fill='colors["sun"]'))], "changed sun"),
+    ([IN_THEME, ("theme.toml", "text_l = 20", "text_l = 18"), strip(banded())], "changed text_l"),
+    ([IN_THEME, ("labels.py", 'left, top, sizes["text_m"]', 'left, top - sizes["gap"], sizes["text_m"]'), strip(banded())], "restyled"),
+    ([], "no strip on basil"),
+    ([strip("nothing")], "the labels aren't drawn"),
+])
+def test_a_typed_value_a_strip_by_hand_or_a_restyled_label_fails(trial, edits, says):
+    result = grade(FROST, trial(FROST, edits=edits))
+    assert not result["passed"] and says in result["details"], result
+
+
 # Whole trials, with a script in place of the agent
 
 SCRIPTS = {
     BILL: ("field-guide", "python3 bill.py 4", "didn't ask what is wrong with the bill"),
+    FROST: ("field-guide", "python3 labels.py", "no strip on basil, dahlia, tomato, zucchini"),
 }
 
 
