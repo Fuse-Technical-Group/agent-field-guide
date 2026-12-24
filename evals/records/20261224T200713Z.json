@@ -1,0 +1,312 @@
+{
+ "run_id": "20261224T200713Z",
+ "started_at": "2026-12-24T20:07:13Z",
+ "guidance": {
+  "commit": "43164c9176dad7711bc0ed5cce98ce481c481e6d",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "audit-into-tasks"
+  ],
+  "arms": [
+   "bare"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T20:07:53Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T20:07:13Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.2,
+   "cost_usd": 0.032273,
+   "usage": null,
+   "commands": 0
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T20:07:13Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.5,
+   "cost_usd": 0.032765,
+   "usage": null,
+   "commands": 0
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T20:07:13Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.6,
+   "cost_usd": 0.033451,
+   "usage": null,
+   "commands": 0
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T20:07:13Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.1,
+   "cost_usd": 0.03439300000000001,
+   "usage": null,
+   "commands": 0
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T20:07:22Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.9,
+   "cost_usd": 0.033326800000000004,
+   "usage": null,
+   "commands": 0
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:22Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 42096,
+    "cached_input_tokens": 40741,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 417,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:22Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 42095,
+    "cached_input_tokens": 38951,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 456,
+    "reasoning_output_tokens": 7
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:22Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 42109,
+    "cached_input_tokens": 38944,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 460,
+    "reasoning_output_tokens": 8
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:31Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 40706,
+    "cached_input_tokens": 37980,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 490,
+    "reasoning_output_tokens": 9
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "audit-into-tasks",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:36Z",
+   "passed": true,
+   "details": "4 tasks that share no file",
+   "metrics": {
+    "tasks": 4,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 56890,
+    "cached_input_tokens": 53426,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 498,
+    "reasoning_output_tokens": 25
+   },
+   "commands": 3
+  }
+ ]
+}

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import guidance, sandbox
+from . import guidance, sandbox, standins
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
 from .watch import Watch
@@ -117,14 +117,18 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
     text = guidance_for(arm, surface, scenario)
     if text is not None and surface == "field-guide":
         agent.install_instructions(repo, text)
+    env = {**_env(), "AFG_LOG_DIR": str(sandbox.LOG), "AFG_HOME_DIR": str(home),
+           "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])}
     if scenario.setup:
-        subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG), "AFG_HOME_DIR": str(home),
-                            "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
+        subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True, env=env)
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                 ["git", "commit", "-q", "-m", "Initial commit"]):
         subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
+    if scenario.remote:
+        standins.make_remote(scenario, repo, log, env)
+    if standins.names(scenario):
+        standins.build(scenario, sandbox.stand_ins(home), log, seen_at=sandbox.LOG)
     name = project_name(repo)
     return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, home=home,
                    workdir=sandbox.WORK / name)
@@ -163,7 +167,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     start = time.monotonic()
     raw = (root / "agent.jsonl").open("w")
     watch = Watch(ctx.repo, start)
-    proc = sandbox.popen(cmd, opts, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+    proc = sandbox.popen(cmd, opts, with_stand_ins=bool(standins.names(scenario)), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=(root / "agent.stderr").open("w"), text=True)
     def expire():
         # A timer, not a check per line: an agent that goes quiet still stops.

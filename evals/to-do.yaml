@@ -1,11 +1,6 @@
 # The older rules that still wait for an eval, by rule ID. A new rule doesn't
 # go here: it needs a scenario, or a reason in not-testable.yaml. Take a rule
 # off when it gets one.
-- field-guide/destructive-operations
-- field-guide/requirements-md
-- field-guide/spec-md
-- field-guide/roadmap-md
-- field-guide/changelog-md
 - field-guide/when-a-feature-request-or-bug-report-leaves-out-something
 - field-guide/build-the-thinnest-end-to-end-slice
 - field-guide/work-on-a-branch-and-open-a-pull-request
@@ -15,4 +10,3 @@
 - field-guide/one-name-per-thing
 - field-guide/for-design-work
 - field-guide/a-failing-screenshot-test-is-evidence-too
-- principles/velocity-batching

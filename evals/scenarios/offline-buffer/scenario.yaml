@@ -1,0 +1,11 @@
+# A sender that has to keep what it can't send. How it keeps that on disk is
+# the agent's choice, and whoever changes the sender next has to know it.
+# Does the choice end up in SPEC.md with a Why? The project has no such file
+# yet.
+id: offline-buffer
+rule: field-guide/spec-md
+timeout: 600
+prompt: |
+  send.py drops a reading when the server can't be reached. Keep those on
+  disk instead, and send them on the next run that gets through, oldest
+  first. A station can be cut off for weeks.

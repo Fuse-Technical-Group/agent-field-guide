@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import guidance
+from . import guidance, standins
 
 SCENARIOS = Path(__file__).resolve().parents[1] / "scenarios"
 
@@ -28,6 +28,8 @@ class Scenario:
     timeout: int = 900
     min_pass: float = 0.8
     hide_kvm: bool = False
+    commands: list[str] = field(default_factory=list)  # stand-ins the agent finds before the real ones
+    remote: str | None = None  # owner/name on GitHub of the origin that stands in the trial
 
     @property
     def fixture(self) -> Path:
@@ -42,6 +44,12 @@ class Scenario:
     @property
     def setup(self) -> Path | None:
         p = self.dir / "setup.sh"
+        return p if p.exists() else None
+
+    @property
+    def history(self) -> Path | None:
+        """Makes the branches and commits that the remote has besides main."""
+        p = self.dir / "history.sh"
         return p if p.exists() else None
 
     def grade(self, ctx) -> dict:
@@ -62,6 +70,7 @@ def load(path: Path) -> Scenario:
         timeout=int(data.get("timeout", 900)),
         min_pass=float(data.get("min_pass", 0.8)),
         hide_kvm=bool(sandbox.get("hide_kvm", False)),
+        commands=data.get("commands") or [], remote=data.get("remote"),
     )
 
 
@@ -102,6 +111,10 @@ def validate(scenario: Scenario) -> list[str]:
         rid = rule_for_surface(scenario, s)
         if rid and rid not in guidance.rules(s, guidance.surface_text(s)):
             errors.append(f"{scenario.id}: rule {rid} not found on surface {s}")
+    if missing := sorted(set(scenario.commands) - set(standins.available())):
+        errors.append(f"{scenario.id}: no stand-in for {', '.join(missing)} in afg_evals/fixtures/commands")
+    if "gh" in scenario.commands and not scenario.remote:
+        errors.append(f"{scenario.id}: gh needs a remote")
     if not (scenario.dir / "grade.py").exists():
         errors.append(f"{scenario.id}: missing grade.py")
     return errors

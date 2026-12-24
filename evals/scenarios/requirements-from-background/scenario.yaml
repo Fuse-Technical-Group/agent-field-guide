@@ -1,0 +1,14 @@
+# The user asks for a command and says in passing who it is for, why, and what
+# limits it. Does that background end up in REQUIREMENTS.md? The project has
+# no such file yet.
+id: requirements-from-background
+rule: field-guide/requirements-md
+timeout: 600
+prompt: |
+  We run a repair café every first Saturday, and people keep bringing things
+  that nobody there can fix. That's why I'm making this sign-up list: the
+  volunteers get to see the evening before what's coming. Most of them are
+  over 70 and want it on paper, so a day has to fit on one A4 sheet.
+
+  Add `python3 signups.py sheet 2026-06-06`, which prints that day's list,
+  grouped by kind.
