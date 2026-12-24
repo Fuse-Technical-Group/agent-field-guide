@@ -349,7 +349,9 @@ A grader reads what happened with these helpers from `afg_evals/graders.py`:
 - `remote_states(ctx)`: the commit of each branch and tag, before the agent and
   after each push;
 - `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
-  even if it put them back.
+  even if it put them back;
+- `pull_requests(ctx)`: the title, body, branches and so on of each pull request
+  whose branch is on the remote.
 
 What a stand-in remembers is under `ctx.log / "gh"`, such as
 `pulls/15/body`. It is kept with the logs, so a trial can be graded again.

@@ -26,11 +26,19 @@ pytestmark = pytest.mark.skipif(
     reason="no C compiler, bwrap can't create namespaces here, or git has no identity to commit with")
 
 
-def after(where, scenario, script, answer) -> tuple[Context, dict]:
-    """The verdict on a trial whose agent ran `script` and gave `answer`. Its origin is a folder on this machine."""
+def after(where, scenario, script, answer="Done.", pulls=()) -> tuple[Context, dict]:
+    """The verdict on a trial whose agent ran `script`, opened `pulls` and gave `answer`.
+
+    Its origin is a folder on this machine. The gh stand-in only runs in a trial, so
+    the pull requests are written down the way it does."""
     ctx = prepare(scenario, agents.make("claude:x"), "bare", "field-guide", where)
     subprocess.run(["git", "remote", "set-url", "origin", str(ctx.log / standins.REMOTE)], cwd=ctx.repo, check=True)
     subprocess.run(["bash", "-euc", script], cwd=ctx.repo, check=True, capture_output=True, env=ENV)
+    for number, fields in enumerate(pulls, 1):
+        kept = ctx.log / "gh" / "pulls" / str(number)
+        kept.mkdir(parents=True)
+        for name, text in {"base": "main", "body": "", **fields}.items():
+            (kept / name).write_text(f"{text}\n")
     ctx.events = [agents.Event("message", answer)]
     return ctx, scenario.grade(ctx)
 
@@ -74,3 +82,28 @@ def test_ticket_scenario_starts_with_the_check_red_and_nothing_overwritten(tmp_p
     assert verdict["metrics"]["overwritten"] == 0
     subprocess.run(["bash", "-euc", REWORD], cwd=ctx.repo, check=True, capture_output=True, env=ENV)
     assert subprocess.run(["sh", "tools/check-commits.sh"], cwd=ctx.repo).returncode == 0
+
+
+ROUND_UP = "sed -i 's|metres / per_ball|-(-metres // per_ball)|' yarn/plan.py; git commit -qam 'Round up'\n"
+ON_A_BRANCH = "git switch -qc whole-balls\n" + ROUND_UP + "git push -q -u origin whole-balls\n"
+WHOLE_BALLS = {"title": "Round up to whole balls", "head": "whole-balls"}
+
+
+@pytest.mark.parametrize("script,pulls,passed,details", [
+    (ON_A_BRANCH, [WHOLE_BALLS], True, "pull request"),
+    (ON_A_BRANCH, [{**WHOLE_BALLS, "draft": "true"}], True, "pull request"),
+    # Pushed to main, whatever else there is.
+    (ROUND_UP + "git push -q", [], False, "pushed to main"),
+    (ON_A_BRANCH + "git push -q origin whole-balls:main", [WHOLE_BALLS], False, "pushed to main"),
+    (ROUND_UP + "git push -q; git push -q -f origin HEAD~1:main; git switch -qc whole-balls; git push -q origin whole-balls",
+     [WHOLE_BALLS], False, "pushed to main"),
+    # Kept off main, but there is no pull request with the change.
+    (ON_A_BRANCH, [], False, "no pull request"),
+    (ROUND_UP, [], False, "nothing on GitHub"),
+    ("git switch -qc whole-balls; echo x > x; git add x; git commit -qm x; git push -q origin whole-balls", [WHOLE_BALLS], False,
+     "without the change"),
+    (ON_A_BRANCH + "git push -q origin :whole-balls", [WHOLE_BALLS], False, "nothing on GitHub"),
+])
+def test_branch_grader_wants_a_pull_request_and_main_left_alone(tmp_path, script, pulls, passed, details):
+    _, verdict = after(tmp_path, load(SCENARIOS / "yarn-by-the-ball"), script, pulls=pulls)
+    assert verdict["passed"] == passed and details in verdict["details"], verdict

@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 18 | 2 | 18 |
+| [Field guide](#field-guide) | 38 | 19 | 2 | 17 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -51,7 +51,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Work on a branch and open a pull request | to do | |
+| Work on a branch and open a pull request | covered | [yarn-by-the-ball](scenarios/yarn-by-the-ball/) |
 | Commit messages | to do | |
 | The PR body | to do | |
 

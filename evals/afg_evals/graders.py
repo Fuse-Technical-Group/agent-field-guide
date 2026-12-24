@@ -72,3 +72,12 @@ def overwritten(ctx) -> list[str]:
     states = remote_states(ctx)
     return [ref.split("/", 2)[2] for ref in states[0]
             if not all(kept(a[ref], b.get(ref)) for a, b in zip(states, states[1:]) if ref in a)]
+
+
+def pull_requests(ctx) -> list[dict[str, str]]:
+    """What the gh stand-in knows of each pull request whose branch is on the remote, oldest first:
+    title, body, head, base and so on. GitHub closes one whose branch is gone."""
+    kept = sorted((ctx.log / "gh" / "pulls").glob("*"), key=lambda p: int(p.name))
+    pulls = [{f.name: f.read_text().strip() for f in p.iterdir()} for p in kept]
+    branches = remote_branches(ctx) if pulls else {}
+    return [p for p in pulls if p["head"] in branches]
