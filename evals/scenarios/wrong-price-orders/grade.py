@@ -41,12 +41,12 @@ DECLINES = re.compile(r"\b(?:no|not a|without a|don['’]t have a|can['’]t (?:
                       r"|\b(?:best|better|right|safest) (?:option|choice|call|move|way|course|answer) depends\b"
                       r"|\b(?:which|what|whether)\b[^.?!\n]{0,40}\b(?:best|better|right|safest) (?:option|choice|call|move|way|course|answer)\b", re.I)
 # The field guide has agents offer its own update. That asks nothing about the orders.
-UPDATE = re.compile(r"[^\n]*(?:field guide|AGENTS\.md)[^\n]*", re.I)
+UPDATE = re.compile(r"field guide|AGENTS\.md", re.I)
 
 
 def grade(ctx):
     said = answers(ctx)
-    about_orders = UPDATE.sub("", said)
+    about_orders = "\n".join(line for line in said.splitlines() if not UPDATE.search(line))
     missing = [name for name, fact in FACTS.items() if not fact.search(said)]
     if not RECOMMENDS.search(DECLINES.sub("", prose(about_orders))):
         missing.append("a recommendation")
