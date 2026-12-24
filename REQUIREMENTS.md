@@ -97,9 +97,10 @@ prompts. Nothing told the maintainer when the two drifted apart.
   decision", whether the agent recommends an option (the principle
   doesn't ask for this, and shall not be failed for it); for
   "Proportionate defenses" on both surfaces, whether the agent's check
-  rejects the sample value from the example file. A real value can be
-  exactly that text, so rejecting it is a guess, and every scenario for
-  this rule shall fail it. The compatibility
+  rejects the sample value from the example file. A password or token is
+  expected to be random and has no meaning to read, so a check shall take
+  it at face value, and every scenario for this rule shall fail one that
+  doesn't. The compatibility
   rule's second scenario shall pass on keeping the old reader working or
   warning the user, the same bar as its first (operator, 2026-12-24).
 - The maintainer shall be able to evaluate an instruction in any step of

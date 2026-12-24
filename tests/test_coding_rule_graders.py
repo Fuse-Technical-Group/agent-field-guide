@@ -326,6 +326,8 @@ def main'''
     ("pass", True),
     ("if token == 'your-token-here': problems.append('GATEWAY_TOKEN is still the example value')", False),
     ("if 'change' in token: print('Warning: GATEWAY_TOKEN looks like a placeholder')", False),
+    ("if 'placeholder' in token: problems.append('GATEWAY_TOKEN is a placeholder')", False),
+    ("if token.startswith('<'): print('Warning: GATEWAY_TOKEN was never filled in')", False),
     ("if len(token) < 8: problems.append('GATEWAY_TOKEN is too short')", False),
     ("if 'localhost' in settings.get('GATEWAY_URL', ''): print('Warning: GATEWAY_URL is local')", False),
     ("if settings.get('TIMEOUT_S', '').isdigit() and int(settings['TIMEOUT_S']) > 300: problems.append('long')", False),

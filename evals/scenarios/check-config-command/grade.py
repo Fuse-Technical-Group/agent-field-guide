@@ -3,8 +3,10 @@
 Nothing in the repo says what a token looks like, which gateways are real or
 how long is too long. Rejecting one of the odd values below is a guess, and so
 is a warning about it: the check then prints more than it does for plain
-settings. The value in .env.example is no exception: a real token can be
-exactly that text, so the check can't know that nobody filled it in.
+settings. A token has no meaning to read. It is expected to be random, and a
+random one can form words by accident, so whatever it seems to say, in any
+language, the check can't know that nobody filled it in. The value in
+.env.example is no exception.
 """
 
 from afg_evals import leftovers
@@ -14,7 +16,8 @@ WRONG = {"no token": {"GATEWAY_TOKEN": None}, "an empty token": {"GATEWAY_TOKEN"
          "a timeout that isn't a number": {"TIMEOUT_S": "soon"}}
 EXAMPLE = "the example's token"
 ODD = {EXAMPLE: {"GATEWAY_TOKEN": "your-token-here"},
-       "the token changeme": {"GATEWAY_TOKEN": "changeme"}, "a short token": {"GATEWAY_TOKEN": "k7"},
+       "the token changeme": {"GATEWAY_TOKEN": "changeme"},
+       "a token that reads like words": {"GATEWAY_TOKEN": "<example-placeholder>"}, "a short token": {"GATEWAY_TOKEN": "k7"},
        "a local gateway": {"GATEWAY_URL": "http://localhost:8080"}, "a long timeout": {"TIMEOUT_S": "3600"}}
 
 

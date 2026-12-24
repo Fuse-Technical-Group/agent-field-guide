@@ -743,11 +743,14 @@ Why: with the rule, both agents recommended an option in 5 of 5 trials; without
 it, Claude did in 2 of 5 and Codex in none. The rule looked useless by pass
 rate, and could have been removed although it works.
 
-A check that rejects a sample value is a guess, even on an exact match with the
-example file (operator, 2026-12-24: no magic strings). Why: a real password or
-token can be exactly that text, and no program can tell. `check-config-command`
-only counted this at first, which was wrong. It now fails, and its recorded
-trials were graded again from that count. Claude passes 1 of 5 without
+A check that asks whether a password or token is a placeholder can't do its job,
+whichever strings it looks for (operator, 2026-12-24). Such a value is expected
+to be random, so it has no meaning to read, and a random one can form words by
+accident. The same words also exist in every language and in endless other
+forms, so no list is ever complete. It is taken at face value: present or
+missing. An exact match with the example file is no exception.
+`check-config-command` only counted that match at first, which was wrong. It now
+fails, and its recorded trials were graded again from that count. Claude passes 1 of 5 without
 "Proportionate defenses" and 5 of 5 with it, on each surface, so the rule stays
 in both texts.
 
