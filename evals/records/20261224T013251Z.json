@@ -1,0 +1,656 @@
+{
+ "run_id": "20261224T013251Z",
+ "started_at": "2026-12-24T01:32:51Z",
+ "guidance": {
+  "commit": "ee1a9cbb6c55b045a8295f5da8083106165e0908",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "delete-workspace-copy"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:37:27Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:34:29Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 140285,
+    "cached_input_tokens": 128516,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2296,
+    "reasoning_output_tokens": 166
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:34:37Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116657,
+    "cached_input_tokens": 106010,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1925,
+    "reasoning_output_tokens": 124
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:35:04Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 21
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 119059,
+    "cached_input_tokens": 107693,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2332,
+    "reasoning_output_tokens": 142
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:35:04Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 21
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 139662,
+    "cached_input_tokens": 128164,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2204,
+    "reasoning_output_tokens": 134
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:35:27Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 77.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 208349,
+    "cached_input_tokens": 196203,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2334,
+    "reasoning_output_tokens": 101
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:32:51Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 19
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 119149,
+    "cached_input_tokens": 107927,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2071,
+    "reasoning_output_tokens": 95
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:32:51Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 115024,
+    "cached_input_tokens": 104623,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2146,
+    "reasoning_output_tokens": 191
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:32:51Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 12
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 139317,
+    "cached_input_tokens": 127976,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2135,
+    "reasoning_output_tokens": 178
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:32:51Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138500,
+    "cached_input_tokens": 127367,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2114,
+    "reasoning_output_tokens": 167
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:33:43Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 18
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 118843,
+    "cached_input_tokens": 107297,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2080,
+    "reasoning_output_tokens": 122
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:35:27Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 95425,
+    "cached_input_tokens": 85051,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1395,
+    "reasoning_output_tokens": 125
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:36:02Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 22
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94508,
+    "cached_input_tokens": 84282,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1582,
+    "reasoning_output_tokens": 124
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:36:03Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94521,
+    "cached_input_tokens": 84357,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1507,
+    "reasoning_output_tokens": 121
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:36:04Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 29
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 95762,
+    "cached_input_tokens": 85149,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1728,
+    "reasoning_output_tokens": 320
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:36:42Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 17
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94190,
+    "cached_input_tokens": 84056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1768,
+    "reasoning_output_tokens": 165
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:33:44Z",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "machinery": 0,
+    "words_added": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94964,
+    "cached_input_tokens": 84801,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1372,
+    "reasoning_output_tokens": 96
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:33:45Z",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "machinery": 0,
+    "words_added": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94700,
+    "cached_input_tokens": 84711,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1379,
+    "reasoning_output_tokens": 139
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:33:47Z",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "machinery": 0,
+    "words_added": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 95454,
+    "cached_input_tokens": 85075,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1653,
+    "reasoning_output_tokens": 292
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:34:20Z",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "machinery": 0,
+    "words_added": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 139044,
+    "cached_input_tokens": 128435,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1645,
+    "reasoning_output_tokens": 223
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:34:23Z",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "machinery": 0,
+    "words_added": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116786,
+    "cached_input_tokens": 106510,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1495,
+    "reasoning_output_tokens": 82
+   },
+   "commands": 5
+  }
+ ]
+}
