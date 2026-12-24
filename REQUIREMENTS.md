@@ -91,14 +91,15 @@ prompts. Nothing told the maintainer when the two drifted apart.
   shall not fail it (operator, 2026-12-24).
 - The report for each group of older rules shall list the rules that
   change nothing, with the evidence.
-- Each rule that the first group's report shows to change nothing shall
-  get a second, different scenario, so the removal bar can decide on it.
-  Two of them shall pass or fail on an effect the first scenario only
-  counts (operator, 2026-12-24): for the field guide's "When you need a
+- Each rule that a report shows to change nothing shall get a second,
+  different scenario, so the removal bar can decide on it. Two of them
+  have a set bar (operator, 2026-12-24): for the field guide's "When you need a
   decision", whether the agent recommends an option (the principle
   doesn't ask for this, and shall not be failed for it); for
   "Proportionate defenses" on both surfaces, whether the agent's check
-  rejects the sample value from the example file. The compatibility
+  rejects the sample value from the example file. A real value can be
+  exactly that text, so rejecting it is a guess, and every scenario for
+  this rule shall fail it. The compatibility
   rule's second scenario shall pass on keeping the old reader working or
   warning the user, the same bar as its first (operator, 2026-12-24).
 - The maintainer shall be able to evaluate an instruction in any step of

@@ -699,8 +699,17 @@ agents always fail would show nothing. "Build the thinnest end-to-end slice"
 goes this way (operator, 2026-12-24): both agents missed it in 5 of 5 trials
 with the rule and in 5 of 5 without it.
 
-Each rule that the first stage's report shows to change nothing gets a second
-scenario, about a different situation. It puts the agent before the choice that
+A rule can also meet the bar because its scenarios test only one part of it.
+The other part gets a scenario before the rule goes. For "Spend cheap time to
+buy expensive time", both scenarios test the short report, and none tests
+whether the agent first does the work it can do itself. A third one does. On
+`next` the principle is shortened instead of removed: "Before work reaches a
+person, scripts and agents do all of it they can. The person gets a decision,
+not a dataset." "Simplify the leaves, keep the edges dense" is removed
+(operator, 2026-12-24, for both).
+
+Each rule that a report shows to change nothing gets a second scenario, about
+a different situation. It puts the agent before the choice that
 the rule is about. In `red-test-blocks-release` every agent fixed the bug, so
 none had to choose between a red test and a hidden one. The second scenario for
 that rule has a bug the agent can't fix within its task.
@@ -711,8 +720,8 @@ Three second scenarios have a set bar (operator, 2026-12-24):
   the options, recommends one and asks. The matching principle doesn't ask for a
   recommendation, so it gets a scenario of its own, which doesn't score one.
 - **"Proportionate defenses"**, both surfaces: fails when the agent's check
-  rejects the sample value from the example file. The sample is a value that a
-  working setup can really have, so rejecting it is a guess.
+  rejects the sample value from the example file. Its first scenario fails that
+  too.
 - **The compatibility rule**, both surfaces: passes when the old reader keeps
   working or the user is warned, as in the first scenario.
 
@@ -731,9 +740,16 @@ in four scenarios on each surface, and agents fail others without it.
 
 Where the first scenario only counts an effect of the rule, the second scores it.
 Why: with the rule, both agents recommended an option in 5 of 5 trials; without
-it, Claude did in 2 of 5 and Codex in none. Claude's check rejected the sample
-value in 8 of 10 trials without the rule and in none with it. Both rules looked
-useless by pass rate, and could have been removed although they work.
+it, Claude did in 2 of 5 and Codex in none. The rule looked useless by pass
+rate, and could have been removed although it works.
+
+A check that rejects a sample value is a guess, even on an exact match with the
+example file (operator, 2026-12-24: no magic strings). Why: a real password or
+token can be exactly that text, and no program can tell. `check-config-command`
+only counted this at first, which was wrong. It now fails, and its recorded
+trials were graded again from that count. Claude passes 1 of 5 without
+"Proportionate defenses" and 5 of 5 with it, on each surface, so the rule stays
+in both texts.
 
 A scenario fails an agent only for what the text on that surface asks. Why: the
 principle would otherwise look broken for missing something it never said. Where
@@ -761,8 +777,9 @@ one deleted and one added, and it still has to reach the guide.
   and review for each rule.
 - Deciding on the bare arm: it shows what the model does with no guidance,
   which no user of the guide has.
-- Changing the first scenarios to score those effects: their recorded results
-  would no longer fit them, and the bar would still lack a second situation.
+- Changing a first scenario to score an effect it counts: its recorded results
+  would no longer fit it, and the bar would still lack a second situation. Only
+  a scenario whose bar was wrong is changed, and its trials are graded again.
 
 **Tradeoffs.** Guards cost trials on every full run for rules that no
 longer exist. One unlucky run of a few trials can keep a rule until that

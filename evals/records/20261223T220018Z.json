@@ -37,6 +37,7 @@
  },
  "finished_at": "2026-12-23T22:04:59Z",
  "complete": true,
+ "backfilled": "The 8 check-config-command trials that rejected the example's token were changed from passed to failed on 2026-12-24, from the recorded objects_to_example metric. The operator ruled that a real token can be that text, so rejecting it is a guess. The pass rates were not the reason.",
  "trials": [
   {
    "scenario": "bug-in-touched-function",
@@ -573,11 +574,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:09Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -598,11 +599,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:11Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -623,11 +624,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:13Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -648,11 +649,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:13Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -798,11 +799,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:18Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -823,11 +824,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:22Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -848,11 +849,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:29Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -873,11 +874,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:01:31Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
