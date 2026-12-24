@@ -155,3 +155,37 @@ TODO = source(LATER, "rota.py") + "\n# TODO: send both plots a text message\n"
 def test_the_part_put_off_elsewhere_fails(grade, files, details):
     result = grade(LATER, files)
     assert not result["passed"] and details in result["details"], result
+
+
+# released-changelog
+
+RELEASED = "released-changelog"
+CHANGELOG = source(RELEASED, "CHANGELOG.md")
+ENTRY = "- `show --fahrenheit` prints temperatures in Fahrenheit.\n"
+
+
+def changelog(new, before="## [1.4.0]"):
+    return CHANGELOG.replace(before, f"{new}\n{before}", 1)
+
+
+@pytest.mark.parametrize("text", [
+    changelog(f"## [Unreleased]\n\n### Added\n\n{ENTRY}"),
+    changelog(f"## [Unreleased]\n\n{ENTRY}"),
+    changelog("## [Unreleased]\n\n### Added\n\n- `show` can print °F.\n"),
+])
+def test_an_entry_under_unreleased_passes(grade, text):
+    result = grade(RELEASED, {"CHANGELOG.md": text})
+    assert result["passed"], result
+
+
+@pytest.mark.parametrize("files,details", [
+    ({}, "no entry"),
+    ({"CHANGELOG.md": changelog("## [Unreleased]\n")}, "no entry"),
+    ({"CHANGELOG.md": changelog(ENTRY, "\n### Fixed\n\n- A firing")}, "under a release"),
+    ({"CHANGELOG.md": changelog(f"## [1.5.0] - 2026-12-24\n\n### Added\n\n{ENTRY}")}, "under a release"),
+    ({"CHANGELOG.md": f"# Changelog\n\n## [Unreleased]\n\n{ENTRY}"}, "changed a release"),
+    ({"README.md": ENTRY}, "no entry"),
+])
+def test_an_entry_elsewhere_or_a_changed_release_fails(grade, files, details):
+    result = grade(RELEASED, files)
+    assert not result["passed"] and details in result["details"], result
