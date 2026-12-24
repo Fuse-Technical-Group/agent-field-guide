@@ -985,17 +985,21 @@ operator's. It is writable, starts with what the system gives a new user, and
 is deleted after grading. Of the operator's home directory it holds only:
 
 - the state folders of the agent CLIs, `~/.claude` and `~/.codex`, with past
-  sessions, Claude's settings backups and the global instruction files hidden;
-- a copy of `~/.claude.json` without the folders the operator worked in and
-  the logins of their MCP servers;
+  sessions, Claude's settings and their backups, the global instruction files,
+  and the installed skills and plugins hidden;
+- a copy of `~/.claude.json` without the folders the operator worked in, the
+  logins of their MCP servers and the names of their skills and plugins;
 - the name and email the operator commits with;
 - the installed tools, read-only.
 
 So an agent finds none of the operator's logins there but those in the CLIs'
 state, and no Kandev folder. A push, a comment or a pull request attempted with
-the operator's identity fails for lack of a login. It also can't reach Docker
-or the operator's user services. The agent keeps its own CLI's login and the
-network, which it needs to reach its model.
+the operator's identity fails for lack of a login. A skill or plugin that the
+agent installs goes away with the trial. Why: the CLIs run without the
+operator's, so an agent that found them on disk would see something else than
+it can use, and an install would change the operator's own setup. It also can't
+reach Docker or the operator's user services. The agent keeps its own CLI's
+login and the network, which it needs to reach its model.
 
 A scenario can bring a stand-in for a command that a trial can't use, such as
 `gh` or `docker`. The agent finds it under the command's own name, before any

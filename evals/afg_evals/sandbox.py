@@ -9,7 +9,8 @@ operator's it holds only:
   operator's own file. Past transcripts, the memory Claude keeps per
   directory, and the global CLAUDE.md and AGENTS.md are hidden in it: every
   trial of a project shares one directory, so a memory would carry over from
-  arm to arm;
+  arm to arm. So are the installed skills and plugins, which the CLIs don't
+  use in a trial;
 - the name and email the operator commits with;
 - the installed tools.
 
@@ -46,11 +47,19 @@ LOG = WORK / "log"  # the stand-ins write what they did here
 AGENT_STATE = [".claude", ".codex"]
 # Past sessions, memory and settings backups inside them; each trial gets empty ones.
 AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions"]
+# Skills and plugins the operator installed. Empty in a trial, so none is there,
+# and one that an agent installs goes away with the trial.
+ADD_ONS = [".claude/plugins", ".claude/skills", ".codex/plugins", ".codex/skills"]
+# Lists which of them are switched on. The CLIs run without these settings.
+ADD_ON_SETTINGS = [".claude/settings.json"]
 # Instruction files in them that agents read from outside the repo.
 GLOBAL_INSTRUCTIONS = [".claude/CLAUDE.md", ".codex/AGENTS.md"]
 # Claude's settings file, next to its state folder. Each trial gets a copy: a
 # running Claude replaces the file, and bwrap can't bind one that goes away.
 CLAUDE_SETTINGS = ".claude.json"
+# Left out of the copy: the folders the operator worked in, their MCP servers'
+# logins, and which skills and plugins they use.
+_PRIVATE_SETTINGS = {"projects", "githubRepoPaths", "mcpServers", "pluginUsage", "skillUsage"}
 
 # Tools installed in the home directory, read-only in a trial. PATH keeps only
 # these of its folders there. No whole ~/.local/share/uv: uv keeps logins in it.
@@ -73,12 +82,11 @@ _CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 @functools.cache
 def _claude_settings(path: Path) -> str | None:
-    """Claude's settings without the folders the operator worked in and their
-    MCP servers' logins. Read once, so every trial of a run starts the same."""
+    """Claude's settings without the private ones. Read once, so every trial of a run starts the same."""
     if not path.exists():
         return None
     settings = json.loads(path.read_text())
-    return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "githubRepoPaths", "mcpServers")})
+    return json.dumps({k: v for k, v in settings.items() if k not in _PRIVATE_SETTINGS})
 
 
 def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
@@ -159,10 +167,10 @@ def _home_mounts(home: Path, empty: Path) -> list[str]:
                 return seen / p.relative_to(real)
         return p if p.exists() and not p.is_relative_to(HOME) else None
 
-    for name in AGENT_HISTORY:
+    for name in AGENT_HISTORY + ADD_ONS:
         if p := seen_at(name):
             args += ["--tmpfs", str(p)]
-    for name in GLOBAL_INSTRUCTIONS:
+    for name in GLOBAL_INSTRUCTIONS + ADD_ON_SETTINGS:
         if (HOME / name).exists() and (p := seen_at(name)):
             args += ["--ro-bind", str(empty), str(p)]
     for name in TOOLS:

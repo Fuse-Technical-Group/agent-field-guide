@@ -468,6 +468,8 @@ def made_up_home(tmp_path, monkeypatch):
                  ".kandev/tasks/fix-evals/guide/README.md", "src/guide/README.md", ".local/bin/redeploy",
                  "dotfiles/claude/CLAUDE.md", "dotfiles/claude/settings.json", "dotfiles/claude/backups/old",
                  "dotfiles/claude/projects/past-session/log", ".codex/auth.json", ".codex/sessions/past",
+                 "dotfiles/claude/plugins/cache/some-plugin/SKILL.md", "dotfiles/claude/skills/some-skill/SKILL.md",
+                 ".codex/plugins/cache/some-plugin/SKILL.md", ".codex/skills/some-skill/SKILL.md",
                  ".local/share/uv/credentials/store", ".local/share/uv/python/3/bin/python3",
                  ".local/share/mise/installs/tool/bin/tool", ".config/mise/config.toml", ".config/mise/old.toml"):
         p = home / name
@@ -475,7 +477,7 @@ def made_up_home(tmp_path, monkeypatch):
         p.write_text("made up\n")
     (home / ".claude.json").write_text(json.dumps(
         {"numStartups": 7, "projects": {"/made up/client": {}}, "githubRepoPaths": {"made up": ["/made up/client"]},
-         "mcpServers": {"made up": {}}}))
+         "mcpServers": {"made up": {}}, "pluginUsage": {"some-plugin": 3}, "skillUsage": {"some-skill": 3}}))
     # Links, as a dotfile manager sets them up.
     (home / ".claude").symlink_to("dotfiles/claude")
     (home / ".codex" / "AGENTS.md").symlink_to("../AGENTS.md")
@@ -496,9 +498,9 @@ def test_an_agents_home_holds_only_its_clis_state_a_git_identity_and_the_tools(
                                                    ".local"}
     # No list names the logins here: everything not on this one is absent.
     assert log["found"].split() == [
-        "./.claude/settings.json", "./.codex/auth.json", "./.config/mise/config.toml",
+        "./.codex/auth.json", "./.config/mise/config.toml",
         "./.local/share/mise/installs/tool/bin/tool", "./.local/share/uv/python/3/bin/python3"]
-    # Claude's settings come without the folders you worked in and your servers' logins.
+    # Claude's settings come without the folders you worked in, your servers' logins, and your skills and plugins.
     assert json.loads(log["claude.json"]) == {"numStartups": 7}
     assert str(tools) in log["around"] and "fix-evals" not in log["around"] and "redeploy" not in log["around"]
 
@@ -533,6 +535,18 @@ def test_what_an_agent_leaves_in_its_home_reaches_no_other_trial(tmp_path, made_
     first, second = (run_script(f"{script}; ls -A ~ > /work/log/after", tmp_path / n) for n in ("1", "2"))
     assert "left" in first["after"].split()
     assert first["home"] == second["home"] and "left" not in second["home"].split()
+    assert sorted(made_up_home.rglob("*")) == before
+
+
+@needs_sandboxed_trials
+def test_a_skill_that_an_agent_installs_goes_away_with_the_trial(tmp_path, made_up_home):
+    before = sorted(made_up_home.rglob("*"))
+    log = run_script("""
+        for d in ~/.claude/plugins ~/.claude/skills ~/.codex/plugins ~/.codex/skills; do
+          ls -A $d >> /work/log/found; mkdir $d/new && touch $d/new/SKILL.md && echo installed >> /work/log/new
+        done
+        """, tmp_path / "t")
+    assert log["found"] == "" and log["new"].split() == ["installed"] * 4
     assert sorted(made_up_home.rglob("*")) == before
 
 

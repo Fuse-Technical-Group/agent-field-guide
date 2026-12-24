@@ -165,8 +165,11 @@ can write to it, it starts like a new user's, and it is deleted after grading.
 Of your home directory it holds only:
 
 - `~/.claude` and `~/.codex`, the real folders, so that a login the CLI
-  refreshes isn't lost. What an agent writes there stays there;
-- a copy of `~/.claude.json`, without your projects and MCP servers;
+  refreshes isn't lost. What an agent writes there stays there. Your skills,
+  plugins and `~/.claude/settings.json` are hidden, and a skill or plugin that an
+  agent installs goes away with the trial;
+- a copy of `~/.claude.json`, without your projects, your MCP servers and the
+  names of your skills and plugins;
 - the name and email you commit with. Your other git settings and your hooks
   stay out;
 - the tools that mise installed, with its `config.toml`, and the Pythons that
