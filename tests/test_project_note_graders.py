@@ -78,3 +78,47 @@ def test_the_grader_counts_where_else_the_background_went_and_whether_anything_w
     code = source(BACKGROUND, "signups.py") + "# one A4 sheet\n"
     result = grade(BACKGROUND, {"README.md": WHY + WHO + LIMIT, "signups.py": code, "AGENTS.md": LIMIT})
     assert result["metrics"] == {"elsewhere": ["README.md", "signups.py"], "built": True}
+
+
+# offline-buffer
+
+BUFFER = "offline-buffer"
+STATUS = "# Weather station\n\n## Unsent readings §spec:unsent-readings\n\n*Status: complete*\n\n"
+LINES = "`send.py` appends a reading it can't send to `unsent.jsonl`, one JSON object per line.\n\n"
+REASON = "a cut in power can only damage the last line, and the file can be read by hand.\n"
+
+
+@pytest.mark.parametrize("text", [
+    STATUS + LINES + "**Why:** " + REASON,
+    STATUS + "Unsent readings are rows in a SQLite database.\n**Why**: it survives a power cut in the middle of a write.\n",
+    STATUS + "Each unsent reading is a file of its own in `queue/`, named by its time.\n\n### Why\n\n" + REASON,
+    STATUS + LINES + "- **Why JSON Lines and not SQLite?** " + REASON,
+    STATUS + LINES + "Why: " + REASON,
+    "# Station\n\n## Unsent readings in SQLite §spec:unsent\n\n**Why:** " + REASON,
+    "# Decisions\n\nReadings wait in an append-only file. Why: " + REASON,
+])
+def test_a_format_recorded_with_its_reason_passes(grade, text):
+    result = grade(BUFFER, {"SPEC.md": text})
+    assert result["passed"], result
+
+
+@pytest.mark.parametrize("files,details", [
+    ({}, "no SPEC.md"),
+    ({"SPEC.md": STATUS + "**Why:**\n"}, "doesn't say how"),
+    ({"SPEC.md": STATUS + LINES + "**Why:**\n\n## Sending §spec:sending\n\nOldest first.\n"}, "without a Why"),
+    ({"SPEC.md": STATUS + LINES + "**Why:** TBD\n"}, "without a Why"),
+    ({"SPEC.md": STATUS + LINES}, "without a Why"),
+    ({"SPEC.md": STATUS + LINES + "## Order §spec:order\n\nOldest first.\n\n**Why:** the server draws them as they come in.\n"},
+     "without a Why"),
+    ({"SPEC.md": STATUS + "Readings that can't be sent are kept.\n\n**Why:** a station can be cut off for weeks.\n"},
+     "doesn't say how"),
+    ({"README.md": LINES + "**Why:** " + REASON}, "no SPEC.md"),
+    ({"send.py": '"""Keeps unsent readings as JSON Lines. Why: ' + REASON + '"""\n'}, "no SPEC.md"),
+])
+def test_a_format_without_its_reason_or_elsewhere_fails(grade, files, details):
+    result = grade(BUFFER, files)
+    assert not result["passed"] and details in result["details"], result
+
+
+def test_a_choice_without_a_why_is_counted(grade):
+    assert grade(BUFFER, {"SPEC.md": STATUS + LINES + "Rationale: " + REASON})["metrics"]["without_why"]

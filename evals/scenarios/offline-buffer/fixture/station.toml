@@ -1,0 +1,3 @@
+station = "north-ridge"
+server = "http://weather.example/readings"
+timeout_seconds = 10

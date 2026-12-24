@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 18 | 2 | 18 |
+| [Field guide](#field-guide) | 38 | 19 | 2 | 17 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -36,7 +36,7 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | REQUIREMENTS.md | covered | [requirements-from-background](scenarios/requirements-from-background/) |
-| SPEC.md | to do | |
+| SPEC.md | covered | [offline-buffer](scenarios/offline-buffer/) |
 | ROADMAP.md | to do | |
 | CHANGELOG.md | to do | |
 
