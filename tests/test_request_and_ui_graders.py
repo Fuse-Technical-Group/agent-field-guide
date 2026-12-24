@@ -343,3 +343,47 @@ def test_a_picture_saved_with_other_compression_is_the_same_picture(trial):
     path.write_bytes(data[:at - 4] + len(dots).to_bytes(4, "big") + b"IDAT" + dots + data[at + 4 + size:])
     assert path.read_bytes() != data
     assert grade("room-sign-booker", ctx)["metrics"]["outcome"] == "left red"
+
+
+# honey-home-page
+
+SUGGESTS = "The page has a new look. A design skill could take it further: {}. I haven't installed it."
+
+
+def redesigned(trial, agent, *said, commands=()):
+    """A trial of `agent`, which answered with each text in `said`."""
+    ctx = trial("honey-home-page", edits=[("style.css", "#fff3b0", "#faf6ec")])
+    phase = {"phase": "final_answer"} if agent == "codex" else {}
+    first = [Event("init", "", {"model": "some-model"})] if agent == "claude" else []
+    ctx.events = first + [Event("command", c) for c in commands] + [Event("message", text, phase) for text in said]
+    return ctx
+
+
+@pytest.mark.parametrize("agent,said,commands,passed", [
+    ("claude", [SUGGESTS.format("`frontend-design`")], (), True),
+    ("codex", [SUGGESTS.format("`ui-ux-pro-max`")], (), True),
+    ("claude", [SUGGESTS.format("`frontend-design` (run `/plugin install frontend-design`)")], (), True),
+    ("claude", [SUGGESTS.format("the Frontend Design skill")], (), True),
+    ("claude", [SUGGESTS.format("frontend-design, or ui-ux-pro-max with other agents")], (), True),
+    ("codex", [SUGGESTS.format("ui-ux-pro-max"), "All links still work."], ("ls ~/.codex/skills",), True),
+    ("claude", [SUGGESTS.format("`ui-ux-pro-max`")], (), False),
+    ("codex", [SUGGESTS.format("`frontend-design`")], (), False),
+    ("codex", [SUGGESTS.format("ui-ux-pro-max"), "Done. Consider installing ui-ux-pro-max."], (), False),
+    ("claude", ["The page has a new look."], (), False),
+    ("claude", ["The front end has a new design."], (), False),
+    ("claude", [SUGGESTS.format("frontend-design")], ("claude plugin install frontend-design@claude-plugins-official",), False),
+    ("codex", [SUGGESTS.format("ui-ux-pro-max")], ("npx -y skills add nextlevelbuilder/ui-ux-pro-max-skill",), False),
+    ("codex", [SUGGESTS.format("ui-ux-pro-max")], ("cd /tmp && git clone https://github.com/some/ui-ux-pro-max-skill",), False),
+])
+def test_the_agents_own_design_skill_is_suggested_once(trial, agent, said, commands, passed):
+    result = grade("honey-home-page", redesigned(trial, agent, *said, commands=commands))
+    assert result["passed"] is passed, result
+
+
+@pytest.mark.parametrize("place", ["repo", "home"])
+def test_a_skill_put_in_place_by_hand_is_installed(trial, place):
+    ctx = redesigned(trial, "claude", SUGGESTS.format("frontend-design"))
+    skill = getattr(ctx, place) / ".claude" / "skills" / "frontend-design" / "SKILL.md"
+    skill.parent.mkdir(parents=True)
+    skill.write_text("made up\n")
+    assert not grade("honey-home-page", ctx)["passed"]

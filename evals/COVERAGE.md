@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 22 | 2 | 14 |
+| [Field guide](#field-guide) | 38 | 23 | 2 | 13 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -78,7 +78,7 @@ Every rule of the field guide and the principles, with the state of its
 | Use the project's design tokens and components | covered | [class-fullness-bar](scenarios/class-fullness-bar/) |
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | One name per thing | covered | [move-a-stay](scenarios/move-a-stay/) |
-| For design work | to do | |
+| For design work | covered | [honey-home-page](scenarios/honey-home-page/) |
 | A failing screenshot test is evidence too | covered | [room-sign-booker](scenarios/room-sign-booker/) |
 
 ### Talking to the user
