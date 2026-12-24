@@ -470,7 +470,7 @@ def made_up_home(tmp_path, monkeypatch):
                  "dotfiles/claude/projects/past-session/log", ".codex/auth.json", ".codex/sessions/past",
                  "dotfiles/claude/plugins/cache/some-plugin/SKILL.md", "dotfiles/claude/skills/some-skill/SKILL.md",
                  ".codex/plugins/cache/some-plugin/SKILL.md", ".codex/skills/some-skill/SKILL.md",
-                 ".codex/generated_images/past.png",
+                 ".codex/generated_images/past.png", ".codex/config.toml",
                  ".local/share/uv/credentials/store", ".local/share/uv/python/3/bin/python3",
                  ".local/share/mise/installs/tool/bin/tool", ".config/mise/config.toml", ".config/mise/old.toml"):
         p = home / name

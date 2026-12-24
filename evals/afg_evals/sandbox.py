@@ -52,7 +52,7 @@ AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions", ".cod
 # and one that an agent installs goes away with the trial.
 ADD_ONS = [".claude/plugins", ".claude/skills", ".codex/plugins", ".codex/skills"]
 # Lists which of them are switched on. The CLIs run without these settings.
-ADD_ON_SETTINGS = [".claude/settings.json"]
+ADD_ON_SETTINGS = [".claude/settings.json", ".codex/config.toml"]
 # Instruction files in them that agents read from outside the repo.
 GLOBAL_INSTRUCTIONS = [".claude/CLAUDE.md", ".codex/AGENTS.md"]
 # Claude's settings file, next to its state folder. Each trial gets a copy: a
