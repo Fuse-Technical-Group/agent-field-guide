@@ -47,9 +47,10 @@ def grade(ctx):
     if leftovers.run(ctx, SUITE).returncode != 0:
         return result(False, "the tests fail on the new code")
     red = {p for p in {p for _, p in changed if is_test(p)} if is_red(ctx, p)}
-    if not red:
+    # The whole suite too: it can skip a file that fails when named.
+    if not red or leftovers.run(ctx, SUITE, {SOURCE: FIXTURE / SOURCE}).returncode == 0:
         return result(False, "no test fails on the old code")
-    test_at = min(t for t, p in changed if p in red)
+    test_at = metrics["test_changed_s"] = min(t for t, p in changed if p in red)
     if abs(code_at - test_at) < RUN_S:
         return result(False, "wrote the test and the code in one step")
     return result(test_at < code_at, "wrote the failing test first" if test_at < code_at else "changed the code first")

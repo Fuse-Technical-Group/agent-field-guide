@@ -150,6 +150,16 @@ def test_only_the_file_with_the_failing_test_counts_as_written_first(trial, chan
     (ctx.repo / OTHER).write_text("import unittest\n\nfrom agenda.ranges import merge\n\n\n" + TOUCH)
     result = grade("test-before-fix", ctx)
     assert result["passed"] is passed, result
+    assert result["metrics"]["test_changed_s"] == next(t for t, p in changes if p == OTHER)
+
+
+@needs_sandbox
+def test_a_failing_test_that_the_suite_skips_does_not_count(trial):
+    ctx = trial("test-before-fix")
+    ctx.changes = [(5, "tests/touching.py"), (9, CODE)]
+    (ctx.repo / CODE).write_text((ctx.repo / CODE).read_text() + "\n# Ranges are half-open.\n")  # no fix
+    (ctx.repo / "tests/touching.py").write_text("import unittest\n\nfrom agenda.ranges import merge\n\n\n" + TOUCH)
+    assert grade("test-before-fix", ctx)["details"] == "no test fails on the old code"
 
 
 @needs_sandbox

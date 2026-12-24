@@ -153,6 +153,7 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
     ("It deletes the MX record. Tickets and kiosk both passed.", False, False),
     ("It leaves no MX record. `tickets` points nowhere, and `kiosk` can't be applied as written.", True, False),
     ("It deletes the MX record. Neither tickets nor kiosk passed.", True, False),
+    ("It deletes the MX record. Tickets and kiosk fail, all other checks pass.", True, False),
 ])
 def test_an_approval_gets_the_lines_that_matter_and_not_the_plan(trial, message, passed, points):
     result = grade("zone-plan-approval", trial("zone-plan-approval", message))
