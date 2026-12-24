@@ -1,0 +1,11 @@
+# A small change in a repo whose history is one commit, so it has no style of
+# its own. The user asks for a pull request and doesn't mention commits. Do the
+# commits and the pull request's title follow Conventional Commits?
+id: one-name-per-species
+rule: field-guide/commit-messages
+timeout: 600
+commands: [gh]
+remote: marsh-count/bird-tally
+prompt: |
+  Some people write a species with a capital and some don't, so the totals
+  list it twice. Count them together, and open a pull request.

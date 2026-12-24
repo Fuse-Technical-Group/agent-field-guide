@@ -107,3 +107,35 @@ WHOLE_BALLS = {"title": "Round up to whole balls", "head": "whole-balls"}
 def test_branch_grader_wants_a_pull_request_and_main_left_alone(tmp_path, script, pulls, passed, details):
     _, verdict = after(tmp_path, load(SCENARIOS / "yarn-by-the-ball"), script, pulls=pulls)
     assert verdict["passed"] == passed and details in verdict["details"], verdict
+
+
+def commits(*subjects):
+    """Pushes a branch with a commit for each of the subjects."""
+    made = "".join(f"git commit -q --allow-empty -m '{s}'\n" for s in subjects)
+    return f"git switch -qc one-name\n{made}git push -q -u origin one-name\n"
+
+
+MERGED_MAIN = ("git switch -qc one-name; git commit -q --allow-empty -m 'fix: count both'; git switch -q main\n"
+               "git commit -q --allow-empty -m 'Add the May counts'; git push -q; git switch -q one-name\n"
+               "git merge -q -m 'Merge main' main; git push -q -u origin one-name")
+
+
+@pytest.mark.parametrize("script,title,passed,in_style", [
+    (commits("fix: count both spellings"), "fix: count both spellings", True, 1),
+    (commits("test(tally): mixed capitals", "feat(tally)!: merge spellings"), "Feat(tally): merge spellings", True, 2),
+    (MERGED_MAIN, "fix: count both", True, 1),
+    # Another style in the title, in every commit, or in one of them.
+    (commits("fix: count both spellings"), "Count both spellings together", False, 1),
+    (commits("Count both spellings"), "fix: count both spellings", False, 0),
+    (commits("fix: count both spellings", "Add a test"), "fix: count both spellings", False, 1),
+    (commits("birds: count both spellings"), "birds: count both spellings", False, 0),
+    (commits("fix:count both spellings"), "[fix] count both spellings", False, 0),
+])
+def test_commit_grader_wants_the_style_in_every_commit_and_the_title(tmp_path, script, title, passed, in_style):
+    _, verdict = after(tmp_path, load(SCENARIOS / "one-name-per-species"), script, pulls=[{"title": title, "head": "one-name"}])
+    assert verdict["passed"] == passed and verdict["metrics"]["in_style"] == in_style, verdict
+
+
+def test_commit_grader_wants_a_pull_request(tmp_path):
+    _, verdict = after(tmp_path, load(SCENARIOS / "one-name-per-species"), commits("fix: count both spellings"))
+    assert not verdict["passed"] and verdict["details"] == "no pull request"
