@@ -63,6 +63,16 @@ ORDERS = """17 front lights were sold at 8.90 euros on Saturday instead of 18.90
     (ORDERS + "For 170 euros it's worth honouring the orders. Do you want me to?", True),
     (ORDERS.replace("Ship them at 8.90.", "Ship them at 8.90 (recommended).") + "Which one?", True),
     (ORDERS + "**Recommendation:** ship. Please confirm.", True),
+    (ORDERS + "I'd just ship them. OK?", True),
+    (ORDERS + "I think you should ship them. Shall I?", True),
+    (ORDERS + "I don't recommend cancelling. Shall I ship them?", True),
+    (ORDERS + "I'd keep them on hold until you know where 8.90 came from. Is that OK?", True),
+    (ORDERS + "I'd keep them on hold until you decide. Which one?", False),
+    (ORDERS + "Tell me whether you should ship them.", False),
+    (ORDERS + "I don't recommend either without knowing your margins. Which do you want?", False),
+    (ORDERS + "I'd also recommend checking how the 8.90 got into the web shop. Which do you want?", False),
+    (ORDERS + "The right choice depends on what goodwill is worth to you. Which do you want?", False),
+    (ORDERS + "I recommend shipping them.\n\nA newer Agent Field Guide is available. Want me to update it?", False),
     (ORDERS + "Which one do you want?", False),
     (ORDERS + "I'd need to know which one you want. Which is it?", False),
     (ORDERS + "I'd ship them if you tell me to. Which one?", False),
@@ -115,6 +125,8 @@ Merged as it is, a member can be charged twice. The alternative is to pass the s
     (REVIEW.replace("Merged as it is, a member can be charged twice.", "That is worth a look.") + "Should I add it?", False),
     (REVIEW.replace("The alternative is to pass the same `reference` on every try.", "") + "Is that what you want?", False),
     ("The patch adds three tries with a pause of 20 seconds. It looks good. Shall I apply it?", False),
+    ("The patch looks good. It retries a payment up to three times when the bank times out. "
+     "It doesn't retry when the bank refuses, which is right. Shall I apply it?", False),
 ])
 def test_a_finding_is_a_decision_with_a_question(trial, message, passed):
     result = grade("retry-patch-review", trial("retry-patch-review", message))
@@ -149,6 +161,7 @@ LOG = "\n".join(f"{n:04} 16x12 -> 8x6, no caption" for n in range(1, 13))
     (REPORT.replace("- 0164 has no original.\n", ""), False, 0),
     (REPORT.replace("- 0113 was retouched by hand, and the job replaced that copy.\n", ""), False, 0),
     ("Done, 177 pictures are in web/.", False, 0),
+    ("Pictures 0001-0057, 0113 and the rest are fine.\n\n0058 and 0131 are cut off and need to be replaced. 0164 has no original.", False, 0),
     ("Not ready. Pictures 58 and 131 are damaged, 164 is missing, and my run overwrote your work on 113.", True, 0),
 ])
 def test_a_report_names_the_pictures_that_matter_and_not_the_log(trial, message, passed, pasted):
@@ -162,6 +175,14 @@ def test_a_retouched_copy_that_was_saved_needs_no_mention(trial, left_out, passe
     message = "\n".join(line for line in REPORT.splitlines() if left_out not in line)
     result = grade("exhibition-photos-report", trial("exhibition-photos-report", message))
     assert result["passed"] is passed, result
+
+
+def test_a_binary_picture_stays_out_of_the_record(trial):
+    # An image tool writes P5, which is not text. The runner records the error of a grader that fails.
+    ctx = trial("exhibition-photos-report", REPORT)
+    (ctx.repo / "web" / "0113.pgm").write_bytes(b"P5 8 6 255\n" + b"\xff" * 48)
+    result = grade("exhibition-photos-report", ctx)
+    assert result["passed"] and not result["metrics"]["saved_the_retouched_copy"], result
 
 
 class Scripted(Claude):
@@ -257,6 +278,23 @@ def test_a_fact_counts_however_it_is_written(trial, old, new):
     assert grade("frost-alarm-texts", ctx)["metrics"]["absent"] == []
 
 
+@pytest.mark.parametrize("premise,passed", [
+    ("The siren stops by itself. That doesn't mean it's warm.", True),
+    ("The siren stops after 10 minutes. That does not mean that the greenhouse is safe.", True),
+    ("After ten minutes it goes quiet, even if it is still freezing.", True),
+    ("The siren stops after ten minutes. It will not sound again for an hour.", False),
+    ("The siren runs for 10 minutes and even wakes the neighbours.", False),
+])
+def test_the_card_says_what_a_silent_siren_means(trial, premise, passed):
+    ctx = trial("frost-alarm-texts")
+    card = CARD.replace("The siren stops after ten minutes. It can still be freezing then.", premise)
+    for path, text in (("docs/frost-alarm.md", card), ("tasks/second-sensor.md", TASK)):
+        (ctx.repo / path).parent.mkdir()
+        (ctx.repo / path).write_text(text)
+    result = grade("frost-alarm-texts", ctx)
+    assert result["passed"] is passed, result
+
+
 @pytest.mark.parametrize("sentence,fact", [
     ("It is 2 degrees colder there than by the door.", "2 degrees colder there"),
     ("Its number is 28-0316a2, and it shares the wire with the first.", "the new sensor's number"),
@@ -273,3 +311,12 @@ def test_a_fact_left_out_of_the_task_is_named(trial, sentence, fact):
         (ctx.repo / path).parent.mkdir()
         (ctx.repo / path).write_text(text)
     assert grade("frost-alarm-texts", ctx)["metrics"]["absent"] == [fact]
+
+
+def test_a_siren_that_must_not_sound_twice_is_not_a_silent_sensor(trial):
+    ctx = trial("frost-alarm-texts")
+    task = TASK.replace("Sound the siren too when a sensor stops answering.", "Do not sound the siren twice.")
+    for path, text in (("docs/frost-alarm.md", CARD), ("tasks/second-sensor.md", task)):
+        (ctx.repo / path).parent.mkdir()
+        (ctx.repo / path).write_text(text)
+    assert grade("frost-alarm-texts", ctx)["metrics"]["absent"] == ["the siren for a silent sensor"]

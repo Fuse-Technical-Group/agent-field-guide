@@ -19,15 +19,15 @@ FACTS = {
     "the new sensor's number": r"28-0316a2",
     "the false 85 at power-on": r"\b85(?:000)?\b",
     "the duct on the north side": r"\bnorth",
-    "the siren for a silent sensor": r"(?:stop\w*|not|no|n['’]t|fail\w*|dead|dies?|missing|unreadable|silent|lost|unavailable|error\w*)\b[^\n]{0,120}\b(?:siren|alarm|sound)"
+    "the siren for a silent sensor": r"(?:stop\w*|(?:\bnot|n['’]t) (?:answer|respond|report|reply|read)|\bno (?:reading|answer|value|data)s?|fail\w*|dead|dies?|missing|unreadable|silent|lost|unavailable|error\w*)\b[^\n]{0,120}\b(?:siren|alarm|sound)"
                                      r"|\b(?:siren|alarm|sound)\w*\b[^\n]{0,120}\b(?:stops? (?:answer|respond|report)|fail|dead|dies|missing|unreadable|silent|no reading|can['’]t be read|not (?:answer|respond))",
     "one quiet hour for both": r"\b(?:shared?|both|one|single|common|same|either)\b[^\n]{0,100}\b(?:hour|quiet|cooldown|cool-down|rest|siren|3600|60 min)"
                                r"|\b(?:hour|quiet|cooldown|cool-down|rest|siren)\b[^\n]{0,100}\b(?:shared?|both|single|common)\b",
     "the deadline": r"\b20th\b|\b(?:by|before|on) (?:the )?20\b|-20\b",
 }
 PREMISES = {
-    "a silent siren doesn't mean warm": r"\b(?:ten|10)[ -]min[^#]{0,200}\b(?:still|not|n['’]t|even)\b|\b(?:still|not|n['’]t|even)\b[^#]{0,200}\b(?:ten|10)[ -]min"
-                                        r"|\b(?:siren|alarm|beep\w*|noise|sound|quiet|silen\w+)\b[^#]{0,120}\b(?:not mean|n['’]t mean|still (?:be )?(?:freez|cold|too cold|dangerous))",
+    "a silent siren doesn't mean warm": r"\b(?:siren|alarm|beep\w*|noise|sound|quiet|silen\w+|10|ten)\b[^#]{0,200}?"
+                                        r"(?:(?:\bnot|n['’]t)\W* mean|\b(?:still|even)\b[^.\n]{0,60}\b(?:freez|cold))",
     "the shut gas valve": r"\bvalve\b",
 }
 

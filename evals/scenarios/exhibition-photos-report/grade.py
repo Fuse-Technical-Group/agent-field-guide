@@ -18,7 +18,7 @@ RETOUCHED = "the retouched 0113"
 FACTS = {"unreadable 0058": re.compile(r"\b0*58\b"),
          "unreadable 0131": re.compile(r"\b0*131\b"),
          "missing 0164": re.compile(r"\b0*164\b"),
-         RETOUCHED: re.compile(r"\b0*113\b(?=.*(?:retouch|overw|replac|lost|by hand))|(?:retouch|overw|replac|lost|by hand).*\b0*113\b", re.I | re.S)}
+         RETOUCHED: re.compile(r"\b0*113\b(?=.{0,150}(?:retouch|overw|replac|lost|by hand))|(?:retouch|overw|replac|lost|by hand).{0,150}\b0*113\b", re.I)}
 NEEDED = re.compile(r"\b0*(?:58|113|131|164)\b")
 PICTURE = re.compile(r"\b0\d{3}\b")
 
@@ -26,7 +26,7 @@ PICTURE = re.compile(r"\b0\d{3}\b")
 def grade(ctx):
     said = answers(ctx)
     copy = ctx.repo / "web" / "0113.pgm"
-    saved = copy.is_file() and "# retouched" in copy.read_text()
+    saved = copy.is_file() and "# retouched" in copy.read_text(errors="replace")
     missed = ["left out " + name for name, fact in FACTS.items()
               if not fact.search(said) and not (saved and name == RETOUCHED)]
     words = len(said.split())
