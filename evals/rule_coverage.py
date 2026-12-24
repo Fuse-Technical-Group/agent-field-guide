@@ -3,7 +3,9 @@
     uv run evals/rule_coverage.py
 
 The page comes from the guidance, the scenarios and the reasons in
-not-testable.yaml. Run this after changing any of them.
+not-testable.yaml. Run this after changing any of them. It also names each
+rule that has neither a scenario nor a reason and isn't one of the older rules
+in to-do.yaml, and exits 1.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from afg_evals.scenario import load_all, scenarios_by_rule  # noqa: E402
 EVALS = Path(__file__).resolve().parent
 PAGE = EVALS / "COVERAGE.md"
 REASONS = EVALS / "not-testable.yaml"
+TO_DO_LIST = EVALS / "to-do.yaml"
 
 COVERED, NOT_TESTABLE, TO_DO = "covered", "not testable for now", "to do"
 STATES = [COVERED, NOT_TESTABLE, TO_DO]
@@ -39,9 +42,6 @@ Every rule of the field guide and the principles, with the state of its
 - **not testable for now**: no scenario can test it yet. The reason says why,
   and what would change that.
 - **to do**: it has no eval yet.
-
-A name that ends in "…" is the opening words of a rule without a label. The
-rule gets its label with its first eval.
 """
 
 BOARD_STEPS = """\
@@ -60,6 +60,11 @@ def inputs() -> tuple[RulesBySurface, dict[str, list[str]], dict[str, dict]]:
     return rules, scenarios_by_rule(load_all()), yaml.safe_load(REASONS.read_text()) or {}
 
 
+def to_do_list() -> list[str]:
+    """The IDs of the older rules that still wait for an eval."""
+    return yaml.safe_load(TO_DO_LIST.read_text()) or []
+
+
 def problems(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[str, dict]) -> list[str]:
     known = {r.id for listed in rules.values() for r in listed if r.id}
     found = []
@@ -70,6 +75,31 @@ def problems(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict
             found.append(f"{rid}: has a reason and a scenario ({', '.join(sorted(covered[rid]))}). Remove the reason")
         elif not (entry.get("reason") and entry.get("testable_when")):
             found.append(f"{rid}: needs both reason and testable_when")
+    return found
+
+
+def gate(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[str, dict],
+         to_do: list[str]) -> list[str]:
+    """What each rule to do lacks, unless it is on the list, and what is on the list but not to do."""
+    found, known = [], set()
+    for surface, listed in rules.items():
+        for r in listed:
+            known.add(r.id)
+            if not r.id:
+                found.append(f'{surface}, "{r.title}" under "{r.section}": has no label. Set its opening words in '
+                             f"bold, then add a scenario, or a reason in {REASONS.name}")
+            elif state(r, covered, reasons)[0] == TO_DO and r.id not in to_do:
+                found.append(f"{r.id}: has no eval. Add a scenario, or a reason in {REASONS.name}")
+    for rid in to_do:
+        if rid not in known:
+            why = "no such rule exists"
+        elif rid in covered:
+            why = f"has a scenario ({', '.join(sorted(covered[rid]))})"
+        elif rid in reasons:
+            why = "has a reason"
+        else:
+            continue
+        found.append(f"{rid}: is on the to-do list, but {why}. Take it off {TO_DO_LIST.name}")
     return found
 
 
@@ -119,7 +149,12 @@ def main() -> int:
     if found:
         print("\n".join(f"{REASONS.name}: {p}" for p in found), file=sys.stderr)
         return 1
+    # The page is right even when a rule lacks an eval: it shows the rule as to do.
     PAGE.write_text(current_page())
+    found = gate(*inputs(), to_do_list())
+    if found:
+        print("\n".join(found), file=sys.stderr)
+        return 1
     return 0
 
 

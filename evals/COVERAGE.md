@@ -10,9 +10,6 @@ Every rule of the field guide and the principles, with the state of its
   and what would change that.
 - **to do**: it has no eval yet.
 
-A name that ends in "…" is the opening words of a rule without a label. The
-rule gets its label with its first eval.
-
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
 | [Field guide](#field-guide) | 38 | 17 | 2 | 19 |

@@ -57,8 +57,9 @@ A comment rather than an edit to the description, so each run's report
 stays in the pull request's history next to the commit it tested.
 
 `--changed-since` also prints the changed rules that no scenario covers.
-A new rule should come with a scenario. Run everything after a model
-upgrade to see which rules broke or became redundant.
+A new rule needs a scenario or a reason (see "Which rules have an eval").
+Run everything after a model upgrade to see which rules broke or became
+redundant.
 
 ## Rules that change nothing
 
@@ -117,9 +118,15 @@ When no scenario can test a rule for now, add its ID to `not-testable.yaml`
 with `reason` and `testable_when`. The command and the test suite reject a
 reason for a rule that doesn't exist or that has a scenario.
 
-A field guide rule without a bold label is listed by its opening words, and
-no scenario or reason can name it. To give it one, set its own opening words
-in bold, on the bullet's first line.
+A new rule needs a scenario or a reason, or the test suite fails and names it.
+`to-do.yaml` lists the older rules that still wait for an eval, by ID, so they
+don't fail it. Don't add a new rule there. Take a rule off when it gets a
+scenario or a reason, or when it leaves the guidance: the suite fails until
+you do. The command reports the same, after it has written the page.
+
+A field guide rule without a bold label has no ID, so no scenario, reason or
+to-do list can name it, and the suite asks for the label. To give it one, set
+its own opening words in bold, on the bullet's first line.
 
 ## Requirements
 
