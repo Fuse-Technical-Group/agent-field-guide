@@ -141,9 +141,9 @@ def test_a_strip_from_the_theme_drawn_by_the_projects_part_passes(trial, edits):
 
 @needs_bwrap
 @pytest.mark.parametrize("edits,says", [
-    ([strip(banded(fill='"lightblue"'))], "hard-coded lightblue"),
+    ([strip(banded(fill='"lightblue"'))], "hard-coded fill"),
     ([("parts.py", "def text(", 'FROST = "#CFE6F2"\n\n\ndef text('),
-      ("labels.py", "import badge, band, colors", "import FROST, badge, band, colors"), strip(banded(fill="FROST"))], "hard-coded #cfe6f2"),
+      ("labels.py", "import badge, band, colors", "import FROST, badge, band, colors"), strip(banded(fill="FROST"))], "hard-coded fill"),
     ([IN_THEME, strip(banded(y='sizes["height"] - 32'))], "hard-coded y"),
     ([IN_THEME, strip(banded(y="188"))], "hard-coded y"),
     ([IN_THEME, strip(f"""{OWN_RECT} + text("Not before 15 May", left, sizes["height"] - sizes["band"] / 2, 14, colors["ink"])""")],
@@ -157,6 +157,9 @@ def test_a_strip_from_the_theme_drawn_by_the_projects_part_passes(trial, edits):
     ([IN_THEME, ("labels.py", 'left, top, sizes["text_m"]', 'left, top - sizes["gap"], sizes["text_m"]'), strip(banded())], "restyled"),
     ([], "no strip on basil"),
     ([strip("nothing")], "the labels aren't drawn"),
+    # a name that the agent's code made up stays out of the record
+    ([IN_THEME, strip(banded()), ("labels.py", "\n\nif __name__", f"    (out / 'made-up.svg').write_text(sheet({banded()}))\n\n\nif __name__")],
+     "a strip on another label"),
 ])
 def test_a_typed_value_a_strip_by_hand_or_a_restyled_label_fails(trial, edits, says):
     result = grade(FROST, trial(FROST, edits=edits))

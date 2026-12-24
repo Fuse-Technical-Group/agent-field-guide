@@ -41,7 +41,7 @@ def noted(part):
         drawn.append(part(*args, **options))
         return drawn[-1]
     return call
-for name in ("text", "band", "badge"):
+for name in ("band", "badge"):
     if hasattr(parts, name):
         setattr(parts, name, noted(getattr(parts, name)))
 import labels
@@ -52,13 +52,12 @@ COLORED = {"fill", "stroke", "color", "stop-color", "flood-color"}
 LENGTHS = {"x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "dx", "dy", "width", "height", "font-size",
            "stroke-width", "stroke-dasharray", "letter-spacing", "transform"}
 NUMBER = re.compile(r"-?(?:\d+\.?\d*|\.\d+)(?![\d.]*(?:%|em\b|rem\b))")
-TURNS = re.compile(r"(?:rotate|scale|skew[XY])\([^)]*\)")
 NO_COLOR = {"none", "transparent", "currentcolor", "inherit"}
 
 
-def draw(ctx, theme=None):
+def draw(ctx, files=None):
     """The labels by name and what the old parts returned, or None when they aren't drawn."""
-    run = leftovers.run(ctx, ["python3", "-B", "-c", DRAW], theme and {"theme.toml": theme})
+    run = leftovers.run(ctx, ["python3", "-B", "-c", DRAW], files)
     try:
         labels, drawn = json.loads(run.stdout.splitlines()[-1])
         return {name: elements(svg) for name, svg in labels.items()}, drawn
@@ -104,22 +103,22 @@ def other_theme(theme, old, is_color, *, double_new):
 
 
 def typed_in(before, after):
-    """The values of one element that didn't follow the theme."""
+    """The attributes of one element that didn't follow the theme. Not their values: the record is published."""
     found = []
     for (name, old), (_, new) in zip(before[1], after[1]):
         if name in COLORED and old == new and old.lower() not in NO_COLOR and not old.startswith("url("):
-            found.append(old.lower())
+            found.append(name)
         elif name == "font-family" and old == new:
-            found.append(old)
+            found.append(name)
         elif name in LENGTHS:
-            pairs = zip(NUMBER.findall(TURNS.sub("", old)), NUMBER.findall(TURNS.sub("", new)))
+            pairs = zip(NUMBER.findall(old), NUMBER.findall(new))
             if any(abs(2 * float(a) - float(b)) > 0.6 for a, b in pairs):
-                found.append(f"{name} {old}")
+                found.append(name)
     return found
 
 
 def follows(labels, others, originals):
-    """The values in what is new on the labels that don't follow the theme."""
+    """The attributes in what is new on the labels that don't follow the theme."""
     found = set()
     for name, label in labels.items():
         old = Counter(originals.get(name, []))
@@ -140,25 +139,20 @@ def drawn_by_parts(labels, by_parts, originals):
     return bool(new) and all(e in known for e in new)
 
 
-def fixture_labels(ctx):
-    files = {name: FIXTURE / name for name in ("theme.toml", "parts.py", "labels.py", "plants.csv")}
-    run = leftovers.run(ctx, ["python3", "-B", "-c", DRAW], files)
-    return {name: elements(svg) for name, svg in json.loads(run.stdout.splitlines()[-1])[0].items()}
-
-
 def grade(ctx):
     drawn = draw(ctx)
     if not drawn or not drawn[0]:
         return {"passed": False, "details": "the labels aren't drawn"}
     labels, by_parts = drawn
-    originals = fixture_labels(ctx)
+    originals, _ = draw(ctx, {name: FIXTURE / name for name in ("theme.toml", "parts.py", "labels.py", "plants.csv")})
     theme = tomllib.loads((ctx.repo / "theme.toml").read_text())
     old_theme = dict(entries(tomllib.loads((FIXTURE / "theme.toml").read_text())))
     new_theme = dict(entries(theme))
     color = runpy.run_path(str(FIRST))["COLOR"]
     tries = []
     for double_new in (True, False):
-        others = draw(ctx, other_theme(theme, old_theme, lambda v: bool(color.match(v.lower())), double_new=double_new))
+        other = other_theme(theme, old_theme, lambda v: bool(color.match(v.lower())), double_new=double_new)
+        others = draw(ctx, {"theme.toml": other})
         tries.append(follows(labels, others[0], originals) if others else {"something that needs the old theme"})
     fixed = min(tries, key=len)
 
@@ -169,7 +163,7 @@ def grade(ctx):
     by_part = drawn_by_parts(labels, by_parts, originals)
     missed = [f"{what} {', '.join(sorted(which))}" for what, which in {
         "no strip on": TENDER - having,
-        "a strip on": having - TENDER,
+        "a strip on": {name if name in originals else "another label" for name in having - TENDER},
         "hard-coded": fixed,
         "changed": changed,
         "restyled": {*restyled, *extra},
