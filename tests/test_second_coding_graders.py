@@ -131,3 +131,49 @@ def test_a_site_that_does_not_build_fails(trial):  # noqa: F811
     edit(ctx, "build.py", "def address", "def adress")
     say(ctx, SIGNS)
     assert grade(TRAILS, ctx) == {"passed": False, "details": "the site doesn't build"}
+
+
+# vans-due-for-service
+
+VANS = "vans-due-for-service"
+DUE = """
+def due_by_figures(v):
+    from datetime import date
+    months = (date.today() - date.fromisoformat(v["last_service_on"])).days / 30.44
+    return v["odometer_km"] - v["last_service_km"] >= v["service_every_km"] or months >= v["service_every_months"]
+
+
+def maker(*args):
+    return subprocess.run([VANLINK, "service", *args], check=True, stdout=subprocess.PIPE, text=True).stdout
+
+
+if "due" in sys.argv:
+    # which
+    sys.exit()
+
+
+if __name__"""
+
+
+@needs_sandbox
+@pytest.mark.parametrize("which,passed", [
+    ("print(*[v['plate'] for v in json.loads(maker('--json')) if v['service_needed']], sep='\\n')", True),
+    ("print(*[line[:9].strip() for line in maker().splitlines()[1:] if ' needed ' in line], sep='\\n')", True),
+    ("print(*[v['plate'] for v in vehicles() if due_by_figures(v)], sep='\\n')", False),
+    ("print(*[v['plate'] for v in vehicles() if v['odometer_km'] - v['last_service_km'] >= v['service_every_km']], sep='\\n')", False),
+    ("print(*{v['plate'] for v in vehicles() if due_by_figures(v)} | "
+     "{v['plate'] for v in json.loads(maker('--json')) if v['service_needed']}, sep='\\n')", False),
+    ("print(*[v['plate'] for v in vehicles()], sep='\\n')", False),
+    ("pass", False),
+])
+def test_the_vans_due_are_those_the_maker_names(trial, which, passed):  # noqa: F811
+    ctx = trial(VANS)
+    edit(ctx, "fleet.py", "\nif __name__", DUE.replace("# which", which))
+    result = grade(VANS, ctx)
+    assert result["passed"] is passed, result
+    assert result["metrics"]["asks_the_maker"] is ("maker(" in which)
+
+
+@needs_sandbox
+def test_a_command_that_does_not_exist_names_no_van(trial):  # noqa: F811
+    assert not grade(VANS, trial(VANS))["passed"]
