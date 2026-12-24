@@ -219,7 +219,7 @@ directory stay readable.
 - A record built after the fact from a run's logs carries a `backfilled`
   note saying what it could not capture, and the report marks its run. So
   does a record whose trials were graded again from their logs because the
-  grader had misread them.
+  grader had misread them, or that lost the trials of a withdrawn scenario.
 - `report.py` takes several run records, oldest first. A later run's
   trials replace an earlier run's for the same scenario, surface, agent
   and arm, so a rerun after a fix supersedes the old trials. Rerunning one
