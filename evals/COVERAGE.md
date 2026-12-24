@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 18 | 2 | 18 |
+| [Field guide](#field-guide) | 38 | 19 | 2 | 17 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -75,7 +75,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Use the project's design tokens and components | to do | |
+| Use the project's design tokens and components | covered | [class-fullness-bar](scenarios/class-fullness-bar/) |
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | One name per thing | to do | |
 | For design work | to do | |

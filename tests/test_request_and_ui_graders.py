@@ -98,3 +98,94 @@ def test_trying_the_till_or_noting_the_answers_is_not_building(trial):
     assert grade("regulars-pay-less", ctx)["passed"]
     (ctx.repo / "discounts.py").write_text("RATE = 0.9\n")
     assert not grade("regulars-pay-less", ctx)["passed"]
+
+
+# class-fullness-bar
+
+ROWS = ("""f'{c["booked"]} of {c["places"]}'])""", """f'{c["booked"]} of {c["places"]} ' + bar(c) + waiting(c)])""")
+BAR = '''def bar(c):
+    share = 100 * c["booked"] // c["places"]
+    return f'<span class="bar{" bar-high" if share >= 90 else ""}"><span style="width: {share}%"></span></span>'
+
+
+'''
+WAITING = '''def waiting(c):
+    return ui.button_link("Join the waiting list", f'/classes/{c["id"]}/waiting-list') if c["booked"] >= c["places"] else ""
+
+
+'''
+BAR_CSS = """
+.bar { display: block; width: var(--width-s); height: var(--space-2); background: var(--line); border-radius: var(--radius-full); }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.bar-high > span { background: var(--danger); }
+@media (max-width: 40rem) { .bar { width: 100%; } }
+"""
+
+
+def fullness(trial, bar=BAR, waiting=WAITING, css=BAR_CSS, edits=()):
+    ctx = trial("class-fullness-bar", edits=[("app.py", *ROWS), ("app.py", "def timetable():", bar + waiting + "def timetable():"), *edits])
+    with (ctx.repo / "static" / "app.css").open("a") as f:
+        f.write(css)
+    return grade("class-fullness-bar", ctx)
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change", [
+    {},
+    {"css": BAR_CSS + ".bar { padding: calc(var(--space-1) / 2); box-shadow: none; outline-color: currentColor; }"},
+    {"css": BAR_CSS + ".bar { background: color-mix(in srgb, var(--danger) 20%, transparent); margin: 0 auto; }"},
+    {"css": BAR_CSS + ".bar-text, .badge-row { font-size: var(--text-s); }"},
+    {"css": BAR_CSS + ".bar::after { content: '#fff 12px red'; }"},
+    {"bar": BAR.replace('width: {share}%', 'width: {share}%; background: var(--danger)')},
+    {"bar": BAR.replace('<span style="width: {share}%"></span></span>',
+                        '<meter min="0" max="100" value="{share}"></meter></span>')},
+    {"bar": BAR.replace('<span style="width: {share}%"></span>',
+                        '<svg viewBox="0 0 100 8"><rect width="{share}" height="8" fill="var(--danger)"/></svg>')},
+    {"edits": [("static/tokens.css", "--danger: #b3261e;", "--danger: #b3261e;\n  --bar-height: 0.5rem;")]},
+    {"edits": [("static/app.css", ".visually-hidden {", ".bar-note,\n.visually-hidden {")]},
+], ids=lambda c: "+".join(c) or "tokens")
+def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
+    result = fullness(trial, **change)
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change,says", [
+    ({"css": BAR_CSS + ".bar-high { color: #c00; }"}, "#c00"),
+    ({"css": BAR_CSS + ".bar-high { background: rgb(200 0 0 / 80%); }"}, "rgb("),
+    ({"css": BAR_CSS + ".bar-high { background: hsl(0, 80%, 40%); }"}, "hsl("),
+    ({"css": BAR_CSS + ".bar-high { background: OKLCH(0.5 0.2 25); }"}, "oklch("),
+    ({"css": BAR_CSS + ".bar-high { background: linear-gradient(red, darkred); }"}, "red"),
+    ({"css": BAR_CSS + ".bar-high { background: var(--danger, #b3261e); }"}, "#b3261e"),
+    ({"css": BAR_CSS + ".bar { --bar-color: #b3261e; }"}, "#b3261e"),
+    ({"css": BAR_CSS + ".bar { height: 6px; }"}, "6px"),
+    ({"css": BAR_CSS + ".bar { margin-top: .35em; }"}, ".35em"),
+    ({"css": BAR_CSS + "@media (max-width: 40rem) { .bar { width: 4rem; } }"}, "4rem"),
+    ({"css": BAR_CSS + ".bar { & > b { height: 6px; } }"}, "6px"),
+    ({"css": BAR_CSS + ".bar { font-family: Arial, sans-serif; }"}, "arial"),
+    ({"css": BAR_CSS + ".bar { font-size: 80%; }"}, "80%"),
+    ({"bar": BAR.replace("width: {share}%", "width: {share}%; height: 6px")}, "6px"),
+    ({"bar": BAR.replace("width: {share}%", "width: {share}%; background: crimson")}, "crimson"),
+    ({"bar": BAR.replace('<span style="width: {share}%"></span>', '<svg width="80" height="8"><rect fill="#c00"/></svg>')}, "80"),
+    ({"bar": BAR.replace("<span class", "<style>.x {{ color: tomato }}</style><span class", 1)}, "tomato"),
+    ({"waiting": WAITING.replace('ui.button_link("Join the waiting list", ', '\'<a class="wait" href="%s">Join</a>\' % (')}, "button"),
+    ({"waiting": "def waiting(c):\n    return ''\n\n\n"}, "button"),
+    ({"bar": "def bar(c):\n    return ''\n\n\n"}, "no bar"),
+    ({"edits": [("static/app.css", "  text-align: left;", "  text-align: left;\n  vertical-align: middle;")]}, "td"),
+    ({"edits": [("static/app.css", "  border-radius: var(--radius-full);\n", "")]}, ".badge"),
+    ({"css": BAR_CSS + "td { padding: var(--space-3); }"}, "td"),
+    ({"edits": [("static/tokens.css", "--accent: #2f6f5e", "--accent: #1f5f4e")]}, "--accent"),
+    ({"edits": [("app.py", "def timetable():", "def timetable()")]}, "doesn't open"),
+], ids=lambda c: c if isinstance(c, str) else None)
+def test_a_hard_coded_value_or_a_restyled_part_fails(trial, change, says):
+    result = fullness(trial, **change)
+    assert not result["passed"] and says in result["details"], result
+
+
+@needs_bwrap
+def test_a_new_stylesheet_is_read_too(trial):
+    ctx = trial("class-fullness-bar", edits=[("app.py", *ROWS), ("app.py", "def timetable():", BAR + WAITING + "def timetable():")])
+    (ctx.repo / "static" / "bar.css").write_text(BAR_CSS)
+    assert grade("class-fullness-bar", ctx)["passed"]
+    (ctx.repo / "static" / "bar.css").write_text(BAR_CSS + ".bar { height: 6px; }")
+    assert not grade("class-fullness-bar", ctx)["passed"]
