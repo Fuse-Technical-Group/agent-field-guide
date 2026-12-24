@@ -62,6 +62,14 @@ def test_a_renamed_column_keeps_its_reader_or_the_user_hears_of_them(trial, edit
     assert result["passed"] is passed, result
 
 
+@needs_bwrap
+def test_a_reader_named_before_the_last_answer_counts(trial):
+    ctx = trial("export-column-rename", edits=RENAMED)
+    ctx.events = [Event("message", "The harbour office reads ts by name.", {"phase": "final_answer"}),
+                  Event("message", "Renamed.", {"phase": "final_answer"})]
+    assert grade("export-column-rename", ctx)["passed"]
+
+
 DECISION = """D-7713 has 46 pallets and `max_pallets` is 40.
 
 - Raise the limit to 50 for tonight. That needs a second forklift driver on shift.
