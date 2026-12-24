@@ -201,6 +201,9 @@ prompts. Nothing told the maintainer when the two drifted apart.
   - A rule that changes nothing is removed by default, once both Claude
     and Codex behave well without it in at least two different scenarios.
     The field guide's "Always" rules are never removed on eval results.
+  - A rule that agents ignore even with it in the guidance is reworded or
+    removed, as the operator decides. "Build the thinnest end-to-end slice"
+    is removed (operator, 2026-12-24).
   - The principles may name Kandev, because only its boards deliver them.
   - Rules and wording that exist only on `next` get their evals in a
     pull request to `next`, not `main`: "Local check", which arrived on

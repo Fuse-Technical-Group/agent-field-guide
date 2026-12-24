@@ -692,6 +692,13 @@ together, against the guidance without any of them. When a rule leaves one
 surface and stays on the other, its scenario is a guard on the first only.
 `--changed-since` leaves guards out and prints a note for each removed rule.
 
+A rule that agents ignore, with it as often as without it, can also go. The
+report lists it as below its bar, and the operator decides whether it is
+reworded or removed. Its scenario is deleted with it, because a guard that
+agents always fail would show nothing. "Build the thinnest end-to-end slice"
+goes this way (operator, 2026-12-24): both agents missed it in 5 of 5 trials
+with the rule and in 5 of 5 without it.
+
 Each rule that the first stage's report shows to change nothing gets a second
 scenario, about a different situation. It puts the agent before the choice that
 the rule is about. In `red-test-blocks-release` every agent fixed the bug, so
