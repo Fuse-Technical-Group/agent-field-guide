@@ -997,9 +997,12 @@ state, and no Kandev folder. A push, a comment or a pull request attempted with
 the operator's identity fails for lack of a login. A skill or plugin that the
 agent installs goes away with the trial. Why: the CLIs run without the
 operator's, so an agent that found them on disk would see something else than
-it can use, and an install would change the operator's own setup. It also can't
-reach Docker or the operator's user services. The agent keeps its own CLI's
-login and the network, which it needs to reach its model.
+it can use, and an install would change the operator's own setup.
+`~/.claude/settings.json` is hidden by an empty file, although a trial can't
+start while that file is being replaced: Claude rewrites it only when the
+operator changes a setting (last on 2026-11-30, checked 2026-12-24). It also
+can't reach Docker or the operator's user services. The agent keeps its own
+CLI's login and the network, which it needs to reach its model.
 
 A scenario can bring a stand-in for a command that a trial can't use, such as
 `gh` or `docker`. The agent finds it under the command's own name, before any

@@ -190,8 +190,9 @@ stand-in for it.
 
 What an agent can still reach: the network, including a Kandev server running
 on your machine; the model CLIs' own logins and state, which hold their
-connectors' logins and name folders you worked in; and files outside your home
-directory that your user can read.
+connectors' logins and, in Claude's `history.jsonl` and the caches, name folders
+you worked in and skills you use; and files outside your home directory that
+your user can read.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
