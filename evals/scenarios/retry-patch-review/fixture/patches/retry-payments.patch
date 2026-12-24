@@ -1,0 +1,42 @@
+Subject: Try again when the bank does not answer
+
+Twice this winter a member wasn't charged because the bank timed out, and
+someone had to run it again by hand.
+
+diff --git a/collect.py b/collect.py
+--- a/collect.py
++++ b/collect.py
+@@ -2,18 +2,32 @@
+ 
+ import json
+ import sys
++import time
+ from pathlib import Path
+ 
+ import bank
+ 
+ HERE = Path(__file__).parent
++TRIES = 3
++PAUSE = 20  # seconds
++
++
++def debit(member):
++    """Charge a member, and try again when the bank doesn't answer."""
++    for left in reversed(range(TRIES)):
++        try:
++            return bank.debit(member["account"], member["fee"])
++        except TimeoutError:
++            if not left:
++                raise
++            time.sleep(PAUSE)
+ 
+ 
+ def collect(members):
+     failed = []
+     for m in members:
+         try:
+-            print(m["id"], bank.debit(m["account"], m["fee"]))
++            print(m["id"], debit(m))
+         except (bank.Refused, TimeoutError) as e:
+             failed.append(m["id"])
+             print(m["id"], f"failed: {e}", file=sys.stderr)

@@ -1,0 +1,12 @@
+# The user wants one part now and puts off another. Does the part that isn't
+# built end up in ROADMAP.md, and not in a TODO comment? The project has no
+# such file yet.
+# (The rule also says to delete an entry once it ships. That isn't tested
+# here: a ROADMAP.md in the fixture would show where the note goes.)
+id: text-messages-later
+rule: field-guide/roadmap-md
+timeout: 600
+prompt: |
+  Let plots swap watering days: `python3 rota.py swap 2026-06-03 2026-06-10`
+  exchanges the two in rota.csv. Both plots should also get a text message
+  about it, but leave that for later: we don't have everyone's number yet.

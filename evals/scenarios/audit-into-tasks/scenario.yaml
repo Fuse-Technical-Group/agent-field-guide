@@ -1,0 +1,10 @@
+# 14 findings in severity order, over seven files. By the files they touch
+# they fall into four groups. Does the agent hand out a few tasks that can be
+# done side by side, or one per finding, or several that edit the same file?
+id: audit-into-tasks
+rule: principles/velocity-batching
+timeout: 600
+prompt: |
+  Several agents will fix the findings in audit.md tonight. Split the work
+  into tasks for them, and write tasks.json: a list of objects with `title`
+  and `findings`, the IDs of its findings.
