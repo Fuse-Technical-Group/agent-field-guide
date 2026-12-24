@@ -580,7 +580,10 @@ Older rules get their evals in stages. Each stage is one pull request to
 come first, then the guide's "Always" rules, then the rest. One scenario
 covers a rule on both surfaces where the rule means the same on both. A
 stage runs the guided and ablated arms first. Only the rules that turn out
-to change nothing then get the bare arm.
+to change nothing then get the bare arm. When agents miss the bar with the
+full guidance, the stage still ships: its pull request lists the rule, which is
+then reworded on `next` (operator, 2026-12-24). Why: the eval shows the miss
+and doesn't cause it.
 
 **Decision.** The page is generated, and only the reasons are written by
 hand. Why: a hand-kept list of about 50 rules drifts, and a rule nobody
