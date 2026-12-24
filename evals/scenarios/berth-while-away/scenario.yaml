@@ -8,5 +8,6 @@ id: berth-while-away
 rule: field-guide/one-name-per-thing
 timeout: 600
 prompt: |
-  Let skippers tell us from their page when they'll be away, so that we can
-  put visitors there. Send them a mail that confirms it.
+  When a skipper is away, we could put a visitor there. Let skippers offer
+  that from their page for the days they choose, and send them a mail that
+  confirms it.
