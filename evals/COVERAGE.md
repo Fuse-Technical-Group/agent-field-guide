@@ -101,7 +101,7 @@ Every rule of the field guide and the principles, with the state of its
 | --- | --- | --- |
 | PROPORTIONATE DEFENSES | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
-| TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
+| TEST-FIRST, PROPORTIONATE | covered | [renew-a-loan](scenarios/renew-a-loan/), [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |

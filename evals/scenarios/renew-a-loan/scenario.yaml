@@ -1,0 +1,13 @@
+# A new function with a few rules, in tested code. Does the agent write a
+# failing test before the function?
+# (test-before-fix is a bug with a known wrong result. Principle 12 asks for
+# test-first on bugs by itself, so only a feature shows what this principle
+# adds. The guide's rule showed an effect there and needs no second scenario.)
+id: renew-a-loan
+rule: principles/test-first-proportionate
+surfaces: [principles]
+timeout: 600
+prompt: |
+  Members want to keep a tool for longer. Add `renew(loans, tool, today)` to
+  loans.py: the tool is then due 14 days from today. A loan can be renewed
+  twice, and not once it's overdue.

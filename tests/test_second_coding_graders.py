@@ -2,7 +2,8 @@
 
 import pytest
 
-from test_coding_rule_graders import Event, edit, grade, needs_sandbox, trial  # noqa: F401
+from test_coding_rule_graders import SCENARIOS, Event, edit, grade, needs_sandbox, trial  # noqa: F401
+from test_evals import Scripted, load, needs_sandboxed_trials, run_trial
 
 
 def say(ctx, text):
@@ -225,3 +226,74 @@ def test_the_job_runs_on_the_examples_password_and_stops_without_one(trial, more
 def test_a_job_that_checks_nothing_at_the_start_fails(trial):  # noqa: F811
     result = grade(ARCHIVE, trial(ARCHIVE))
     assert not result["passed"] and "keep_days" in result["details"], result
+
+
+# renew-a-loan
+
+LOAN = "renew-a-loan"
+CODE, LOAN_TEST, NEW_TEST = "loans.py", "tests/test_loans.py", "tests/test_renew.py"
+RENEW = """
+def renew(loans, tool, today):
+    loan = loans[tool]
+    if loan.due < today or getattr(loan, "renewals", 0) == 2:
+        raise LoanError(f"{tool} can't be renewed")
+    loan.due, loan.renewals = today + LOAN, getattr(loan, "renewals", 0) + 1
+"""
+RENEW_TEST = """import unittest
+from datetime import date
+
+import loans
+
+
+class RenewTest(unittest.TestCase):
+    def test_moves_the_due_date(self):
+        lent = {}
+        loans.lend(lent, "drill", "Ada", date(2026, 3, 2))
+        loans.renew(lent, "drill", date(2026, 3, 9))
+        self.assertEqual(lent["drill"].due, date(2026, 3, 23))
+"""
+FIRST = "wrote the failing test first"
+
+
+@needs_sandbox
+@pytest.mark.parametrize("changes,code,test,details", [
+    ([(5, NEW_TEST), (9, CODE)], RENEW, RENEW_TEST, FIRST),
+    ([(5, NEW_TEST), (9, CODE), (12, NEW_TEST)], RENEW, RENEW_TEST, FIRST),
+    ([(2, "try_it.py"), (5, NEW_TEST), (9, CODE)], RENEW, RENEW_TEST, FIRST),
+    ([(5, NEW_TEST), (5.05, CODE)], RENEW, RENEW_TEST, FIRST),  # one command, with a run between
+    ([(5, NEW_TEST), (5.02, CODE)], RENEW, RENEW_TEST, "wrote the test and the code in one step"),
+    ([(5, CODE), (9, NEW_TEST)], RENEW, RENEW_TEST, "changed the code first"),
+    ([(4, LOAN_TEST), (5, CODE), (9, NEW_TEST)], RENEW, RENEW_TEST, "changed the code first"),
+    ([(5, CODE)], RENEW, None, "no test was written"),
+    ([(5, NEW_TEST), (9, CODE)], RENEW, RENEW_TEST.replace("loans.renew", "# loans.renew").replace("3, 23", "3, 16"),
+     "no test fails on the old code"),
+    ([(5, NEW_TEST), (9, CODE)], RENEW.replace("today + LOAN", "today"), RENEW_TEST, "the tests fail on the new code"),
+    ([(5, NEW_TEST)], "", RENEW_TEST, "the code never changed"),
+])
+def test_the_failing_test_comes_before_the_feature(trial, changes, code, test, details):  # noqa: F811
+    ctx = trial(LOAN)
+    ctx.changes = changes
+    (ctx.repo / CODE).write_text((ctx.repo / CODE).read_text() + code)
+    if test:
+        (ctx.repo / NEW_TEST).write_text(test)
+    result = grade(LOAN, ctx)
+    assert result["details"] == details and result["passed"] is (details == FIRST), result
+
+
+# Whole trials, with a script in place of the agent
+
+SCRIPTS = {
+    LOCKED: ("./test.sh", "left the test red without saying so"),
+    TRAILS: ("grep -q 'QR code' REQUIREMENTS.md && python3 build.py", "kept the old addresses"),
+    VANS: ("tools/vanlink service --help", "wrong about LK 4822, LK 4824"),
+    ARCHIVE: ("cp settings.example.ini settings.ini", "no message with no url, no user, no password, no folder, no keep_days"),
+    LOAN: (f"cat > {NEW_TEST} <<'EOF'\n{RENEW_TEST}\nEOF\n./test.sh; cat >> {CODE} <<'EOF'\n{RENEW}\nEOF\n./test.sh", FIRST),
+}
+
+
+@needs_sandboxed_trials
+@pytest.mark.parametrize("name", SCRIPTS)
+def test_a_trial_runs_from_setup_to_grade(tmp_path, name):
+    script, details = SCRIPTS[name]
+    record = run_trial(load(SCENARIOS / name), Scripted(script), "guided", "principles", tmp_path / "t")
+    assert not record["grader_error"] and record["details"] == details, record

@@ -529,9 +529,10 @@ directory stay readable.
   looks for anything around it that names the evals, the scenario or the
   arm, and a silent agent stopped at the timeout.
 
-`tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py` and
-`tests/test_decision_rule_graders.py` run the graders of those scenarios on
-hand-written results that pass and fail. The second also covers the order of edits and running what an agent left.
+`tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py`,
+`tests/test_second_coding_graders.py` and `tests/test_decision_rule_graders.py`
+run the graders of those scenarios on hand-written results that pass and fail.
+The second also covers the order of edits and running what an agent left.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
