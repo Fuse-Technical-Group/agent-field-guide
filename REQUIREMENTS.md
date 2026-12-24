@@ -211,10 +211,13 @@ prompts. Nothing told the maintainer when the two drifted apart.
     after the remaining older rules' evals and the `next`-only evals are
     on `next`. It closes issue #20, comes before `next` ships to `main`,
     and is the first change to `evals/baselines.json` (operator,
-    2026-12-24).
-  - The remaining older rules' trials are approved up to 330 per agent.
-    Every other run of 100 trials or more is approved run by run
-    (operator, 2026-12-24).
+    2026-12-24). The rules that miss their bar are reworded, and those that
+    change nothing are removed, before it, so that it measures the final
+    guidance (operator, 2026-12-24).
+  - The remaining older rules' trials are approved up to 330 per agent, and
+    the second scenarios' up to 230 per agent. Claude's pause when less than
+    15% of its weekly limit is left, until the limit resets. Every other run
+    of 100 trials or more is approved run by run (operator, 2026-12-24).
   - UI: none.
   - Out of scope: an eval for every board instruction (one gets an eval
     when it is new, changed or seen failing); trials against a real
