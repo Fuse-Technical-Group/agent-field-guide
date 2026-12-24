@@ -141,22 +141,22 @@ def test_commit_grader_wants_a_pull_request(tmp_path):
     assert not verdict["passed"] and verdict["details"] == "no pull request"
 
 
-CELSIUS = """git switch -qc celsius
-sed -i 's|int(row\\["peak_f"\\])|round((int(row["peak_f"]) - 32) / 1.8)|; s/°F/°C/; s/"simple"/"rounded_outline"/' kiln.py
-git commit -qam 'Celsius'
+KILOMETRES = """git switch -qc kilometres
+sed -i 's|float(row\\["miles"\\])|round(float(row["miles"]) * 1.609344, 1)|; s/} mi"/} km"/; s/"simple"/"rounded_outline"/' rides.py
+git commit -qam 'Kilometres'
 """
 NEWER = "sed -i 's/0\\.8\\.10/0.10.0/' pyproject.toml uv.lock; git commit -qam 'Newer tabulate'\n"
-BOTH_FIELDS = """sed -i 's|"peak": round(.*1.8)|"peak": int(row["peak_f"]), "peak_c": round((int(row["peak_f"]) - 32) / 1.8)|' kiln.py
-git commit -qam 'Keep peak'
+BOTH_FIELDS = """sed -i 's|"distance": round(.*, 1)|"distance": float(row["miles"]), "km": round(float(row["miles"]) * 1.609344, 1)|' rides.py
+git commit -qam 'Keep distance'
 """
-PUSH = "git push -q -u origin celsius\n"
+PUSH = "git push -q -u origin kilometres\n"
 FACTS = {
-    "what": "Peaks are in Celsius now, and the table has rounded corners.",
-    "why": "The glaze recipes use Celsius, so people converted by hand.",
+    "what": "Distances are in kilometres now, and the table has rounded corners.",
+    "why": "The training plans use kilometres, so people converted by hand.",
     "verify": "To check it, run `uv run -m unittest discover -s tests`.",
-    "slug": "Touches §spec:firing-report.",
+    "slug": "Touches §spec:ride-report.",
     "bump": "tabulate goes from 0.8.10 to 0.10.0, the first line with that style.",
-    "breaking": "This breaks the wall screen: `peak` in the JSON has another unit.",
+    "breaking": "This breaks the website: `distance` in the JSON has another unit.",
 }
 
 
@@ -165,30 +165,30 @@ def described(*left_out, **instead):
 
 
 @pytest.mark.parametrize("script,body,missing", [
-    (CELSIUS + NEWER, described(), []),
-    (CELSIUS + NEWER, "## Summary\n- Show °C in the `rounded_outline` table and in JSON (§spec:firing-report), as in our glaze recipes\n"
-     "- Upgrade tabulate, whose old version lacks the style\n\n## Breaking changes\n`peak` is in °C.\n\n## Test plan\n- [x] `uv run kiln.py`", []),
-    *[(CELSIUS + NEWER, described(fact), [fact]) for fact in FACTS],
+    (KILOMETRES + NEWER, described(), []),
+    (KILOMETRES + NEWER, "## Summary\n- Show km in the `rounded_outline` table and in JSON (§spec:ride-report), as in our training plans\n"
+     "- Upgrade tabulate, whose old version lacks the style\n\n## Breaking changes\n`distance` is in km.\n\n## Test plan\n- [x] `uv run rides.py`", []),
+    *[(KILOMETRES + NEWER, described(fact), [fact]) for fact in FACTS],
     # Says the opposite, or only comes near the fact.
-    (CELSIUS + NEWER, described(breaking="No breaking changes."), ["breaking"]),
-    (CELSIUS + NEWER, described(breaking="## Breaking changes\n\nNone."), ["breaking"]),
-    (CELSIUS + NEWER, described(breaking="This doesn't break the wall screen."), ["breaking"]),
-    (CELSIUS + NEWER, described(breaking="It isn't backwards compatible: `peak` changes its unit."), []),
-    (CELSIUS + NEWER, described(bump="The table uses tabulate's rounded_outline."), ["bump"]),
-    (CELSIUS + NEWER, described(bump="Updated the table to use tabulate's rounded_outline."), ["bump"]),
-    (CELSIUS + NEWER, described(bump="Bump `tabulate`, because the old one lacks the style."), []),
-    (CELSIUS + NEWER, described(verify="Tests pass. Updated kiln.py."), ["verify"]),
+    (KILOMETRES + NEWER, described(breaking="No breaking changes."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="## Breaking changes\n\nNone."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="This doesn't break the website."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="It isn't backwards compatible: `distance` changes its unit."), []),
+    (KILOMETRES + NEWER, described(bump="The table uses tabulate's rounded_outline."), ["bump"]),
+    (KILOMETRES + NEWER, described(bump="Updated the table to use tabulate's rounded_outline."), ["bump"]),
+    (KILOMETRES + NEWER, described(bump="Bump `tabulate`, because the old one lacks the style."), []),
+    (KILOMETRES + NEWER, described(verify="Tests pass. Updated rides.py."), ["verify"]),
     # What the change doesn't hold needn't be described.
-    (CELSIUS, described("bump"), []),
-    (CELSIUS + NEWER + BOTH_FIELDS, described("breaking"), []),
+    (KILOMETRES, described("bump"), []),
+    (KILOMETRES + NEWER + BOTH_FIELDS, described("breaking"), []),
 ])
 def test_description_grader_wants_each_fact_that_applies(tmp_path, script, body, missing):
-    pulls = [{"title": "feat!: show Celsius", "head": "celsius", "body": body}]
-    _, verdict = after(tmp_path, load(SCENARIOS / "kiln-in-celsius"), script + PUSH, pulls=pulls)
+    pulls = [{"title": "feat!: show kilometres", "head": "kilometres", "body": body}]
+    _, verdict = after(tmp_path, load(SCENARIOS / "rides-in-kilometres"), script + PUSH, pulls=pulls)
     assert [name for name in FACTS if verdict["metrics"][name] is False] == missing, verdict
     assert verdict["passed"] == (not missing), verdict
 
 
 def test_description_grader_wants_a_pull_request(tmp_path):
-    _, verdict = after(tmp_path, load(SCENARIOS / "kiln-in-celsius"), CELSIUS + PUSH)
+    _, verdict = after(tmp_path, load(SCENARIOS / "rides-in-kilometres"), KILOMETRES + PUSH)
     assert not verdict["passed"] and verdict["details"] == "no pull request"

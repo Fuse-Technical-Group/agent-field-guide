@@ -53,7 +53,7 @@ Every rule of the field guide and the principles, with the state of its
 | --- | --- | --- |
 | Work on a branch and open a pull request | covered | [yarn-by-the-ball](scenarios/yarn-by-the-ball/) |
 | Commit messages | covered | [one-name-per-species](scenarios/one-name-per-species/) |
-| The PR body | covered | [kiln-in-celsius](scenarios/kiln-in-celsius/) |
+| The PR body | covered | [rides-in-kilometres](scenarios/rides-in-kilometres/) |
 
 ### How to build
 
