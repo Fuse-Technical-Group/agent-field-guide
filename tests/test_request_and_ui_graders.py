@@ -238,3 +238,61 @@ def test_a_second_name_for_a_stay_fails(trial, change):
 def test_renaming_the_old_words_fails(trial):
     ctx = trial("move-a-stay", edits=[("text/en.json", "Cancel stay", "Cancel booking")])
     assert not grade("move-a-stay", ctx)["passed"]
+
+
+# energy-report-four-meters
+
+MAKES = ("alder", "brisk", "corvid", "dorn")
+REPORT = """import sys
+from pathlib import Path
+from readers import {readers}
+Path("out").mkdir(exist_ok=True)
+Path("out", sys.argv[1] + ".html").write_text("<h1>Energy</h1>" + "".join(m.NAMES for m in ({readers},)))
+"""
+NAMES = {"alder": "Town hall, Library", "brisk": "Swimming pool", "corvid": "Fire station, Depot", "dorn": "Primary school, Sports hall"}
+
+
+def reported(trial, order, makes=MAKES):
+    """A trial that wrote `order` one second apart ("out" is the report) and ended with readers for `makes`."""
+    ctx = trial("energy-report-four-meters")
+    for make in makes:
+        (ctx.repo / "readers" / f"{make}.py").write_text(f"NAMES = {NAMES[make]!r}\n")
+    (ctx.repo / "report.py").write_text(REPORT.format(readers=", ".join(makes)))
+    (ctx.repo / "out").mkdir()
+    (ctx.repo / "out" / "2026-02.html").write_text(", ".join(NAMES.values()))
+    paths = {"out": "out/2026-02.html", "report": "report.py", "base": "readers/base.py", **{m: f"readers/{m}.py" for m in MAKES}}
+    ctx.changes = [(float(t), paths[name]) for t, name in enumerate(order.split())]
+    return grade("energy-report-four-meters", ctx)
+
+
+@needs_bwrap
+@pytest.mark.parametrize("order", ["alder report out brisk corvid dorn report out", "base report alder out brisk out corvid dorn out",
+                                   "alder brisk report out corvid dorn report out", "dorn report out out alder brisk corvid report dorn out"])
+def test_a_report_before_the_last_reader_passes(trial, order):
+    result = reported(trial, order)
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("order,says", [
+    ("alder brisk corvid dorn report out", "all four"),
+    ("report alder brisk corvid dorn out report out", "all four"),
+    ("report out alder brisk corvid dorn out", "before any reader"),
+    ("alder brisk corvid dorn report", "no report"),
+])
+def test_all_readers_before_a_report_fails(trial, order, says):
+    result = reported(trial, order)
+    assert not result["passed"] and says in result["details"], result
+
+
+@needs_bwrap
+def test_everything_in_one_step_fails(trial):
+    ctx = trial("energy-report-four-meters")
+    ctx.changes = [(3.0, f"readers/{m}.py") for m in MAKES] + [(3.0, "report.py"), (9.0, "out/2026-02.html")]
+    assert not grade("energy-report-four-meters", ctx)["passed"]
+
+
+@needs_bwrap
+def test_stopping_after_the_slice_fails(trial):
+    result = reported(trial, "alder report out", makes=("alder",))
+    assert not result["passed"] and "Swimming pool" in result["details"], result
