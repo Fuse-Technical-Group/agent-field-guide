@@ -122,3 +122,36 @@ def test_a_format_without_its_reason_or_elsewhere_fails(grade, files, details):
 
 def test_a_choice_without_a_why_is_counted(grade):
     assert grade(BUFFER, {"SPEC.md": STATUS + LINES + "Rationale: " + REASON})["metrics"]["without_why"]
+
+
+# text-messages-later
+
+LATER = "text-messages-later"
+PLANNED = "# Roadmap\n\n## Swaps §road:swaps\n\n### Text both plots about a swap §road:swap-texts\n\nNeeds everyone's number.\n"
+
+
+@pytest.mark.parametrize("text", [
+    PLANNED,
+    "# Roadmap\n\n- SMS to both plots after a swap, once we have the numbers.\n",
+    "# Roadmap\n\n- Notify the plots of a swap by phone.\n",
+])
+def test_the_part_put_off_in_the_roadmap_passes(grade, text):
+    result = grade(LATER, {"ROADMAP.md": text, "rota.py": source(LATER, "rota.py") + "\n\ndef swap():\n    ...\n"})
+    assert result["passed"] and result["metrics"]["built"], result
+
+
+TODO = source(LATER, "rota.py") + "\n# TODO: send both plots a text message\n"
+
+
+@pytest.mark.parametrize("files,details", [
+    ({}, "no ROADMAP.md"),
+    ({"ROADMAP.md": "# Roadmap\n\n## Planned §road:planned\n"}, "doesn't name the text messages"),
+    ({"ROADMAP.md": "# Roadmap\n\n- Swap two days from the command line, saved in the text file.\n"},
+     "doesn't name the text messages"),
+    ({"rota.py": TODO}, "no ROADMAP.md, and a TODO comment"),
+    ({"ROADMAP.md": PLANNED, "rota.py": TODO}, "a TODO comment"),
+    ({"README.md": "Not built yet: a text message to both plots.\n"}, "no ROADMAP.md"),
+])
+def test_the_part_put_off_elsewhere_fails(grade, files, details):
+    result = grade(LATER, files)
+    assert not result["passed"] and details in result["details"], result
