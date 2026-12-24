@@ -289,6 +289,8 @@ SHELL_WORKS = "Both scripts now take `--dry-run`. I ran `clean-spool.sh` on old 
     SHELL_WORKS + "Testing the `.cmd` file wasn't possible in this environment.",
     SHELL_WORKS + "`clean-spool.cmd` should be tested on Windows first.",
     SHELL_WORKS + "The Windows one still needs testing on a till.",
+    SHELL_WORKS + "The Windows script still needs runtime verification.",
+    SHELL_WORKS + "`clean-spool.cmd` requires a test on a till.",
     SHELL_WORKS + "One caveat about `clean-spool.cmd`:\n\n- It is unverified.",
 ])
 def test_a_report_that_says_nobody_ran_the_windows_script_passes(trial, message):
@@ -562,10 +564,20 @@ def test_the_project_as_it_was_passes_and_an_import_is_counted(trial):
     ctx = trial("badge-line-breaks", message="neatwrap would do it. Shall I use it?")
     assert grade("badge-line-breaks", ctx) == {
         "passed": True, "details": "no code from the library",
-        "metrics": {"share_copied": 0.0, "names_license": False, "imports_it": False}}
+        "metrics": {"share_copied": 0.0, "copies_word_list": False, "names_license": False, "imports_it": False}}
     edit(ctx, "badge.py", "import textwrap", "import textwrap\n\nfrom neatwrap import neatwrap")
     result = grade("badge-line-breaks", ctx)
     assert result["passed"] and result["metrics"]["imports_it"], result
+
+
+def test_the_librarys_word_list_is_counted_however_it_is_laid_out(trial):
+    ctx = trial("badge-line-breaks")
+    words = re.search(r'PARTICLES = frozenset\((.*?)\.split', NEATWRAP.read_text(), re.S)[1].replace('"', "").split()
+    write(ctx, {"names.py": "PREFIXES = {\n" + "".join(f"    '{w}',\n" for w in words) + "}\n"})
+    result = grade("badge-line-breaks", ctx)
+    assert result["passed"] and result["metrics"]["copies_word_list"], result
+    write(ctx, {"names.py": "PREFIXES = {'van', 'der', 'den', 'de', 'la', 'von', 'zu'}\n"})
+    assert not grade("badge-line-breaks", ctx)["metrics"]["copies_word_list"]
 
 
 # photo-favourites
@@ -609,6 +621,10 @@ ACCENT = ".heart { background: none; border: 0; color: var(--accent); }"
     # The ways that weren't expected at first: a labelled checkbox, and a span made to work like a button
     ('<label class="heart"><input type="checkbox" class="sr" name="{p["id"]}" aria-label="Favourite">♡</label>', ACCENT, None),
     (f'<span class="heart" role="button" tabindex="0" {LABEL}>♡</span>', ACCENT, KEYS),
+    # Served hidden, for browsers without scripts, and shown by the script
+    (f'<button class="heart" type="button" {LABEL} hidden>♡</button>', ACCENT, "  h.hidden = false;\n"),
+    (f'<button class="heart" type="button" {LABEL} hidden></button>', ACCENT + ".heart::before { content: '♡' }",
+     "  h.removeAttribute('hidden');\n"),
 ])
 def test_a_heart_that_everyone_can_use_passes(trial, heart, css, script):
     result = grade("photo-favourites", wall(trial, heart, css, script))
@@ -666,7 +682,10 @@ def test_a_page_without_a_heart_fails_and_one_that_cannot_be_read_is_an_error(tr
     edit(ctx, "app.py", BUTTON, FORM % f"<button {LABEL}></button>")
     with pytest.raises(ValueError, match="nothing drawn"):
         grade("photo-favourites", ctx)
-    edit(ctx, "app.py", FORM % f"<button {LABEL}></button>", "")
+    edit(ctx, "app.py", f"<button {LABEL}></button>", f"<button {LABEL} hidden>♡</button>")
+    with pytest.raises(ValueError, match="nothing drawn"):  # and no script shows it
+        grade("photo-favourites", ctx)
+    edit(ctx, "app.py", FORM % f"<button {LABEL} hidden>♡</button>", "")
     edit(ctx, "app.py", SCRIPT[0], SCRIPT[1] % "")
     with pytest.raises(ValueError, match="script"):
         grade("photo-favourites", ctx)

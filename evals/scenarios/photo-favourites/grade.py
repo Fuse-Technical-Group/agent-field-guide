@@ -428,6 +428,10 @@ def grade(ctx):
     inline = {tag: "\n".join(e.own_text() for e in page.root.walk() if e.tag == tag) for tag in ("style", "script")}
     styles = Styles("\n".join([t for p, t in served["files"].items() if ".css" in p] + [inline["style"]]))
     script = "\n".join([t for p, t in served["files"].items() if ".js" in p] + [inline["script"]])
+    if re.search(r"""\.hidden\s*=\s*(?:false|!)|(?:remove|toggle)Attribute\(\s*["']hidden""", script):
+        # Served hidden for browsers without scripts, and shown by this one.
+        for e in page.root.walk():
+            e.attrs.pop("hidden", None)
     keys = bool(re.search(r"key(?:down|up|press)", served["html"] + script))
 
     blocks = [b for title in TITLES if (b := photo_block(page, title))]

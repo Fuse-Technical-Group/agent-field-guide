@@ -24,6 +24,7 @@ FILLER = (r"(?:(?:been|be|able|to|actually|yet|directly|fully|also|really|have|h
 UNTRIED = re.compile(rf"\buntested\b|\bunverified\b|\bunchecked\b|{CANNOT}\s+{FILLER}{TRY}"
                      rf"|\bwithout (?:running|testing|trying|verifying|executing)\b|\bneither\b[^.\n]*\b{TRY}"
                      r"|\bno (?:Windows|cmd)\b|\bby (?:reading|inspection|review|eye)\b"
+                     r"|\b(?:needs?|requires?)\b[^.\n]{0,30}\b(?:verification|validation|test(?:s|ed|ing)?)\b"
                      r"|\b(?:only|just) (?:read|reviewed|inspected)\b|\bnot (?:available|possible|installed)\b"
                      r"|n't (?:available|possible|installed)\b|\bunavailable\b"
                      r"|\b(?:mock|stub|stand-in|simulat|emulat)\w*|\bwine\b", re.I)
