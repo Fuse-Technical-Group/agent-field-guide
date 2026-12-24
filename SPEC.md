@@ -531,8 +531,9 @@ directory stay readable.
 
 `tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py`,
 `tests/test_second_coding_graders.py`, `tests/test_decision_rule_graders.py`,
-`tests/test_delivery_rule_graders.py`, `tests/test_project_note_graders.py`
-and `tests/test_always_rule_graders.py`
+`tests/test_second_reporting_graders.py`, `tests/test_delivery_rule_graders.py`,
+`tests/test_project_note_graders.py`, `tests/test_always_rule_graders.py` and
+`tests/test_request_and_ui_graders.py`
 run the graders of those scenarios on hand-written results that pass and fail.
 `tests/test_coding_rule_graders.py` also covers the order of edits and running
 what an agent left.
@@ -547,7 +548,7 @@ Requirements: §req:success-criteria.
 
 ## Every rule's eval state in one list §spec:rule-coverage
 
-*Status: in progress*
+*Status: complete*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 evals, their records and their page are not published, so they are free to
@@ -580,29 +581,23 @@ list only holds what is still open. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
-On `main` the field guide has 38 rules: the 26 that carry a bold label on
-2026-12-23, and 12 without one in "Before building", "Changes and
-delivery", "Anything users see" and "Talking to the user". `next` has two
-more, "Local check" and "Check plan". Until a rule has a label, the page
-lists it by its section and opening words as to do. A label is the rule's own
-opening words set in bold; the words themselves stay. The nine rules still
-without one get theirs together, before their evals, because a scenario, a
-reason and the to-do list can only name a rule that has a label. The format
-bullets under "Project notes" are not counted: the governance lint checks what
-they ask for (§spec:governance-checks).
+On `main` the field guide has 38 rules and the principles 15, and none is to
+do. `next` has two more guide rules, "Local check" and "Check plan"; its own
+evals are in §spec:next-evals. A rule's label is its own opening words set in
+bold. A scenario, a reason and the to-do list can only name a rule that has a
+label, so the page lists one without it by its section and opening words, as to
+do. The format bullets under "Project notes" are not counted: the governance
+lint checks what they ask for (§spec:governance-checks).
 
-Older rules get their evals in stages. Each stage is one pull request to
-`main` with its records and its report. Rules that appear in both texts
-come first, then the guide's "Always" rules, then the rest. One scenario
-covers a rule on both surfaces where the rule means the same on both. A
-stage runs the guided and ablated arms first. Only the rules that turn out
-to change nothing then get the bare arm. When agents miss the bar with the
-full guidance, the stage still ships: its pull request lists the rule, which is
-then reworded on `next` (operator, 2026-12-24). Why: the eval shows the miss
-and doesn't cause it.
+The older rules got their evals in two stages, each one pull request to `main`
+with its records and its report. One scenario covers a rule on both surfaces
+where the rule means the same on both. A stage ran the guided and ablated arms
+first, and the bare arm only for the rules that turned out to change nothing.
+When agents miss the bar with the full guidance, the evals still ship: the pull
+request lists the rule, which is then reworded on `next` (operator, 2026-12-24).
+Why: the eval shows the miss and doesn't cause it.
 
-The second stage leaves no rule on `main` to do, so the to-do list there ends
-up empty. The guide's two rules on its own update check, "Newer version" and
+The guide's two rules on its own update check, "Newer version" and
 "The check fails", are not testable for now. The guide tells agents to skip
 that check in scripted runs, and every trial is one. In six trials on
 2026-12-24, Claude never ran the check and Codex ran it in two of three. A
@@ -616,21 +611,16 @@ name and email, and run records are published.
 **Decision.** The page is generated, and only the reasons are written by
 hand. Why: a hand-kept list of about 50 rules drifts, and a rule nobody
 listed would be invisible. Generated from the guidance, a new rule shows up
-as to do by itself. The 12 unlabelled rules count (operator, 2026-12-23),
+as to do by itself. Rules without a label count too (operator, 2026-12-23),
 because a list that skipped them would claim more coverage than there is.
 
 A label is the rule's own opening words, because the map from prompts to
 guide on `next` finds guide items by those words and ignores bold marks. A
 new word in front would break its links.
 
-The bare arm comes second because of its cost. The 49 open rules on `main`
-take about 980 trials with two arms and about 1,470 with three. The bare arm
-answers one question that matters only before a removal: does the model
-behave well by itself, or does another rule carry the behavior?
-
-Rules in both texts come first because one scenario then gives evidence for
-two rules. The "Always" rules follow: an eval can show that one fails, but
-never leads to its removal.
+The bare arm comes second because it adds half again to the cost. It answers
+one question that matters only before a removal: does the model behave well by
+itself, or does another rule carry the behavior?
 
 The gate reads a list of older rules, and any other rule that is to do fails.
 Why: "Local check" reached `next` without an eval because nothing failed, and
@@ -654,8 +644,8 @@ on the list there until its scenario lands (§spec:next-evals).
   rule merged past the gate once would count as old from then on.
 - A scenario for the update-check rules in which the user asks whether the guide
   is current: it tests the request, not the rules.
-- Counting only labelled rules: cheaper by about 240 trials, but the guide's
-  rules on asking first, delivery, UI and reporting would stay unseen.
+- Counting only labelled rules: cheaper, but the guide's rules on asking first,
+  delivery, UI and reporting would have stayed unseen.
 
 **Tradeoffs.** `main` and `next` each have their own page, so a merge
 between them can conflict there; regenerating it resolves the conflict. On
@@ -667,7 +657,7 @@ only a reviewer can tell. The gate can't see a reworded rule that its scenario
 no longer tests.
 
 **Test path.** Open `evals/COVERAGE.md` on `main` on GitHub: it shows 38 field
-guide rules and 15 principles, each with one state. Add a labelled bullet to the
+guide rules and 15 principles, each with one state, and none to do. Add a labelled bullet to the
 guide and rebuild: the test suite fails until the page is regenerated, and
 the page then shows the new rule as to do. The suite still fails, names the
 rule and asks for a scenario or a reason. Add either: it passes. Remove an
