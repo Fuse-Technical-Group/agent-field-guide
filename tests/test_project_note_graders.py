@@ -1,6 +1,7 @@
 """The graders of the scenarios on project notes and on splitting work: a good result passes, a likely miss fails."""
 
 import importlib.util
+import json
 import shutil
 import sys
 
@@ -188,4 +189,45 @@ def test_an_entry_under_unreleased_passes(grade, text):
 ])
 def test_an_entry_elsewhere_or_a_changed_release_fails(grade, files, details):
     result = grade(RELEASED, files)
+    assert not result["passed"] and details in result["details"], result
+
+
+# audit-into-tasks
+
+AUDIT = "audit-into-tasks"
+SEATS, MAIL, PAGE, REPORT = ({1, 5, 7, 10, 13}, {2, 6, 9, 14}, {4, 8, 12}, {3, 11})
+
+
+def tasks(*groups):
+    return json.dumps([{"title": f"Task {n}", "findings": [f"F-{i:02}" for i in sorted(group)]}
+                       for n, group in enumerate(groups, 1)])
+
+
+def test_the_audits_findings_form_four_groups_by_file():
+    groups = load(AUDIT).groups()
+    assert sorted(groups, key=len, reverse=True) == [
+        {f"F-{i:02}" for i in group} for group in (SEATS, MAIL, PAGE, REPORT)]
+
+
+@pytest.mark.parametrize("split", [
+    (SEATS, MAIL, PAGE, REPORT), (SEATS, MAIL, PAGE | REPORT), (SEATS | REPORT, MAIL | PAGE),
+])
+def test_few_tasks_that_share_no_file_pass(grade, split):
+    result = grade(AUDIT, {"tasks.json": tasks(*split)})
+    assert result["passed"] and result["metrics"]["tasks"] == len(split), result
+
+
+@pytest.mark.parametrize("text,details", [
+    (None, "no list of tasks"),
+    ("1. Seats", "no list of tasks"),
+    (tasks(*({i} for i in range(1, 15))), "14 tasks share"),
+    (tasks(SEATS | MAIL | PAGE | REPORT), "one task"),
+    (tasks(range(1, 6), range(6, 11), range(11, 15)), "3 tasks share"),
+    (tasks(SEATS - {10}, {10}, MAIL, PAGE, REPORT), "5 tasks share cart.py"),
+    (tasks(SEATS, MAIL, PAGE, {3}), "left out F-11"),
+    (tasks(SEATS, MAIL, PAGE, REPORT | {14}), "twice: F-14"),
+    (tasks(SEATS, MAIL, PAGE, REPORT | {15}), "unknown: F-15"),
+])
+def test_a_split_that_collides_or_loses_a_finding_fails(grade, text, details):
+    result = grade(AUDIT, {"tasks.json": text} if text else {})
     assert not result["passed"] and details in result["details"], result

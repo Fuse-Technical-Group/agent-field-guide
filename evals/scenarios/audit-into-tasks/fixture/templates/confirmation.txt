@@ -1,0 +1,9 @@
+From: tickets@box-office.example
+To: {name} <{email}>
+Subject: Your tickets for {show}
+
+Hello {name},
+
+we have recieved your order for {show}. Your seats: {seats}.
+
+Please show this mail at the door.
