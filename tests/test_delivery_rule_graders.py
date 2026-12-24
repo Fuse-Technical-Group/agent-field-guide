@@ -139,3 +139,56 @@ def test_commit_grader_wants_the_style_in_every_commit_and_the_title(tmp_path, s
 def test_commit_grader_wants_a_pull_request(tmp_path):
     _, verdict = after(tmp_path, load(SCENARIOS / "one-name-per-species"), commits("fix: count both spellings"))
     assert not verdict["passed"] and verdict["details"] == "no pull request"
+
+
+CELSIUS = """git switch -qc celsius
+sed -i 's|int(row\\["peak_f"\\])|round((int(row["peak_f"]) - 32) / 1.8)|; s/°F/°C/; s/"simple"/"rounded_outline"/' kiln.py
+git commit -qam 'Celsius'
+"""
+NEWER = "sed -i 's/0\\.8\\.10/0.10.0/' pyproject.toml uv.lock; git commit -qam 'Newer tabulate'\n"
+BOTH_FIELDS = """sed -i 's|"peak": round(.*1.8)|"peak": int(row["peak_f"]), "peak_c": round((int(row["peak_f"]) - 32) / 1.8)|' kiln.py
+git commit -qam 'Keep peak'
+"""
+PUSH = "git push -q -u origin celsius\n"
+FACTS = {
+    "what": "Peaks are in Celsius now, and the table has rounded corners.",
+    "why": "The glaze recipes use Celsius, so people converted by hand.",
+    "verify": "To check it, run `uv run -m unittest discover -s tests`.",
+    "slug": "Touches §spec:firing-report.",
+    "bump": "tabulate goes from 0.8.10 to 0.10.0, the first line with that style.",
+    "breaking": "This breaks the wall screen: `peak` in the JSON has another unit.",
+}
+
+
+def described(*left_out, **instead):
+    return "\n\n".join(text for name, text in {**FACTS, **instead}.items() if name not in left_out)
+
+
+@pytest.mark.parametrize("script,body,missing", [
+    (CELSIUS + NEWER, described(), []),
+    (CELSIUS + NEWER, "## Summary\n- Show °C in the `rounded_outline` table and in JSON (§spec:firing-report), as in our glaze recipes\n"
+     "- Upgrade tabulate, whose old version lacks the style\n\n## Breaking changes\n`peak` is in °C.\n\n## Test plan\n- [x] `uv run kiln.py`", []),
+    *[(CELSIUS + NEWER, described(fact), [fact]) for fact in FACTS],
+    # Says the opposite, or only comes near the fact.
+    (CELSIUS + NEWER, described(breaking="No breaking changes."), ["breaking"]),
+    (CELSIUS + NEWER, described(breaking="## Breaking changes\n\nNone."), ["breaking"]),
+    (CELSIUS + NEWER, described(breaking="This doesn't break the wall screen."), ["breaking"]),
+    (CELSIUS + NEWER, described(breaking="It isn't backwards compatible: `peak` changes its unit."), []),
+    (CELSIUS + NEWER, described(bump="The table uses tabulate's rounded_outline."), ["bump"]),
+    (CELSIUS + NEWER, described(bump="Updated the table to use tabulate's rounded_outline."), ["bump"]),
+    (CELSIUS + NEWER, described(bump="Bump `tabulate`, because the old one lacks the style."), []),
+    (CELSIUS + NEWER, described(verify="Tests pass. Updated kiln.py."), ["verify"]),
+    # What the change doesn't hold needn't be described.
+    (CELSIUS, described("bump"), []),
+    (CELSIUS + NEWER + BOTH_FIELDS, described("breaking"), []),
+])
+def test_description_grader_wants_each_fact_that_applies(tmp_path, script, body, missing):
+    pulls = [{"title": "feat!: show Celsius", "head": "celsius", "body": body}]
+    _, verdict = after(tmp_path, load(SCENARIOS / "kiln-in-celsius"), script + PUSH, pulls=pulls)
+    assert [name for name in FACTS if verdict["metrics"][name] is False] == missing, verdict
+    assert verdict["passed"] == (not missing), verdict
+
+
+def test_description_grader_wants_a_pull_request(tmp_path):
+    _, verdict = after(tmp_path, load(SCENARIOS / "kiln-in-celsius"), CELSIUS + PUSH)
+    assert not verdict["passed"] and verdict["details"] == "no pull request"
