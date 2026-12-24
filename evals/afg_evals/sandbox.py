@@ -81,6 +81,11 @@ _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(A
 _CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 
+# For copying a scenario's files: this repo's tests leave compiled code next to
+# them, which names their path here.
+NO_CACHES = shutil.ignore_patterns("__pycache__")
+
+
 @functools.cache
 def _claude_settings(path: Path) -> str | None:
     """Claude's settings without the private ones. Read once, so every trial of a run starts the same."""
@@ -108,7 +113,7 @@ def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
         (home / CLAUDE_SETTINGS).touch(mode=0o600)
         (home / CLAUDE_SETTINGS).write_text(settings)
     if files:
-        shutil.copytree(files, home, symlinks=True, dirs_exist_ok=True)
+        shutil.copytree(files, home, symlinks=True, dirs_exist_ok=True, ignore=NO_CACHES)
 
 
 def _on_trial_path(folder: Path) -> bool:

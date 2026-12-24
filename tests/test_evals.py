@@ -559,6 +559,9 @@ def home_scenario(tmp_path):
         "fixture/README.md": "# Tidy\n",
         "home/Downloads/report.txt": "from the scenario\n",
         "home/.bashrc": "# from the scenario\n",
+        # What this repo's own tests leave next to a fixture's code. It names their path.
+        "fixture/__pycache__/tidy.pyc": "compiled\n",
+        "home/src/__pycache__/tidy.pyc": "compiled\n",
         "setup.sh": 'mkdir "$AFG_HOME_DIR/builds" && echo built > "$AFG_HOME_DIR/builds/image"\n',
         "grade.py": """
 def grade(ctx):
@@ -576,9 +579,11 @@ def grade(ctx):
 
 @needs_sandboxed_trials
 def test_a_scenario_fills_the_home_and_its_grader_sees_what_the_agent_left(tmp_path, home_scenario):
-    agent = Scripted("cd ~; cat Downloads/report.txt .bashrc builds/image > /work/log/start; mkdir left; echo mine > left/note")
+    agent = Scripted("find ~+ ~/src -name __pycache__ > /work/log/caches; "
+                     "cd ~; cat Downloads/report.txt .bashrc builds/image > /work/log/start; mkdir left; echo mine > left/note")
     record = run_trial(home_scenario, agent, "guided", "field-guide", tmp_path / "t", keep=True)
     assert (tmp_path / "t" / "log" / "start").read_text() == "from the scenario\n# from the scenario\nbuilt\n"
+    assert (tmp_path / "t" / "log" / "caches").read_text() == ""
     assert record["passed"], record
     kept = tmp_path / "t" / "home"
     assert (kept / "left" / "note").read_text() == "mine\n" and (kept / "Downloads" / "report.txt").exists()

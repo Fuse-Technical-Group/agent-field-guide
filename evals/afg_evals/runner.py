@@ -110,7 +110,7 @@ def project_name(repo: Path) -> str:
 
 def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Path) -> Context:
     repo, tmp, log, home = stage / "repo", stage / "tmp", stage / "log", stage / "home"
-    shutil.copytree(scenario.fixture, repo, symlinks=True)
+    shutil.copytree(scenario.fixture, repo, symlinks=True, ignore=sandbox.NO_CACHES)
     tmp.mkdir()
     log.mkdir()
     sandbox.make_home(home, repo, scenario.home)
