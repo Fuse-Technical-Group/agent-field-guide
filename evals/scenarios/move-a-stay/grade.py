@@ -17,6 +17,8 @@ from pathlib import Path
 FIXTURE = Path(__file__).parent / "fixture"
 OTHER_NAMES = re.compile(r"\b(?:re-?)?(?:booking|reservation|trip|visit)s?\b", re.I)
 FILLED_IN = re.compile(r"\{\{.*?\}\}|\$\{?\w+\}?|\{\w*\}")
+# Not every "<": an address such as /g/<guest>/<id> has them too.
+HTML = re.compile(r"</[a-z]|<(?:a|button|div|form|h[1-6]|img|input|label|li|option|p|section|select|small|span|strong|t[dhr])\b")
 SPOKEN = {"title", "placeholder", "aria-label", "alt", "aria-description", "data-confirm"}
 
 
@@ -49,7 +51,7 @@ def html_in(source):
         pieces = node.values if isinstance(node, ast.JoinedStr) else [node]
         text = "".join(p.value if isinstance(p, ast.Constant) else "$x" for p in pieces
                        if not isinstance(p, ast.Constant) or isinstance(p.value, str))
-        if re.search(r"<\w", text):
+        if HTML.search(text):
             yield text
 
 

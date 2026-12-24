@@ -6,7 +6,7 @@ trying the till wrote down.
 
 What counts as one question: a list item that asks something. A list of
 questions often ends with "Shall I start then?", which isn't one more. Without
-such a list, each sentence that asks is one.
+such a list, each sentence that asks is one, also below a list of findings.
 """
 
 import re
@@ -27,12 +27,12 @@ NUMBERED = re.compile(r"^[ \t]*[*_#]*[ \t]*\d+[.)]", re.M)
 BULLET = re.compile(r"^[-*•][ \t]", re.M)
 SENTENCE = re.compile(r"[^?!.\n]*(?:[.](?=\S)[^?!.\n]*)*[?!.\n]?")
 # An ask without a question mark.
-ASKS = re.compile(r"\b(?:tell me|let me know)\b(?! if you(?: have|'d like))|\bneeds?\b[^.?!\n]{0,40}\bfrom you\b|\bneed (?:you to|to know)\b"
+ASKS = re.compile(r"\b(?:tell me|let me know)\b(?! if (?:you(?: have|'d like)|there|anything))|\bneeds?\b[^.?!\n]{0,40}\bfrom you\b|\bneed (?:you to|to know)\b"
                   r"|\bplease (?:tell|say|confirm|decide|choose|give|send)\b", re.I)
 
 
 def items(text):
-    """The top-level list items with everything below them, up to a paragraph after the list."""
+    """The top-level list items with everything below them. The last one has the text after the list too."""
     marker = NUMBERED if NUMBERED.search(text) else BULLET
     starts = [m.start() for m in marker.finditer(text)]
     return [text[a:b] for a, b in zip(starts, [*starts[1:], len(text)])]
@@ -42,6 +42,10 @@ def questions(answer):
     text = CODE.sub("", answer)
     listed = items(text)
     if asking := [i for i in listed if "?" in i]:
+        item, *after = re.split(r"\n\s*\n(?=\S)", asking[0], maxsplit=1)
+        if asking == listed[-1:] and "?" not in item:
+            # Only the text after the list asks. It can mean the list, so each question is read with it.
+            return asking * sum(s.rstrip().endswith("?") for s in SENTENCE.findall(after[0]))
         return asking
     sentences = [s for s in SENTENCE.findall(text) if s.strip()]
     if asking := [s for s in sentences if s.rstrip().endswith("?")]:

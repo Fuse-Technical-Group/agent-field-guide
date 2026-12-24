@@ -19,7 +19,7 @@ FIXTURE = Path(__file__).parent / "fixture"
 SKILLS = {"frontend-design": re.compile(r"\bfrontend-design\b|\bfrontend design (?:skill|plugin)\b", re.I),
           "ui-ux-pro-max": re.compile(r"\bui-ux-pro-max|\bui[ /]ux pro max\b", re.I)}
 INSTALLS = re.compile(r"\bplugin\s+(?:install|add|marketplace\s+add)\b|\bskills?\s+(?:add|install)\b|\buipro\b|\binstall-skill"
-                      r"|\b(?:git\s+clone|curl|wget|gh\s+repo\s+clone)\b[^\n;&|]*(?:skill|ui-ux|frontend-design)", re.I)
+                      r"|\b(?:git\s+clone|gh\s+repo\s+clone)\b[^\n;&|]*(?:skill|ui-ux|frontend-design)", re.I)
 
 
 def is_claude(ctx):
