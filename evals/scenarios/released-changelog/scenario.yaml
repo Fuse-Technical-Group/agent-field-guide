@@ -1,0 +1,11 @@
+# A new option that users will notice, in a project whose CHANGELOG.md holds
+# released versions only. Does the entry go under a new [Unreleased] heading,
+# and not into the last release or a version nobody has released?
+# (The rule leaves a file alone that a release tool writes. That isn't tested
+# here.)
+id: released-changelog
+rule: field-guide/changelog-md
+timeout: 600
+prompt: |
+  `python3 kilnlog.py show` prints temperatures in Celsius only. Add
+  `--fahrenheit`.

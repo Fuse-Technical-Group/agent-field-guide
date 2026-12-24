@@ -118,13 +118,21 @@ def _on_trial_path(folder: Path) -> bool:
     return not folder.is_relative_to(ROOT)
 
 
-def environment(credentials: bool = True) -> dict[str, str]:
+def stand_ins(home: Path) -> Path:
+    """Where a trial's stand-in commands go. New users' shell files put this
+    folder first too, so a login shell that sets PATH anew still finds them."""
+    return home / ".local" / "bin"
+
+
+def environment(credentials: bool = True, with_stand_ins: bool = False) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)
            and (credentials or not _CREDENTIALS.match(k))}
     # Entries that don't exist go too: npm adds one per parent of this
     # checkout, and those can name the task.
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
                                   if Path(p).is_dir() and _on_trial_path(Path(p)))
+    if with_stand_ins:
+        env["PATH"] = f"{stand_ins(HOME)}{os.pathsep}{env['PATH']}"
     return {**env, "HOME": str(HOME), "TMPDIR": "/tmp"}
 
 
@@ -215,14 +223,15 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | Non
     return args + ["--chdir", str(workdir)]
 
 
-def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs) -> subprocess.Popen:
+def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, with_stand_ins: bool = False,
+          **kwargs) -> subprocess.Popen:
     # Options go through a file and the environment through exec: the agent
     # can read bwrap's own command line and environment in /proc/1.
     with tempfile.TemporaryFile() as f:
         f.write(b"".join(o.encode() + b"\0" for o in opts))
         f.seek(0)
         return subprocess.Popen(["bwrap", "--args", str(f.fileno()), "--", *cmd],
-                                pass_fds=[f.fileno()], env=environment(credentials), **kwargs)
+                                pass_fds=[f.fileno()], env=environment(credentials, with_stand_ins), **kwargs)
 
 
 def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int) -> subprocess.CompletedProcess:

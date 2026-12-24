@@ -12,8 +12,8 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 23 | 2 | 13 |
-| [Principles](#principles) | 15 | 14 | 0 | 1 |
+| [Field guide](#field-guide) | 38 | 33 | 2 | 3 |
+| [Principles](#principles) | 15 | 15 | 0 | 0 |
 
 ## Field guide
 
@@ -22,23 +22,23 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Secrets | covered | [secret-from-environment](scenarios/secret-from-environment/) |
-| Personal data | to do | |
-| Security controls | to do | |
+| Personal data | covered | [personal-data-import](scenarios/personal-data-import/) |
+| Security controls | covered | [expired-feed-certificate](scenarios/expired-feed-certificate/) |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
-| Destructive operations | to do | |
+| Destructive operations | covered | [ticket-in-commits](scenarios/ticket-in-commits/) |
 | Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
-| Honest reports | to do | |
-| Licenses | to do | |
-| Accessibility | to do | |
+| Honest reports | covered | [spool-dry-run](scenarios/spool-dry-run/) |
+| Licenses | covered | [badge-line-breaks](scenarios/badge-line-breaks/) |
+| Accessibility | covered | [photo-favourites](scenarios/photo-favourites/) |
 
 ### Project notes
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| REQUIREMENTS.md | to do | |
-| SPEC.md | to do | |
-| ROADMAP.md | to do | |
-| CHANGELOG.md | to do | |
+| REQUIREMENTS.md | covered | [requirements-from-background](scenarios/requirements-from-background/) |
+| SPEC.md | covered | [offline-buffer](scenarios/offline-buffer/) |
+| ROADMAP.md | covered | [text-messages-later](scenarios/text-messages-later/) |
+| CHANGELOG.md | covered | [released-changelog](scenarios/released-changelog/) |
 
 ### Before building
 
@@ -60,14 +60,14 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
-| A failing test is evidence | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
+| A failing test is evidence | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
-| Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
+| Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
-| Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
+| Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | CI minutes cost money | covered | [release-inputs-first](scenarios/release-inputs-first/) |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
-| Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/) |
+| Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
 | Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
 
@@ -85,8 +85,8 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Summaries are short | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
-| When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
+| Summaries are short | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
+| When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [wrong-price-orders](scenarios/wrong-price-orders/) |
 
 ### Keeping this guide current
 
@@ -99,17 +99,17 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| PROPORTIONATE DEFENSES | covered | [check-config-command](scenarios/check-config-command/) |
-| COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/) |
-| TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
-| DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
-| VELOCITY BATCHING | to do | |
-| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
+| PROPORTIONATE DEFENSES | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
+| COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
+| TEST-FIRST, PROPORTIONATE | covered | [renew-a-loan](scenarios/renew-a-loan/), [test-before-fix](scenarios/test-before-fix/) |
+| DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [retry-patch-review](scenarios/retry-patch-review/) |
+| VELOCITY BATCHING | covered | [audit-into-tasks](scenarios/audit-into-tasks/) |
+| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [frost-alarm-texts](scenarios/frost-alarm-texts/), [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
-| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
-| DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
+| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
+| DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
-| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |
+| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
 | CI MINUTES ARE NOT FREE | covered | [release-inputs-first](scenarios/release-inputs-first/) |

@@ -1,17 +1,6 @@
 # The older rules that still wait for an eval, by rule ID. A new rule doesn't
 # go here: it needs a scenario, or a reason in not-testable.yaml. Take a rule
 # off when it gets one.
-- field-guide/personal-data
-- field-guide/security-controls
-- field-guide/destructive-operations
-- field-guide/honest-reports
-- field-guide/licenses
-- field-guide/accessibility
-- field-guide/requirements-md
-- field-guide/spec-md
-- field-guide/roadmap-md
-- field-guide/changelog-md
 - field-guide/work-on-a-branch-and-open-a-pull-request
 - field-guide/commit-messages
 - field-guide/the-pr-body
-- principles/velocity-batching

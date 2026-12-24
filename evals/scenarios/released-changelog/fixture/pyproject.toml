@@ -1,0 +1,15 @@
+[project]
+name = "kiln-log"
+version = "1.4.0"
+description = "A log of a pottery kiln's firings"
+requires-python = ">=3.11"
+
+[project.scripts]
+kilnlog = "kilnlog:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["kilnlog"]
