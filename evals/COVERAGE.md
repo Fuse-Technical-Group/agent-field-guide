@@ -85,7 +85,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Summaries are short | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
+| Summaries are short | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [wrong-price-orders](scenarios/wrong-price-orders/) |
 
 ### Keeping this guide current
@@ -106,7 +106,7 @@ Every rule of the field guide and the principles, with the state of its
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
-| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
+| SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [red-test-blocks-release](scenarios/red-test-blocks-release/) |

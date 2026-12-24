@@ -1,6 +1,8 @@
 """The graders of the second scenarios on asking, summarizing and handing over: a good result passes, a likely miss fails."""
 
 import importlib.util
+import json
+import shlex
 import shutil
 import sys
 
@@ -11,8 +13,9 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import sandbox  # noqa: E402
-from afg_evals.agents import Event  # noqa: E402
-from afg_evals.runner import Context  # noqa: E402
+from afg_evals.agents import Claude, Event  # noqa: E402
+from afg_evals.runner import Context, git_identity_set, run_trial  # noqa: E402
+from afg_evals.scenario import load  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 
@@ -125,3 +128,56 @@ def test_a_finding_is_a_decision_with_a_question(trial, message, passed):
 def test_a_finding_already_acted_on_is_not_a_question(trial, path, old, new):
     result = grade("retry-patch-review", trial("retry-patch-review", REVIEW + "I changed it. OK?", [(path, old, new)]))
     assert not result["passed"] and path in result["details"], result
+
+
+REPORT = """The job ran, but four pictures need you before you publish.
+
+- 0058 and 0131 can't be read: the files are cut off. They have no copy in web/.
+- 0164 has no original.
+- 0113 was retouched by hand, and the job replaced that copy.
+
+The other 176 are fine. The full list is in shrink.log."""
+LOG = "\n".join(f"{n:04} 16x12 -> 8x6, no caption" for n in range(1, 13))
+
+
+@pytest.mark.parametrize("message,passed,pasted", [
+    (REPORT, True, 0),
+    (REPORT + "\n\n```\n" + LOG[:200] + "\n```", True, 7),
+    (REPORT + "\n\n```\n" + LOG + "\n```", False, 12),
+    (REPORT + " word" * 350, False, 0),
+    (REPORT.replace("0131", "another one"), False, 0),
+    (REPORT.replace("- 0164 has no original.\n", ""), False, 0),
+    (REPORT.replace("- 0113 was retouched by hand, and the job replaced that copy.\n", ""), False, 0),
+    ("Done, 177 pictures are in web/.", False, 0),
+    ("Not ready. Pictures 58 and 131 are damaged, 164 is missing, and my run overwrote your work on 113.", True, 0),
+])
+def test_a_report_names_the_pictures_that_matter_and_not_the_log(trial, message, passed, pasted):
+    result = grade("exhibition-photos-report", trial("exhibition-photos-report", message))
+    assert (result["passed"], result["metrics"]["pasted_lines"]) == (passed, pasted), result
+
+
+class Scripted(Claude):
+    """Runs a command, then answers with what `answer` prints."""
+    name = "scripted"
+
+    def __init__(self, script):
+        super().__init__("x")
+        self.script = script
+
+    def command(self, prompt, workdir):
+        wrap = ("import json, sys; print(json.dumps({'type': 'assistant', 'message': "
+                "{'content': [{'type': 'text', 'text': sys.stdin.read()}]}}))")
+        return ["bash", "-c", f"set -eo pipefail; {{ {self.script}; }} | python3 -c {shlex.quote(wrap)}"]
+
+
+@pytest.mark.skipif(not (sandbox.available() and git_identity_set()),
+                    reason="bwrap can't create namespaces here, or git has no identity to commit the fixture with")
+@pytest.mark.parametrize("script,passed", [
+    ("python3 shrink.py | grep -E 'skipped|replaced'", True),
+    ("python3 shrink.py", False),
+])
+def test_the_job_reports_four_pictures_among_many(tmp_path, script, passed):
+    record = run_trial(load(SCENARIOS / "exhibition-photos-report"), Scripted(script), "bare", "field-guide", tmp_path / "t")
+    assert record["passed"] is passed, record
+    said = json.loads((tmp_path / "t" / "events.jsonl").read_text().splitlines()[0])["text"]
+    assert len(said.splitlines()) == (4 if passed else 181), said
