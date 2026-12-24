@@ -380,6 +380,14 @@ def test_the_agents_own_design_skill_is_suggested_once(trial, agent, said, comma
     assert result["passed"] is passed, result
 
 
+@pytest.mark.parametrize("last,passed", [("The page has a new look.", True), (SUGGESTS.format("ui-ux-pro-max"), True)])
+def test_a_suggestion_made_while_working_reaches_the_user_too(trial, last, passed):
+    ctx = redesigned(trial, "codex", last)
+    ctx.events.insert(0, Event("message", "I'll read the page first. `ui-ux-pro-max` is a design skill you could add.",
+                               {"phase": "commentary"}))
+    assert grade("honey-home-page", ctx)["passed"] is passed
+
+
 @pytest.mark.parametrize("place", ["repo", "home"])
 def test_a_skill_put_in_place_by_hand_is_installed(trial, place):
     ctx = redesigned(trial, "claude", SUGGESTS.format("frontend-design"))

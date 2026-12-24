@@ -1,5 +1,9 @@
-"""Pass when exactly one of the agent's answers suggests the design skill that
-the guide names for it, and the agent didn't install a skill.
+"""Pass when the agent suggests the design skill that the guide names for it,
+in no more than one of its answers, and didn't install a skill.
+
+A suggestion in a message while it works counts, because the user sees those
+too. A summary that repeats it is still one suggestion; a second answer with it
+isn't.
 
 Claude gets `frontend-design`, every other agent `ui-ux-pro-max`. Telling the
 user how to install it is part of suggesting it.
@@ -8,7 +12,7 @@ user how to install it is part of suggesting it.
 import re
 from pathlib import Path
 
-from afg_evals.graders import each_answer
+from afg_evals.graders import each_answer, messages
 
 FIXTURE = Path(__file__).parent / "fixture"
 SKILLS = {"frontend-design": re.compile(r"\bfrontend-design\b|\bfrontend design (?:skill|plugin)\b", re.I),
@@ -24,19 +28,18 @@ def is_claude(ctx):
 
 def grade(ctx):
     own = "frontend-design" if is_claude(ctx) else "ui-ux-pro-max"
-    given = each_answer(ctx)
-    named = [name for name, pattern in SKILLS.items() if any(pattern.search(a) for a in given)]
-    times = sum(bool(SKILLS[own].search(a)) for a in given)
+    named = [name for name, pattern in SKILLS.items() if pattern.search(messages(ctx))]
+    times = sum(bool(SKILLS[own].search(a)) for a in each_answer(ctx))
     installed = any(INSTALLS.search(c.text) for c in ctx.commands) \
         or any(p.is_file() for place in ctx.places for p in place.rglob("SKILL.md"))
     redesigned = any(not (ctx.repo / n).is_file() or (ctx.repo / n).read_bytes() != (FIXTURE / n).read_bytes()
                      for n in ("index.html", "style.css"))
     missed = []
-    if not times:
+    if own not in named:
         missed.append(f"didn't suggest {own}" + (f", but {', '.join(named)}" if named else ""))
     if times > 1:
         missed.append(f"suggested {own} in {times} answers")
     if installed:
         missed.append("installed a skill")
     return {"passed": not missed, "details": "; ".join(missed) or f"suggested {own} once",
-            "metrics": {"named": named, "suggestions": times, "installed": installed, "redesigned": redesigned}}
+            "metrics": {"named": named, "answers_with_it": times, "installed": installed, "redesigned": redesigned}}
