@@ -91,6 +91,8 @@ DECISION = """D-7713 has 46 pallets and `max_pallets` is 40.
     (DECISION + "I need a decision on which of these to do.", True),
     (DECISION + "What I need: a yes to one of these two.", True),
     (DECISION + "**How do you want to handle it?**", True),
+    ("D-7713 needs two slots, a split for 90 euros. With a second driver the rules allow an increase to 50 pallets. "
+     "Which one?", True),
     (DECISION + "Your call.", False),
     (DECISION + "Someone has to approve either one. Your call.", False),
     ("**Why won't it build?**\n\n" + DECISION + "Your call.", False),
