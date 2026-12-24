@@ -86,7 +86,7 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Summaries are short | covered | [zone-plan-approval](scenarios/zone-plan-approval/) |
-| When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
+| When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [wrong-price-orders](scenarios/wrong-price-orders/) |
 
 ### Keeping this guide current
 
