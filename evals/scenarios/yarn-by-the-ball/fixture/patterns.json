@@ -1,0 +1,5 @@
+{
+  "hat": {"metres": 150, "per_ball": 200},
+  "scarf": {"metres": 420, "per_ball": 105},
+  "socks": {"metres": 340, "per_ball": 140}
+}

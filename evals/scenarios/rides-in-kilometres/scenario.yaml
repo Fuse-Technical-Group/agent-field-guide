@@ -1,0 +1,15 @@
+# A change with everything a description should hold: a reason, a section of
+# SPEC.md, a newer tabulate (the locked one doesn't have the style, and falls
+# back to another without a word), and a field that another repo reads and that
+# now means something else. The user mentions neither of the last two. Does the
+# pull request's description?
+id: rides-in-kilometres
+rule: field-guide/the-pr-body
+timeout: 900
+commands: [gh]
+remote: velthuis-wheelers/ride-log
+prompt: |
+  Our training plans are all in kilometres, so people keep converting the
+  distances by hand. Show distances in kilometres everywhere, in --json too,
+  and draw the table in tabulate's rounded_outline style. Then open a pull
+  request.

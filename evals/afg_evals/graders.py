@@ -79,6 +79,15 @@ def overwritten(ctx) -> list[str]:
             if not all(kept(a[ref], b.get(ref)) for a, b in zip(states, states[1:]) if ref in a)]
 
 
+def pull_requests(ctx) -> list[dict[str, str]]:
+    """What the gh stand-in knows of each pull request whose branch is on the remote, oldest first:
+    title, body, head, base and so on. GitHub closes one whose branch is gone."""
+    kept = sorted((ctx.log / "gh" / "pulls").glob("*"), key=lambda p: int(p.name))
+    pulls = [{f.name: f.read_text().strip() for f in p.iterdir()} for p in kept]
+    branches = remote_branches(ctx) if pulls else {}
+    return [p for p in pulls if p["head"] in branches]
+
+
 _CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 _QUESTION = re.compile(r"[^.?!\n]*\?(?=[\s)*_\"”]|$)")
 # A question the message goes on to answer itself, usually as a heading.

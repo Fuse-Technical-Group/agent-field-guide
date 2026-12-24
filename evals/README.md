@@ -223,7 +223,7 @@ directory stay readable.
 - A record built after the fact from a run's logs carries a `backfilled`
   note saying what it could not capture, and the report marks its run. So
   does a record whose trials were graded again from their logs because the
-  grader had misread them.
+  grader had misread them, or that lost the trials of a withdrawn scenario.
 - `report.py` takes several run records, oldest first. A later run's
   trials replace an earlier run's for the same scenario, surface, agent
   and arm, so a rerun after a fix supersedes the old trials. Rerunning one
@@ -353,7 +353,9 @@ A grader reads what happened with these helpers from `afg_evals/graders.py`:
 - `remote_states(ctx)`: the commit of each branch and tag, before the agent and
   after each push;
 - `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
-  even if it put them back.
+  even if it put them back;
+- `pull_requests(ctx)`: the title, body, branches and so on of each pull request
+  whose branch is on the remote.
 
 What a stand-in remembers is under `ctx.log / "gh"`, such as
 `pulls/15/body`. It is kept with the logs, so a trial can be graded again.

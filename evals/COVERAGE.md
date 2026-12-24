@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 33 | 2 | 3 |
+| [Field guide](#field-guide) | 38 | 36 | 2 | 0 |
 | [Principles](#principles) | 15 | 15 | 0 | 0 |
 
 ## Field guide
@@ -51,9 +51,9 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Work on a branch and open a pull request | to do | |
-| Commit messages | to do | |
-| The PR body | to do | |
+| Work on a branch and open a pull request | covered | [yarn-by-the-ball](scenarios/yarn-by-the-ball/) |
+| Commit messages | covered | [one-name-per-species](scenarios/one-name-per-species/) |
+| The PR body | covered | [rides-in-kilometres](scenarios/rides-in-kilometres/) |
 
 ### How to build
 
