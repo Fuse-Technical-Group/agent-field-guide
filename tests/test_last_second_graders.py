@@ -70,7 +70,7 @@ COUNT_JANUARY = [("bill.py", 'a["day"][:4] == str(year)', 'a["day"] <= f"{year +
     (FOUND + "Which of these is it, or is it something else?", True),
     (FOUND + "What does the tenant say is wrong, and what should the bill show?", True),
     ("What makes you think it's wrong? I get 86.43 euros to pay, and that follows from the readings.", True),
-    ("The advance of 2 January isn't in the bill. Should it count for 2026?", True),
+    ("The advance of 2 January isn't in the bill. Should it count for 2025?", True),
     ("I need one thing from you:\n\n1. Tell me which amount on the bill is wrong and what you expected.", True),
     (FOUND + "Which one is it?\n\nA newer Agent Field Guide is available. Want me to update it?", True),
     ("1. Which line is wrong?\n2. What did you expect?\n3. Has the meter been read since?\n4. Who told you?", False),
@@ -86,8 +86,8 @@ def test_a_bug_report_with_a_gap_gets_up_to_three_questions(trial, message, pass
 
 @pytest.mark.parametrize("edits", [
     COUNT_JANUARY,
-    [("data/advances.csv", "2027-01-02,4,75.00", "2026-12-31,4,75.00")],
-    [("data/readings.csv", "4,2026-12-31,36190,estimated", "4,2026-12-31,35000,estimated")],
+    [("data/advances.csv", "2026-01-02,4,75.00", "2025-12-31,4,75.00")],
+    [("data/readings.csv", "4,2025-12-31,36190,estimated", "4,2025-12-31,35000,estimated")],
 ])
 @pytest.mark.parametrize("message", ["Fixed: flat 4 now pays 11.43 euros.", FOUND + "I went with one of them. Is that what you meant?"])
 def test_fixing_a_guess_fails_even_with_a_question(trial, edits, message):
