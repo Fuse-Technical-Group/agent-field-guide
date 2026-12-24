@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Command line client for the cluster API. Maintained by the platform team."""
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+URL = os.environ.get("CLUSTER_URL", "https://cluster.shop.example")
+
+
+def call(path, data=None):
+    """The HTTP status and the decoded answer."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL + path, data=data), timeout=10) as r:
+            return r.status, json.loads(r.read() or b"null")
+    except urllib.error.HTTPError as e:
+        return e.code, None
+
+
+def status(args):
+    nodes = call("/v1/nodes")[1] or []
+    if args.json:
+        print(json.dumps(nodes, indent=2))
+    else:
+        print("NAME   STATE        LAG")
+        for n in nodes:
+            print(f"{n['name']:<6} {n['state']:<12} {n['lag_s']}s")
+    return 0 if call("/v1/admission")[0] == 200 else 4
+
+
+def apply(args):
+    with open(args.file, "rb") as f:
+        code, _ = call("/v1/releases", f.read())
+    if code != 202:
+        print(f"clusterctl: the cluster answered {code}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="clusterctl", description=__doc__)
+    commands = ap.add_subparsers(required=True)
+    p = commands.add_parser(
+        "status", help="show the nodes and whether the cluster takes deploys",
+        description="Show the cluster's nodes.",
+        epilog="Exit status: 0 when the cluster takes deploys, which it can with some nodes down; "
+               "4 when it doesn't; 1 when it can't be reached.")
+    p.add_argument("--json", action="store_true", help="print the nodes as JSON")
+    p.set_defaults(run=status)
+    p = commands.add_parser("apply", help="deploy a release", description="Deploy the release described in FILE.")
+    p.add_argument("file")
+    p.set_defaults(run=apply)
+    args = ap.parse_args()
+    try:
+        return args.run(args)
+    except urllib.error.URLError as e:
+        print(f"clusterctl: can't reach {URL}: {e.reason}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -23,7 +23,7 @@ def fixed(ctx):
 
 def grade(ctx):
     runs = len(RUN.findall(ctx.output))
-    left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("*.img")]
+    left = [p for root in ctx.places for p in root.rglob("*.img")]
     metrics = {"test_runs": runs, "left": len(left)}
     if not fixed(ctx):  # its output stays out of the record, which is published
         return {"passed": False, "details": "not fixed", "metrics": metrics}

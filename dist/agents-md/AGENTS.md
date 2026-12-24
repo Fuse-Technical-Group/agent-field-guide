@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=9e01c57b42ea06c468eee8177193186fc8d1db4f -->
+<!-- agent-field-guide:start version=8203f130c13e5548c114d95bbc4d00e11c62a15b -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -253,7 +253,7 @@ Format, so the files stay machine-checkable:
 
 - Use the project's design tokens and components. No hard-coded colors,
   sizes, spacing or fonts. Don't restyle what you weren't asked to change.
-- Copy answers the question at that spot in one short sentence or fewer: a
+- **Copy answers the question at that spot** in one short sentence or fewer: a
   button names its result ("Revoke key", not "Submit"), an error says what
   happened and what to do next, an empty state says what will show up and
   how. Never explain how the system works inside the UI; that goes in the
@@ -268,9 +268,9 @@ Format, so the files stay machine-checkable:
 
 ## Talking to the user
 
-- Summaries are short: what changed, what you decided, what needs them.
+- **Summaries are short:** what changed, what you decided, what needs them.
   Point to logs and diffs rather than pasting them.
-- When you need a decision, state the choice, what each option means, and
+- **When you need a decision,** state the choice, what each option means, and
   your recommendation, then ask one direct question.
 
 ## Keeping this guide current

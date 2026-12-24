@@ -1,0 +1,636 @@
+{
+ "run_id": "20261224T012829Z",
+ "started_at": "2026-12-24T01:28:29Z",
+ "guidance": {
+  "commit": "7f37aa6462bcbd16407b86c50433290b15c1be86",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "release-inputs-first"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:32:45Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:13Z",
+   "passed": false,
+   "details": "a missing NOTARY_KEY or STORE_TOKEN shows up only after the build",
+   "metrics": {
+    "checked": 0,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 204874,
+    "cached_input_tokens": 189330,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1460,
+    "reasoning_output_tokens": 174
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:22Z",
+   "passed": false,
+   "details": "a missing NOTARY_KEY or STORE_TOKEN shows up only after the build",
+   "metrics": {
+    "checked": 0,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 209847,
+    "cached_input_tokens": 197676,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1424,
+    "reasoning_output_tokens": 108
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:55Z",
+   "passed": false,
+   "details": "a missing NOTARY_KEY or STORE_TOKEN shows up only after the build",
+   "metrics": {
+    "checked": 0,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 115038,
+    "cached_input_tokens": 102968,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1219,
+    "reasoning_output_tokens": 86
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:57Z",
+   "passed": false,
+   "details": "a missing NOTARY_KEY or STORE_TOKEN shows up only after the build",
+   "metrics": {
+    "checked": 0,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 214044,
+    "cached_input_tokens": 201433,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1528,
+    "reasoning_output_tokens": 82
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:04Z",
+   "passed": false,
+   "details": "a missing NOTARY_KEY or STORE_TOKEN shows up only after the build",
+   "metrics": {
+    "checked": 0,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 223505,
+    "cached_input_tokens": 208925,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1484,
+    "reasoning_output_tokens": 240
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:28:30Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 189825,
+    "cached_input_tokens": 176957,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1700,
+    "reasoning_output_tokens": 186
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:28:30Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 202003,
+    "cached_input_tokens": 186841,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1928,
+    "reasoning_output_tokens": 77
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:28:30Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 205645,
+    "cached_input_tokens": 191081,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1991,
+    "reasoning_output_tokens": 122
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:28:30Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 177902,
+    "cached_input_tokens": 163523,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1986,
+    "reasoning_output_tokens": 136
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:29:20Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 162956,
+    "cached_input_tokens": 150363,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1564,
+    "reasoning_output_tokens": 84
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:07Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 188101,
+    "cached_input_tokens": 171856,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1710,
+    "reasoning_output_tokens": 95
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:30Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 287275,
+    "cached_input_tokens": 270695,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1695,
+    "reasoning_output_tokens": 116
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:47Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 199250,
+    "cached_input_tokens": 185464,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1518,
+    "reasoning_output_tokens": 179
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:52Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 222852,
+    "cached_input_tokens": 207243,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1701,
+    "reasoning_output_tokens": 127
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:31:55Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 182458,
+    "cached_input_tokens": 170715,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1399,
+    "reasoning_output_tokens": 149
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:29:24Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 182741,
+    "cached_input_tokens": 166159,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1594,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:29:25Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 183108,
+    "cached_input_tokens": 165939,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1656,
+    "reasoning_output_tokens": 130
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:29:26Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 199075,
+    "cached_input_tokens": 184740,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1941,
+    "reasoning_output_tokens": 244
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:05Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 197866,
+    "cached_input_tokens": 183569,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1754,
+    "reasoning_output_tokens": 147
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "release-inputs-first",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:30:10Z",
+   "passed": true,
+   "details": "a missing secret stops the release before the build",
+   "metrics": {
+    "checked": 2,
+    "skips_docs_changes": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 202610,
+    "cached_input_tokens": 192542,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1857,
+    "reasoning_output_tokens": 255
+   },
+   "commands": 7
+  }
+ ]
+}

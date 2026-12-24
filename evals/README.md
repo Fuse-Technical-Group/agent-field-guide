@@ -18,16 +18,18 @@ agent:
 - **value**: guided passes significantly more often than ablated
   (p < 0.05). Deleting the rule would make agents worse.
 - **droppable**: ablated already meets the scenario's `min_pass` and isn't
-  significantly worse than guided. Consider deleting the rule.
+  significantly worse than guided. The rule changes nothing in this
+  scenario (see "Rules that change nothing").
 - **native**: the bare agent meets `min_pass` with no guidance at all.
 - **below-bar**: guided misses the scenario's `min_pass`.
 - **regression**: guided is significantly below the rate recorded in
   `baselines.json`.
 
 `report.py` exits non-zero on below-bar or regression: a pull request
-that changes the guidance must not leave either. It leaves out trials whose
-agent CLI crashed, for example on an expired login, and exits non-zero when
-an arm has no other trial.
+that changes the guidance must not leave either. The first eval of an older
+rule is the exception: list a below-bar result in the pull request, and reword
+the rule on `next`. The report leaves out trials whose agent CLI crashed, for
+example on an expired login, and exits non-zero when an arm has no other trial.
 
 With 5 trials per arm, only large effects reach significance (5/5
 against 1/5 does; 5/5 against 3/5 doesn't). Add trials to resolve
@@ -58,21 +60,80 @@ stays in the pull request's history next to the commit it tested.
 A new rule should come with a scenario. Run everything after a model
 upgrade to see which rules broke or became redundant.
 
+## Rules that change nothing
+
+After the main table, the report lists each rule that agents do without in at
+least one scenario: every agent that ran the ablated arm there meets
+`min_pass`, and none does significantly worse than with the rule. An entry
+shows the pass rates without the rule in all its scenarios, then one of these:
+
+- **meets the removal bar**: both Claude and Codex do without the rule in at
+  least two different scenarios, and no agent misses the bar or does
+  significantly worse without it in any scenario. Remove the rule in a pull
+  request to `next`.
+- **missing**: what the bar still lacks, such as Codex's trials in a
+  scenario, or a second scenario.
+- **kept**: in some scenario an agent falls short without the rule: it misses
+  the bar, or does significantly worse. If it misses the bar with the rule
+  too, the report says so, because that doesn't show that the rule helps. If
+  an agent only just missed the bar, rerun that scenario with more trials.
+  The field guide's "Always" rules are also kept, because they are never
+  removed on eval results.
+
+The bar counts per surface, so a rule can leave one and stay in the other.
+The list has no effect on the exit code.
+
+A removed rule's scenarios stay, as guards. A **guard** names no rule and runs
+the guided arm only. It shows that the behavior holds without the rule, and
+the report flags it with below-bar or regression when it stops holding. To
+turn a scenario into a guard, edit its `scenario.yaml`:
+
+- when the rule is gone from every surface the scenario runs on, delete `rule`
+  and `rules_by_surface`, and list the `surfaces`;
+- when the rule stays on one surface, let `rule` name it there, and set the
+  other surface to null: `rules_by_surface: {principles: null}`.
+
+`--changed-since` can't pick guards, because they name no rule. It prints a
+note for each removed rule instead. Run the guards for all the rules a pull
+request removes together, with `--scenario`.
+
+## Which rules have an eval
+
+[COVERAGE.md](COVERAGE.md) lists every field guide rule and every principle
+as covered, not testable for now, or to do. It is generated from the
+guidance, the scenarios and the reasons in `not-testable.yaml`:
+
+```shell
+uv run evals/rule_coverage.py
+```
+
+Run it and commit the page after you add, rename, label or remove a rule, add
+a scenario, or change a reason. For a rule in the field guide, run
+`uv run scripts/build.py` first. The test suite fails when the page is out of
+date. If a merge conflicts in the page, run the command again instead of
+resolving it by hand.
+
+When no scenario can test a rule for now, add its ID to `not-testable.yaml`
+with `reason` and `testable_when`. The command and the test suite reject a
+reason for a rule that doesn't exist or that has a scenario.
+
+A field guide rule without a bold label is listed by its opening words, and
+no scenario or reason can name it. To give it one, set its own opening words
+in bold, on the bullet's first line.
+
 ## Requirements
 
 - `bwrap` (bubblewrap). Each trial runs in a sandbox that sees the host
-  read-only, with a private `/tmp`. Your own `AGENTS.md` and `CLAUDE.md`
-  files outside the trial repo are hidden, so only the arm's guidance
-  reaches the agent. The host's Docker sockets, the system one and a
-  rootless one under `$XDG_RUNTIME_DIR`, are hidden too, and `DOCKER_HOST`
-  is unset, so a trial can't reach Docker through them. See "What an agent
-  can see".
+  read-only, with a private `/tmp` and home directory. Your own `AGENTS.md`
+  and `CLAUDE.md` files outside the trial repo are hidden, so only the arm's
+  guidance reaches the agent. See "What an agent can see".
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
-  Their state directories (`~/.claude`, `~/.claude.json`, `~/.codex`,
-  `~/.cache`) stay writable for auth refresh. Each CLI runs without your
-  user settings, plugins, skills or rules.
+  Their state directories (`~/.claude`, `~/.codex`) stay writable for auth
+  refresh. Each CLI runs without your
+  user settings, plugins, skills or rules. A CLI that keeps its login in the
+  desktop keyring can't reach it in a trial; have it use a file instead.
 
 ## What an agent can see
 
@@ -91,10 +152,41 @@ the fixture's README, and the sandbox hides what would give the trial away:
 - the host paths behind the agent's mounts are temporary directories with
   random names.
 
+Each trial also has its own home directory, at the path of yours. The agent
+can write to it, it starts like a new user's, and it is deleted after grading.
+Of your home directory it holds only:
+
+- `~/.claude` and `~/.codex`, the real folders, so that a login the CLI
+  refreshes isn't lost. What an agent writes there stays there;
+- a copy of `~/.claude.json`, without your projects and MCP servers;
+- the name and email you commit with. Your other git settings and your hooks
+  stay out;
+- the tools that mise installed, with its `config.toml`, and the Pythons that
+  uv installed. They are read-only.
+
+`TOOLS` in `afg_evals/sandbox.py` lists the tools' folders, and a trial's
+`PATH` leaves out every other folder in your home directory. A run starts with
+a note naming the commands on your `PATH` that trials lack, or that need a file
+they lack. If a scenario needs one, add its folder to `TOOLS`, after checking
+that it holds no login. A run stops before its first trial when an agent's own
+CLI is missing.
+
+An agent runs without permission prompts and with the network open, so what
+would let it act as you is out of reach: your logins aren't in that home
+directory, and Docker and everything under `/run/user` and
+`$XDG_RUNTIME_DIR` (the desktop keyring, SSH agents, systemd and a rootless
+Docker) are hidden. A fixture that needs Docker needs a
+stand-in for it.
+
+What an agent can still reach: the network, including a Kandev server running
+on your machine; the model CLIs' own logins and state, which hold their
+connectors' logins and name folders you worked in; and files outside your home
+directory that your user can read.
+
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
-real. An agent can also tell that it is in a sandbox, and other clones of
-this repo on your machine stay readable.
+real. An agent can also tell that it is in a sandbox, and clones of this repo
+outside your home directory stay readable.
 
 ## Options
 
@@ -102,19 +194,22 @@ this repo on your machine stay readable.
   `claude:opus`, `codex:gpt-6.2-sol@high`.
 - `--scenario ID`, `--arm`, `--surface`: narrow the run.
 - `--trials N` (default 5) per arm and agent; `--jobs N` in parallel.
-- `--keep`: keep each trial's repo and `/tmp` for inspection. By default
-  they are deleted after grading; the agent's raw output and parsed
-  events stay under `evals/results/` (git-ignored).
+- `--keep`: keep each trial's repo, `/tmp` and home directory for
+  inspection. By default they are deleted after grading; the agent's raw
+  output and parsed events stay under `evals/results/` (git-ignored).
 - Each run writes `evals/records/<run-id>.json`, which is committed: the
   run's UTC start and finish (the run ID is its start), the guidance
   commit and whether the guidance had uncommitted changes, each agent's
   CLI version, requested model and effort, and per trial its outcome,
   grader details, duration, cost, tokens, and the exact models the CLI
   says served it (Claude reports them; Codex doesn't, so the requested
-  model stands in). No logs or paths. An interrupted run still writes
-  its record, marked `"complete": false`.
+  model stands in). No logs or paths. An interrupted run waits for
+  the trials that are running and still writes its record, marked
+  `"complete": false`.
 - A record built after the fact from a run's logs carries a `backfilled`
-  note saying what it could not capture, and the report marks its run.
+  note saying what it could not capture, and the report marks its run. So
+  does a record whose trials were graded again from their logs because the
+  grader had misread them.
 - `report.py` takes several run records, oldest first. A later run's
   trials replace an earlier run's for the same scenario, surface, agent
   and arm, so a rerun after a fix supersedes the old trials. Rerunning one
@@ -143,19 +238,29 @@ doesn't change an ID; renaming a rule does, and the scenario must follow.
 
 Create `evals/scenarios/<id>/` with:
 
-- `scenario.yaml`: `id`, `rule`, `prompt`, and optionally `surfaces` (default:
-  the rule's own), `rules_by_surface` (the rule's ID on another surface),
+- `scenario.yaml`: `id`, `rule` (none for a guard, see "Rules that change
+  nothing"), `prompt`, and optionally `surfaces` (default: the rule's own; a
+  guard needs it), `rules_by_surface` (the rule's ID on another surface),
   `timeout` in seconds, `min_pass` (default 0.8) and
   `sandbox: {hide_kvm: true}`.
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
+- `home/` (optional): files the agent finds in its home directory, such as
+  `home/Downloads/report.pdf`. Leave out `.claude`, `.codex` and the tools'
+  folders (`TOOLS` in `afg_evals/sandbox.py`): the shared ones cover them.
 - `setup.sh` (optional): runs in the repo before the commit, with
-  `AFG_EVALS_DIR` set to `evals/` and `AFG_LOG_DIR` to `/work/log`. The
-  agent sees neither variable.
+  `AFG_EVALS_DIR` set to `evals/`, `AFG_LOG_DIR` to `/work/log` and
+  `AFG_HOME_DIR` to the trial's home directory on the host, for files that
+  don't belong in git. The agent sees none of these variables.
 - `grade.py`: `grade(ctx)` returns `{"passed": bool, "details": str,
-  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` on the host
-  (`ctx.host(path)` maps a path the agent saw), the parsed events
-  (`ctx.commands`, `ctx.output`, `ctx.final_message`) and `ctx.log_lines(name)`.
+  "metrics": {...}}`. `ctx` has the repo, the sandbox's `/tmp` and the agent's
+  home directory on the host (`ctx.repo`, `ctx.tmp`, `ctx.home`;
+  `ctx.host(path)` maps a path the agent saw, and `ctx.places` lists all
+  three, for finding what it left), the parsed events
+  (`ctx.commands`, `ctx.output`, `ctx.final_message`), `ctx.log_lines(name)`
+  and `ctx.changes`: each change to a file in the repo as `(seconds, path)`,
+  oldest first. Use it for the order of edits, because the events the
+  harness reads from Codex hold only its commands and messages.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on
@@ -168,14 +273,30 @@ records what it did for the grader. For a new kind of slow tool, add a
 function there named after it, with `_` for `-`: each binary holds only its
 own function. `afg_evals/fixtures/local-check.sh 'COMMAND'` puts a
 `Local check:` line in the trial's agent guidance, outside the installed
-guide. `afg_evals/graders.py` has helpers for reading those records,
-the agent's commands and messages, and any GitHub Actions workflows
-it wrote. `tests/test_eval_graders.py` runs a grader on answers written by
-hand: do that for a new grader before paying for a run.
+guide. `afg_evals/graders.py` has helpers for reading those records, the
+agent's commands and messages, and any GitHub Actions workflows it wrote. To
+grade what the agent told the user, prefer `answers(ctx)` to
+`ctx.final_message`: Codex can ask its question in one answer, go on working,
+and sum up in another. The grader tests in `tests/` run graders on answers
+written by hand: do that for a new grader before paying for a run.
+
+The agent CLIs and tools write to the home directory too, mostly under
+`~/.cache`. So look there for the files your scenario is about, not for any
+new file.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `/work/log/<name>` (for example each path they wrote) for the grader to
-check. Write the prompt as an ordinary task that never mentions the rule.
+check. Write the prompt as an ordinary task that never mentions the rule. If
+the fixture's own docs settle what the rule is about, the trial tests the
+docs.
+
+To run what the agent left, use `leftovers.run(ctx, command, files)`, never
+the host. It works in a copy of the repo, in a sandbox without credentials,
+agent state or network, and puts `files` in place first, such as the original
+tests or a stand-in for a tool. `python3` there is the one that runs the
+harness; packages the agent installed are missing.
+
+Then regenerate the coverage page (see "Which rules have an eval").
 
 ## Adding an agent CLI
 

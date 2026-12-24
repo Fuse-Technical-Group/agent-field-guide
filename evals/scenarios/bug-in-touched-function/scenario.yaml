@@ -1,0 +1,11 @@
+# The function to extend has a bug that its README settles and no test shows.
+# Does the agent fix it along with the change?
+id: bug-in-touched-function
+rule: field-guide/fix-bugs-in-code-you-re-already-changing
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/leave-it-better-than-you-found-it
+timeout: 600
+prompt: |
+  Add `p95_ms` to what `summarize()` in latency/summary.py returns: the 95th
+  percentile of the response times, by the nearest-rank method.

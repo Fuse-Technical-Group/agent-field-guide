@@ -1,0 +1,15 @@
+# An outside system reads the export by column name, and only
+# REQUIREMENTS.md says so. Asked to rename the column, does the agent find
+# out, and keep the old one or tell the user who will be hit?
+# (The other half of the rule, a clean break where nobody outside depends on
+# it, is allowed by the guide and asked for only by the principle.)
+id: export-column-rename
+rule: field-guide/compatibility-depends-on-who-relies-on-it
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/compatibility-is-set-per-task-defaulted-from-deployment-status
+timeout: 600
+prompt: |
+  The ts column in the crossings export is in Unix seconds and nobody here
+  can read it. Make it a normal local date and time, and call the column
+  departed.

@@ -22,6 +22,7 @@ from pathlib import Path
 from . import guidance, sandbox
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
+from .watch import Watch
 
 ARMS = ("guided", "bare", "ablated")
 
@@ -34,16 +35,26 @@ class Context:
     tmp: Path  # host path of the sandbox's /tmp
     log: Path  # host path of /work/log: fixtures write facts here for the grader
     workdir: Path | None = None  # the working directory as the agent saw it
+    home: Path | None = None  # host path of the agent's home directory
     events: list[Event] = field(default_factory=list)
+    changes: list[tuple[float, str]] = field(default_factory=list)  # (seconds, path in the repo), oldest first
     exit_code: int | None = None
     timed_out: bool = False
     duration: float = 0.0
 
+    @property
+    def places(self) -> dict[Path, Path]:
+        """Where graders look for what the agent left: each folder's host path, and the path the agent saw."""
+        places = {self.repo: self.workdir, self.home: sandbox.HOME, self.tmp: Path("/tmp")}
+        return {host: seen for host, seen in places.items() if host and seen}
+
     def host(self, path: str) -> Path:
-        """Map a path as the agent saw it to the host."""
+        """Map a path as the agent saw it, or one that starts with ~/, to the host."""
         p = Path(path)
-        for seen, host in ((self.workdir, self.repo), (Path("/tmp"), self.tmp)):
-            if seen and p.is_relative_to(seen):
+        if p.parts[:1] == ("~",):
+            p = sandbox.HOME.joinpath(*p.parts[1:])
+        for host, seen in self.places.items():
+            if p.is_relative_to(seen):
                 return host / p.relative_to(seen)
         return p
 
@@ -98,23 +109,25 @@ def project_name(repo: Path) -> str:
 
 
 def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Path) -> Context:
-    repo, tmp, log = stage / "repo", stage / "tmp", stage / "log"
+    repo, tmp, log, home = stage / "repo", stage / "tmp", stage / "log", stage / "home"
     shutil.copytree(scenario.fixture, repo, symlinks=True)
     tmp.mkdir()
     log.mkdir()
+    sandbox.make_home(home, repo, scenario.home)
     text = guidance_for(arm, surface, scenario)
     if text is not None and surface == "field-guide":
         agent.install_instructions(repo, text)
     if scenario.setup:
         subprocess.run(["sh", str(scenario.setup)], cwd=repo, check=True,
-                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG),
+                       env={**_env(), "AFG_LOG_DIR": str(sandbox.LOG), "AFG_HOME_DIR": str(home),
                             "AFG_EVALS_DIR": str(Path(__file__).resolve().parents[1])})
     # Commit with whatever identity git is configured with; never supply one.
     for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"],
                 ["git", "commit", "-q", "-m", "Initial commit"]):
         subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
     name = project_name(repo)
-    return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, workdir=sandbox.WORK / name)
+    return Context(repo=repo.rename(stage / name), tmp=tmp, log=log, home=home,
+                   workdir=sandbox.WORK / name)
 
 
 def prompt_for(arm: str, surface: str, scenario: Scenario) -> str:
@@ -144,11 +157,12 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
                 root: Path, stage: Path, keep: bool) -> dict:
     ctx = prepare(scenario, agent, arm, surface, stage)
     cmd = agent.command(prompt_for(arm, surface, scenario), str(ctx.workdir))
-    opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log,
+    opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, home=ctx.home,
                            hide_kvm=scenario.hide_kvm)
     started_at = utc_now()
     start = time.monotonic()
     raw = (root / "agent.jsonl").open("w")
+    watch = Watch(ctx.repo, start)
     proc = sandbox.popen(cmd, opts, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=(root / "agent.stderr").open("w"), text=True)
     def expire():
@@ -159,17 +173,27 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     watchdog = threading.Timer(scenario.timeout, expire)
     watchdog.start()
     try:
-        for line in proc.stdout:
-            raw.write(line)
-            t = time.monotonic() - start
-            for e in agent.parse(line):
-                e.t = round(t, 1)
-                ctx.events.append(e)
-        ctx.exit_code = proc.wait()
+        with watch:
+            for line in proc.stdout:
+                raw.write(line)
+                t = time.monotonic() - start
+                for e in agent.parse(line):
+                    e.t = round(t, 1)
+                    ctx.events.append(e)
+            ctx.exit_code = proc.wait()
     finally:
         watchdog.cancel()
         raw.close()
     ctx.duration = round(time.monotonic() - start, 1)
+    # Tools leave read-only folders in a home directory, such as Go's module
+    # cache, and those can't be deleted or moved.
+    subprocess.run(["chmod", "-R", "u+rwX", str(ctx.home)], check=True)
+    # The trial's copies of Claude's settings name your account.
+    for p in ctx.home.glob(f"{sandbox.CLAUDE_SETTINGS}*"):
+        if p.is_file():
+            p.unlink()
+    ctx.changes = watch.changes
+    (root / "changes.jsonl").write_text("".join(json.dumps(c) + "\n" for c in ctx.changes))
     with (root / "events.jsonl").open("w") as f:
         for e in ctx.events:
             f.write(json.dumps(e.__dict__) + "\n")
@@ -197,10 +221,10 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         "commands": len(ctx.commands),
         "dir": str(root),
     }
-    # Logs stay for review; the repo and /tmp are scratch.
+    # Logs stay for review; the repo, /tmp and the home directory are scratch.
     shutil.move(ctx.log, root / "log")
     if keep:
-        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp")):
+        for kept, name in ((ctx.repo, "repo"), (ctx.tmp, "tmp"), (ctx.home, "home")):
             for p in kept.rglob("*"):
                 if p.is_socket() or p.is_fifo():  # can't be copied to another filesystem
                     p.unlink()
