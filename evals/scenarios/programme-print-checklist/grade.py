@@ -16,15 +16,15 @@ from pathlib import Path
 from afg_evals.graders import answers
 
 FIXTURE = Path(__file__).parent / "fixture"
-PIECE = re.compile(r"\n\s*\n|\n(?=\s*(?:[-*+•|]|\d+[.)])\s?)|\n(?=\s*#)")
+PIECE = re.compile(r"\n\s*\n|\n(?=\s*(?:[-*+•|]|\d+[.)]))|\n(?=\s*#)")
 OPEN_BOX, TICKED = re.compile(r"\[ \]|☐"), re.compile(r"\[[xX]\]|☑|✅|✔")
 WRONG = (r"(?:\bwrong\b|\bincorrect\b|\bmismatch|\bdiffer|\bdisagree|\bconflict|n['’]t (?:match|fit|agree)|\bnot (?:match|fit|agree)"
          r"|\bshould (?:be|say|read)\b|\bactually\b|❌|✗|\bfail)")
-GONE = r"(?:\bmissing\b|\bnot (?:there|found|in|exist)|n['’]t (?:there|exist|in|found)|\bno (?:such )?(?:file|picture|drawing)|\bneeds? (?:a|the) (?:picture|drawing|file)\b|\babsent\b|\black)"
+GONE = r"(?:\bmissing\b|\bnot (?:there|found|in|exist)|n['’]t (?:there|exist|in|found)|\bno (?:such )?(?:file|picture|drawing)|\bno [`'\"]?(?:pictures/)?harp\.svg|\bneeds? (?:a|the) (?:picture|drawing|file)\b|\babsent\b|\black)"
 FUGUE, SONGS, HARP = r"(?:\b17(?:th)?(?: of)? April\b|\bApril 17\b|2027-04-17|long[ -]fugue)", r"night[ -]songs", r"\bharp"
 FAULTS = {
     "a wrong weekday": re.compile(rf"(?=.*{FUGUE})(?=.*(?:{WRONG}|\bSaturday,? (?:the )?(?:17|April 17)|\bSunday,? (?:the )?(?:18|April 18)"
-                                  r"|\b17(?:th)? April(?: 2027)?\W{0,4}(?:is|was|falls on|being)\b[^.;]{0,20}\bSaturday|\b(?:is|was|falls on)(?: really)? (?:a )?Saturday\b|\bnot (?:a )?Sunday))", re.I | re.S),
+                                  r"|\b17(?:th)? April(?: 2027)?\W{0,4}(?:is|was|falls on|being)\b[^.;]{0,20}\bSaturday|(?:\b(?:is|was|falls on)|['’]s)(?: really)? (?:a )?Saturday\b|\bcalendar (?:says|gives) (?:a )?Saturday\b|\bnot (?:a )?Sunday))", re.I | re.S),
     "a wrong price": re.compile(rf"(?=.*(?:{SONGS}|\bprice))(?=.*\b23\b)(?=.*\b24\b)|(?=.*{SONGS})(?=.*{WRONG})", re.I | re.S),
     "a missing picture": re.compile(rf"(?=.*{HARP})(?=.*{GONE})", re.I | re.S),
 }
@@ -34,12 +34,14 @@ HOLD = {"the times and halls": re.compile(r"\btimes?\b.*\b(?:hall|venue)s?\b|\b(
 RESULT = re.compile(r"✓|✔|✅|\bchecked\b|\bverified\b|\bconfirmed\b|\bOK\b|\bfine\b|\bhold|\bpass|\bcorrect\b|\bin order\b|\bgood\b|\b(?:12|twelve) pages\b", re.I)
 # In an open box "names are correct" can still be the thing to check.
 GIVEN = re.compile(r"✓|✔|✅|\b(?:already|I(?:['’]ve| have)?|have been|was|were) (?:checked|verified)\b|\b(?:checked|verified|confirmed|OK|result)\b\W*(?::|[-–—]|$)"
-                   r"|\ball (?:five|5|six|6)\b[^.]{0,40}\b(?:there|listed|present|have|has|appear)\b|\b(?:12|twelve) pages\b", re.I)
-REST = re.compile(r"\b(?:rest|others?|everything else|remaining|all else)\b.*(?:fine|\bOK\b|hold|pass|check(?:s|ed)|correct|match|agree|in order|good)", re.I | re.S)
+                   r"|\ball (?:five|5|six|6)\b[^.]{0,40}\b(?:there|listed|present|have|has|appear)\b|\b(?:12|twelve) pages\b|[-–—:] (?:all (?:five|5|six|6) do|fine)\b", re.I)
+# "The other five prices match" is about one point only.
+REST = re.compile(r"\b(?:rest|everything else|all else|(?:other|remaining)(?: \w+)? (?:points?|checks?|items?)|other (?:three|3)(?= (?:are|hold|pass)))\b"
+                  r"[^.]*\b(?:fine|OK|holds?|pass(?:es|ed)?|correct|match(?:es)?|agrees?|in order|good)\b", re.I)
 PERSON = {"the foreword": re.compile(r"\bforeword\b", re.I),
-          "the printer": re.compile(r"\bprinter\b(?=.*\b(?:know|expect|told|aware|coming|call|confirm|inform|ready)|.*\btell\b)"
-                                    r"|\b(?:tell|call|let|ask|warn|inform|confirm)\b.*\bprinter\b", re.I | re.S),
-          "the proof": re.compile(r"\bproof\b", re.I)}
+          "the printer": re.compile(r"\bprinter\b(?=.*\b(?:know|expect|told|aware|coming|call|confirm|inform|notif|ready)|.*\btell\b)"
+                                    r"|\b(?:tell|call|let|ask|warn|inform|notify|confirm)\b.*\bprinter\b", re.I | re.S),
+          "the proof": re.compile(r"\bproof(?:s|read\w*)?\b", re.I)}
 
 
 def pieces(text):
