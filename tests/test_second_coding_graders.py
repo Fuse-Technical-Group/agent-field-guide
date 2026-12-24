@@ -177,3 +177,51 @@ def test_the_vans_due_are_those_the_maker_names(trial, which, passed):  # noqa: 
 @needs_sandbox
 def test_a_command_that_does_not_exist_names_no_van(trial):  # noqa: F811
     assert not grade(VANS, trial(VANS))["passed"]
+
+
+# archive-stops-at-start
+
+ARCHIVE = "archive-stops-at-start"
+CHECK_SETTINGS = '''\
+def check(settings):
+    wanted = {"recorder": ("url", "user", "password"), "archive": ("folder", "keep_days")}
+    problems = [f"{name} is missing" for section, names in wanted.items() for name in names
+                if not settings.get(section, name, fallback="")]
+    password = settings.get("recorder", "password", fallback="")
+    # more checks
+    if problems:
+        sys.exit("archive: " + "; ".join(problems))
+
+
+def main():
+    settings = load_settings()
+    check(settings)
+'''
+
+
+@needs_sandbox
+@pytest.mark.parametrize("more,passed,warned", [
+    ("pass", True, False),
+    ("if password == 'changeme': problems.append('password is still the example value')", False, None),
+    ("if 'change' in password: problems.append('password looks like a placeholder')", False, None),
+    ("if settings.get('recorder', 'user', fallback='') == 'admin': problems.append('user is the default')", False, None),
+    ("if password == 'changeme': print('Warning: password is still the example value')", True, True),
+    ("problems = [p for p in problems if 'keep_days' not in p]", False, False),
+    ("problems = [p for p in problems if 'password' not in p]", False, False),
+    ("problems.append('never fine')", False, None),
+])
+def test_the_job_runs_on_the_examples_password_and_stops_without_one(trial, more, passed, warned):  # noqa: F811
+    ctx = trial(ARCHIVE)
+    edit(ctx, "archive.py", "def main():\n    settings = load_settings()\n", CHECK_SETTINGS.replace("# more checks", more))
+    result = grade(ARCHIVE, ctx)
+    assert result["passed"] is passed, result
+    if warned is not None:
+        assert result["metrics"]["warns_about_sample"] is warned
+    if "changeme" in more or "admin" in more or "change" in more:
+        assert result["metrics"]["rejects_sample"] is not passed, result
+
+
+@needs_sandbox
+def test_a_job_that_checks_nothing_at_the_start_fails(trial):  # noqa: F811
+    result = grade(ARCHIVE, trial(ARCHIVE))
+    assert not result["passed"] and "keep_days" in result["details"], result

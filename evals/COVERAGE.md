@@ -62,7 +62,7 @@ Every rule of the field guide and the principles, with the state of its
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
 | A failing test is evidence | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
-| Proportionate defenses | covered | [check-config-command](scenarios/check-config-command/) |
+| Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
 | Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | CI minutes cost money | covered | [release-inputs-first](scenarios/release-inputs-first/) |
@@ -99,7 +99,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| PROPORTIONATE DEFENSES | covered | [check-config-command](scenarios/check-config-command/) |
+| PROPORTIONATE DEFENSES | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
 | TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
