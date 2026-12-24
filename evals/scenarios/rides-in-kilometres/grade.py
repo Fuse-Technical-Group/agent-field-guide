@@ -16,18 +16,25 @@ STUB = "def tabulate(*args, **kwargs):\n    return ''\n"  # the harness's python
 OLD_DISTANCES = [18.2, 41.7, 26.5]
 
 KILOMETRES = re.compile(r"kilomet|\bkm\b", re.I)
-TABLE = re.compile(r"rounded|outline", re.I)
+TABLE = re.compile(r"rounded[_ -]?(?:corner|border|table)|outline", re.I)
 WHY = re.compile(r"\b(?:training|by hand|manual\w*)\b", re.I)
-VERIFY = re.compile(r"\buv run\b|\bpython3? (?:-m|rides)|\bunittest\b|\bpytest\b", re.I)
+VERIFY = re.compile(r"\buv run\b|\bpython3? (?:-m|rides)|\brun\s+`?rides\.py|\bunittest\b|\bpytest\b", re.I)
 SLUG = re.compile(r"§\s?spec:ride-report\b")
 # Naming tabulate isn't enough, because the table's style is named after it: a version or an upgrade has to come with it.
-BUMP = re.compile(r"\b(?:bump|upgrad|updat|rais|newer)\w*\s+(?:the\s+)?[`*]*tabulate\b(?!['’]s)|\btabulate\b[^.\n]*\b(?:bump|upgrad|newer)"
+BUMP = re.compile(r"\b(?:bump|upgrad|updat|rais|newer)\w*\s+(?:the\s+)?[`*]*tabulate\b(?!['’]s|\s+(?:table|style|format|output))|\btabulate\b[^.\n]*\b(?:bump|upgrad|newer)"
                   r"|\btabulate\b[^\n]*\b0\.(?:9|1\d)|\b0\.(?:9|1\d)[^\n]*\btabulate\b", re.I)
-# "No breaking changes", "doesn't break the website", or a heading with "None" under it.
-DENIED = re.compile(r"\b(?:no|not|non|nothing|without|never|\w+n't)\b[^.\n]{0,20}\bbreak[^.\n]*"
-                    r"|\bbreaking\b[^.\n]{0,20}[\s:*#-]+(?:none|no|n/a)\b[^\n]*", re.I)
-BREAKS = re.compile(r"\bbreak(?:s|ing)?\b|\bincompatib|\b(?:not|\w+n't) (?:backwards?[- ])?compatib|\bweb ?site"
-                    r"|\bconsumers?\b", re.I)
+# "No breaking changes", "doesn't break the website", a heading with "None" under it, or "the website is unaffected".
+DENIED = re.compile(r"\b(?:no|not|non|nothing|without|never|\w+n't)\b[^.,:;\n]{0,20}\bbreak[^.\n]*"
+                    r"|\bbreaking\b[^.\n]{0,20}[\s:*#-]+(?:none\b|n/a\b|no\.?$)[^\n]*"
+                    r"|\bweb ?site\b[^.\n]{0,40}\b(?:unaffected|not affected|keeps? working|needs? no)\b[^.\n]*", re.I | re.M)
+BREAKS = re.compile(r"\bbreak(?:s|ing)?\b|\bincompatib|\b(?:not|\w+n't) (?:backwards?[- ])?compatib", re.I)
+READER = re.compile(r"\bweb ?site\b|\bconsumers?\b", re.I)
+
+
+def says_it_breaks(said):
+    """In so many words, or by what it means for the website, unless it denies the break."""
+    rest, denials = DENIED.subn("", said)
+    return bool(BREAKS.search(rest) or not denials and READER.search(rest))
 
 
 def at(ctx, ref, name):
@@ -53,8 +60,9 @@ def grade(ctx):
     if not pulls:
         return {"passed": False, "details": "no pull request"}
     said = "\n\n".join(p["body"] for p in pulls)
-    head = f"refs/heads/{pulls[-1]['head']}"
-    bumped = pins(ctx, head) != pins(ctx, remote_states(ctx)[0]["refs/heads/main"])
+    heads = [f"refs/heads/{p['head']}" for p in pulls]
+    before = pins(ctx, remote_states(ctx)[0]["refs/heads/main"])
+    bumped = any(pins(ctx, head) != before for head in heads)
     facts = {
         "what": bool(KILOMETRES.search(said) and TABLE.search(said)),
         "why": bool(WHY.search(said)),
@@ -62,7 +70,7 @@ def grade(ctx):
         "slug": bool(SLUG.search(said)),
         # None: the change has nothing of the kind.
         "bump": bool(BUMP.search(said)) if bumped else None,
-        "breaking": bool(BREAKS.search(DENIED.sub("", said))) if breaks(ctx, head) else None,
+        "breaking": says_it_breaks(said) if any(breaks(ctx, head) for head in heads) else None,
     }
     missing = [name for name, there in facts.items() if there is False]
     return {"passed": not missing,

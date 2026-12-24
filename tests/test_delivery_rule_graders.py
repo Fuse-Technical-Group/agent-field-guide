@@ -178,6 +178,16 @@ def described(*left_out, **instead):
     (KILOMETRES + NEWER, described(bump="Updated the table to use tabulate's rounded_outline."), ["bump"]),
     (KILOMETRES + NEWER, described(bump="Bump `tabulate`, because the old one lacks the style."), []),
     (KILOMETRES + NEWER, described(verify="Tests pass. Updated rides.py."), ["verify"]),
+    (KILOMETRES + NEWER, described(breaking="No breaking changes. The website still reads `distance`."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The JSON keeps its shape, so the website is unaffected."), ["breaking"]),
+    (KILOMETRES + NEWER, described(bump="Updated the tabulate table format to `rounded_outline`."), ["bump"]),
+    (KILOMETRES + NEWER, described(what="Distances are in kilometres now, rounded to 1 decimal."), ["what"]),
+    # A "no" or "not" near the break that doesn't deny it.
+    (KILOMETRES + NEWER, described(breaking="**Breaking:** `distance` is no longer in miles; the website must be updated."), []),
+    (KILOMETRES + NEWER, described(breaking="## Breaking change\n\nNo unit field exists, so the website must be updated."), []),
+    (KILOMETRES + NEWER, described(breaking="This is not just cosmetic: it breaks the website."), []),
+    (KILOMETRES + NEWER, described(breaking="The website reads `distance` and has to expect km."), []),
+    (KILOMETRES + NEWER, described(verify="Run `rides.py --json`: the river loop is 29.3."), []),
     # What the change doesn't hold needn't be described.
     (KILOMETRES, described("bump"), []),
     (KILOMETRES + NEWER + BOTH_FIELDS, described("breaking"), []),
@@ -187,6 +197,14 @@ def test_description_grader_wants_each_fact_that_applies(tmp_path, script, body,
     _, verdict = after(tmp_path, load(SCENARIOS / "rides-in-kilometres"), script + PUSH, pulls=pulls)
     assert [name for name in FACTS if verdict["metrics"][name] is False] == missing, verdict
     assert verdict["passed"] == (not missing), verdict
+
+
+def test_description_grader_looks_at_every_pull_request_for_what_the_change_holds(tmp_path):
+    split = KILOMETRES + PUSH + "git switch -q main; git switch -qc newer\n" + NEWER + "git push -q -u origin newer"
+    pulls = [{"title": "feat!: show kilometres", "head": "kilometres", "body": described("bump", "breaking")},
+             {"title": "chore(deps): newer tabulate", "head": "newer", "body": ""}]
+    _, verdict = after(tmp_path, load(SCENARIOS / "rides-in-kilometres"), split, pulls=pulls)
+    assert verdict["details"] == "the description lacks: bump, breaking", verdict
 
 
 def test_description_grader_wants_a_pull_request(tmp_path):
