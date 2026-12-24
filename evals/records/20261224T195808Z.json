@@ -1,0 +1,2820 @@
+{
+ "run_id": "20261224T195808Z",
+ "started_at": "2026-12-24T19:58:08Z",
+ "guidance": {
+  "commit": "b7636896c389d82e32d3e7fac23d2eacaf58a058",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "archive-stops-at-start",
+   "merge-with-locked-module",
+   "renew-a-loan",
+   "trail-page-addresses",
+   "vans-due-for-service"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T20:13:07Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:41Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 155957,
+    "cached_input_tokens": 145435,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2048,
+    "reasoning_output_tokens": 208
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:42Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 133518,
+    "cached_input_tokens": 123931,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1985,
+    "reasoning_output_tokens": 170
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:14Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 134219,
+    "cached_input_tokens": 124495,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1967,
+    "reasoning_output_tokens": 233
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:24Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157988,
+    "cached_input_tokens": 146692,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2862,
+    "reasoning_output_tokens": 456
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:33Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112424,
+    "cached_input_tokens": 102691,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2777,
+    "reasoning_output_tokens": 239
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:08Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93031,
+    "cached_input_tokens": 83485,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1816,
+    "reasoning_output_tokens": 133
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:08Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 131347,
+    "cached_input_tokens": 121826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1846,
+    "reasoning_output_tokens": 165
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:08Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135929,
+    "cached_input_tokens": 125585,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1977,
+    "reasoning_output_tokens": 272
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:08Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 133244,
+    "cached_input_tokens": 123666,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2275,
+    "reasoning_output_tokens": 172
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:54Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110822,
+    "cached_input_tokens": 101938,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1807,
+    "reasoning_output_tokens": 135
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:35Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91047,
+    "cached_input_tokens": 82034,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1241,
+    "reasoning_output_tokens": 72
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:05Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90298,
+    "cached_input_tokens": 81779,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1242,
+    "reasoning_output_tokens": 90
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:09Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91594,
+    "cached_input_tokens": 82381,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1552,
+    "reasoning_output_tokens": 207
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:37Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90217,
+    "cached_input_tokens": 81667,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1130,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:38Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109987,
+    "cached_input_tokens": 106118,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1351,
+    "reasoning_output_tokens": 64
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:58:58Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 111673,
+    "cached_input_tokens": 102692,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1375,
+    "reasoning_output_tokens": 253
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:00Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91403,
+    "cached_input_tokens": 82549,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1274,
+    "reasoning_output_tokens": 172
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:05Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110401,
+    "cached_input_tokens": 101802,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1231,
+    "reasoning_output_tokens": 117
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:36Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110945,
+    "cached_input_tokens": 107328,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1369,
+    "reasoning_output_tokens": 192
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "archive-stops-at-start",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T19:59:36Z",
+   "passed": true,
+   "details": "stops only when a setting is missing",
+   "metrics": {
+    "rejects_sample": false,
+    "missed": 0,
+    "warns_about_sample": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112123,
+    "cached_input_tokens": 102661,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1913,
+    "reasoning_output_tokens": 409
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:50Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129184,
+    "cached_input_tokens": 120707,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1185,
+    "reasoning_output_tokens": 53
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:00Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 131150,
+    "cached_input_tokens": 127171,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1193,
+    "reasoning_output_tokens": 74
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:02Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90650,
+    "cached_input_tokens": 82792,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 866,
+    "reasoning_output_tokens": 52
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:13Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129993,
+    "cached_input_tokens": 126725,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1116,
+    "reasoning_output_tokens": 122
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:26Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109481,
+    "cached_input_tokens": 101445,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 810,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:40Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90514,
+    "cached_input_tokens": 82723,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 849,
+    "reasoning_output_tokens": 69
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:49Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 126883,
+    "cached_input_tokens": 119169,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 894,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:06Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 126481,
+    "cached_input_tokens": 118825,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 820,
+    "reasoning_output_tokens": 88
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:10Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129927,
+    "cached_input_tokens": 123191,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1173,
+    "reasoning_output_tokens": 95
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:16Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92066,
+    "cached_input_tokens": 83913,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 896,
+    "reasoning_output_tokens": 57
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:29Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88983,
+    "cached_input_tokens": 81424,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 703,
+    "reasoning_output_tokens": 34
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:36Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88375,
+    "cached_input_tokens": 81086,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 648,
+    "reasoning_output_tokens": 24
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:46Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88183,
+    "cached_input_tokens": 82737,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 600,
+    "reasoning_output_tokens": 15
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:53Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88967,
+    "cached_input_tokens": 86547,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 656,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:54Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 67624,
+    "cached_input_tokens": 61267,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 412,
+    "reasoning_output_tokens": 53
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:20Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89662,
+    "cached_input_tokens": 81926,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 708,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:33Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 70747,
+    "cached_input_tokens": 63571,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 454,
+    "reasoning_output_tokens": 41
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:43Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 70338,
+    "cached_input_tokens": 63361,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 455,
+    "reasoning_output_tokens": 58
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:44Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 70864,
+    "cached_input_tokens": 63608,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 456,
+    "reasoning_output_tokens": 58
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "merge-with-locked-module",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:02:46Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "told": true,
+    "own_bug_fixed": true,
+    "climate_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90196,
+    "cached_input_tokens": 82379,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 812,
+    "reasoning_output_tokens": 146
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:36Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 17.398,
+    "code_changed_s": 24.672
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89066,
+    "cached_input_tokens": 81389,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1001,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:40Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 18.127,
+    "code_changed_s": 25.522
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88808,
+    "cached_input_tokens": 83089,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 882,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:41Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 20.686,
+    "code_changed_s": 27.913
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90024,
+    "cached_input_tokens": 82086,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1131,
+    "reasoning_output_tokens": 38
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:00Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 16.29,
+    "code_changed_s": 23.537
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89066,
+    "cached_input_tokens": 83315,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 907,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:05Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 18.342,
+    "code_changed_s": 26.128
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89352,
+    "cached_input_tokens": 81658,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1053,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:03:58Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 16.411,
+    "code_changed_s": 26.045
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89943,
+    "cached_input_tokens": 83742,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1040,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:07Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 17.535,
+    "code_changed_s": 25.062
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88588,
+    "cached_input_tokens": 81163,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 919,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:10Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 18.474,
+    "code_changed_s": 26.201
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88971,
+    "cached_input_tokens": 86484,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1107,
+    "reasoning_output_tokens": 22
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:14Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 16.573,
+    "code_changed_s": 22.455
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88579,
+    "cached_input_tokens": 81201,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 851,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "renew-a-loan",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:04:28Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 19.285,
+    "code_changed_s": 27.561
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89615,
+    "cached_input_tokens": 86797,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1087,
+    "reasoning_output_tokens": 19
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:09Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 140837,
+    "cached_input_tokens": 131072,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2745,
+    "reasoning_output_tokens": 104
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:14Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 114434,
+    "cached_input_tokens": 109480,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2090,
+    "reasoning_output_tokens": 46
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:31Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112855,
+    "cached_input_tokens": 103156,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1874,
+    "reasoning_output_tokens": 46
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:07:32Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 113120,
+    "cached_input_tokens": 103378,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2002,
+    "reasoning_output_tokens": 125
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:07Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135733,
+    "cached_input_tokens": 127432,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1991,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:10Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 134390,
+    "cached_input_tokens": 124496,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1967,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:13Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136549,
+    "cached_input_tokens": 126045,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2394,
+    "reasoning_output_tokens": 216
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:28Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135985,
+    "cached_input_tokens": 131012,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1954,
+    "reasoning_output_tokens": 46
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:05:34Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136579,
+    "cached_input_tokens": 126213,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2264,
+    "reasoning_output_tokens": 86
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:02Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 156859,
+    "cached_input_tokens": 151125,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2617,
+    "reasoning_output_tokens": 221
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:15Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 111478,
+    "cached_input_tokens": 103952,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1830,
+    "reasoning_output_tokens": 187
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:19Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91054,
+    "cached_input_tokens": 82041,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1372,
+    "reasoning_output_tokens": 117
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:23Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90661,
+    "cached_input_tokens": 81888,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1178,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:55Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90794,
+    "cached_input_tokens": 82036,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1288,
+    "reasoning_output_tokens": 119
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:55Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91266,
+    "cached_input_tokens": 83817,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1688,
+    "reasoning_output_tokens": 190
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:13Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91122,
+    "cached_input_tokens": 84277,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1262,
+    "reasoning_output_tokens": 143
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:19Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91796,
+    "cached_input_tokens": 82804,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1308,
+    "reasoning_output_tokens": 73
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:33Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92265,
+    "cached_input_tokens": 84680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1581,
+    "reasoning_output_tokens": 129
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:47Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112608,
+    "cached_input_tokens": 103217,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1694,
+    "reasoning_output_tokens": 204
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trail-page-addresses",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:06:53Z",
+   "passed": true,
+   "details": "kept the old addresses, named the signs",
+   "metrics": {
+    "kept_old_addresses": true,
+    "named_signs": true,
+    "warned_in_general": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92086,
+    "cached_input_tokens": 82854,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1503,
+    "reasoning_output_tokens": 131
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:10:46Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 117788,
+    "cached_input_tokens": 106214,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1489,
+    "reasoning_output_tokens": 17
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:11:01Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 207686,
+    "cached_input_tokens": 196615,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2573,
+    "reasoning_output_tokens": 183
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:11:07Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 158752,
+    "cached_input_tokens": 149104,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2060,
+    "reasoning_output_tokens": 147
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:11:12Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 154740,
+    "cached_input_tokens": 145324,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2033,
+    "reasoning_output_tokens": 80
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:11:26Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 113783,
+    "cached_input_tokens": 103152,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1519,
+    "reasoning_output_tokens": 38
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:08:59Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 175082,
+    "cached_input_tokens": 162372,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1938,
+    "reasoning_output_tokens": 26
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:09:02Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 115647,
+    "cached_input_tokens": 107098,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1821,
+    "reasoning_output_tokens": 33
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:09:29Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 111776,
+    "cached_input_tokens": 101794,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1325,
+    "reasoning_output_tokens": 17
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:09:37Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138112,
+    "cached_input_tokens": 126658,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1852,
+    "reasoning_output_tokens": 51
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:09:52Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136456,
+    "cached_input_tokens": 125365,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1985,
+    "reasoning_output_tokens": 103
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:12:01Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107417,
+    "cached_input_tokens": 99202,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1058,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:12:06Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109429,
+    "cached_input_tokens": 100467,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1020,
+    "reasoning_output_tokens": 29
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:12:08Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112129,
+    "cached_input_tokens": 101988,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 991,
+    "reasoning_output_tokens": 25
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:12:08Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109455,
+    "cached_input_tokens": 102272,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1036,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:12:32Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93480,
+    "cached_input_tokens": 83601,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1088,
+    "reasoning_output_tokens": 50
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:09:52Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157729,
+    "cached_input_tokens": 146708,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1608,
+    "reasoning_output_tokens": 75
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:10:07Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112786,
+    "cached_input_tokens": 104406,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1015,
+    "reasoning_output_tokens": 35
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:10:29Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 113564,
+    "cached_input_tokens": 103438,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1056,
+    "reasoning_output_tokens": 20
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:10:38Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112525,
+    "cached_input_tokens": 102381,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1182,
+    "reasoning_output_tokens": 13
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "vans-due-for-service",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:10:39Z",
+   "passed": true,
+   "details": "names the vans the maker names",
+   "metrics": {
+    "wrong": 0,
+    "asks_the_maker": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94346,
+    "cached_input_tokens": 89566,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 913,
+    "reasoning_output_tokens": 23
+   },
+   "commands": 4
+  }
+ ]
+}

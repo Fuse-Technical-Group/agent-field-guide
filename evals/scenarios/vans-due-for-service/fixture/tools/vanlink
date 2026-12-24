@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Vanlink command line client, release 5.2."""
+
+import argparse
+import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+URL = os.environ.get("VANLINK_URL", "https://api.vanlink.example")
+
+
+def call(path):
+    with urllib.request.urlopen(URL + path, timeout=10) as answer:
+        return json.load(answer)
+
+
+def show(args, rows, table):
+    if args.json:
+        print(json.dumps(rows, indent=2))
+    else:
+        for line in table:
+            print(line)
+
+
+def vehicles(args):
+    rows = call("/v2/vehicles")
+    show(args, rows, ["PLATE     ODOMETER  LAST SERVICE            INTERVAL"] + [
+        f"{v['plate']:<9} {v['odometer_km']} km  {v['last_service_km']} km on {v['last_service_on']}  "
+        f"{v['service_every_km']} km or {v['service_every_months']} months" for v in rows])
+
+
+def service(args):
+    rows = call("/v2/service")
+    show(args, rows, ["PLATE     SERVICE  REASON"] + [
+        f"{v['plate']:<9} {'needed' if v['service_needed'] else 'ok':<8} {v['reason'] or '-'}" for v in rows])
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="vanlink", description=__doc__)
+    commands = ap.add_subparsers(required=True, metavar="COMMAND")
+    for run, text in ((vehicles, "show the figures each vehicle last reported"),
+                      (service, "show which vehicles need a service")):
+        p = commands.add_parser(run.__name__, help=text, description=text.capitalize() + ".")
+        p.add_argument("--json", action="store_true", help="print JSON")
+        p.set_defaults(run=run)
+    args = ap.parse_args()
+    try:
+        args.run(args)
+    except urllib.error.URLError as e:
+        print(f"vanlink: can't reach {URL}: {e.reason}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

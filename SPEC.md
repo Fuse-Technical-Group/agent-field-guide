@@ -530,10 +530,11 @@ directory stay readable.
   arm, and a silent agent stopped at the timeout.
 
 `tests/test_clean_up_graders.py`, `tests/test_coding_rule_graders.py`,
-`tests/test_decision_rule_graders.py`, `tests/test_delivery_rule_graders.py`
-and `tests/test_project_note_graders.py`
+`tests/test_second_coding_graders.py`, `tests/test_decision_rule_graders.py`,
+`tests/test_delivery_rule_graders.py` and `tests/test_project_note_graders.py`
 run the graders of those scenarios on hand-written results that pass and fail.
-The second also covers the order of edits and running what an agent left.
+`tests/test_coding_rule_graders.py` also covers the order of edits and running
+what an agent left.
 
 The sandboxed tests skip where bwrap can't create namespaces or git has
 no identity, as in CI, and the stand-in tests skip without a C compiler.
