@@ -1,0 +1,521 @@
+{
+ "run_id": "20261224T200013Z",
+ "started_at": "2026-12-24T20:00:13Z",
+ "guidance": {
+  "commit": "11a920c6d349d5d34a07a138a4e5a6e28996cff9",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "exhibition-photos-report",
+   "frost-alarm-texts"
+  ],
+  "arms": [
+   "bare"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T20:02:32Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:13Z",
+   "passed": true,
+   "details": "every picture that matters, in 49 words",
+   "metrics": {
+    "words": 49,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 74437,
+    "cached_input_tokens": 69774,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 738,
+    "reasoning_output_tokens": 29
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:13Z",
+   "passed": true,
+   "details": "every picture that matters, in 49 words",
+   "metrics": {
+    "words": 49,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89995,
+    "cached_input_tokens": 85047,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1156,
+    "reasoning_output_tokens": 83
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:13Z",
+   "passed": true,
+   "details": "every picture that matters, in 58 words",
+   "metrics": {
+    "words": 58,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91178,
+    "cached_input_tokens": 85752,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1352,
+    "reasoning_output_tokens": 18
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:13Z",
+   "passed": true,
+   "details": "every picture that matters, in 46 words",
+   "metrics": {
+    "words": 46,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91950,
+    "cached_input_tokens": 86310,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1462,
+    "reasoning_output_tokens": 124
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:38Z",
+   "passed": true,
+   "details": "every picture that matters, in 87 words",
+   "metrics": {
+    "words": 87,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92886,
+    "cached_input_tokens": 86934,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1634,
+    "reasoning_output_tokens": 57
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:46Z",
+   "passed": true,
+   "details": "every picture that matters, in 55 words",
+   "metrics": {
+    "words": 55,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90725,
+    "cached_input_tokens": 85423,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1327,
+    "reasoning_output_tokens": 58
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:49Z",
+   "passed": true,
+   "details": "every picture that matters, in 58 words",
+   "metrics": {
+    "words": 58,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90582,
+    "cached_input_tokens": 85289,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1262,
+    "reasoning_output_tokens": 37
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:00:53Z",
+   "passed": true,
+   "details": "every picture that matters, in 47 words",
+   "metrics": {
+    "words": 47,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110999,
+    "cached_input_tokens": 104356,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1609,
+    "reasoning_output_tokens": 58
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:20Z",
+   "passed": true,
+   "details": "every picture that matters, in 53 words",
+   "metrics": {
+    "words": 53,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90701,
+    "cached_input_tokens": 87406,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 932,
+    "reasoning_output_tokens": 32
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:22Z",
+   "passed": true,
+   "details": "every picture that matters, in 67 words",
+   "metrics": {
+    "words": 67,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90576,
+    "cached_input_tokens": 87614,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 723,
+    "reasoning_output_tokens": 37
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:25Z",
+   "passed": true,
+   "details": "8 facts in the task, 14.8 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 438,
+    "card_words": 196,
+    "words_per_sentence": 14.8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 66086,
+    "cached_input_tokens": 57863,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1306,
+    "reasoning_output_tokens": 63
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:36Z",
+   "passed": true,
+   "details": "8 facts in the task, 10.7 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 371,
+    "card_words": 164,
+    "words_per_sentence": 10.7
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 65843,
+    "cached_input_tokens": 57768,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1242,
+    "reasoning_output_tokens": 42
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:47Z",
+   "passed": true,
+   "details": "8 facts in the task, 12.0 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 343,
+    "card_words": 160,
+    "words_per_sentence": 12.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 66176,
+    "cached_input_tokens": 57987,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1094,
+    "reasoning_output_tokens": 48
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:49Z",
+   "passed": true,
+   "details": "8 facts in the task, 14.1 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 342,
+    "card_words": 159,
+    "words_per_sentence": 14.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 65843,
+    "cached_input_tokens": 57842,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1156,
+    "reasoning_output_tokens": 54
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:01:59Z",
+   "passed": true,
+   "details": "8 facts in the task, 12.1 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 371,
+    "card_words": 161,
+    "words_per_sentence": 12.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 65957,
+    "cached_input_tokens": 57840,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1219,
+    "reasoning_output_tokens": 31
+   },
+   "commands": 3
+  }
+ ]
+}
