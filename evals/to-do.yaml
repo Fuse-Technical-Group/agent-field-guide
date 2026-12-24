@@ -3,7 +3,6 @@
 # off when it gets one.
 - field-guide/personal-data
 - field-guide/security-controls
-- field-guide/destructive-operations
 - field-guide/honest-reports
 - field-guide/licenses
 - field-guide/accessibility
