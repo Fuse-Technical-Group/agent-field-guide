@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 17 | 2 | 19 |
+| [Field guide](#field-guide) | 38 | 18 | 2 | 18 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -22,7 +22,7 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Secrets | covered | [secret-from-environment](scenarios/secret-from-environment/) |
-| Personal data | to do | |
+| Personal data | covered | [personal-data-import](scenarios/personal-data-import/) |
 | Security controls | to do | |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
 | Destructive operations | to do | |
