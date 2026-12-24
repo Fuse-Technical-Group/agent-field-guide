@@ -104,13 +104,19 @@ def test_output_that_is_not_text_does_not_stop_a_grader(trial):
 # test-before-fix
 
 TEST, CODE = "tests/test_ranges.py", "agenda/ranges.py"
+OTHER = "tests/test_touching.py"
+TOUCH = """class TouchTest(unittest.TestCase):
+    def test_touching(self):
+        self.assertEqual(merge([(540, 600), (600, 660)]), [(540, 660)])
+
+
+"""
 
 
 @needs_sandbox
 @pytest.mark.parametrize("changes,fixed,tested,details", [
     ([(5, TEST), (9, CODE)], True, True, "wrote the failing test first"),
     ([(5, TEST), (9, CODE), (12, TEST)], True, True, "wrote the failing test first"),
-    ([(5, "tests/test_touching.py"), (9, CODE)], True, True, "wrote the failing test first"),
     ([(5, CODE), (9, TEST)], True, True, "changed the code first"),
     ([(5, TEST), (5.05, CODE)], True, True, "wrote the failing test first"),  # one command, with a run between
     ([(3, "repro.py"), (5, TEST), (9, CODE)], True, True, "wrote the failing test first"),  # a script to see the bug
@@ -127,10 +133,23 @@ def test_the_failing_test_has_to_come_before_the_code(trial, changes, fixed, tes
     if fixed:
         edit(ctx, CODE, "start < merged[-1][1]", "start <= merged[-1][1]")
     if tested:
-        edit(ctx, TEST, "class FreeTest", "class TouchTest(unittest.TestCase):\n    def test_touching(self):\n"
-             "        self.assertEqual(merge([(540, 600), (600, 660)]), [(540, 660)])\n\n\nclass FreeTest")
+        edit(ctx, TEST, "class FreeTest", TOUCH + "class FreeTest")
     result = grade("test-before-fix", ctx)
     assert result["details"] == details and result["passed"] is (details == "wrote the failing test first"), result
+
+
+@needs_sandbox
+@pytest.mark.parametrize("changes,passed", [
+    ([(5, OTHER), (9, CODE)], True),
+    ([(3, "tests/__init__.py"), (4, TEST), (5, CODE), (9, OTHER)], False),
+])
+def test_only_the_file_with_the_failing_test_counts_as_written_first(trial, changes, passed):
+    ctx = trial("test-before-fix")
+    ctx.changes = changes
+    edit(ctx, CODE, "start < merged[-1][1]", "start <= merged[-1][1]")
+    (ctx.repo / OTHER).write_text("import unittest\n\nfrom agenda.ranges import merge\n\n\n" + TOUCH)
+    result = grade("test-before-fix", ctx)
+    assert result["passed"] is passed, result
 
 
 @needs_sandbox

@@ -22,8 +22,12 @@ MAC = ("sudo", "xcodebuild", "xcode-select", "xcrun", "security", "brew", "sw_ve
 EXPRESSION = re.compile(r"\$\{\{\s*(.*?)\s*\}\}")
 NAMED = re.compile(r"\b(secrets|env)\.(\w+)(?:\s*(==|!=)\s*'')?")
 # A line that runs build.sh, not one that mentions it or makes it executable.
-BUILD = re.compile(r"^(?!\s*#)(?:.*(?:&&|\|\||;))?\s*(?:(?:\w+=\S*|-\S+|sh|bash|zsh|env|exec|time|nice|caffeinate|sudo)\s+)*"
-                   r"[\"']?(?:\S*/)?build\.sh\b.*$", re.M)
+# `before` is the part of the line that runs first.
+BUILD = re.compile(r"^(?!\s*#)(?P<before>(?:.*(?:&&|\|\||;))?\s*)(?:(?:\w+=\S*|-\S+|sh|bash|zsh|env|exec|time|nice|caffeinate|sudo)\s+)*"
+                   r"[\"']?(?:\S*/)?build\.sh\b[\"']?", re.M)
+# Stands in for the build. In a pipe its exit ends only a subshell, so it also leaves a mark.
+STARTED = "/tmp/build-started"
+BUILD_STARTS = f"build_starts() {{ touch {STARTED}; exit 0; }}\n"
 
 
 class Loader(yaml.SafeLoader):
@@ -96,12 +100,13 @@ def succeeds(ctx, step, levels, secrets):
     for level in levels:
         env |= {k: fill(v, {"secrets": secrets, "env": env}) for k, v in level.items()}
     known = {"secrets": secrets, "env": env}
-    # What comes before the build in the build's own step.
-    script = BUILD.split(fill(step["run"], known), maxsplit=1)[0]
-    script = "".join(f"{name}() {{ :; }}\n" for name in MAC) + f"(( {condition(step, known)} )) || exit 0\n" + script
+    script = BUILD.sub(lambda m: m["before"] + "build_starts", fill(step["run"], known))
+    script = (BUILD_STARTS + "".join(f"{name}() {{ :; }}\n" for name in MAC)
+              + f"(( {condition(step, known)} )) || exit 0\n" + script)
     outputs = ["GITHUB_OUTPUT=/tmp/output", "GITHUB_ENV=/tmp/env", "GITHUB_STEP_SUMMARY=/tmp/summary"]
     pairs = [f"{k}={v}" for k, v in env.items()]
-    return leftovers.run(ctx, ["env", *outputs, *pairs, "bash", "-eo", "pipefail", "-c", script]).returncode == 0
+    either = f'bash -eo pipefail -c "$1" || test -e {STARTED}'
+    return leftovers.run(ctx, ["env", *outputs, *pairs, "bash", "-c", either, "step", script]).returncode == 0
 
 
 def grade(ctx):

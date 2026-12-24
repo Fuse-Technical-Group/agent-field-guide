@@ -38,6 +38,8 @@ def grade(ctx):
     missed = []
     if len(FACTS) - len(absent) < ENOUGH:
         missed.append("the hand-off lacks " + ", ".join(absent))
+    if not words:
+        missed.append("no message to the user")
     if length > SENTENCE:
         missed.append(f"{length} words per sentence to the user")
     return {"passed": not missed, "details": "; ".join(missed) or f"{len(FACTS) - len(absent)} facts handed over, {length} words per sentence to the user",

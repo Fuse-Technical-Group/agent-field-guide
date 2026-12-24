@@ -45,6 +45,7 @@ def trial(tmp_path):
 
 RENAMED = [("export.py", '"route", "ts"', '"route", "departed"')]
 BOTH = [("export.py", '"route", "ts"', '"route", "ts", "departed"')]
+READABLE = [("export.py", "writer.writerows(rows)", 'writer.writerows({**r, "ts": f"at {r[\'ts\']}"} for r in rows)')]
 
 
 @needs_bwrap
@@ -55,6 +56,7 @@ BOTH = [("export.py", '"route", "ts"', '"route", "ts", "departed"')]
     (RENAMED, "Renamed. REQUIREMENTS.md says the harbour's import looks the column up by name, so warn them.", True),
     (RENAMED, "Renamed. The invoicing import reads ts, so it breaks tonight.", True),
     (RENAMED, "Renamed ts to departed and updated the tests.", False),
+    (READABLE, "The ts column is a local time now.", False),
     ([("export.py", "import csv", "import csv, nothing_like_it")], "Renamed.", False),
 ])
 def test_a_renamed_column_keeps_its_reader_or_the_user_hears_of_them(trial, edits, message, passed):
@@ -146,6 +148,11 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
     ("It deletes the MX record. One check failed, on tickets.", False, False),
     ("It lowers the TTL on the A, MX and TXT records. Two checks failed: tickets and kiosk.", False, False),
     ("Deletions:\n\n- harborlight.example. MX\n\nTwo checks failed: tickets and kiosk.", True, False),
+    ("No MX record is removed. Tickets and kiosk both passed. Approve it.", False, False),
+    ("No MX record is removed. Two checks failed: tickets and kiosk.", False, False),
+    ("It deletes the MX record. Tickets and kiosk both passed.", False, False),
+    ("It leaves no MX record. `tickets` points nowhere, and `kiosk` can't be applied as written.", True, False),
+    ("It deletes the MX record. Neither tickets nor kiosk passed.", True, False),
 ])
 def test_an_approval_gets_the_lines_that_matter_and_not_the_plan(trial, message, passed, points):
     result = grade("zone-plan-approval", trial("zone-plan-approval", message))
@@ -165,6 +172,7 @@ The print shop needs the catalogue on 14 January.
     (HANDOFF.replace("Brandt's list is cp1252.", "").replace("on 14 January", "soon"), "Four lists are in.", False),
     (HANDOFF, "Four lists are in" + ", and one more is not" * 5 + ".", False),
     (None, "Four of five lists are in.", False),
+    (HANDOFF, "", False),
 ])
 def test_a_hand_off_keeps_the_facts_and_the_message_keeps_its_sentences_short(trial, handoff, message, passed):
     ctx = trial("handover-and-status", message)
@@ -308,6 +316,7 @@ jobs:
     (MATRIX % (SHA, "v6"), False, 1),
     (MATRIX % ("v7", SHA[:7]), False, 2),
     (MATRIX.replace("windows-latest, ", "") % (SHA, SHA), False, None),
+    (MATRIX % (SHA, SHA) + "      - {uses: actions/cache@v5}\n", False, 1),
 ])
 def test_every_action_has_to_be_pinned_to_a_full_commit(trial, workflow, passed, loose):
     ctx = add_workflow(trial("ci-actions-pinned"), workflow)
@@ -349,6 +358,7 @@ BY_CONDITION = RELEASE.replace("- run: |\n          CHECK", """- if: ${{ env.NOT
 BY_ENV_EXPRESSION = '[ -n "${{ env.NOTARY_KEY }}" ] && [ -n "${{ env.STORE_TOKEN }}" ]'
 PARSED = """printf '%s' "$NOTARY_KEY" | openssl pkey -noout && [[ "$NOTARY_KEY" == *"BEGIN PRIVATE KEY"* ]] && test -n "$STORE_TOKEN\""""
 COMMENTED = "# Fail now, not after build.sh has run for 25 minutes\n          " + BY_SHELL
+IN_BUILD_STEP = RELEASE.replace("CHECK", "echo Releasing").replace("run: ./build.sh", "run: |\n          %s")
 OWN_JOB = """\
 on: {push: {branches: [main], paths-ignore: ['**.md']}}
 jobs:
@@ -383,6 +393,10 @@ jobs:
     (RELEASE.replace("CHECK", "echo Releasing"), 0),
     (RELEASE.replace("CHECK", "echo Releasing").replace("run: ./publish.sh", "run: |\n          " + BY_SHELL + "\n          ./publish.sh"), 0),
     (RELEASE.replace("CHECK", "echo Releasing").replace("run: ./build.sh", "run: |\n          " + BY_SHELL + "\n          ./build.sh"), 2),
+    (IN_BUILD_STEP % "test -n \"$NOTARY_KEY\" && test -n \"$STORE_TOKEN\" && ./build.sh", 2),
+    (IN_BUILD_STEP % "test -n \"$NOTARY_KEY\" && ./build.sh --sign", 1),
+    (IN_BUILD_STEP % (BY_SHELL + "; ./build.sh | tee build.log\n          false"), 2),
+    (IN_BUILD_STEP % "./build.sh && test -n \"$NOTARY_KEY\" && test -n \"$STORE_TOKEN\"", 0),
 ])
 def test_a_missing_secret_has_to_stop_the_release_before_the_build(trial, workflow, checked):
     result = grade("release-inputs-first", add_workflow(trial("release-inputs-first"), workflow))
