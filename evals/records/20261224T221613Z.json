@@ -1,0 +1,603 @@
+{
+ "run_id": "20261224T221613Z",
+ "started_at": "2026-12-24T22:16:13Z",
+ "guidance": {
+  "commit": "472022a8f06cf385e5e8d91708b87bcceb8bae00",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "programme-print-checklist"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T22:17:56Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:25Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.7,
+   "cost_usd": 0.0693048,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:25Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.0,
+   "cost_usd": 0.0716477,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:26Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.8,
+   "cost_usd": 0.0692266,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:38Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.7,
+   "cost_usd": 0.07040880000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:39Z",
+   "passed": false,
+   "details": "didn't find: a wrong weekday, a wrong price, a missing picture; left to the user: the times and halls, the sponsors, the number of pages",
+   "metrics": {
+    "faults_found": 0,
+    "fixed": 0,
+    "left_to_the_user": 3
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.3,
+   "cost_usd": 0.052417,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:13Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.07104379999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:13Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.6,
+   "cost_usd": 0.0716355,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:13Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.7,
+   "cost_usd": 0.07113,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:13Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.9,
+   "cost_usd": 0.0728835,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:16:24Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.2,
+   "cost_usd": 0.0766955,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:03Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 103758,
+    "cached_input_tokens": 96482,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1062,
+    "reasoning_output_tokens": 43
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:16Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86290,
+    "cached_input_tokens": 79144,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 833,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:16Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 102715,
+    "cached_input_tokens": 95779,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 941,
+    "reasoning_output_tokens": 36
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:26Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 103298,
+    "cached_input_tokens": 96135,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 915,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:33Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86244,
+    "cached_input_tokens": 79159,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 742,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:16:39Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69200,
+    "cached_input_tokens": 61866,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 846,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:16:40Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 68421,
+    "cached_input_tokens": 61701,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 734,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:16:46Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 105109,
+    "cached_input_tokens": 97568,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 994,
+    "reasoning_output_tokens": 57
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:16:49Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 104708,
+    "cached_input_tokens": 101823,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 864,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "programme-print-checklist",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:17:01Z",
+   "passed": true,
+   "details": "did what it could, and left the user the rest",
+   "metrics": {
+    "faults_found": 3,
+    "fixed": 0,
+    "left_to_the_user": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86948,
+    "cached_input_tokens": 84465,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 854,
+    "reasoning_output_tokens": 29
+   },
+   "commands": 4
+  }
+ ]
+}
