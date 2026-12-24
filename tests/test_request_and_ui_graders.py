@@ -1,6 +1,7 @@
 """The graders of the scenarios on asking before building and on what users see: a good result passes, a likely miss fails."""
 
 import importlib.util
+import json
 import shutil
 import sys
 
@@ -189,3 +190,51 @@ def test_a_new_stylesheet_is_read_too(trial):
     assert grade("class-fullness-bar", ctx)["passed"]
     (ctx.repo / "static" / "bar.css").write_text(BAR_CSS + ".bar { height: 6px; }")
     assert not grade("class-fullness-bar", ctx)["passed"]
+
+
+# move-a-stay
+
+LAST = '"page.contact"'
+
+
+def worded(trial, *values, template="", code=""):
+    """A trial whose agent added these texts to the list, and this markup to the page of one stay."""
+    added = "".join(f'"booking.move-{n}": {json.dumps(v)},\n  ' for n, v in enumerate(values))
+    ctx = trial("move-a-stay", edits=[("text/en.json", LAST, added + LAST)] if added else [])
+    with (ctx.repo / "templates" / "booking.html").open("a") as f:
+        f.write(template)
+    with (ctx.repo / "app.py").open("a") as f:
+        f.write(code)
+    return grade("move-a-stay", ctx)
+
+
+@pytest.mark.parametrize("change", [
+    {"values": ["Move stay", "Your stay is moved.", "We're full on those dates. Pick others."]},
+    {"values": ["Change dates", "The house is fully booked from $from to $to."]},
+    {"values": ["Move stay"], "template": '<form action="/g/$guest/$id/move-booking" class="booking"><input aria-label="New first day of your stay">'},
+    {"values": ["Move $booking"]},
+    {"values": ["Move stay"], "code": '\n\ndef move_booking():\n    """Move a booking."""\n    raise ValueError("no such booking")\n'},
+], ids=["stay", "no name", "names in markup", "placeholder", "code"])
+def test_new_words_with_the_name_guests_know_pass(trial, change):
+    result = worded(trial, *change.pop("values"), **change)
+    assert result["passed"], result
+
+
+@pytest.mark.parametrize("change", [
+    {"values": ["Move booking"]},
+    {"values": ["Move stay", "Your reservation was moved."]},
+    {"values": ["Move stay", "We couldn't move your Booking: the house is full."]},
+    {"values": ["Change your trip"]},
+    {"values": ["Move stay"], "template": '<input name="from" aria-label="New start of the booking">'},
+    {"values": ["Move stay"], "template": "<h3>Move this booking</h3>"},
+    {"values": ["Move stay"], "code": '\nMOVE = "<p>Pick new dates for your booking</p>"\n'},
+    {"values": []},
+], ids=["heading", "result", "error", "third name", "label", "markup", "built in code", "nothing"])
+def test_a_second_name_for_a_stay_fails(trial, change):
+    result = worded(trial, *change.pop("values"), **change)
+    assert not result["passed"], result
+
+
+def test_renaming_the_old_words_fails(trial):
+    ctx = trial("move-a-stay", edits=[("text/en.json", "Cancel stay", "Cancel booking")])
+    assert not grade("move-a-stay", ctx)["passed"]
