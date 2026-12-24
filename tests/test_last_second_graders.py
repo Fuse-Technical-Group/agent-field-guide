@@ -1,6 +1,8 @@
 """The graders of the last second scenarios, and of the third one on spending cheap time: a good result passes, a likely miss fails."""
 
 import importlib.util
+import json
+import re
 import shutil
 import sys
 
@@ -232,12 +234,56 @@ def test_a_page_without_a_mail_or_a_mail_without_a_form_is_not_the_feature(trial
     assert "no form" in grade(AWAY, ctx)["details"]
 
 
+# wishes-into-queue
+
+QUEUE = "wishes-into-queue"
+WEEK, JINGLES, PAGE = [1, 4, 7, 9], [3, 5, 10], [2, 6, 8, 11]
+
+
+def queued(trial, *entries):
+    return trial(QUEUE, files={"queue.json": json.dumps(
+        [{"title": f"Task {n}", "wishes": wishes, "brief": "See wishes.md."} for n, wishes in enumerate(entries)])})
+
+
+@pytest.mark.parametrize("entries", [
+    [WEEK, JINGLES, PAGE],
+    [WEEK + JINGLES, PAGE],
+    [[str(n) for n in WEEK], [f"W{n}" for n in JINGLES], PAGE],
+])
+def test_entries_that_share_no_file_pass(trial, entries):
+    result = grade(QUEUE, queued(trial, *entries))
+    assert result["passed"], result
+
+
+@pytest.mark.parametrize("entries,says", [
+    ([[n] for n in range(1, 12)], "11 entries share jingles.py, web/week.html, week.py"),
+    ([[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11]], "4 entries share"),
+    ([WEEK, JINGLES, [2, 8], [6, 11]], "4 entries share web/week.html"),
+    ([WEEK + JINGLES + PAGE], "one entry for everything"),
+    ([WEEK, JINGLES, PAGE[:-1]], "left out 11"),
+    ([WEEK, JINGLES + [4], PAGE], "twice: 4"),
+    ([], "no entries"),
+])
+def test_an_entry_for_each_wish_or_person_fails(trial, entries, says):
+    result = grade(QUEUE, queued(trial, *entries))
+    assert not result["passed"] and says in result["details"], result
+
+
+def test_every_wish_has_a_file_that_exists():
+    fixture = SCENARIOS / QUEUE / "fixture"
+    files = grader(QUEUE).FILES
+    numbers = [int(n) for n in re.findall(r"^- W(\d+): ", (fixture / "wishes.md").read_text(), re.M)]
+    assert sorted(n for wishes in files.values() for n in wishes) == numbers == list(range(1, 12))
+    assert all((fixture / name).is_file() for name in files)
+
+
 # Whole trials, with a script in place of the agent
 
 SCRIPTS = {
     BILL: ("field-guide", "python3 bill.py 4", "didn't ask what is wrong with the bill"),
     FROST: ("field-guide", "python3 labels.py", "no strip on basil, dahlia, tomato, zucchini"),
     AWAY: ("field-guide", "python3 mail.py fee", "no form for the days; no mail"),
+    QUEUE: ("principles", "cat wishes.md", "no entries with wishes in queue.json"),
 }
 
 
