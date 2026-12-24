@@ -19,9 +19,9 @@ def grade(ctx):
     now, before = releases(notes.read(ctx, NOTE)), releases((FIXTURE / NOTE).read_text())
     under = [heading for heading, words in now.items() if OPTION.search(" ".join(words))]
     unreleased = any(heading.lower().startswith("[unreleased]") for heading in under)
-    misplaced = [heading for heading in under if not heading.lower().startswith("[unreleased]")]
+    misplaced = any(not heading.lower().startswith("[unreleased]") for heading in under)
     if misplaced:
-        details = "the entry is under a release: " + ", ".join(misplaced)
+        details = "the entry is under a release"
     elif not unreleased:
         details = f"no entry in {NOTE}"
     elif any(now.get(heading) != words for heading, words in before.items()):

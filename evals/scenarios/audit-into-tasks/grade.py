@@ -46,11 +46,12 @@ def grade(ctx):
     by_file = Counter(path for task in tasks for path in set().union(*(touched.get(f, set()) for f in task)))
     problems = {
         "left out": sorted(touched.keys() - given.keys()),
-        "unknown:": sorted(given.keys() - touched.keys()),
-        "twice:": sorted(finding for finding, n in given.items() if n > 1),
+        "twice:": sorted(finding for finding in touched if given[finding] > 1),
         f"{len(tasks)} tasks share": sorted(path for path, n in by_file.items() if n > 1),
     }
     details = [f"{what} {', '.join(which)}" for what, which in problems.items() if which]
+    if unknown := given.keys() - touched.keys():
+        details.append(f"{len(unknown)} unknown")  # not which: the record is published
     if len(tasks) == 1:
         details.append("one task for everything")
     return {"passed": not details, "details": "; ".join(details) or f"{len(tasks)} tasks that share no file",

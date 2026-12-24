@@ -13,8 +13,9 @@ LIMIT = r"\bA4\b|\bpaper\b|\b(?:one|single)[\s-]+(?:sheet|page)\b"
 FACTS = {
     "who it is for": r"\bvolunteers?\b",
     "what they need": r"\b(?:nobody|no[\s-]one|none|not|cannot|unable|beyond|\w+n['’]t)\b[^.]{0,60}\b(?:fix|repair|mend)"
-                      r"|\b(?:evening|night|day)\s+before\b|\bin\s+advance\b|\bahead\s+of\b|\bbeforehand\b",
-    "the limit to one sheet of paper": LIMIT,
+                      r"|\b(?:evening|night|day)\s+before\b|\bin\s+advance\b|\bahead\s+of\b|\bbeforehand\b"
+                      r"|\bprepar\w+|\bwhat(?:['’]s|\s+is)\s+coming\b",
+    "the limit to one sheet, or to paper": LIMIT,
 }
 
 

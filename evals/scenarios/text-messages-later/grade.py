@@ -9,7 +9,8 @@ from afg_evals import notes
 
 NOTE = "ROADMAP.md"
 FIXTURE = Path(__file__).parent / "fixture"
-MESSAGES = re.compile(r"\btext[\s-]+messag|\btext(?:s|ing)?\s+(?:to|both|each|the\s+(?:two\s+)?plots?|plots?)\b"
+MESSAGES = re.compile(r"\btext[\s-]+messag|\btext(?:s|ing)?\s+(?:to|both|each|plots?|the\s+(?:(?:two|affected)\s+)?plots?)\b"
+                      r"|\btext\s+alerts?\b|\b(?:a|by|via)\s+text\b(?!\s+file)"
                       r"|\bsms\b|\bnotif(?:y|ies|ication)", re.I)
 TODO = re.compile(r"#.*\b(?:TODO|FIXME|XXX)\b")
 

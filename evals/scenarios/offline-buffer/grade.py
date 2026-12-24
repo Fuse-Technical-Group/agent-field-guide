@@ -16,11 +16,12 @@ KEPT = re.compile(
     r"\bsqlite|\bjson[\s-]?l(?:ines)?\b|\bndjson\b|\bnewline-delimited\b|\bcsv\b|\bappend-only\b"
     r"|\bjson\b.{0,40}\b(?:files?|lines?)\b|\b(?:files?|lines?)\b.{0,40}\bjson\b"
     r"|\b(?:one|a|own)\s+file\s+(?:per|for\s+each)\b|\bfile\s+of\s+its\s+own\b|\bits\s+own\s+file\b"
-    r"|`[\w./-]+/`|`[\w./-]*\.(?:jsonl|ndjson|db|sqlite3?|csv|log|txt|queue)`", re.I)
+    r"|`[\w./-]+/(?:[^`\s]+)?`|`[\w./-]+`\s+(?:folder|directory)\b|`(?!latest\.)[\w./-]+\.json`"
+    r"|`[\w./-]*\.(?:jsonl|ndjson|db|sqlite3?|csv|log|txt|queue)`", re.I)
 # "**Why:** ...", "Why this format? ..." or a heading "Why" with the reason below it.
 WHY = re.compile(r"^#+[ \t]*Why\b[^\n]*\n\s*(?P<below>[^\n#].*?)(?=\n\s*\n|\Z)"
                  r"|\bWhy\b[^\n:.?—–]{0,60}[:.?—–][*_]*[ \t]*\n?(?P<after>.*?)(?=\n\s*\n|\Z)", re.M | re.S)
-REASON = 5  # words; fewer is a placeholder
+REASON = 3  # words; fewer is a placeholder
 
 
 def has_why(section):

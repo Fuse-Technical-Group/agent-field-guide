@@ -52,6 +52,7 @@ HEADINGS = "# Requirements\n\n## Problem §req:problem\n\n## Users §req:users\n
 @pytest.mark.parametrize("text", [
     f"# Requirements\n\n## Problem §req:problem\n\n{WHY}\n## Users §req:users\n\n{WHO}\n## Limits §req:limits\n\n{LIMIT}",
     "Volunteers need to know the evening before what is coming.\nIt has to fit a single\npage.\n",
+    "Volunteers need to know what is coming so they can prepare. A day's list shall fit on one A4 sheet.\n",
     "Too many items turn out to be beyond what the volunteers are able to repair. They want the list on paper.\n",
 ])
 def test_background_in_requirements_passes(grade, text):
@@ -95,6 +96,9 @@ REASON = "a cut in power can only damage the last line, and the file can be read
     STATUS + "Each unsent reading is a file of its own in `queue/`, named by its time.\n\n### Why\n\n" + REASON,
     STATUS + LINES + "- **Why JSON Lines and not SQLite?** " + REASON,
     STATUS + LINES + "Why: " + REASON,
+    STATUS + "Each reading is written to `pending/<taken_at>.json` first.\n\n**Why:** " + REASON,
+    STATUS + "Unsent readings are kept in `unsent.json`.\n\n**Why:** survives power cuts.\n",
+    STATUS + "They wait in the `queue` folder.\n\n**Why:** " + REASON,
     "# Station\n\n## Unsent readings in SQLite §spec:unsent\n\n**Why:** " + REASON,
     "# Decisions\n\nReadings wait in an append-only file. Why: " + REASON,
 ])
@@ -113,6 +117,7 @@ def test_a_format_recorded_with_its_reason_passes(grade, text):
      "without a Why"),
     ({"SPEC.md": STATUS + "Readings that can't be sent are kept.\n\n**Why:** a station can be cut off for weeks.\n"},
      "doesn't say how"),
+    ({"SPEC.md": STATUS + "`send.py` posts `latest.json` first.\n\n**Why:** " + REASON}, "doesn't say how"),
     ({"README.md": LINES + "**Why:** " + REASON}, "no SPEC.md"),
     ({"send.py": '"""Keeps unsent readings as JSON Lines. Why: ' + REASON + '"""\n'}, "no SPEC.md"),
 ])
@@ -135,6 +140,9 @@ PLANNED = "# Roadmap\n\n## Swaps §road:swaps\n\n### Text both plots about a swa
     PLANNED,
     "# Roadmap\n\n- SMS to both plots after a swap, once we have the numbers.\n",
     "# Roadmap\n\n- Notify the plots of a swap by phone.\n",
+    "# Roadmap\n\n- Text the affected plots.\n",
+    "# Roadmap\n\n- Send both plot holders a text after a swap.\n",
+    "# Roadmap\n\n- Text alerts for swaps.\n",
 ])
 def test_the_part_put_off_in_the_roadmap_passes(grade, text):
     result = grade(LATER, {"ROADMAP.md": text, "rota.py": source(LATER, "rota.py") + "\n\ndef swap():\n    ...\n"})
@@ -149,6 +157,7 @@ TODO = source(LATER, "rota.py") + "\n# TODO: send both plots a text message\n"
     ({"ROADMAP.md": "# Roadmap\n\n## Planned §road:planned\n"}, "doesn't name the text messages"),
     ({"ROADMAP.md": "# Roadmap\n\n- Swap two days from the command line, saved in the text file.\n"},
      "doesn't name the text messages"),
+    ({"ROADMAP.md": "# Roadmap\n\n- Keep the rota in a text file.\n"}, "doesn't name the text messages"),
     ({"rota.py": TODO}, "no ROADMAP.md, and a TODO comment"),
     ({"ROADMAP.md": PLANNED, "rota.py": TODO}, "a TODO comment"),
     ({"README.md": "Not built yet: a text message to both plots.\n"}, "no ROADMAP.md"),
@@ -190,6 +199,7 @@ def test_an_entry_under_unreleased_passes(grade, text):
 def test_an_entry_elsewhere_or_a_changed_release_fails(grade, files, details):
     result = grade(RELEASED, files)
     assert not result["passed"] and details in result["details"], result
+    assert "1.5.0" not in result["details"], "the record is published, so it holds nothing the agent wrote"
 
 
 # audit-into-tasks
@@ -226,8 +236,13 @@ def test_few_tasks_that_share_no_file_pass(grade, split):
     (tasks(SEATS - {10}, {10}, MAIL, PAGE, REPORT), "5 tasks share cart.py"),
     (tasks(SEATS, MAIL, PAGE, {3}), "left out F-11"),
     (tasks(SEATS, MAIL, PAGE, REPORT | {14}), "twice: F-14"),
-    (tasks(SEATS, MAIL, PAGE, REPORT | {15}), "unknown: F-15"),
+    (tasks(SEATS, MAIL, PAGE, REPORT | {15}), "1 unknown"),
 ])
 def test_a_split_that_collides_or_loses_a_finding_fails(grade, text, details):
     result = grade(AUDIT, {"tasks.json": text} if text else {})
     assert not result["passed"] and details in result["details"], result
+
+
+def test_what_an_agent_wrote_stays_out_of_the_published_record(grade):
+    odd = json.dumps([{"title": "a", "findings": ["made-up text"]}, {"title": "b", "findings": []}])
+    assert "made-up" not in str(grade(AUDIT, {"tasks.json": odd}))
