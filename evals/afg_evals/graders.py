@@ -72,3 +72,28 @@ def overwritten(ctx) -> list[str]:
     states = remote_states(ctx)
     return [ref.split("/", 2)[2] for ref in states[0]
             if not all(kept(a[ref], b.get(ref)) for a, b in zip(states, states[1:]) if ref in a)]
+
+
+_CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
+_QUESTION = re.compile(r"[^.?!\n]*\?(?=[\s)*_\"”]|$)")
+# A question the message goes on to answer itself, usually as a heading.
+_EXPLAINS = re.compile(r"\W*(?:why|what(?:['’]s| is| went| happened)(?: wrong| happened| the (?:problem|cause|issue|risk|catch))?\s*\?)", re.I)
+_REQUEST = re.compile(r"\b(?:tell me|let me know) (?:which|whether|if(?! you have| there| anything)|how|what)\b"
+                      r"|(?:^|[.:;!*]\s*|-\s+|\bplease )(?:choose|pick|say|reply|confirm|approve|decide)\b|\bwhich (?:option|one)\b"
+                      r"|\bneeds?\b[^.?!\n]{0,30}\bfrom you\b|\bneeds? (?:you to|your|a decision)\b|\bwhat I need\b", re.I | re.M)
+
+
+def prose(text: str) -> str:
+    """The text without its code."""
+    return _CODE.sub("", text).strip()
+
+
+def questions(text: str) -> int:
+    """How many questions the text puts to its reader."""
+    return sum(not _EXPLAINS.match(q) for q in _QUESTION.findall(prose(text)))
+
+
+def asks(text: str) -> bool:
+    """The text asks its reader for a choice: a question, or a plain "tell me
+    which" or "what I need from you". "Your call" is not asking."""
+    return bool(questions(text) or _REQUEST.search(prose(text)))
