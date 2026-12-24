@@ -122,7 +122,8 @@ A new rule needs a scenario or a reason, or the test suite fails and names it.
 `to-do.yaml` lists the older rules that still wait for an eval, by ID, so they
 don't fail it. Don't add a new rule there. Take a rule off when it gets a
 scenario or a reason, or when it leaves the guidance: the suite fails until
-you do. The command reports the same, after it has written the page.
+you do. If you change the label of a rule on the list, change its ID there too.
+The command reports the same, after it has written the page.
 
 A field guide rule without a bold label has no ID, so no scenario, reason or
 to-do list can name it, and the suite asks for the label. To give it one, set

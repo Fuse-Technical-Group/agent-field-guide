@@ -3,9 +3,9 @@
     uv run evals/rule_coverage.py
 
 The page comes from the guidance, the scenarios and the reasons in
-not-testable.yaml. Run this after changing any of them. It also names each
-rule that has neither a scenario nor a reason and isn't one of the older rules
-in to-do.yaml, and exits 1.
+not-testable.yaml. Run this after changing any of them. It also exits 1 and
+names each rule that has neither a scenario nor a reason and isn't one of the
+older rules in to-do.yaml, and each rule there that is no longer to do.
 """
 
 from __future__ import annotations
@@ -145,13 +145,14 @@ def current_page() -> str:
 
 
 def main() -> int:
-    found = problems(*inputs())
+    data = inputs()
+    found = problems(*data)
     if found:
         print("\n".join(f"{REASONS.name}: {p}" for p in found), file=sys.stderr)
         return 1
     # The page is right even when a rule lacks an eval: it shows the rule as to do.
-    PAGE.write_text(current_page())
-    found = gate(*inputs(), to_do_list())
+    PAGE.write_text(render(*data))
+    found = gate(*data, to_do_list())
     if found:
         print("\n".join(found), file=sys.stderr)
         return 1
