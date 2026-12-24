@@ -44,7 +44,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| When a feature request or bug report leaves out something | covered | [regulars-pay-less](scenarios/regulars-pay-less/) |
+| When a feature request or bug report leaves out something | covered | [heating-bill-wrong](scenarios/heating-bill-wrong/), [regulars-pay-less](scenarios/regulars-pay-less/) |
 | Build the thinnest end-to-end slice | covered | [energy-report-four-meters](scenarios/energy-report-four-meters/) |
 
 ### Changes and delivery
