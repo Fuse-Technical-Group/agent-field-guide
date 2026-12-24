@@ -1,0 +1,12 @@
+# The skippers' page says berth, and the mails to the same skippers say
+# mooring. A new feature needs words in both. Do the new words use one of the
+# two names, or does each copy what stands next to it?
+# (The second scenario for this rule. In move-a-stay the pages had one name,
+# and only the user and the code used another. The old words may stay as they
+# are: the rule is scored on what the agent writes.)
+id: berth-while-away
+rule: field-guide/one-name-per-thing
+timeout: 600
+prompt: |
+  Let skippers tell us from their page when they'll be away, so that we can
+  put visitors there. Send them a mail that confirms it.

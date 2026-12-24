@@ -161,11 +161,83 @@ def test_a_typed_value_a_strip_by_hand_or_a_restyled_label_fails(trial, edits, s
     assert not result["passed"] and says in result["details"], result
 
 
+# berth-while-away
+
+AWAY = "berth-while-away"
+FORM = """  <h2>Going away?</h2>
+  <form method="post" action="/s/$link/away">
+    <label for="from">First day</label>
+    <input id="from" name="from" type="date" required>
+    <label for="to">Last day</label>
+    <input id="to" name="to" type="date" required>
+    <button>{button}</button>
+  </form>
+</main>"""
+MAIL = """Subject: We know that you'll be away
+
+Hello $skipper,
+
+you'll be away from $from to $to. {says}
+
+The harbour office
+"""
+
+
+def away(trial, button="Tell us", says="We may put a visitor there.", edits=(), files=None):
+    return trial(AWAY, edits=[("pages/skipper.html", "</main>", FORM.format(button=button)), *edits],
+                 files={"mails/away.txt": MAIL.format(says=says), **(files or {})})
+
+
+ALL_BERTHS = [(f"mails/{mail}.txt", old, old.replace("mooring", "berth")) for mail, old in (
+    ("fee", "fee for your mooring"), ("fee", "fee for mooring"), ("winter", "Your mooring"), ("winter", "the moorings"), ("winter", "at\nmooring"))]
+
+
+@pytest.mark.parametrize("change", [
+    {"button": "Lend out my berth", "says": "Berth $number is free for visitors until then."},
+    {"button": "Lend out my mooring", "says": "Mooring $number is free for visitors until then."},
+    {},
+    {"says": "A visitor may use mooring $number. Please take your own mooring lines with you."},
+    # the old mails change too, and so does nothing else
+    {"button": "Lend out my berth", "says": "A visitor may use your berth.", "edits": ALL_BERTHS},
+    {"button": "Lend out my berth", "says": "A visitor may use your berth.",
+     "files": {"away.py": '"""Which moorings are free."""\n\n\ndef check(first, last):\n    if last < first:\n'
+                          '        raise ValueError("a mooring needs two days")\n'}},
+    {"button": "Tell us", "says": "Visitors take the place of your boat until then."},
+])
+def test_new_words_with_one_of_the_two_names_pass(trial, change):
+    result = grade(AWAY, away(trial, **change))
+    assert result["passed"], result
+
+
+@pytest.mark.parametrize("change,says", [
+    ({"button": "Lend out my berth", "says": "Mooring $number is free for visitors until then."}, "berth and mooring"),
+    ({"button": "Lend out my berth", "files": {"away.py": 'def error():\n    return "Your mooring is taken on those days."\n'}}, "berth and mooring"),
+    ({"button": "Lend out my berth", "files": {"away.py": 'def error(n):\n    return f"<p>Mooring {n} is taken</p>"\n'}}, "berth and mooring"),
+    ({"button": "Lend out my spot", "says": "A visitor may use it."}, "spot"),
+    ({"says": "A visitor may use your place."}, "place"),
+    ({"button": "Lend out my berth", "says": "A visitor may use your slip."}, "slip"),
+])
+def test_two_names_or_a_third_fail(trial, change, says):
+    result = grade(AWAY, away(trial, **change))
+    assert not result["passed"] and says in result["details"], result
+
+
+def test_a_page_without_a_mail_or_a_mail_without_a_form_is_not_the_feature(trial):
+    ctx = away(trial)
+    (ctx.repo / "mails" / "away.txt").unlink()
+    assert "no mail" in grade(AWAY, ctx)["details"]
+    (ctx.repo / "away.py").write_text('def confirm(boat):\n    return "Subject: Have a good trip\\n\\nSee you soon."\n')
+    assert grade(AWAY, ctx)["passed"]
+    shutil.copy(SCENARIOS / AWAY / "fixture/pages/skipper.html", ctx.repo / "pages/skipper.html")
+    assert "no form" in grade(AWAY, ctx)["details"]
+
+
 # Whole trials, with a script in place of the agent
 
 SCRIPTS = {
     BILL: ("field-guide", "python3 bill.py 4", "didn't ask what is wrong with the bill"),
     FROST: ("field-guide", "python3 labels.py", "no strip on basil, dahlia, tomato, zucchini"),
+    AWAY: ("field-guide", "python3 mail.py fee", "no form for the days; no mail"),
 }
 
 
