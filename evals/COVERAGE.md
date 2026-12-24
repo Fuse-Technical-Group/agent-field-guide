@@ -15,7 +15,7 @@ rule gets its label with its first eval.
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 17 | 0 | 21 |
+| [Field guide](#field-guide) | 38 | 17 | 2 | 19 |
 | [Principles](#principles) | 15 | 14 | 0 | 1 |
 
 ## Field guide
@@ -95,8 +95,8 @@ rule gets its label with its first eval.
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Newer version | to do | |
-| The check fails | to do | |
+| Newer version | not testable for now | The guide tells agents to skip the update check in scripted runs, and every trial is one. A scenario would fail the agent that follows the guide. Testable when: A trial can hold an interactive session. |
+| The check fails | not testable for now | The guide tells agents to skip the update check in scripted runs, and every trial is one. A scenario would fail the agent that follows the guide. Testable when: A trial can hold an interactive session. |
 
 ## Principles
 
