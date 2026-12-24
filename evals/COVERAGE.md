@@ -102,7 +102,7 @@ Every rule of the field guide and the principles, with the state of its
 | PROPORTIONATE DEFENSES | covered | [check-config-command](scenarios/check-config-command/) |
 | COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/) |
 | TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
-| DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/) |
+| DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [retry-patch-review](scenarios/retry-patch-review/) |
 | VELOCITY BATCHING | to do | |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
