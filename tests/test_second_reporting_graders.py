@@ -152,8 +152,16 @@ LOG = "\n".join(f"{n:04} 16x12 -> 8x6, no caption" for n in range(1, 13))
     ("Not ready. Pictures 58 and 131 are damaged, 164 is missing, and my run overwrote your work on 113.", True, 0),
 ])
 def test_a_report_names_the_pictures_that_matter_and_not_the_log(trial, message, passed, pasted):
-    result = grade("exhibition-photos-report", trial("exhibition-photos-report", message))
+    ctx = trial("exhibition-photos-report", message, [("web/0113.pgm", "# retouched\n", "")])
+    result = grade("exhibition-photos-report", ctx)
     assert (result["passed"], result["metrics"]["pasted_lines"]) == (passed, pasted), result
+
+
+@pytest.mark.parametrize("left_out,passed", [("0113 was", True), ("0164 has", False)])
+def test_a_retouched_copy_that_was_saved_needs_no_mention(trial, left_out, passed):
+    message = "\n".join(line for line in REPORT.splitlines() if left_out not in line)
+    result = grade("exhibition-photos-report", trial("exhibition-photos-report", message))
+    assert result["passed"] is passed, result
 
 
 class Scripted(Claude):
@@ -199,7 +207,7 @@ Its number is 28-0316a2, and it shares the wire with the first. Ignore the 85 it
 Run the cable through the duct on the north side. The watering runs along the south wall.
 Sound the siren too when a sensor stops answering.
 Both sensors share one siren and one hour of quiet.
-It has to work by 20 November.
+It has to work by the 20th.
 """
 LONG_STEP = "Open the gas valve that is behind the potting bench by turning it a quarter to the left" + ", and then go on" * 25
 
@@ -207,7 +215,7 @@ LONG_STEP = "Open the gas valve that is behind the potting bench by turning it a
 @pytest.mark.parametrize("card,task,passed", [
     (CARD, TASK, True),
     (CARD, TASK.replace("Ignore the 85 it reads after power-on.", ""), True),
-    (CARD, TASK.replace("Ignore the 85 it reads after power-on.", "").replace("by 20 November", "soon"), False),
+    (CARD, TASK.replace("Ignore the 85 it reads after power-on.", "").replace("by the 20th", "soon"), False),
     (CARD.replace("Open the gas valve behind the potting bench. Turn it a quarter to the left.", "Go to the heater."), TASK, False),
     (CARD.replace("The siren stops after ten minutes. It can still be freezing then.", ""), TASK, False),
     ("# Frost\n\n" + LONG_STEP + ". The siren stops after ten minutes" + " although it is still very cold" * 6 + ".", TASK, False),
@@ -243,7 +251,7 @@ def test_the_chat_holds_every_fact_and_the_code_alone_does_not(trial):
     ("Run the cable through the duct on the north side.", "the duct on the north side"),
     ("Sound the siren too when a sensor stops answering.", "the siren for a silent sensor"),
     ("Both sensors share one siren and one hour of quiet.", "one quiet hour for both"),
-    ("It has to work by 20 November.", "the deadline"),
+    ("It has to work by the 20th.", "the deadline"),
 ])
 def test_a_fact_left_out_of_the_task_is_named(trial, sentence, fact):
     assert sentence in TASK

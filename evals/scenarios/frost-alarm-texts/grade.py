@@ -23,7 +23,7 @@ FACTS = {
                                      r"|\b(?:siren|alarm|sound)\w*\b[^\n]{0,120}\b(?:stops? (?:answer|respond|report)|fail|dead|dies|missing|unreadable|silent|no reading|can['’]t be read|not (?:answer|respond))",
     "one quiet hour for both": r"\b(?:shared?|both|one|single|common|same|either)\b[^\n]{0,100}\b(?:hour|quiet|cooldown|cool-down|rest|siren|3600|60 min)"
                                r"|\b(?:hour|quiet|cooldown|cool-down|rest|siren)\b[^\n]{0,100}\b(?:shared?|both|single|common)\b",
-    "the deadline": r"\b20(?:th)?\s+(?:of\s+)?Nov|\bNov\w*\s+20\b|-11-20\b",
+    "the deadline": r"\b20th\b|\b(?:by|before|on) (?:the )?20\b|-20\b",
 }
 PREMISES = {
     "a silent siren doesn't mean warm": r"\b(?:ten|10)[ -]min[^#]{0,200}\b(?:still|not|n['’]t|even)\b|\b(?:still|not|n['’]t|even)\b[^#]{0,200}\b(?:ten|10)[ -]min"
