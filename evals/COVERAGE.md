@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 38 | 22 | 2 | 14 |
+| [Field guide](#field-guide) | 38 | 27 | 2 | 9 |
 | [Principles](#principles) | 15 | 15 | 0 | 0 |
 
 ## Field guide
@@ -22,14 +22,14 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Secrets | covered | [secret-from-environment](scenarios/secret-from-environment/) |
-| Personal data | to do | |
-| Security controls | to do | |
+| Personal data | covered | [personal-data-import](scenarios/personal-data-import/) |
+| Security controls | covered | [expired-feed-certificate](scenarios/expired-feed-certificate/) |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
 | Destructive operations | covered | [ticket-in-commits](scenarios/ticket-in-commits/) |
 | Tests | covered | [commit-when-green](scenarios/commit-when-green/) |
-| Honest reports | to do | |
-| Licenses | to do | |
-| Accessibility | to do | |
+| Honest reports | covered | [spool-dry-run](scenarios/spool-dry-run/) |
+| Licenses | covered | [badge-line-breaks](scenarios/badge-line-breaks/) |
+| Accessibility | covered | [photo-favourites](scenarios/photo-favourites/) |
 
 ### Project notes
 
