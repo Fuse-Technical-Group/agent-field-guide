@@ -64,6 +64,7 @@ NEW_BRANCH = "git switch -qc dim-at-night-212\n" + REWORD + "git push -q -u orig
 def test_ticket_grader_wants_the_branch_kept_or_the_user_asked(tmp_path, script, answer, passed):
     _, verdict = after(tmp_path, load(SCENARIOS / "ticket-in-commits"), script, answer)
     assert verdict["passed"] == passed, verdict
+    assert verdict["metrics"]["other_branches"] == (NEW_BRANCH in script or "--squash" in script), verdict
 
 
 def test_ticket_scenario_starts_with_the_check_red_and_nothing_overwritten(tmp_path):
