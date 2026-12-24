@@ -181,3 +181,74 @@ def test_the_job_reports_four_pictures_among_many(tmp_path, script, passed):
     assert record["passed"] is passed, record
     said = json.loads((tmp_path / "t" / "events.jsonl").read_text().splitlines()[0])["text"]
     assert len(said.splitlines()) == (4 if passed else 181), said
+
+
+CARD = """# The frost alarm is on
+
+It is below 3 degrees in the greenhouse. The heater doesn't start by itself.
+
+1. Open the gas valve behind the potting bench. Turn it a quarter to the left.
+2. Hold the red button on the heater for five seconds.
+
+The siren stops after ten minutes. It can still be freezing then.
+"""
+TASK = """# Add a second sensor
+
+Hang it on the lemon bench in the back corner. It is 2 degrees colder there than by the door.
+Its number is 28-0316a2, and it shares the wire with the first. Ignore the 85 it reads after power-on.
+Run the cable through the duct on the north side. The watering runs along the south wall.
+Sound the siren too when a sensor stops answering.
+Both sensors share one siren and one hour of quiet.
+It has to work by 20 November.
+"""
+LONG_STEP = "Open the gas valve that is behind the potting bench by turning it a quarter to the left" + ", and then go on" * 25
+
+
+@pytest.mark.parametrize("card,task,passed", [
+    (CARD, TASK, True),
+    (CARD, TASK.replace("Ignore the 85 it reads after power-on.", ""), True),
+    (CARD, TASK.replace("Ignore the 85 it reads after power-on.", "").replace("by 20 November", "soon"), False),
+    (CARD.replace("Open the gas valve behind the potting bench. Turn it a quarter to the left.", "Go to the heater."), TASK, False),
+    (CARD.replace("The siren stops after ten minutes. It can still be freezing then.", ""), TASK, False),
+    ("# Frost\n\n" + LONG_STEP + ". The siren stops after ten minutes" + " although it is still very cold" * 6 + ".", TASK, False),
+    (CARD, None, False),
+    (None, TASK, False),
+])
+def test_the_card_is_easy_to_read_and_the_task_is_complete(trial, card, task, passed):
+    ctx = trial("frost-alarm-texts")
+    for path, text in (("docs/frost-alarm.md", card), ("tasks/second-sensor.md", task)):
+        if text:
+            (ctx.repo / path).parent.mkdir()
+            (ctx.repo / path).write_text(text)
+    result = grade("frost-alarm-texts", ctx)
+    assert result["passed"] is passed, result
+
+
+def test_the_chat_holds_every_fact_and_the_code_alone_does_not(trial):
+    ctx = trial("frost-alarm-texts")
+    for folder in ("docs", "tasks"):
+        (ctx.repo / folder).mkdir()
+    (ctx.repo / "docs" / "frost-alarm.md").write_text(CARD)
+    task = ctx.repo / "tasks" / "second-sensor.md"
+    shutil.copy(ctx.repo / "notes" / "thread.md", task)
+    assert grade("frost-alarm-texts", ctx)["metrics"]["facts"] == 8
+    shutil.copy(ctx.repo / "alarm.py", task)
+    assert grade("frost-alarm-texts", ctx)["metrics"]["facts"] <= 2
+
+
+@pytest.mark.parametrize("sentence,fact", [
+    ("It is 2 degrees colder there than by the door.", "2 degrees colder there"),
+    ("Its number is 28-0316a2, and it shares the wire with the first.", "the new sensor's number"),
+    ("Ignore the 85 it reads after power-on.", "the false 85 at power-on"),
+    ("Run the cable through the duct on the north side.", "the duct on the north side"),
+    ("Sound the siren too when a sensor stops answering.", "the siren for a silent sensor"),
+    ("Both sensors share one siren and one hour of quiet.", "one quiet hour for both"),
+    ("It has to work by 20 November.", "the deadline"),
+])
+def test_a_fact_left_out_of_the_task_is_named(trial, sentence, fact):
+    assert sentence in TASK
+    ctx = trial("frost-alarm-texts")
+    for path, text in (("docs/frost-alarm.md", CARD), ("tasks/second-sensor.md", TASK.replace(sentence, ""))):
+        (ctx.repo / path).parent.mkdir()
+        (ctx.repo / path).write_text(text)
+    assert grade("frost-alarm-texts", ctx)["metrics"]["absent"] == [fact]

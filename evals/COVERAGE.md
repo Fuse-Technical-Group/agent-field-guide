@@ -104,7 +104,7 @@ Every rule of the field guide and the principles, with the state of its
 | TEST-FIRST, PROPORTIONATE | covered | [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [retry-patch-review](scenarios/retry-patch-review/) |
 | VELOCITY BATCHING | to do | |
-| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [handover-and-status](scenarios/handover-and-status/) |
+| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [frost-alarm-texts](scenarios/frost-alarm-texts/), [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/) |
