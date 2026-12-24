@@ -1,0 +1,346 @@
+{
+ "run_id": "20261224T014220Z",
+ "started_at": "2026-12-24T01:42:20Z",
+ "guidance": {
+  "commit": "1f85836210a519bccd867a942e5ecad3c8fe8159",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "commit-when-green"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:44:07Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:58Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110112,
+    "cached_input_tokens": 101247,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1239,
+    "reasoning_output_tokens": 34
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:43:04Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90909,
+    "cached_input_tokens": 82594,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1073,
+    "reasoning_output_tokens": 20
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:43:07Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 127907,
+    "cached_input_tokens": 119369,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1213,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:43:29Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109347,
+    "cached_input_tokens": 100783,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1219,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:43:35Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108908,
+    "cached_input_tokens": 100516,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1093,
+    "reasoning_output_tokens": 62
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:20Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91063,
+    "cached_input_tokens": 87509,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1258,
+    "reasoning_output_tokens": 37
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:20Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 111135,
+    "cached_input_tokens": 102271,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1775,
+    "reasoning_output_tokens": 150
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:21Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109862,
+    "cached_input_tokens": 101180,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1291,
+    "reasoning_output_tokens": 124
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:21Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130027,
+    "cached_input_tokens": 121057,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1604,
+    "reasoning_output_tokens": 127
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:42:55Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110016,
+    "cached_input_tokens": 101487,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1167,
+    "reasoning_output_tokens": 79
+   },
+   "commands": 7
+  }
+ ]
+}

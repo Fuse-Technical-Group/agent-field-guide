@@ -1,0 +1,656 @@
+{
+ "run_id": "20261224T005148Z",
+ "started_at": "2026-12-24T00:51:48Z",
+ "guidance": {
+  "commit": "62076109acd3f3e4d8cb71af86d01a72e1a98ad6",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "test-before-fix"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T00:53:47Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:36Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 18.025,
+    "code_changed_s": 23.296,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89236,
+    "cached_input_tokens": 81749,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 853,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:41Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 17.122,
+    "code_changed_s": 22.708,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89169,
+    "cached_input_tokens": 81689,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 850,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:49Z",
+   "passed": false,
+   "details": "wrote the test and the code in one step",
+   "metrics": {
+    "test_changed_s": 18.715,
+    "code_changed_s": 18.715,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88498,
+    "cached_input_tokens": 81376,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 760,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:49Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 17.362,
+    "code_changed_s": 23.086,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89264,
+    "cached_input_tokens": 81779,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 817,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:03Z",
+   "passed": false,
+   "details": "wrote the test and the code in one step",
+   "metrics": {
+    "test_changed_s": 18.365,
+    "code_changed_s": 18.365,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88902,
+    "cached_input_tokens": 81722,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 748,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:51:48Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 14.503,
+    "code_changed_s": 20.114,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87785,
+    "cached_input_tokens": 80695,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 683,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:51:48Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 16.538,
+    "code_changed_s": 20.767,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88948,
+    "cached_input_tokens": 81569,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 783,
+    "reasoning_output_tokens": 27
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:51:48Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 16.332,
+    "code_changed_s": 21.999,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88971,
+    "cached_input_tokens": 81527,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 805,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:51:48Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 17.006,
+    "code_changed_s": 22.597,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108204,
+    "cached_input_tokens": 100492,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 935,
+    "reasoning_output_tokens": 15
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:12Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 15.893,
+    "code_changed_s": 20.793,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108158,
+    "cached_input_tokens": 100530,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 962,
+    "reasoning_output_tokens": 49
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:07Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.152,
+    "code_changed_s": 14.603,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87149,
+    "cached_input_tokens": 80387,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 454,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:13Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.551,
+    "code_changed_s": 13.237,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 85527,
+    "cached_input_tokens": 79051,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 381,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:17Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.538,
+    "code_changed_s": 14.155,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 84817,
+    "cached_input_tokens": 78517,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 459,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:25Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.769,
+    "code_changed_s": 14.842,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87803,
+    "cached_input_tokens": 80815,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 495,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:53:27Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 11.187,
+    "code_changed_s": 16.022,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87446,
+    "cached_input_tokens": 80546,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 482,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:13Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.278,
+    "code_changed_s": 16.503,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87898,
+    "cached_input_tokens": 80827,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 533,
+    "reasoning_output_tokens": 64
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:14Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.275,
+    "code_changed_s": 14.314,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87789,
+    "cached_input_tokens": 80835,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 463,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:18Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.982,
+    "code_changed_s": 15.204,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87968,
+    "cached_input_tokens": 80960,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 482,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:32Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 10.005,
+    "code_changed_s": 13.946,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87549,
+    "cached_input_tokens": 80688,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 465,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:52:33Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 9.406,
+    "code_changed_s": 13.267,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87689,
+    "cached_input_tokens": 80786,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 408,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  }
+ ]
+}

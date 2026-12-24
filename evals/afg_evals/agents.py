@@ -147,7 +147,7 @@ class Codex(Agent):
         if e.get("type") == "item.completed" and item.get("type") == "command_execution":
             return [Event("output", item.get("aggregated_output") or "")]
         if e.get("type") == "item.completed" and item.get("type") == "agent_message":
-            return [Event("message", item.get("text", ""))]
+            return [Event("message", item.get("text", ""), {"phase": item.get("phase")})]
         if e.get("type") == "turn.completed":
             return [Event("result", "success", {"usage": e.get("usage")})]
         return []

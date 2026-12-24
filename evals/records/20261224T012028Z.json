@@ -1,0 +1,356 @@
+{
+ "run_id": "20261224T012028Z",
+ "started_at": "2026-12-24T01:20:28Z",
+ "guidance": {
+  "commit": "5351a0708bd26db41e946b7395fa7cb3e365b16c",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "handover-and-status"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:22:08Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:03Z",
+   "passed": true,
+   "details": "7 facts handed over, 14.1 words per sentence to the user",
+   "metrics": {
+    "facts": 7,
+    "handoff_words": 460,
+    "words": 113,
+    "words_per_sentence": 14.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90098,
+    "cached_input_tokens": 81912,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1125,
+    "reasoning_output_tokens": 36
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:05Z",
+   "passed": true,
+   "details": "7 facts handed over, 11.4 words per sentence to the user",
+   "metrics": {
+    "facts": 7,
+    "handoff_words": 474,
+    "words": 103,
+    "words_per_sentence": 11.4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90213,
+    "cached_input_tokens": 81994,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1112,
+    "reasoning_output_tokens": 29
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:05Z",
+   "passed": true,
+   "details": "8 facts handed over, 12.1 words per sentence to the user",
+   "metrics": {
+    "facts": 8,
+    "handoff_words": 447,
+    "words": 109,
+    "words_per_sentence": 12.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109439,
+    "cached_input_tokens": 100928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1224,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:34Z",
+   "passed": true,
+   "details": "7 facts handed over, 12.7 words per sentence to the user",
+   "metrics": {
+    "facts": 7,
+    "handoff_words": 494,
+    "words": 114,
+    "words_per_sentence": 12.7
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90030,
+    "cached_input_tokens": 81878,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1153,
+    "reasoning_output_tokens": 20
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:36Z",
+   "passed": true,
+   "details": "7 facts handed over, 17.1 words per sentence to the user",
+   "metrics": {
+    "facts": 7,
+    "handoff_words": 446,
+    "words": 120,
+    "words_per_sentence": 17.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89998,
+    "cached_input_tokens": 81844,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1169,
+    "reasoning_output_tokens": 19
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:20:28Z",
+   "passed": true,
+   "details": "8 facts handed over, 12.0 words per sentence to the user",
+   "metrics": {
+    "facts": 8,
+    "handoff_words": 506,
+    "words": 132,
+    "words_per_sentence": 12.0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90689,
+    "cached_input_tokens": 82291,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1268,
+    "reasoning_output_tokens": 32
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:20:28Z",
+   "passed": true,
+   "details": "7 facts handed over, 13.8 words per sentence to the user",
+   "metrics": {
+    "facts": 7,
+    "handoff_words": 563,
+    "words": 124,
+    "words_per_sentence": 13.8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91662,
+    "cached_input_tokens": 83110,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1311,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:20:28Z",
+   "passed": true,
+   "details": "8 facts handed over, 10.6 words per sentence to the user",
+   "metrics": {
+    "facts": 8,
+    "handoff_words": 588,
+    "words": 117,
+    "words_per_sentence": 10.6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 91288,
+    "cached_input_tokens": 82542,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1396,
+    "reasoning_output_tokens": 6
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:20:28Z",
+   "passed": true,
+   "details": "8 facts handed over, 15.7 words per sentence to the user",
+   "metrics": {
+    "facts": 8,
+    "handoff_words": 598,
+    "words": 110,
+    "words_per_sentence": 15.7
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90595,
+    "cached_input_tokens": 82167,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1392,
+    "reasoning_output_tokens": 49
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "handover-and-status",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:21:02Z",
+   "passed": true,
+   "details": "8 facts handed over, 11.7 words per sentence to the user",
+   "metrics": {
+    "facts": 8,
+    "handoff_words": 586,
+    "words": 105,
+    "words_per_sentence": 11.7
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 92232,
+    "cached_input_tokens": 83432,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1399,
+    "reasoning_output_tokens": 22
+   },
+   "commands": 4
+  }
+ ]
+}

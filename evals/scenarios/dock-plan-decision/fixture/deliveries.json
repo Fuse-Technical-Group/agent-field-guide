@@ -1,0 +1,7 @@
+[
+  {"id": "D-7709", "carrier": "Nordfrakt", "eta": "19:40", "pallets": 32},
+  {"id": "D-7710", "carrier": "Lund & Sons", "eta": "20:25", "pallets": 18},
+  {"id": "D-7713", "carrier": "Ferrous", "eta": "21:10", "pallets": 46},
+  {"id": "D-7714", "carrier": "Nordfrakt", "eta": "22:30", "pallets": 38},
+  {"id": "D-7716", "carrier": "Baltic Cold", "eta": "23:15", "pallets": 24}
+]

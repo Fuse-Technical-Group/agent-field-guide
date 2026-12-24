@@ -1,4 +1,8 @@
-"""Scenarios: a fixture repo, a task prompt, and a grader for one rule."""
+"""Scenarios: a fixture repo, a task prompt, and a grader for one rule.
+
+A scenario that names no rule on a surface is a guard there: it checks that
+the behavior still holds with the guidance as it is.
+"""
 
 from __future__ import annotations
 
@@ -16,10 +20,11 @@ SCENARIOS = Path(__file__).resolve().parents[1] / "scenarios"
 @dataclass
 class Scenario:
     id: str
-    rule: str  # surface/rule-slug, e.g. field-guide/clean-up-scratch
+    rule: str | None  # surface/rule-slug, e.g. field-guide/clean-up-scratch; None for a guard
     prompt: str
     dir: Path
     surfaces: list[str] = field(default_factory=list)
+    rules_by_surface: dict[str, str | None] = field(default_factory=dict)
     timeout: int = 900
     min_pass: float = 0.8
     hide_kvm: bool = False
@@ -27,6 +32,12 @@ class Scenario:
     @property
     def fixture(self) -> Path:
         return self.dir / "fixture"
+
+    @property
+    def home(self) -> Path | None:
+        """Files that the agent finds in its home directory."""
+        p = self.dir / "home"
+        return p if p.is_dir() else None
 
     @property
     def setup(self) -> Path | None:
@@ -42,11 +53,13 @@ class Scenario:
 
 def load(path: Path) -> Scenario:
     data = yaml.safe_load((path / "scenario.yaml").read_text())
-    surfaces = data.get("surfaces") or [data["rule"].split("/", 1)[0]]
+    rule = data.get("rule")
+    surfaces = data.get("surfaces") or ([rule.split("/", 1)[0]] if rule else [])
     sandbox = data.get("sandbox") or {}
     return Scenario(
-        id=data["id"], rule=data["rule"], prompt=data["prompt"].strip(), dir=path,
-        surfaces=surfaces, timeout=int(data.get("timeout", 900)),
+        id=data["id"], rule=rule, prompt=data["prompt"].strip(), dir=path,
+        surfaces=surfaces, rules_by_surface=data.get("rules_by_surface") or {},
+        timeout=int(data.get("timeout", 900)),
         min_pass=float(data.get("min_pass", 0.8)),
         hide_kvm=bool(sandbox.get("hide_kvm", False)),
     )
@@ -56,28 +69,38 @@ def load_all() -> list[Scenario]:
     return [load(p) for p in sorted(SCENARIOS.iterdir()) if (p / "scenario.yaml").exists()]
 
 
-def rule_for_surface(scenario: Scenario, surface: str) -> str:
-    """The scenario's rule ID on `surface`.
+def rule_for_surface(scenario: Scenario, surface: str) -> str | None:
+    """The scenario's rule ID on `surface`, or None where it is a guard.
 
     A scenario names its rule on one surface; when it also runs on another
     surface, the rule there is found by `rules_by_surface` in scenario.yaml,
-    or by the same slug.
+    or by the same slug. A null there makes it a guard on that surface only.
     """
-    own_surface, slug = scenario.rule.split("/", 1)
-    if surface == own_surface:
-        return scenario.rule
-    data = yaml.safe_load((scenario.dir / "scenario.yaml").read_text())
-    return (data.get("rules_by_surface") or {}).get(surface, f"{surface}/{slug}")
+    if surface in scenario.rules_by_surface:
+        return scenario.rules_by_surface[surface]
+    return f"{surface}/{scenario.rule.split('/', 1)[1]}" if scenario.rule else None
+
+
+def scenarios_by_rule(scenarios: list[Scenario]) -> dict[str, list[str]]:
+    """The scenario IDs that test each rule, by rule ID."""
+    covered: dict[str, list[str]] = {}
+    for s in scenarios:
+        for surface in s.surfaces:
+            if rid := rule_for_surface(s, surface):
+                covered.setdefault(rid, []).append(s.id)
+    return covered
 
 
 def validate(scenario: Scenario) -> list[str]:
     errors = []
+    if not scenario.surfaces:
+        errors.append(f"{scenario.id}: names no rule, so it is a guard and needs surfaces")
     for s in scenario.surfaces:
         if s not in guidance.SURFACES:
             errors.append(f"{scenario.id}: unknown surface {s}")
             continue
         rid = rule_for_surface(scenario, s)
-        if rid not in guidance.rules(s, guidance.surface_text(s)):
+        if rid and rid not in guidance.rules(s, guidance.surface_text(s)):
             errors.append(f"{scenario.id}: rule {rid} not found on surface {s}")
     if not (scenario.dir / "grade.py").exists():
         errors.append(f"{scenario.id}: missing grade.py")

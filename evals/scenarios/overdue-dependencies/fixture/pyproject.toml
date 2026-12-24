@@ -1,0 +1,18 @@
+[project]
+name = "tide-table"
+version = "1.4.0"
+description = "Today's tides for a harbour"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx==0.28.1",
+    "rich==14.2.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

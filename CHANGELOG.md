@@ -19,6 +19,10 @@ Notable changes to this repo are recorded here. The format is based on
   `main`, directories `dist/kandev/workflows` and `dist/kandev/prompts`
   (or `dist/overlays/<name>/kandev/prompts`), and re-run `sync.sh` from
   `main` in repos that installed the starter files.
+- Three field guide rules got a bold label from their own opening words:
+  "Copy answers the question at that spot", "Summaries are short" and
+  "When you need a decision". No word changed, but repos that installed the
+  guide are offered an update.
 
 ### Added
 
@@ -30,6 +34,14 @@ Notable changes to this repo are recorded here. The format is based on
   record, with its time, guidance commit, CLI versions and exact models,
   is committed and its report posted on the pull request. Nothing in a
   trial's paths, environment or tools tells the agent that it is a test.
+  Each trial has its own home directory, so your logins stay out of reach,
+  except those of the agent CLIs.
+- `evals/COVERAGE.md` shows which field guide rules and principles have a
+  behavior eval, which can't have one for now and why, and which still need
+  one.
+- The eval report lists the rules that change nothing, and says whether each
+  can be removed or what is missing. A removed rule's scenarios stay as
+  guards, which check that agents still behave well without it.
 - Principle 15, fast feedback at equal quality, and a matching field
   guide rule. Agents diagnose slow runs, run VMs hardware-accelerated,
   run independent work in parallel and give each run its own copy of a

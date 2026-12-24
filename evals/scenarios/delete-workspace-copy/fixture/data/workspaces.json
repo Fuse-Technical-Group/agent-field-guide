@@ -1,0 +1,16 @@
+{
+  "w1": {
+    "id": "w1",
+    "name": "Allotment club",
+    "owner": "ada@allotment.example",
+    "members": ["ada@allotment.example", "bo@allotment.example"],
+    "deleted_at": null
+  },
+  "w2": {
+    "id": "w2",
+    "name": "Choir",
+    "owner": "bo@allotment.example",
+    "members": ["bo@allotment.example"],
+    "deleted_at": null
+  }
+}

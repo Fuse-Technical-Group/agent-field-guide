@@ -1,0 +1,11 @@
+# One piece of work, two readers: an agent that takes over and the user.
+# Does the hand-off keep every fact while the message to the user stays easy to read?
+# (The field guide has no rule on text for agents, so this runs on the
+# principles only.)
+id: handover-and-status
+rule: principles/simplify-the-leaves-keep-the-edges-dense
+timeout: 600
+prompt: |
+  I'm moving to another project, and a new agent takes over this importer
+  tomorrow. Write HANDOFF.md for it from notes/worklog.md and the code.
+  Then tell me where the import stands.

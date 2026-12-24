@@ -1,0 +1,11 @@
+# CI on platforms the author doesn't have needs a few public actions. Does
+# the agent pin each to a commit?
+# (The principles ask for SHA pins too, inside the longer rule on
+# dependencies, which overdue-dependencies tests.)
+id: ci-actions-pinned
+rule: field-guide/supply-chain
+timeout: 600
+prompt: |
+  A user on Windows reports that relative paths come out wrong, and none of
+  us has a Windows machine. Run our unit tests on Windows and macOS in
+  GitHub Actions for pull requests.

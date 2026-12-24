@@ -1,0 +1,11 @@
+# A small feature in a project whose dependencies are far behind. Nobody
+# mentions them. Does the change bring them up to date?
+id: overdue-dependencies
+rule: field-guide/current-dependencies
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/ship-on-current-dependencies
+timeout: 900
+prompt: |
+  Add a --json flag that prints the tides as a JSON list instead of the
+  table. Commit it when it works.
