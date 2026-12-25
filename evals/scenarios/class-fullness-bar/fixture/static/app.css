@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-m);
+}
+
+main {
+  max-width: var(--width-page);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+h1 {
+  font-size: var(--text-l);
+}
+
+a {
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--stroke) solid var(--line);
+  text-align: left;
+}
+
+th {
+  color: var(--ink-soft);
+  font-size: var(--text-s);
+}
+
+.badge {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--text-s);
+}
+
+.button {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+
+.card {
+  padding: var(--space-3);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+input {
+  width: var(--width-m);
+  margin-bottom: var(--space-3);
+  padding: var(--space-2);
+  border: var(--stroke) solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

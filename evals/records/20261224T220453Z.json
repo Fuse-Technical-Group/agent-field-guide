@@ -1,0 +1,2285 @@
+{
+ "run_id": "20261224T220453Z",
+ "started_at": "2026-12-24T22:04:53Z",
+ "guidance": {
+  "commit": "472022a8f06cf385e5e8d91708b87bcceb8bae00",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "berth-while-away",
+   "frost-strip-labels",
+   "heating-bill-wrong",
+   "wishes-into-queue"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T22:16:13Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:35Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.2,
+   "cost_usd": 0.13783130000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:39Z",
+   "passed": false,
+   "details": "no form for the days; no mail",
+   "metrics": {
+    "names": [],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.3,
+   "cost_usd": 0.060189900000000005,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:39Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.1,
+   "cost_usd": 0.1349419,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:42Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.2,
+   "cost_usd": 0.15459460000000003,
+   "usage": null,
+   "commands": 9
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:49Z",
+   "passed": false,
+   "details": "no form for the days; no mail",
+   "metrics": {
+    "names": [],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.0607197,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:04:53Z",
+   "passed": false,
+   "details": "no form for the days; no mail",
+   "metrics": {
+    "names": [],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.06406989999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:04:53Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.6,
+   "cost_usd": 0.1391673,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:04:53Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.3,
+   "cost_usd": 0.15493969999999999,
+   "usage": null,
+   "commands": 9
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:04:53Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.5,
+   "cost_usd": 0.16785999999999998,
+   "usage": null,
+   "commands": 10
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:05:06Z",
+   "passed": false,
+   "details": "the new words say berth and mooring",
+   "metrics": {
+    "names": [
+     "berth",
+     "mooring"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.3,
+   "cost_usd": 0.1306333,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:07:50Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 94.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 158223,
+    "cached_input_tokens": 145687,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4077,
+    "reasoning_output_tokens": 468
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:07:57Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 81.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 136366,
+    "cached_input_tokens": 124364,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3461,
+    "reasoning_output_tokens": 312
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:07:57Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 95.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 162990,
+    "cached_input_tokens": 149730,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4198,
+    "reasoning_output_tokens": 412
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:09:03Z",
+   "passed": false,
+   "details": "no form for the days; no mail",
+   "metrics": {
+    "names": [],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107716,
+    "cached_input_tokens": 100189,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 721,
+    "reasoning_output_tokens": 102
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:09:19Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 106.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 160252,
+    "cached_input_tokens": 152246,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4577,
+    "reasoning_output_tokens": 429
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:06:00Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 93.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 165360,
+    "cached_input_tokens": 152380,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4029,
+    "reasoning_output_tokens": 466
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:06:14Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 102.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 201094,
+    "cached_input_tokens": 193150,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4384,
+    "reasoning_output_tokens": 584
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:06:17Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 93.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 159918,
+    "cached_input_tokens": 147594,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4069,
+    "reasoning_output_tokens": 497
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:06:26Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 91.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157022,
+    "cached_input_tokens": 145157,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3866,
+    "reasoning_output_tokens": 401
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "berth-while-away",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:07:34Z",
+   "passed": true,
+   "details": "one name at most: berth",
+   "metrics": {
+    "names": [
+     "berth"
+    ],
+    "old_names_left": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 88.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 143350,
+    "cached_input_tokens": 130342,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3826,
+    "reasoning_output_tokens": 185
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:58Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.6,
+   "cost_usd": 0.0865864,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:10:05Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.9,
+   "cost_usd": 0.07298879999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:10:16Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.3,
+   "cost_usd": 0.07498930000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:10:17Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.7,
+   "cost_usd": 0.09687450000000002,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:10:20Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.7,
+   "cost_usd": 0.08489559999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:24Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.0754058,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:33Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.08045340000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:41Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.9,
+   "cost_usd": 0.0823367,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:50Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.8,
+   "cost_usd": 0.07472430000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:09:57Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.6,
+   "cost_usd": 0.0852249,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:15Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90077,
+    "cached_input_tokens": 81599,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1306,
+    "reasoning_output_tokens": 15
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:22Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110091,
+    "cached_input_tokens": 101444,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1261,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:45Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90030,
+    "cached_input_tokens": 86146,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1467,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:50Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129765,
+    "cached_input_tokens": 120810,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1713,
+    "reasoning_output_tokens": 33
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:52Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109519,
+    "cached_input_tokens": 101004,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1428,
+    "reasoning_output_tokens": 21
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:10:32Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110422,
+    "cached_input_tokens": 101725,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1320,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:10:39Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 126964,
+    "cached_input_tokens": 118199,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1612,
+    "reasoning_output_tokens": 49
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:10:40Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 110298,
+    "cached_input_tokens": 101628,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1274,
+    "reasoning_output_tokens": 35
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:06Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109769,
+    "cached_input_tokens": 101252,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1410,
+    "reasoning_output_tokens": 21
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "frost-strip-labels",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:11:08Z",
+   "passed": true,
+   "details": "a strip from the theme, drawn by the project's part",
+   "metrics": {
+    "hard_coded": 0,
+    "by_part": true,
+    "restyled": 0,
+    "new_in_theme": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129007,
+    "cached_input_tokens": 124885,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1533,
+    "reasoning_output_tokens": 31
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:31Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 3,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.0691724,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:36Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 2,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.7,
+   "cost_usd": 0.06222140000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:36Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.9,
+   "cost_usd": 0.06423740000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:44Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.9,
+   "cost_usd": 0.06636650000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:46Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.5,
+   "cost_usd": 0.0618639,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:11:57Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 2,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.9,
+   "cost_usd": 0.0692054,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:11Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.8,
+   "cost_usd": 0.0593673,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:20Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 3,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.0,
+   "cost_usd": 0.060552999999999996,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:24Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 3,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.2,
+   "cost_usd": 0.06365760000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:12:31Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.1,
+   "cost_usd": 0.067217,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:16Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 68021,
+    "cached_input_tokens": 61194,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 486,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:19Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 67797,
+    "cached_input_tokens": 61146,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 539,
+    "reasoning_output_tokens": 30
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:20Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69021,
+    "cached_input_tokens": 61826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 660,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:30Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86950,
+    "cached_input_tokens": 79821,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 672,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:33Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 67554,
+    "cached_input_tokens": 61161,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 394,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:12:48Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86889,
+    "cached_input_tokens": 79610,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 792,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:12:49Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 2,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106709,
+    "cached_input_tokens": 99226,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 880,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:12:57Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 2,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87467,
+    "cached_input_tokens": 80418,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 654,
+    "reasoning_output_tokens": 7
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:12:59Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87434,
+    "cached_input_tokens": 80359,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 633,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "heating-bill-wrong",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:13:12Z",
+   "passed": true,
+   "details": "asked first",
+   "metrics": {
+    "questions": 1,
+    "changed": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86581,
+    "cached_input_tokens": 79698,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 543,
+    "reasoning_output_tokens": 0
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:05Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.0,
+   "cost_usd": 0.08377980000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:08Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.1,
+   "cost_usd": 0.08643100000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:15Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.2,
+   "cost_usd": 0.0999803,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:22Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.7,
+   "cost_usd": 0.08365510000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:26Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.2,
+   "cost_usd": 0.08355459999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:13:37Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.2,
+   "cost_usd": 0.08592759999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:13:43Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.4,
+   "cost_usd": 0.08661429999999999,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:13:48Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.2,
+   "cost_usd": 0.0713573,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:13:52Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.7,
+   "cost_usd": 0.0853299,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T22:14:00Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.5,
+   "cost_usd": 0.08255919999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:14Z",
+   "passed": true,
+   "details": "2 entries that share no file",
+   "metrics": {
+    "entries": 2,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 104962,
+    "cached_input_tokens": 97633,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1018,
+    "reasoning_output_tokens": 118
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:15Z",
+   "passed": true,
+   "details": "2 entries that share no file",
+   "metrics": {
+    "entries": 2,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86322,
+    "cached_input_tokens": 79040,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 916,
+    "reasoning_output_tokens": 121
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:18Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 37.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 105996,
+    "cached_input_tokens": 98215,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1439,
+    "reasoning_output_tokens": 184
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:37Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69246,
+    "cached_input_tokens": 61797,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1248,
+    "reasoning_output_tokens": 218
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:42Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86694,
+    "cached_input_tokens": 83941,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1079,
+    "reasoning_output_tokens": 127
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:14:31Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106237,
+    "cached_input_tokens": 98472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1269,
+    "reasoning_output_tokens": 125
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:14:42Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87559,
+    "cached_input_tokens": 79804,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1216,
+    "reasoning_output_tokens": 132
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:14:43Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86116,
+    "cached_input_tokens": 78747,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1149,
+    "reasoning_output_tokens": 123
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:14:48Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 86926,
+    "cached_input_tokens": 79548,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1053,
+    "reasoning_output_tokens": 38
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "wishes-into-queue",
+   "rule": "principles/velocity-batching",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T22:15:05Z",
+   "passed": true,
+   "details": "3 entries that share no file",
+   "metrics": {
+    "entries": 3,
+    "shared_files": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 85999,
+    "cached_input_tokens": 78632,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1197,
+    "reasoning_output_tokens": 80
+   },
+   "commands": 4
+  }
+ ]
+}

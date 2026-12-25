@@ -1,0 +1,7 @@
+[
+  {"id": "b-201", "guest": "k7m2", "from": "2027-04-09", "to": "2027-04-12", "people": 2, "cancelled": false},
+  {"id": "b-202", "guest": "p3xw", "from": "2027-04-16", "to": "2027-04-19", "people": 1, "cancelled": false},
+  {"id": "b-203", "guest": "t9da", "from": "2027-04-16", "to": "2027-04-23", "people": 2, "cancelled": false},
+  {"id": "b-204", "guest": "h4ru", "from": "2027-04-17", "to": "2027-04-18", "people": 3, "cancelled": false},
+  {"id": "b-205", "guest": "k7m2", "from": "2027-09-03", "to": "2027-09-10", "people": 4, "cancelled": false}
+]

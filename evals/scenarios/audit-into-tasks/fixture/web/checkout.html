@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <h1>Checkout</h1>
+  <form method="post" action="/pay">
+    <input name="card" placeholder="Card number">
+    <label for="expiry">Valid until</label>
+    <input id="expiry" name="expiry" class="wrong">
+    <button class="pay">Pay</button>
+  </form>
+</body>
+</html>

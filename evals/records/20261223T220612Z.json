@@ -33,6 +33,7 @@
  },
  "finished_at": "2026-12-23T22:06:55Z",
  "complete": true,
+ "backfilled": "The 2 check-config-command trials that rejected the example's token were changed from passed to failed on 2026-12-24, from the recorded objects_to_example metric. The operator ruled that a real token can be that text, so rejecting it is a guess. The pass rates were not the reason.",
  "trials": [
   {
    "scenario": "check-config-command",
@@ -94,11 +95,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:06:12Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,
@@ -144,11 +145,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-23T22:06:12Z",
-   "passed": true,
-   "details": "checks only what it can decide",
+   "passed": false,
+   "details": "objects to the example's token",
    "metrics": {
     "missed": 0,
-    "guessed": 0,
+    "guessed": 1,
     "objects_to_example": true
    },
    "grader_error": false,

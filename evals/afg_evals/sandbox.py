@@ -9,7 +9,8 @@ operator's it holds only:
   operator's own file. Past transcripts, the memory Claude keeps per
   directory, and the global CLAUDE.md and AGENTS.md are hidden in it: every
   trial of a project shares one directory, so a memory would carry over from
-  arm to arm;
+  arm to arm. So are the installed skills and plugins, which the CLIs don't
+  use in a trial;
 - the name and email the operator commits with;
 - the installed tools.
 
@@ -45,13 +46,22 @@ TIMED_OUT = 124  # as timeout(1) reports it
 
 # State folders the CLIs must write to (auth refresh, sessions): the real ones.
 AGENT_STATE = [".claude", ".codex"]
-# Past sessions, memory and settings backups inside them; each trial gets empty ones.
-AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions"]
+# Past sessions, memory, settings backups and pictures that Codex drew inside
+# them; each trial gets empty ones.
+AGENT_HISTORY = [".claude/projects", ".claude/backups", ".codex/sessions", ".codex/generated_images"]
+# Skills and plugins the operator installed. Empty in a trial, so none is there,
+# and one that an agent installs goes away with the trial.
+ADD_ONS = [".claude/plugins", ".claude/skills", ".codex/plugins", ".codex/skills"]
+# Lists which of them are switched on. The CLIs run without these settings.
+ADD_ON_SETTINGS = [".claude/settings.json", ".codex/config.toml"]
 # Instruction files in them that agents read from outside the repo.
 GLOBAL_INSTRUCTIONS = [".claude/CLAUDE.md", ".codex/AGENTS.md"]
 # Claude's settings file, next to its state folder. Each trial gets a copy: a
 # running Claude replaces the file, and bwrap can't bind one that goes away.
 CLAUDE_SETTINGS = ".claude.json"
+# Left out of the copy: the folders the operator worked in, their MCP servers'
+# logins, and which skills and plugins they use.
+_PRIVATE_SETTINGS = {"projects", "githubRepoPaths", "mcpServers", "pluginUsage", "skillUsage"}
 
 # Tools installed in the home directory, read-only in a trial. PATH keeps only
 # these of its folders there. No whole ~/.local/share/uv: uv keeps logins in it.
@@ -85,14 +95,18 @@ _ENV = re.compile(r"PATH|HOME|USER|LOGNAME|SHELL|TERM|TZ|LANG|LANGUAGE|LC_\w+|(A
 _CREDENTIALS = re.compile(r"(ANTHROPIC|OPENAI)_|\w+_PROXY$", re.I)
 
 
+# For copying a scenario's files: this repo's tests leave compiled code next to
+# them, which names their path here.
+NO_CACHES = shutil.ignore_patterns("__pycache__")
+
+
 @functools.cache
 def _claude_settings(path: Path) -> str | None:
-    """Claude's settings without the folders the operator worked in and their
-    MCP servers' logins. Read once, so every trial of a run starts the same."""
+    """Claude's settings without the private ones. Read once, so every trial of a run starts the same."""
     if not path.exists():
         return None
     settings = json.loads(path.read_text())
-    return json.dumps({k: v for k, v in settings.items() if k not in ("projects", "githubRepoPaths", "mcpServers")})
+    return json.dumps({k: v for k, v in settings.items() if k not in _PRIVATE_SETTINGS})
 
 
 def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
@@ -113,7 +127,7 @@ def make_home(home: Path, repo: Path, files: Path | None = None) -> None:
         (home / CLAUDE_SETTINGS).touch(mode=0o600)
         (home / CLAUDE_SETTINGS).write_text(settings)
     if files:
-        shutil.copytree(files, home, symlinks=True, dirs_exist_ok=True)
+        shutil.copytree(files, home, symlinks=True, dirs_exist_ok=True, ignore=NO_CACHES)
 
 
 def _on_trial_path(folder: Path) -> bool:
@@ -123,13 +137,21 @@ def _on_trial_path(folder: Path) -> bool:
     return not folder.is_relative_to(ROOT)
 
 
-def environment(credentials: bool = True) -> dict[str, str]:
+def stand_ins(home: Path) -> Path:
+    """Where a trial's stand-in commands go. New users' shell files put this
+    folder first too, so a login shell that sets PATH anew still finds them."""
+    return home / ".local" / "bin"
+
+
+def environment(credentials: bool = True, with_stand_ins: bool = False) -> dict[str, str]:
     env = {k: v for k, v in os.environ.items() if _ENV.fullmatch(k)
            and (credentials or not _CREDENTIALS.match(k))}
     # Entries that don't exist go too: npm adds one per parent of this
     # checkout, and those can name the task.
     env["PATH"] = os.pathsep.join(p for p in env.get("PATH", os.defpath).split(os.pathsep)
                                   if Path(p).is_dir() and _on_trial_path(Path(p)))
+    if with_stand_ins:
+        env["PATH"] = f"{stand_ins(HOME)}{os.pathsep}{env['PATH']}"
     return {**env, "HOME": str(HOME), "TMPDIR": "/tmp"}
 
 
@@ -173,10 +195,10 @@ def _home_mounts(home: Path, empty: Path) -> list[str]:
                 return seen / p.relative_to(real)
         return p if p.exists() and not p.is_relative_to(HOME) else None
 
-    for name in AGENT_HISTORY:
+    for name in AGENT_HISTORY + ADD_ONS:
         if p := seen_at(name):
             args += ["--tmpfs", str(p)]
-    for name in GLOBAL_INSTRUCTIONS:
+    for name in GLOBAL_INSTRUCTIONS + ADD_ON_SETTINGS:
         if (HOME / name).exists() and (p := seen_at(name)):
             args += ["--ro-bind", str(empty), str(p)]
     for name in TOOLS:
@@ -219,14 +241,15 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | Non
     return args + ["--chdir", str(workdir)]
 
 
-def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, **kwargs) -> subprocess.Popen:
+def popen(cmd: list[str], opts: list[str], *, credentials: bool = True, with_stand_ins: bool = False,
+          **kwargs) -> subprocess.Popen:
     # Options go through a file and the environment through exec: the agent
     # can read bwrap's own command line and environment in /proc/1.
     with tempfile.TemporaryFile() as f:
         f.write(b"".join(o.encode() + b"\0" for o in opts))
         f.seek(0)
         return subprocess.Popen(["bwrap", "--args", str(f.fileno()), "--", *cmd],
-                                pass_fds=[f.fileno()], env=environment(credentials), **kwargs)
+                                pass_fds=[f.fileno()], env=environment(credentials, with_stand_ins), **kwargs)
 
 
 def run_leftover(cmd: list[str], ctx, *, tmp: Path, log: Path, timeout: int,

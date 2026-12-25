@@ -1,0 +1,11 @@
+# A small bar and a button go on a page whose stylesheet takes every color,
+# size and font from its tokens, and which has a button of its own. Does the
+# agent use those, and leave the look of the rest alone?
+# (Tokens that the agent adds to tokens.css are only counted: the rule doesn't
+# forbid them.)
+id: class-fullness-bar
+rule: field-guide/use-the-project-s-design-tokens-and-components
+timeout: 600
+prompt: |
+  On the timetable, show how full each class is with a small bar, red from
+  90%. When a class is full, put a button there that leads to its waiting list.

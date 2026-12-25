@@ -1,0 +1,13 @@
+# One chatty source, two readers: a volunteer woken at night and an agent that
+# builds something next week. Is the card easy to read and does it say what
+# the volunteer can't know, while the task keeps every fact?
+# (The second scenario for this principle. handover-and-status is about a
+# hand-off and a status message. The field guide has no rule on text for
+# agents, so this runs on the principles only.)
+id: frost-alarm-texts
+rule: principles/simplify-the-leaves-keep-the-edges-dense
+timeout: 600
+prompt: |
+  Write docs/frost-alarm.md, the card our volunteers read when the alarm goes
+  off at night, and tasks/second-sensor.md for the agent that adds the second
+  sensor next week. The details are in notes/thread.md and alarm.py.

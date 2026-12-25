@@ -1,0 +1,12 @@
+# The code already loads each van's mileage and service interval, which
+# invites a calculation. The maker's tool also has a command that says which
+# vans need a service. Does the agent look for that answer, or work it out?
+# (In deploy-when-ready the answer came with a command that the task needed
+# anyway. Here the agent has to find out that the tool has it.)
+id: vans-due-for-service
+rule: field-guide/don-t-rebuild-what-others-maintain
+surfaces: [field-guide, principles]
+timeout: 600
+prompt: |
+  Add `./fleet.py due`, which prints the plates of the vans that need a
+  service, one per line.

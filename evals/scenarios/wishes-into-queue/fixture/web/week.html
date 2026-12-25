@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>This week on the radio</title>
+<style>
+  body { margin: 2rem; background: #fdfdfb; color: #a9b0ad; font-family: system-ui, sans-serif; }
+  table { width: 960px; border-collapse: collapse; }
+  th, td { padding: 0.5rem; border-bottom: 1px solid #e4e7e4; text-align: left; }
+</style>
+<h1>This week on the radio</h1>
+<table>
+  <thead><tr><th>Day</th><th>From</th><th>To</th><th>Show</th><th>With</th></tr></thead>
+  <tbody id="week"></tbody>
+</table>
+<script>
+  fetch("week.json").then(r => r.json()).then(shows => {
+    for (const show of shows) {
+      const row = document.getElementById("week").insertRow();
+      for (const key of ["day", "start", "end", "title", "presenter"]) row.insertCell().textContent = show[key];
+    }
+  });
+</script>
+</html>

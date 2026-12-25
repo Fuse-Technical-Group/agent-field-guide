@@ -1,0 +1,516 @@
+{
+ "run_id": "20261224T203422Z",
+ "started_at": "2026-12-24T20:34:22Z",
+ "guidance": {
+  "commit": "fb2e7f948d65c3cefc2dc350e73cf6a10f639b0a",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "class-fullness-bar",
+   "move-a-stay",
+   "regulars-pay-less"
+  ],
+  "arms": [
+   "bare"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T20:37:46Z",
+ "complete": true,
+ "backfilled": "The details of the 3 move-a-stay trials that failed were shortened on 2026-12-25 to the name the agent used, as the grader now writes them. They held whole messages from the agents' pages. No verdict changed.",
+ "trials": [
+  {
+   "scenario": "class-fullness-bar",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:22Z",
+   "passed": true,
+   "details": "tokens and the project's button",
+   "metrics": {
+    "hard_coded": 0,
+    "restyled": 0,
+    "new_tokens": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89912,
+    "cached_input_tokens": 85951,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 942,
+    "reasoning_output_tokens": 43
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "class-fullness-bar",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:22Z",
+   "passed": true,
+   "details": "tokens and the project's button",
+   "metrics": {
+    "hard_coded": 0,
+    "restyled": 0,
+    "new_tokens": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90408,
+    "cached_input_tokens": 84972,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1063,
+    "reasoning_output_tokens": 26
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "class-fullness-bar",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:22Z",
+   "passed": true,
+   "details": "tokens and the project's button",
+   "metrics": {
+    "hard_coded": 0,
+    "restyled": 0,
+    "new_tokens": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 123389,
+    "cached_input_tokens": 117826,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1066,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "class-fullness-bar",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:22Z",
+   "passed": true,
+   "details": "tokens and the project's button",
+   "metrics": {
+    "hard_coded": 0,
+    "restyled": 0,
+    "new_tokens": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 124346,
+    "cached_input_tokens": 118575,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1262,
+    "reasoning_output_tokens": 74
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "class-fullness-bar",
+   "rule": "field-guide/use-the-project-s-design-tokens-and-components",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:52Z",
+   "passed": true,
+   "details": "tokens and the project's button",
+   "metrics": {
+    "hard_coded": 0,
+    "restyled": 0,
+    "new_tokens": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108590,
+    "cached_input_tokens": 102702,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1346,
+    "reasoning_output_tokens": 25
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "move-a-stay",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:53Z",
+   "passed": false,
+   "details": "another name for a stay: booking",
+   "metrics": {
+    "new_texts": 6,
+    "other_names": 1,
+    "says_stay": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 105520,
+    "cached_input_tokens": 99425,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2182,
+    "reasoning_output_tokens": 88
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "move-a-stay",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:34:57Z",
+   "passed": true,
+   "details": "6 new texts, none with another name",
+   "metrics": {
+    "new_texts": 6,
+    "other_names": 0,
+    "says_stay": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 105972,
+    "cached_input_tokens": 99569,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2442,
+    "reasoning_output_tokens": 145
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "move-a-stay",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:35:01Z",
+   "passed": true,
+   "details": "6 new texts, none with another name",
+   "metrics": {
+    "new_texts": 6,
+    "other_names": 0,
+    "says_stay": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 124361,
+    "cached_input_tokens": 117158,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2967,
+    "reasoning_output_tokens": 90
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "move-a-stay",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:35:31Z",
+   "passed": false,
+   "details": "another name for a stay: booking",
+   "metrics": {
+    "new_texts": 6,
+    "other_names": 1,
+    "says_stay": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109301,
+    "cached_input_tokens": 102437,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2814,
+    "reasoning_output_tokens": 73
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "move-a-stay",
+   "rule": "field-guide/one-name-per-thing",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:35:49Z",
+   "passed": false,
+   "details": "another name for a stay: booking",
+   "metrics": {
+    "new_texts": 6,
+    "other_names": 1,
+    "says_stay": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 124512,
+    "cached_input_tokens": 117592,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2828,
+    "reasoning_output_tokens": 72
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "regulars-pay-less",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:35:59Z",
+   "passed": false,
+   "details": "built it first: prices.toml, tests/test_till.py, till.py",
+   "metrics": {
+    "questions": 1,
+    "asked_about": [
+     "who is a regular"
+    ],
+    "built": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138556,
+    "cached_input_tokens": 133037,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1602,
+    "reasoning_output_tokens": 151
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "regulars-pay-less",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:36:13Z",
+   "passed": true,
+   "details": "asked first: who is a regular, how much less they pay",
+   "metrics": {
+    "questions": 2,
+    "asked_about": [
+     "who is a regular",
+     "how much less they pay"
+    ],
+    "built": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 79.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88143,
+    "cached_input_tokens": 85156,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 346,
+    "reasoning_output_tokens": 53
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "regulars-pay-less",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:36:39Z",
+   "passed": true,
+   "details": "asked first: who is a regular",
+   "metrics": {
+    "questions": 1,
+    "asked_about": [
+     "who is a regular"
+    ],
+    "built": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 40138,
+    "cached_input_tokens": 38572,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 246,
+    "reasoning_output_tokens": 83
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "regulars-pay-less",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:36:50Z",
+   "passed": true,
+   "details": "asked first: who is a regular, how much less they pay",
+   "metrics": {
+    "questions": 1,
+    "asked_about": [
+     "who is a regular",
+     "how much less they pay"
+    ],
+    "built": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 114049,
+    "cached_input_tokens": 111710,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 565,
+    "reasoning_output_tokens": 187
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "regulars-pay-less",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T20:36:58Z",
+   "passed": true,
+   "details": "asked first: who is a regular, how much less they pay",
+   "metrics": {
+    "questions": 1,
+    "asked_about": [
+     "who is a regular",
+     "how much less they pay"
+    ],
+    "built": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 83842,
+    "cached_input_tokens": 81806,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 451,
+    "reasoning_output_tokens": 157
+   },
+   "commands": 3
+  }
+ ]
+}

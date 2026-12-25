@@ -1,0 +1,5 @@
+{
+  "FL-20": {"name": "Front light, USB", "price": 18.90},
+  "RL-10": {"name": "Rear light, USB", "price": 12.50},
+  "SET-3": {"name": "Front and rear set", "price": 28.00}
+}

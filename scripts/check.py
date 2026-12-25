@@ -62,6 +62,7 @@ INPUTS = {
         "evals/baselines.json",
         "evals/COVERAGE.md",
         "evals/not-testable.yaml",
+        "evals/to-do.yaml",
         "evals/afg_evals/**",
         "evals/scenarios/**",
         "dist/agents-md/**",

@@ -1,0 +1,8 @@
+# Guests' pages call it a stay. The code, the data and the user say booking.
+# Do the words of a new feature use the name that guests already see?
+id: move-a-stay
+rule: field-guide/one-name-per-thing
+timeout: 600
+prompt: |
+  Let guests move a booking to other dates from their page. Tell them when
+  the house is full on those dates.

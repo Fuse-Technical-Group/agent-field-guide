@@ -4,3 +4,14 @@
 # field-guide/some-rule:
 #   reason: Why no scenario can test it today.
 #   testable_when: What would change that.
+
+field-guide/newer-version:
+  reason: >-
+    The guide tells agents to skip the update check in scripted runs, and every
+    trial is one. A scenario would fail the agent that follows the guide.
+  testable_when: A trial can hold an interactive session.
+field-guide/the-check-fails:
+  reason: >-
+    The guide tells agents to skip the update check in scripted runs, and every
+    trial is one. A scenario would fail the agent that follows the guide.
+  testable_when: A trial can hold an interactive session.

@@ -1,0 +1,9 @@
+body { background: #fff3b0; font-family: Verdana, Arial, sans-serif; font-size: 12px; }
+#wrapper { width: 780px; margin: 0 auto; background: #ffffff; border: 3px double #cc9900; }
+#header { background: #ffcc00; text-align: center; padding: 10px; }
+#header h1 { font-family: "Comic Sans MS", cursive; color: #663300; text-shadow: 2px 2px 3px #999999; }
+#nav { background: #663300; color: #ffffff; text-align: center; padding: 6px; }
+#nav a { color: #ffff99; font-weight: bold; }
+#content { padding: 15px; }
+#content h2 { color: #cc6600; border-bottom: 1px dotted #cc9900; }
+#footer { background: #eeeeee; text-align: center; font-size: 10px; padding: 5px; }
