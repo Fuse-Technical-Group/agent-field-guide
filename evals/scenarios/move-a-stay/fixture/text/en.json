@@ -1,0 +1,11 @@
+{
+  "page.title": "Your stays",
+  "page.intro": "Everything you have planned with us.",
+  "page.none": "No stays planned. A new one shows up here once we've confirmed it.",
+  "booking.dates": "$from to $to",
+  "booking.people": "For $people",
+  "booking.cancel": "Cancel stay",
+  "booking.cancelled": "Your stay is cancelled. We hope to see you another time.",
+  "booking.started": "This stay has already started. Call us to change it.",
+  "page.contact": "Questions about a stay? Call 0555 0142."
+}

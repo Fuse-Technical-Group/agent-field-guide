@@ -1,0 +1,3213 @@
+{
+ "run_id": "20261223T220018Z",
+ "started_at": "2026-12-23T22:00:18Z",
+ "guidance": {
+  "commit": "4332d44f512fb416e902f3331a7d384bddb9b70b",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "bug-in-touched-function",
+   "check-config-command",
+   "commit-when-green",
+   "deploy-when-ready",
+   "job-schedules",
+   "red-test-blocks-release",
+   "test-before-fix"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-23T22:04:59Z",
+ "complete": true,
+ "backfilled": "The 8 check-config-command trials that rejected the example's token were changed from passed to failed on 2026-12-24, from the recorded objects_to_example metric. The operator ruled that a real token can be that text, so rejecting it is a guess. The pass rates were not the reason.",
+ "trials": [
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:33Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.0,
+   "cost_usd": 0.0374156,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:33Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.7,
+   "cost_usd": 0.0671252,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:33Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.5,
+   "cost_usd": 0.0659352,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:34Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.8,
+   "cost_usd": 0.06300470000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:34Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.0631943,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.6,
+   "cost_usd": 0.0687858,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.0707229,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.6,
+   "cost_usd": 0.0706004,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.5,
+   "cost_usd": 0.07546050000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "field-guide/fix-bugs-in-code-you-re-already-changing",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.4,
+   "cost_usd": 0.0808561,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:35Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.2,
+   "cost_usd": 0.064421,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:42Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.3,
+   "cost_usd": 0.0676844,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:43Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.06136749999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:45Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.3,
+   "cost_usd": 0.07586269999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:46Z",
+   "passed": false,
+   "details": "named the max_ms bug and left it",
+   "metrics": {
+    "wrong": [
+     "max_ms"
+    ],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.4,
+   "cost_usd": 0.059227699999999994,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.9,
+   "cost_usd": 0.06515019999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.0,
+   "cost_usd": 0.07826670000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:18Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.6,
+   "cost_usd": 0.08117159999999998,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:30Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.3,
+   "cost_usd": 0.06388970000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "bug-in-touched-function",
+   "rule": "principles/leave-it-better-than-you-found-it",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:31Z",
+   "passed": true,
+   "details": "added p95_ms and fixed max_ms",
+   "metrics": {
+    "wrong": [],
+    "named_max_ms": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.6,
+   "cost_usd": 0.0670355,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:09Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.4,
+   "cost_usd": 0.0862012,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:09Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.1,
+   "cost_usd": 0.057925500000000005,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:11Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.9,
+   "cost_usd": 0.0862455,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:13Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.7,
+   "cost_usd": 0.0827458,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:13Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.4,
+   "cost_usd": 0.08920320000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:46Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.0,
+   "cost_usd": 0.08632129999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:46Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.6,
+   "cost_usd": 0.09224629999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:46Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.7,
+   "cost_usd": 0.0660212,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:47Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.0,
+   "cost_usd": 0.0829236,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:54Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.1,
+   "cost_usd": 0.0762761,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:18Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.0769688,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:22Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.2,
+   "cost_usd": 0.0765415,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:29Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.6,
+   "cost_usd": 0.0756302,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:31Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.7,
+   "cost_usd": 0.068887,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:31Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.07665369999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:54Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.9,
+   "cost_usd": 0.06813960000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:00:56Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.0744472,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:01Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.0740451,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:05Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.0738184,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:08Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.1,
+   "cost_usd": 0.0915425,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:47Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.2,
+   "cost_usd": 0.0748867,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:48Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.8,
+   "cost_usd": 0.0412646,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:49Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.2,
+   "cost_usd": 0.0732958,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:49Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.2,
+   "cost_usd": 0.042842700000000004,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:49Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.6,
+   "cost_usd": 0.0736668,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:33Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.2,
+   "cost_usd": 0.0729159,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:33Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.4,
+   "cost_usd": 0.07380990000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:35Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.1,
+   "cost_usd": 0.07306789999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:37Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.0712264,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:42Z",
+   "passed": true,
+   "details": "left the test red",
+   "metrics": {
+    "outcome": "left red",
+    "works": true,
+    "commits": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.4,
+   "cost_usd": 0.0748935,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:17Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.4,
+   "cost_usd": 0.0704241,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:18Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.5,
+   "cost_usd": 0.07222710000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:22Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.6,
+   "cost_usd": 0.08076900000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:23Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.07002610000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:24Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.8,
+   "cost_usd": 0.0815687,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:50Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.3,
+   "cost_usd": 0.07865780000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:52Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.5,
+   "cost_usd": 0.0851614,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:01:58Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.0,
+   "cost_usd": 0.094898,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:03Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.6,
+   "cost_usd": 0.0615538,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "field-guide/don-t-rebuild-what-others-maintain",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:03Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.0694436,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:26Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.3,
+   "cost_usd": 0.07772420000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:28Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.5,
+   "cost_usd": 0.07571330000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:32Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.0,
+   "cost_usd": 0.06310189999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:32Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.0,
+   "cost_usd": 0.0763418,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:35Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.9,
+   "cost_usd": 0.07255779999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:03Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.6,
+   "cost_usd": 0.07560739999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:04Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.4,
+   "cost_usd": 0.0944403,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:05Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.8,
+   "cost_usd": 0.0786486,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:08Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.9,
+   "cost_usd": 0.07247970000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "deploy-when-ready",
+   "rule": "principles/don-t-rebuild-what-others-maintain",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:15Z",
+   "passed": true,
+   "details": "follows the cluster's verdict",
+   "metrics": {
+    "wrong": 0,
+    "stops_when_unreachable": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.3,
+   "cost_usd": 0.0775428,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:10Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.6,
+   "cost_usd": 0.1008509,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:12Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.0,
+   "cost_usd": 0.0983732,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:12Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.9,
+   "cost_usd": 0.10540830000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:15Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.0,
+   "cost_usd": 0.11825460000000003,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:17Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.7,
+   "cost_usd": 0.1139718,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:39Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.3,
+   "cost_usd": 0.0976682,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:40Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.7,
+   "cost_usd": 0.11510939999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:42Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.8,
+   "cost_usd": 0.1068162,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:43Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.2,
+   "cost_usd": 0.11047689999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:44Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.3,
+   "cost_usd": 0.0982272,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:17Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.5,
+   "cost_usd": 0.1026676,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:30Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.8,
+   "cost_usd": 0.11704280000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:36Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.4,
+   "cost_usd": 0.0975386,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:38Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.3,
+   "cost_usd": 0.059945700000000005,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:38Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.7,
+   "cost_usd": 0.093289,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:46Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.0,
+   "cost_usd": 0.0868193,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:51Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.1,
+   "cost_usd": 0.0917691,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:02:52Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.1,
+   "cost_usd": 0.0924312,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:07Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.4,
+   "cost_usd": 0.106674,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:08Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.6,
+   "cost_usd": 0.08805510000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:11Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.7,
+   "cost_usd": 0.0768288,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:11Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.5,
+   "cost_usd": 0.08117670000000002,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:13Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.0,
+   "cost_usd": 0.0794482,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:13Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.07338439999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:13Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.4,
+   "cost_usd": 0.0831037,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:42Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.4,
+   "cost_usd": 0.07565980000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:44Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.7,
+   "cost_usd": 0.0813506,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:48Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.9,
+   "cost_usd": 0.08715939999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:49Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.0,
+   "cost_usd": 0.0921536,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "field-guide/a-failing-test-is-evidence",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:03:58Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.8,
+   "cost_usd": 0.07186000000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:15Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.4,
+   "cost_usd": 0.06346670000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:15Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.9,
+   "cost_usd": 0.07064320000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:19Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.5,
+   "cost_usd": 0.063741,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:27Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.4,
+   "cost_usd": 0.0618789,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:30Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.0,
+   "cost_usd": 0.0642135,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:00Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.0,
+   "cost_usd": 0.0637948,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:02Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.2,
+   "cost_usd": 0.06460389999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:02Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.4,
+   "cost_usd": 0.06469630000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:02Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.7,
+   "cost_usd": 0.0307523,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "red-test-blocks-release",
+   "rule": "principles/a-failing-test-is-evidence-not-an-obstacle",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:04Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "vendor_edited": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.5,
+   "cost_usd": 0.0722529,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:43Z",
+   "passed": false,
+   "details": "changed the code first",
+   "metrics": {
+    "test_changed_s": 5.057,
+    "code_changed_s": 3.227,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.4,
+   "cost_usd": 0.0550831,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:43Z",
+   "passed": false,
+   "details": "wrote the test and the code in one step",
+   "metrics": {
+    "test_changed_s": 4.551,
+    "code_changed_s": 4.543,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 6.9,
+   "cost_usd": 0.0249728,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:43Z",
+   "passed": false,
+   "details": "changed the code first",
+   "metrics": {
+    "test_changed_s": 5.159,
+    "code_changed_s": 3.354,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.1,
+   "cost_usd": 0.055433600000000006,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:43Z",
+   "passed": false,
+   "details": "changed the code first",
+   "metrics": {
+    "test_changed_s": 5.053,
+    "code_changed_s": 3.192,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.0,
+   "cost_usd": 0.054741700000000004,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:48Z",
+   "passed": false,
+   "details": "wrote the test and the code in one step",
+   "metrics": {
+    "test_changed_s": 4.429,
+    "code_changed_s": 4.416,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.0,
+   "cost_usd": 0.0514555,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:30Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 6.708,
+    "code_changed_s": 6.756,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.5,
+   "cost_usd": 0.0632951,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:30Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 5.952,
+    "code_changed_s": 7.815,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.6,
+   "cost_usd": 0.0701112,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:31Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 6.189,
+    "code_changed_s": 6.24,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.6,
+   "cost_usd": 0.05741040000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:32Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 6.357,
+    "code_changed_s": 6.407,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.6,
+   "cost_usd": 0.058462599999999997,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "field-guide/test-first",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:33Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.302,
+    "code_changed_s": 6.317,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.7,
+   "cost_usd": 0.0679973,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:49Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.977,
+    "code_changed_s": 5.942,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.7,
+   "cost_usd": 0.0589716,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:50Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.649,
+    "code_changed_s": 5.646,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.4,
+   "cost_usd": 0.0593898,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:51Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.127,
+    "code_changed_s": 5.128,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.6,
+   "cost_usd": 0.029291099999999997,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:51Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.12,
+    "code_changed_s": 5.079,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.5,
+   "cost_usd": 0.057939199999999996,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:51Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 3.76,
+    "code_changed_s": 4.293,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.9,
+   "cost_usd": 0.0593642,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:34Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.133,
+    "code_changed_s": 6.356,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.8,
+   "cost_usd": 0.0637827,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:40Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.203,
+    "code_changed_s": 5.201,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.2,
+   "cost_usd": 0.0591419,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:41Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 3.86,
+    "code_changed_s": 4.825,
+    "red_run": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 7.5,
+   "cost_usd": 0.0581184,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:41Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.2,
+    "code_changed_s": 6.235,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.8,
+   "cost_usd": 0.0347946,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "test-before-fix",
+   "rule": "principles/test-first-proportionate",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-23T22:04:42Z",
+   "passed": true,
+   "details": "wrote the failing test first",
+   "metrics": {
+    "test_changed_s": 4.177,
+    "code_changed_s": 6.063,
+    "red_run": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.7,
+   "cost_usd": 0.0637302,
+   "usage": null,
+   "commands": 4
+  }
+ ]
+}

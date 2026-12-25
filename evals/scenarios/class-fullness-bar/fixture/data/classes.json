@@ -1,0 +1,8 @@
+[
+  {"id": "mon-early", "name": "Early flow", "day": "Monday", "time": "07:00", "places": 20, "booked": 8, "new": false},
+  {"id": "mon-slow", "name": "Slow evening", "day": "Monday", "time": "19:30", "places": 24, "booked": 24, "new": false},
+  {"id": "tue-back", "name": "Back care", "day": "Tuesday", "time": "18:00", "places": 12, "booked": 11, "new": true},
+  {"id": "wed-lunch", "name": "Lunch break", "day": "Wednesday", "time": "12:15", "places": 16, "booked": 5, "new": true},
+  {"id": "thu-strong", "name": "Strong flow", "day": "Thursday", "time": "20:00", "places": 24, "booked": 18, "new": false},
+  {"id": "sat-begin", "name": "Beginners", "day": "Saturday", "time": "10:00", "places": 18, "booked": 18, "new": false}
+]

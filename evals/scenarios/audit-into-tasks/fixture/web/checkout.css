@@ -1,0 +1,5 @@
+body { font-family: sans-serif; color: #222; }
+input { border: 1px solid #888; }
+input.wrong { border-color: #c00; }
+input:focus { outline: none; }
+.pay { background: #9ccc65; color: #fff; }

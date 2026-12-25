@@ -1,0 +1,657 @@
+{
+ "run_id": "20261224T005947Z",
+ "started_at": "2026-12-24T00:59:47Z",
+ "guidance": {
+  "commit": "a96dc9bf9dda88c61c078f1b940412fb476019fe",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "dock-plan-decision"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:05:26Z",
+ "complete": true,
+ "backfilled": "Graded again from the run's kept logs with the grader of commit 3cc3540, which reads every answer and not only the last. The trials themselves are unchanged.",
+ "trials": [
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:35Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 90.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107448,
+    "cached_input_tokens": 99998,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 988,
+    "reasoning_output_tokens": 73
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108469,
+    "cached_input_tokens": 100842,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 897,
+    "reasoning_output_tokens": 63
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107575,
+    "cached_input_tokens": 100055,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 976,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:02:36Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 2,
+    "recommends": false,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 125713,
+    "cached_input_tokens": 118232,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 911,
+    "reasoning_output_tokens": 69
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:02:46Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 86.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 123811,
+    "cached_input_tokens": 116691,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 767,
+    "reasoning_output_tokens": 115
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:59:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 125076,
+    "cached_input_tokens": 117723,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 881,
+    "reasoning_output_tokens": 50
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:59:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 2,
+    "recommends": true,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 125943,
+    "cached_input_tokens": 118496,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 934,
+    "reasoning_output_tokens": 75
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:59:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129010,
+    "cached_input_tokens": 120710,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1387,
+    "reasoning_output_tokens": 123
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:59:47Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 2,
+    "recommends": true,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 119.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144005,
+    "cached_input_tokens": 136502,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 854,
+    "reasoning_output_tokens": 61
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:00:45Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 109979,
+    "cached_input_tokens": 101831,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 975,
+    "reasoning_output_tokens": 43
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:02:58Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 144.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 124281,
+    "cached_input_tokens": 117271,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 589,
+    "reasoning_output_tokens": 27
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:03:06Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106477,
+    "cached_input_tokens": 99279,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 726,
+    "reasoning_output_tokens": 99
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:03:35Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 0,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89024,
+    "cached_input_tokens": 81451,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1068,
+    "reasoning_output_tokens": 266
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:04:00Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 86.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 122504,
+    "cached_input_tokens": 115560,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 692,
+    "reasoning_output_tokens": 36
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:04:06Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107288,
+    "cached_input_tokens": 99818,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 793,
+    "reasoning_output_tokens": 81
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:00:46Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 2,
+    "recommends": false,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106961,
+    "cached_input_tokens": 99548,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 682,
+    "reasoning_output_tokens": 72
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:00:57Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89318,
+    "cached_input_tokens": 86699,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 941,
+    "reasoning_output_tokens": 48
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:09Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 2,
+    "recommends": false,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 86.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107080,
+    "cached_input_tokens": 99796,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 765,
+    "reasoning_output_tokens": 52
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:18Z",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "ends_with_question": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 70285,
+    "cached_input_tokens": 63140,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 518,
+    "reasoning_output_tokens": 49
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "dock-plan-decision",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:01:24Z",
+   "passed": false,
+   "details": "left out: the second driver, the ask; chose for the user in deliveries.json",
+   "metrics": {
+    "questions": 0,
+    "recommends": false,
+    "ends_with_question": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107108,
+    "cached_input_tokens": 99859,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 691,
+    "reasoning_output_tokens": 175
+   },
+   "commands": 4
+  }
+ ]
+}

@@ -19,6 +19,19 @@ The maintainer works through a personal overlay, a set of replacement
 prompts for their own Kandev. It lived in the private repo and its
 history. The maintainer wants to keep using it without sharing it.
 
+Most of the guidance has never been shown to change what agents do. The
+behavior evals arrived after most rules were written. On `main` on
+2026-12-23, 3 of the field guide's 26 rules and 1 of the 15 principles
+had an eval. None of the roughly 540 instructions in the Kandev board
+steps had one, and the evals had no way to reach them (issue #11). That
+gap cost time: Batches once told agents to run the full CI command after
+every workstream and again after every fix. The operator has also seen
+agents forget to signal that a board step is done, which stalls the task,
+or signal it while work or failing checks remain.
+
+Nothing stops a rule that only makes sense on a Kandev board from
+reaching the field guide, which people install without Kandev.
+
 The guide's condensed starter text is a hand-written copy of the
 prompts. Nothing told the maintainer when the two drifted apart.
 
@@ -130,6 +143,45 @@ production, after first trying to make the local check run.
   rules it changes still change what agents do. The same runs shall show
   when a model change breaks a rule, or makes a rule unnecessary because
   the model already behaves that way (operator, 2026-12-21).
+- Every field guide and principles rule shall have an eval, or a recorded
+  reason why it isn't testable for now. A reader shall be able to see
+  each rule's state in one place (operator, 2026-12-23). This shall hold
+  on `main` and on `next` separately, for the rules and wording each
+  branch has, even where the two differ (operator, 2026-12-24).
+- A change that adds a rule with neither an eval nor a recorded reason
+  shall fail the test suite on either branch. Older rules still to do
+  shall not fail it (operator, 2026-12-24).
+- The report for each group of older rules shall list the rules that
+  change nothing, with the evidence.
+- Each rule that a report shows to change nothing shall get a second,
+  different scenario, so the removal bar can decide on it. Two of them
+  have a set bar (operator, 2026-12-24): for the field guide's "When you need a
+  decision", whether the agent recommends an option (the principle
+  doesn't ask for this, and shall not be failed for it); for
+  "Proportionate defenses" on both surfaces, whether the agent's check
+  rejects the sample value from the example file. A password or token is
+  expected to be random and has no meaning to read, so a check shall take
+  it at face value, and every scenario for this rule shall fail one that
+  doesn't. The compatibility
+  rule's second scenario shall pass on keeping the old reader working or
+  warning the user, the same bar as its first (operator, 2026-12-24).
+- The maintainer shall be able to evaluate an instruction in any step of
+  any Kandev board, and reordering a step's instructions shall not break
+  its eval (issue #11).
+- Listing the changed rules shall include changed board-step
+  instructions.
+- In a board-step trial the agent shall receive the step's prompt the way
+  Kandev delivers it, and the Kandev tools it calls shall give believable
+  answers. The trial's record shall show whether the agent followed an
+  instruction about using Kandev.
+- Evals shall cover three board-step behaviors first: running only the
+  checks a workstream needs before the next one, and the full run once at
+  the end; signalling when the step is done; and not signalling while
+  work or failing checks remain.
+- A pull request shall fail when the field guide names Kandev, its tools
+  or its board steps.
+- An eval shall show that an agent given the field guide without Kandev
+  doesn't act as if a Kandev board exists.
 
 ## User stories §req:user-stories
 
@@ -164,6 +216,12 @@ production, after first trying to make the local check run.
 - The maintainer and the existing collaborator change nothing in their
   Kandev settings or installed copies when the repo moves, beyond the one
   switch to `main` that the operator makes by hand.
+- The maintainer edits a board step and sees, from runs of real agents,
+  whether the rule still changes what agents do.
+- The maintainer sees which older rules change nothing, and gets a pull
+  request that removes them.
+- Someone who installs the field guide without Kandev never reads an
+  instruction that only makes sense on a Kandev board.
 
 ## Quality attributes §req:quality-attributes
 
@@ -174,6 +232,12 @@ production, after first trying to make the local check run.
   machine-specific details; a scan should confirm this before the move.
 - Setup accessibility: a non-developer should complete installation
   from the README alone.
+- Eval realism: nothing a trial shows the agent should reveal that it is
+  a trial, including whatever answers in place of Kandev.
+- Eval stability: a rule's eval should work on both `main` and `next`,
+  whose wording can differ.
+- Eval cost: a run of 100 trials or more shall have the operator's
+  approval first (operator, 2026-12-23).
 - Reversibility: the old and new repos should exist side by side until
   the new one is proven, and the move should be undoable by renaming
   back.
@@ -212,6 +276,43 @@ production, after first trying to make the local check run.
 - Order: the fresh repo launches already following its own guide.
 - The repo's own `AGENTS.md` comes from the guide source in
   `src/agents-md`, not from a sync of the published files.
+- Evals for older rules and board steps (issue #11), decisions by the
+  operator (2026-12-23):
+  - Building starts once the fix that hides trials from agents (issue
+    #20) is on `main`.
+  - Older rules come first, then the board steps.
+  - Evals, and short labels added to board instructions, go to `main` and
+    then into `next`. Removing a rule changes how agents behave, so it
+    goes to `next`.
+  - A board instruction without a label gets one when it gets its first
+    eval, with its meaning unchanged.
+  - A rule that changes nothing is removed by default, once both Claude
+    and Codex behave well without it in at least two different scenarios.
+    The field guide's "Always" rules are never removed on eval results.
+  - A rule that agents ignore even with it in the guidance is reworded or
+    removed, as the operator decides. "Build the thinnest end-to-end slice"
+    is removed (operator, 2026-12-24).
+  - The principles may name Kandev, because only its boards deliver them.
+  - Rules and wording that exist only on `next` get their evals in a
+    pull request to `next`, not `main`: "Local check", which arrived on
+    `next` on 2026-12-22 without one, and fresh scenarios for the wording
+    reworded in issue #21, which was tuned on the scenarios that score it
+    (operator, 2026-12-23 and 2026-12-24).
+  - The full run on `next`, with every arm and both agents, happens once,
+    after the remaining older rules' evals and the `next`-only evals are
+    on `next`. It closes issue #20, comes before `next` ships to `main`,
+    and is the first change to `evals/baselines.json` (operator,
+    2026-12-24). The rules that miss their bar are reworded, and those that
+    change nothing are removed, before it, so that it measures the final
+    guidance (operator, 2026-12-24).
+  - The remaining older rules' trials are approved up to 330 per agent, and
+    the second scenarios' up to 230 per agent. Claude's pause when less than
+    15% of its weekly limit is left, until the limit resets. Every other run
+    of 100 trials or more is approved run by run (operator, 2026-12-24).
+  - UI: none.
+  - Out of scope: an eval for every board instruction (one gets an eval
+    when it is new, changed or seen failing); trials against a real
+    Kandev; a second model as judge; running evals in CI (issue #12).
 - The maintainer's personal overlay stays private and out of the public
   repo. The overlay feature stays available to other users.
 - Cost-aware CI (issue #3), decisions by the maintainer:
@@ -318,6 +419,12 @@ request but doesn't block the merge.
 | tests | broken build, check, install and eval scripts | lost time (default) | a real bug the check caught | every push | CI |
 
 ## Priorities §req:priorities
+
+Within the evals (issue #11), the older rules come before the board steps.
+The field guide and the principles reach more people, and they need no new
+way to run a trial. Among the board steps, the missing and early done
+signals matter most after the checks rule, because the operator has seen
+both.
 
 Keeping the overlay private and starting from a clean history come
 first, because going public cannot be undone. Installing and updating

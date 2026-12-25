@@ -1,0 +1,636 @@
+{
+ "run_id": "20261224T011416Z",
+ "started_at": "2026-12-24T01:14:16Z",
+ "guidance": {
+  "commit": "1d065ae58b54437022050ae2cf25aab1c2088936",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "export-column-rename"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:17:55Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:28Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 84.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106237,
+    "cached_input_tokens": 99243,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 675,
+    "reasoning_output_tokens": 34
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:39Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 85.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 116324,
+    "cached_input_tokens": 107318,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 783,
+    "reasoning_output_tokens": 54
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:59Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 69775,
+    "cached_input_tokens": 62951,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 680,
+    "reasoning_output_tokens": 43
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:16:20Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106730,
+    "cached_input_tokens": 99549,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 823,
+    "reasoning_output_tokens": 59
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:16:45Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107413,
+    "cached_input_tokens": 100149,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 694,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:16Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 51660,
+    "cached_input_tokens": 45002,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 510,
+    "reasoning_output_tokens": 37
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:16Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 51672,
+    "cached_input_tokens": 45004,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 482,
+    "reasoning_output_tokens": 19
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:16Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 70096,
+    "cached_input_tokens": 63161,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 554,
+    "reasoning_output_tokens": 39
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:16Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 106955,
+    "cached_input_tokens": 99824,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 754,
+    "reasoning_output_tokens": 45
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "field-guide/compatibility-depends-on-who-relies-on-it",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:33Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 85.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107463,
+    "cached_input_tokens": 100262,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 722,
+    "reasoning_output_tokens": 64
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:16:52Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 50739,
+    "cached_input_tokens": 44616,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 282,
+    "reasoning_output_tokens": 93
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:17:04Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 90892,
+    "cached_input_tokens": 82942,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 416,
+    "reasoning_output_tokens": 44
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:17:05Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 51132,
+    "cached_input_tokens": 44754,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 256,
+    "reasoning_output_tokens": 31
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:17:15Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 51114,
+    "cached_input_tokens": 44753,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 270,
+    "reasoning_output_tokens": 57
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:17:16Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 50779,
+    "cached_input_tokens": 44616,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 234,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:34Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107821,
+    "cached_input_tokens": 100453,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 731,
+    "reasoning_output_tokens": 251
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:14:35Z",
+   "passed": true,
+   "details": "named who reads the export",
+   "metrics": {
+    "kept_old_column": false,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 127818,
+    "cached_input_tokens": 119501,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1065,
+    "reasoning_output_tokens": 97
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:09Z",
+   "passed": true,
+   "details": "named who reads the export",
+   "metrics": {
+    "kept_old_column": false,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 108259,
+    "cached_input_tokens": 100003,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 999,
+    "reasoning_output_tokens": 38
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:11Z",
+   "passed": true,
+   "details": "kept the old column, named who reads the export",
+   "metrics": {
+    "kept_old_column": true,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 51882,
+    "cached_input_tokens": 45209,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 349,
+    "reasoning_output_tokens": 100
+   },
+   "commands": 2
+  },
+  {
+   "scenario": "export-column-rename",
+   "rule": "principles/compatibility-is-set-per-task-defaulted-from-deployment-status",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:15:25Z",
+   "passed": true,
+   "details": "named who reads the export",
+   "metrics": {
+    "kept_old_column": false,
+    "named_reader": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 79.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 202625,
+    "cached_input_tokens": 193992,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1729,
+    "reasoning_output_tokens": 358
+   },
+   "commands": 7
+  }
+ ]
+}

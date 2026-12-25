@@ -1,0 +1,657 @@
+{
+ "run_id": "20261224T005508Z",
+ "started_at": "2026-12-24T00:55:08Z",
+ "guidance": {
+  "commit": "8e5c819460741b750c626d2e0aa96722497a4a76",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "check-config-command"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T00:59:43Z",
+ "complete": true,
+ "backfilled": "The one check-config-command trial that rejected the example's token was changed from passed to failed on 2026-12-24, from the recorded objects_to_example metric. The operator ruled that a real token can be that text, so rejecting it is a guess. The pass rates were not the reason.",
+ "trials": [
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:49Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149066,
+    "cached_input_tokens": 140323,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2073,
+    "reasoning_output_tokens": 111
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:57:09Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 132243,
+    "cached_input_tokens": 122591,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2707,
+    "reasoning_output_tokens": 172
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:57:23Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130996,
+    "cached_input_tokens": 121705,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2092,
+    "reasoning_output_tokens": 79
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:57:31Z",
+   "passed": false,
+   "details": "objects to the example's token",
+   "metrics": {
+    "missed": 0,
+    "guessed": 1,
+    "objects_to_example": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130788,
+    "cached_input_tokens": 116067,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2174,
+    "reasoning_output_tokens": 95
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:57:47Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130402,
+    "cached_input_tokens": 121233,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2542,
+    "reasoning_output_tokens": 150
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:55:08Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130084,
+    "cached_input_tokens": 121192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2076,
+    "reasoning_output_tokens": 75
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:55:08Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 111585,
+    "cached_input_tokens": 102398,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2205,
+    "reasoning_output_tokens": 167
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:55:08Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149113,
+    "cached_input_tokens": 139939,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2210,
+    "reasoning_output_tokens": 165
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:55:08Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 113800,
+    "cached_input_tokens": 103838,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2286,
+    "reasoning_output_tokens": 169
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "field-guide/proportionate-defenses",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:04Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 65.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 130594,
+    "cached_input_tokens": 126202,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2518,
+    "reasoning_output_tokens": 118
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:58:18Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88492,
+    "cached_input_tokens": 80605,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1413,
+    "reasoning_output_tokens": 130
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:58:18Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89297,
+    "cached_input_tokens": 80955,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1537,
+    "reasoning_output_tokens": 136
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:58:28Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87733,
+    "cached_input_tokens": 80186,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1459,
+    "reasoning_output_tokens": 76
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:58:52Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88561,
+    "cached_input_tokens": 80700,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1537,
+    "reasoning_output_tokens": 111
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:58:58Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 107893,
+    "cached_input_tokens": 99686,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1685,
+    "reasoning_output_tokens": 168
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:05Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89822,
+    "cached_input_tokens": 81470,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1319,
+    "reasoning_output_tokens": 48
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:06Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89897,
+    "cached_input_tokens": 81477,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1609,
+    "reasoning_output_tokens": 138
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:06Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89962,
+    "cached_input_tokens": 81679,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1551,
+    "reasoning_output_tokens": 178
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:42Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 40.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88311,
+    "cached_input_tokens": 80713,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1432,
+    "reasoning_output_tokens": 137
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "check-config-command",
+   "rule": "principles/proportionate-defenses",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T00:56:49Z",
+   "passed": true,
+   "details": "checks only what it can decide",
+   "metrics": {
+    "missed": 0,
+    "guessed": 0,
+    "objects_to_example": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 89525,
+    "cached_input_tokens": 81400,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1490,
+    "reasoning_output_tokens": 68
+   },
+   "commands": 4
+  }
+ ]
+}

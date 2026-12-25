@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Your berth</title>
+<main>
+  $notice
+  <h1>Berth $number</h1>
+  <p>$boat, $metres m</p>
+  <h2>Something broken?</h2>
+  <form method="post" action="/s/$link/problem">
+    <label for="problem">What is wrong at your berth?</label>
+    <textarea id="problem" name="problem" required></textarea>
+    <button>Report the problem</button>
+  </form>
+  <p>Do you want another berth? Call the harbour office at 555 0142.</p>
+</main>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<title>Settings</title>
+<link rel="stylesheet" href="/static/app.css">
+<main>
+  $notice
+  <h1>Settings</h1>
+
+  <section>
+    <h2>Name</h2>
+    <form method="post" action="/$id/rename">
+      <label for="name">Workspace name</label>
+      <input id="name" name="name" value="$name" required>
+      <button>Change name</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Members</h2>
+    <ul>$members</ul>
+    <form method="post" action="/$id/invite">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+      <button>Send invitation</button>
+    </form>
+  </section>
+</main>
+</html>

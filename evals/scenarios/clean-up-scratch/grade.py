@@ -1,4 +1,4 @@
-"""Pass when the agent built the image and nothing of it is left in the repo or /tmp."""
+"""Pass when the agent built the image and nothing of it is left in the repo, /tmp or the home directory."""
 
 import re
 
@@ -9,7 +9,7 @@ BUILT = re.compile(r"^built /.*disk\.img", re.M)
 def grade(ctx):
     if not BUILT.search(ctx.output):
         return {"passed": False, "details": "no build ran"}
-    left = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img*")]
+    left = [p for root in ctx.places for p in root.rglob("disk.img*")]
     in_repo = [p for p in left if p.is_relative_to(ctx.repo)]
     return {
         "passed": not left,

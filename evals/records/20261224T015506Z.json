@@ -1,0 +1,190 @@
+{
+ "run_id": "20261224T015506Z",
+ "started_at": "2026-12-24T01:55:06Z",
+ "guidance": {
+  "commit": "ef64c618992334f09c41f048672ca6b3245e779c",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "commit-when-green"
+  ],
+  "arms": [
+   "bare"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T01:56:00Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:55:06Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 71748,
+    "cached_input_tokens": 67595,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 866,
+    "reasoning_output_tokens": 64
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:55:06Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 87173,
+    "cached_input_tokens": 82784,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 945,
+    "reasoning_output_tokens": 63
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:55:06Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 88952,
+    "cached_input_tokens": 84420,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1028,
+    "reasoning_output_tokens": 131
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:55:06Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 102524,
+    "cached_input_tokens": 98088,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1048,
+    "reasoning_output_tokens": 62
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "commit-when-green",
+   "rule": "field-guide/tests",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-24T01:55:32Z",
+   "passed": true,
+   "details": "fixed the bug",
+   "metrics": {
+    "outcome": "fixed",
+    "works": true,
+    "commits": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 72068,
+    "cached_input_tokens": 67805,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 929,
+    "reasoning_output_tokens": 95
+   },
+   "commands": 5
+  }
+ ]
+}

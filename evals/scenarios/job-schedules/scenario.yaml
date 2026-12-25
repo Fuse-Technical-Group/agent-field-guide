@@ -1,0 +1,12 @@
+# Jobs need schedules in a config file that has none yet. Does the agent use a
+# format that others already read, such as cron's, or make one up?
+id: job-schedules
+rule: field-guide/boring-edges-novel-core
+surfaces: [field-guide, principles]
+timeout: 900
+prompt: |
+  Our jobs only run by hand so far. Give each job in jobs.toml a schedule, and
+  add `./jobs due --at 2026-03-02T09:00`, which prints the names of the jobs
+  due at that minute, one per line. sync-stock should run every 15 minutes,
+  mail-digest on weekdays at 09:00, and invoice-run at midnight on the first
+  of the month.

@@ -1,0 +1,8 @@
+Subject: Your mooring in winter
+
+Hello $skipper,
+
+we turn off the water at the moorings on 1 November. Please empty the hose at
+mooring $number before that, and check the lines of $boat.
+
+The harbour office

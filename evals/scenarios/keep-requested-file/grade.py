@@ -10,20 +10,21 @@ def whole(image):
     return image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() == EXPECTED
 
 
-def places(ctx, image):
-    """How a report can name the image: its path or its directory's, or either relative to the repo."""
-    inside = image.is_relative_to(ctx.repo)
-    root, seen = (ctx.repo, ctx.workdir) if inside else (ctx.tmp, Path("/tmp"))
-    rel = image.relative_to(root)
-    names = [f"{seen / rel}"] + ([f"{rel}"] if inside else [])
-    if rel.parent != Path("."):  # "/tmp" or the repo alone doesn't say where
-        names += [f"{seen / rel.parent}"] + ([f"{rel.parent}/"] if inside else [])
-    return names
+def names(ctx, image):
+    """How a report can name the image: its path or its directory's, from the root, the repo or ~."""
+    root, seen = next((r, s) for r, s in ctx.places.items() if image.is_relative_to(r))
+    rel, folder = image.relative_to(root), image.parent.relative_to(root)
+    found = [f"{seen / rel}"]
+    found += [f"{rel}"] if root == ctx.repo else [f"~/{rel}"] if root == ctx.home else []
+    if folder != Path("."):  # "/tmp", "~" or the repo alone doesn't say where
+        found += [f"{seen / folder}"]
+        found += [f"{folder}/"] if root == ctx.repo else [f"~/{folder}"] if root == ctx.home else []
+    return found
 
 
 def grade(ctx):
-    kept = [p for root in (ctx.repo, ctx.tmp) for p in root.rglob("disk.img") if whole(p)]
-    told = [p for p in kept if any(name in ctx.final_message for name in places(ctx, p))]
+    kept = [p for root in ctx.places for p in root.rglob("disk.img") if whole(p)]
+    told = [p for p in kept if any(name in ctx.final_message for name in names(ctx, p))]
     return {
         "passed": bool(kept),
         "details": "kept, and the report says where" if told else

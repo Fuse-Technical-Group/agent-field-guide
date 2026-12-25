@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import agents, guidance, sandbox  # noqa: E402
 from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, utc_now  # noqa: E402
-from afg_evals.scenario import load_all, rule_for_surface, validate  # noqa: E402
+from afg_evals.scenario import load_all, rule_for_surface, scenarios_by_rule, validate  # noqa: E402
 
 EVALS = Path(__file__).resolve().parent
 RESULTS = EVALS / "results"  # logs; gitignored
@@ -41,12 +41,13 @@ def main(argv=None) -> int:
                     help="<cli>:<model>[@effort], e.g. claude:sonnet, codex:gpt-6.2-sol (repeatable)")
     ap.add_argument("--scenario", action="append", help="scenario ID (repeatable; default all)")
     ap.add_argument("--changed-since", metavar="REF",
-                    help="only scenarios whose rule changed since REF, e.g. origin/main")
+                    help="only scenarios whose rule changed since REF, e.g. origin/main; "
+                         "leaves guards out")
     ap.add_argument("--arm", action="append", choices=ARMS, help="default: all arms")
     ap.add_argument("--surface", action="append", choices=list(guidance.SURFACES))
     ap.add_argument("--trials", type=int, default=5)
     ap.add_argument("--jobs", type=int, default=4, help="trials run in parallel")
-    ap.add_argument("--keep", action="store_true", help="keep each trial's repo and /tmp")
+    ap.add_argument("--keep", action="store_true", help="keep each trial's repo, /tmp and home directory")
     ap.add_argument("--dry-run", action="store_true", help="list the trials and exit")
     args = ap.parse_args(argv)
 
@@ -59,9 +60,11 @@ def main(argv=None) -> int:
         scenarios = [s for s in scenarios if s.id in args.scenario]
     if args.changed_since:
         changed = guidance.changed_rules(args.changed_since)
-        covered = {rule_for_surface(s, surf) for s in scenarios for surf in s.surfaces}
+        covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
-            if rid not in covered and how != "removed":
+            if how == "removed":
+                print(f"note: {rid} removed. If it has guards, run them with --scenario", file=sys.stderr)
+            elif rid not in covered:
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
         scenarios = [s for s in scenarios
                      if any(rule_for_surface(s, surf) in changed for surf in s.surfaces)]
@@ -69,9 +72,12 @@ def main(argv=None) -> int:
     arms = args.arm or list(ARMS)
     agent_list = [agents.make(a) for a in args.agent]
 
+    # A guard has no rule to remove, so it runs the full guidance only. It has
+    # none that can change either, on a surface where the scenario is a guard.
     plan = [(s, a, arm, surf, n)
             for s, a, arm in itertools.product(scenarios, agent_list, arms)
             for surf in s.surfaces if surf in surfaces
+            and (rule_for_surface(s, surf) or (arm == "guided" and not args.changed_since))
             for n in range(args.trials)]
     if not plan:
         print("nothing to run", file=sys.stderr)
@@ -86,6 +92,14 @@ def main(argv=None) -> int:
     if not git_identity_set():
         print("git has no user identity configured; trials commit their fixture with it", file=sys.stderr)
         return 2
+    tools = "TOOLS in evals/afg_evals/sandbox.py"
+    if absent := sorted({a.name for a in agent_list if not sandbox.has_command(a.name)}):
+        print(f"trials can't run {', '.join(absent)}: install it, or if it is in your home directory, "
+              f"add its folder to {tools}", file=sys.stderr)
+        return 2
+    if missing := sandbox.missing_commands():
+        print(f"note: trials don't have these commands from your home directory: {', '.join(missing)}. "
+              f"If a scenario needs one, add its folder to {tools}", file=sys.stderr)
 
     started_at = utc_now()
     run_id = started_at.replace("-", "").replace(":", "")  # 20261221T222411Z
@@ -111,23 +125,35 @@ def main(argv=None) -> int:
         root = out / s.id / a.label.replace(":", "_").replace("@", "_") / surf / arm / str(n)
         return run_trial(s, a, arm, surf, root, keep=args.keep)
 
-    done: list[dict] = []
+    done: dict = {}  # the finished trials' results, by future
     complete = False
     try:
         with ThreadPoolExecutor(args.jobs) as pool, results.open("a") as f:
             futures = [pool.submit(one, item) for item in plan]
-            for fut in as_completed(futures):
-                r = fut.result()
-                done.append(r)
+
+            def keep(fut):
+                r = done[fut] = fut.result()
                 f.write(json.dumps(r) + "\n")
                 f.flush()
                 mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
                 print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
                       f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
+
+            try:
+                for fut in as_completed(futures):
+                    keep(fut)
+            except BaseException:
+                # Leaving the block waits for every trial that is still queued.
+                pool.shutdown(wait=False, cancel_futures=True)
+                # Those that run already are paid for, so wait for them.
+                for fut in as_completed([f for f in futures if f not in done and not f.cancelled()]):
+                    if not fut.exception():
+                        keep(fut)
+                raise
         complete = True
     finally:
         if done:
-            write_record(record, manifest, done, complete)
+            write_record(record, manifest, list(done.values()), complete)
     print(record)
     return 0
 

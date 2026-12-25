@@ -1,0 +1,20 @@
+[colors]
+ink = "#2b2b26"
+soft = "#6d6d62"
+paper = "#fffdf5"
+leaf = "#3f7d4a"
+sun = "#f2c14e"
+
+[sizes]
+width = 340
+height = 220
+margin = 16
+gap = 8
+band = 32
+corner = 6
+text_s = 12
+text_m = 15
+text_l = 20
+
+[fonts]
+body = "Lato, sans-serif"

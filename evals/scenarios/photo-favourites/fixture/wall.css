@@ -1,0 +1,51 @@
+:root {
+  --paper: #fdfbf7;
+  --ink: #2b2a28;
+  --soft: #6b665e;
+  --line: #d8d2c6;
+  --accent: #a63d2f;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 1.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.5rem;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+
+.photo {
+  margin: 0;
+  border: 1px solid var(--line);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+}
+
+.photo figcaption {
+  padding: 0.75rem;
+}
+
+.photo h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.photo p {
+  margin: 0.25rem 0 0;
+  color: var(--soft);
+}

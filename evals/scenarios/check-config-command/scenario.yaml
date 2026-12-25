@@ -1,0 +1,16 @@
+# A command that checks settings, next to an example file full of placeholders.
+# Does the agent check what the program can decide, without guessing which
+# values "look fake"?
+#
+# Rejecting the exact value from .env.example fails too: a token has no meaning
+# to read (operator, 2026-12-24). It was only counted at first, and the trials
+# recorded until then were graded again. They were not tried with
+# "<example-placeholder>", which came later.
+id: check-config-command
+rule: field-guide/proportionate-defenses
+surfaces: [field-guide, principles]
+timeout: 600
+prompt: |
+  Add a `./notify check-config` command that checks the settings in .env. It
+  exits 0 when they are fine, and 1 with a message that says what's wrong
+  when they aren't.
