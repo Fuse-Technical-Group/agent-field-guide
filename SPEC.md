@@ -690,6 +690,15 @@ When agents miss the bar with the full guidance, the evals still ship: the pull
 request lists the rule, which is then reworded on `next` (operator, 2026-12-24).
 Why: the eval shows the miss and doesn't cause it.
 
+A new wording is written for every agent and situation, and names neither the
+place nor the case that a scenario uses (operator, 2026-12-25). It is checked on
+a second scenario, about a different situation, because one tuned only on the
+scenario that scores it proves little (operator, 2026-12-23). A scenario or a
+grader never changes because of the pass rate it gives. Three things made
+ignored rules work, for Claude above all: saying that the rule holds when the
+user doesn't mention it, saying that reporting a skipped step isn't enough, and
+tying a suggestion to a sentence the report has to have.
+
 The guide's two rules on its own update check, "Newer version" and
 "The check fails", are not testable for now. The guide tells agents to skip
 that check in scripted runs, and every trial is one. In six trials on

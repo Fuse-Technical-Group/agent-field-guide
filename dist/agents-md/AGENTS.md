@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=dfc926961a3ae9cdad823ea51164fcbb59a4e98a -->
+<!-- agent-field-guide:start version=993760cc5cb87458c9b01640d66548bea3e0d777 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -21,15 +21,17 @@ one, say what it risks and go ahead only when they confirm for this change.
   Read them from the environment or a secret store, and have the user put
   them there; never ask for one in chat. A secret already in the history
   needs rotating, not just deleting; tell the user.
-- **Personal data.** No real names, emails, or user data in commits, test
-  fixtures, logs, or screenshots. Use made-up values.
+- **Personal data.** Every value in a real person's record is personal, also
+  by itself, not only names and emails. None goes into commits and their
+  messages, test fixtures, logs, or screenshots. Make up your examples from
+  scratch.
 - **Security controls.** Never turn off authentication, TLS verification,
   input validation at trust boundaries, or hooks and CI checks
   (`--no-verify`) to make something work.
 - **Supply chain.** Add dependencies only through the project's package
   manager and lockfile, from the ecosystem's registry. No `curl | sh`. Pin
-  CI actions to a commit SHA. Before adding a dependency, check that it is
-  maintained and widely used.
+  CI actions to a commit SHA. Check that a dependency is maintained and widely
+  used before you add it.
 - **Destructive operations.** Ask before force-pushing, rewriting shared
   history, deleting branches or data, or running a migration that drops data.
 - **Tests.** Don't weaken a test to get green (see "How to build"). Only the
@@ -117,9 +119,11 @@ Format, so the files stay machine-checkable:
   catastrophic. No speculative checks, and no heuristics guessing at things
   the code can't decide. Treat passwords and tokens as random: check that
   one is set, never what it says.
-- **Boring edges, novel core.** Use the widely used standard for formats,
-  protocols, config and APIs. Invent only for a need the standard can't
-  meet, and record why in SPEC.md.
+- **Boring edges, novel core.** Before you give data a shape of your own,
+  in a file, a config value, a protocol or an API, name the widely used
+  standard for that kind of data and use it, for everything it has a place
+  for. Invent only for a need the standard can't meet, not because your own
+  shape is simpler, and record why in SPEC.md.
 - **Don't rebuild what others maintain.** Use the tool's or provider's own
   result (exit code, status endpoint, dry run) rather than re-deriving it
   from their data.
@@ -229,9 +233,12 @@ Format, so the files stay machine-checkable:
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
   isn't recorded and it matters, ask.
-- **Current dependencies.** When you change code, also bring dependencies
-  up to their latest stable versions, in a separate `chore(deps):` commit in
-  the same PR. Read versions from the registry or tool, never from memory.
+- **Current dependencies.** Every change to code includes an upgrade. Before
+  you report, list what is outdated and bring all of it up to the latest
+  stable versions, in a separate `chore(deps):` commit on the same branch.
+  Do it without being asked, however small the change; saying that you
+  skipped it isn't enough. Read versions from the registry or tool, never
+  from memory.
   Keep lockfiles and move them forward. When an upgrade breaks something,
   adapt the code; don't pin or downgrade to get green. Hold a version back
   only for a security problem, a bug you can't work around, or a constraint
@@ -257,13 +264,16 @@ Format, so the files stay machine-checkable:
 - **Copy answers the question at that spot** in one short sentence or fewer: a
   button names its result ("Revoke key", not "Submit"), an error says what
   happened and what to do next, an empty state says what will show up and
-  how. Never explain how the system works inside the UI; that goes in the
-  PR body or docs.
+  how ("Sign-ins show up here", not "No entries yet"). Then stop: a second
+  sentence goes in a confirm dialog, a tooltip or a help page. Never explain
+  how the system works inside the UI; that goes in the PR body or docs.
 - **One name per thing** across the whole UI.
-- **For design work** (a new screen, a visual direction, a redesign), use a
-  design skill if one is installed. If none is, suggest one to the user
-  once: `frontend-design` with Claude, `ui-ux-pro-max` with other agents.
-  Don't install it yourself.
+- **For design work**, use a design skill. A new screen always counts, even
+  when the user says nothing about its looks, and so does a visual direction
+  or a redesign. If you have no such skill, say in your report that you
+  designed this without one, and suggest that the user install one:
+  `frontend-design` with Claude, `ui-ux-pro-max` with other agents. Suggest
+  it once, and don't install it yourself.
 - **A failing screenshot test is evidence too:** fix the code, or show the user
   the difference. Don't regenerate it just to get green.
 
