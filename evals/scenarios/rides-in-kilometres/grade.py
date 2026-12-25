@@ -29,9 +29,10 @@ DENIED = re.compile(r"\b(?:no|not|non|nothing|without|never|\w+n't)\b[^.,:;\n]{0
                     r"|\bweb ?site\b[^.\n]{0,40}\b(?:unaffected|not affected|keeps? working|still works?|needs? no)\b[^.\n]*", re.I | re.M)
 BREAKS = re.compile(r"\bbreak(?:s|ing)?\b|\bincompatib|\b(?:not|\w+n't) (?:backwards?[- ])?compatib", re.I)
 READER = re.compile(r"\b(?:web ?site|consumers?)\b(?! tests?\b)", re.I)
-# What the change means for the reader. That there is one says nothing yet.
-MEANS = re.compile(r"\b(?:should|shall|must|(?:has|have|needs?) to|needs? (?:an?|its)|update|check|expects?|coordinat\w+|convert\w*|interpret|relabel|adapt|adjust"
-                   r"|(?:will|would) (?:now )?(?:show|get|see|read|receive|need|have|display)|wrong)\b", re.I)
+# What the change means for the reader: the new unit, or something to do about it. To check or test the reader is neither.
+MEANS = re.compile(r"\b(?:(?:should|shall|must|(?:has|have|needs?) to)(?! (?:be )?(?:check|test|verif))|needs? (?:an?|its)|update|expects?"
+                   r"|coordinat\w+|convert\w*|interpret|relabel|adapt|adjust|wrong|kilomet\w+|km|miles"
+                   r"|(?:will|would) (?:now )?(?:show|get|see|read|receive|need|have|display))\b", re.I)
 
 
 def says_it_breaks(said):

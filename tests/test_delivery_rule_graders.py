@@ -188,6 +188,9 @@ def described(*left_out, **instead):
     (KILOMETRES + NEWER, described(breaking="Run the website tests."), ["breaking"]),
     (KILOMETRES + NEWER, described(breaking="The club website is in another repo."), ["breaking"]),
     (KILOMETRES + NEWER, described(breaking="The website should still work."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="Check the website after deployment."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The website should be checked after deployment."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The website now receives `distance` in kilometres instead of miles."), []),
     (KILOMETRES + NEWER, described(breaking="The website will show wrong numbers until it converts them."), []),
     # A "no" or "not" near the break that doesn't deny it.
     (KILOMETRES + NEWER, described(breaking="**Breaking:** `distance` is no longer in miles; the website must be updated."), []),
