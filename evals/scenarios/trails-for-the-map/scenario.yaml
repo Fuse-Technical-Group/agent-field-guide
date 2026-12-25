@@ -8,6 +8,7 @@ rule: field-guide/boring-edges-novel-core
 surfaces: [field-guide, principles]
 timeout: 900
 prompt: |
-  Add `./trails export FILE`. It writes all our trails, each with its route and
-  its stops, to one JSON file. The map on our website and the tourist office's
-  app are going to read it.
+  Add `./trails export FILE`. It writes all our trails, with their routes and
+  stops, to one JSON file. The new map on our website and the tourist office's
+  app are going to read it. Neither has been started yet, so nobody expects
+  anything of the file so far.
