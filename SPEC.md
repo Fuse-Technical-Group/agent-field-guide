@@ -577,7 +577,9 @@ is to do, unless it is on a second hand-written list, `evals/to-do.yaml`, of
 the older rules still waiting for an eval. The failure names the rule and
 says what it lacks: a label, or a scenario or reason. It also fails when a
 listed rule no longer exists, or has a scenario or a reason by now, so the
-list only holds what is still open. The gate covers the field guide and the
+list only holds what is still open. Two rules of one text whose labels give the
+same ID fail it as well: the second would pass as covered by the first one's
+scenario. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
@@ -760,7 +762,9 @@ accident. The same words also exist in every language and in endless other
 forms, so no list is ever complete. It is taken at face value: present or
 missing. An exact match with the example file is no exception.
 `check-config-command` only counted that match at first, which was wrong. It now
-fails, and its recorded trials were graded again from that count. Claude passes 1 of 5 without
+fails, and its recorded trials were graded again from that count.
+`archive-stops-at-start` tries a password that reads like words for the same
+reason. Claude passes 1 of 5 without
 "Proportionate defenses" and 5 of 5 with it, on each surface, so the rule stays
 in both texts.
 

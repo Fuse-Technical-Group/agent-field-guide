@@ -127,7 +127,9 @@ The command reports the same, after it has written the page.
 
 A field guide rule without a bold label has no ID, so no scenario, reason or
 to-do list can name it, and the suite asks for the label. To give it one, set
-its own opening words in bold, on the bullet's first line.
+its own opening words in bold, on the bullet's first line. The label has to
+differ from the others in letters or digits: the ID ignores the rest, and the
+suite fails on two rules with one ID.
 
 ## Requirements
 

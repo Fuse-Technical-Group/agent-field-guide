@@ -5,7 +5,8 @@
 The page comes from the guidance, the scenarios and the reasons in
 not-testable.yaml. Run this after changing any of them. It also exits 1 and
 names each rule that has neither a scenario nor a reason and isn't one of the
-older rules in to-do.yaml, and each rule there that is no longer to do.
+older rules in to-do.yaml, each rule there that is no longer to do, and rules
+whose labels give them the same ID.
 """
 
 from __future__ import annotations
@@ -80,16 +81,21 @@ def problems(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict
 
 def gate(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[str, dict],
          to_do: list[str]) -> list[str]:
-    """What each rule to do lacks, unless it is on the list, and what is on the list but not to do."""
+    """What each rule to do lacks, unless it is on the list, which rules share an ID, and what is on the list but not to do."""
     found, known = [], set()
     for surface, listed in rules.items():
+        titles: dict[str, list[str]] = {}
         for r in listed:
             known.add(r.id)
+            titles.setdefault(r.id, []).append(f'"{r.title}"')
             if not r.id:
                 found.append(f'{surface}, "{r.title}" under "{r.section}": has no label. Set its opening words in '
                              f"bold, then add a scenario, or a reason in {REASONS.name}")
             elif state(r, covered, reasons)[0] == TO_DO and r.id not in to_do:
                 found.append(f"{r.id}: has no eval. Add a scenario, or a reason in {REASONS.name}")
+        # A scenario names a rule by its ID, so the second one would pass as covered by the first one's.
+        found += [f"{rid}: {len(same)} rules have this ID ({', '.join(same)}). Give each its own label"
+                  for rid, same in titles.items() if rid and len(same) > 1]
     for rid in to_do:
         if rid not in known:
             why = "no such rule exists"

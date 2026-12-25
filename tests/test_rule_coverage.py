@@ -93,6 +93,13 @@ def test_a_rule_without_a_label_is_asked_for_one():
         "then add a scenario, or a reason in not-testable.yaml"]
 
 
+def test_two_rules_with_one_label_are_told_apart():
+    twice = {**LABELLED, "field-guide": guidance.all_rules("field-guide", GUIDE.replace(
+        "Work on a branch.", "**Work on a branch.**") + "- **Secrets!** Rotate them.\n")}
+    assert rule_coverage.gate(twice, COVERED, REASONS, WAITING_LABELLED) == [
+        'field-guide/secrets: 2 rules have this ID ("Secrets", "Secrets!"). Give each its own label']
+
+
 def test_a_listed_rule_that_is_gone_or_no_longer_to_do_comes_off_the_list():
     listed = [*WAITING_LABELLED, "field-guide/gone", "field-guide/secrets", "field-guide/licenses"]
     assert rule_coverage.gate(LABELLED, COVERED, REASONS, listed) == [
