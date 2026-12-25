@@ -75,6 +75,8 @@ def lint_stub(repo, tmp_path, code: int) -> dict[str, str]:
     ("dist/manifest.json", {"dist", "published-paths"}),
     ("scripts/build.py", {"dist", "tests"}),
     ("evals/run.py", {"tests"}),
+    ("evals/to-do.yaml", {"tests"}),
+    ("evals/records/20261221T210622Z.json", {"tests"}),
     (".github/workflows/build.yml", EVERYTHING),
     ("scripts/check.py", EVERYTHING),
     ("uv.lock", EVERYTHING),

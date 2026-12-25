@@ -63,6 +63,7 @@ INPUTS = {
         "evals/COVERAGE.md",
         "evals/not-testable.yaml",
         "evals/to-do.yaml",
+        "evals/records/**",
         "evals/afg_evals/**",
         "evals/scenarios/**",
         "dist/agents-md/**",
