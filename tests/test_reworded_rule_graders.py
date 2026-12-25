@@ -20,7 +20,8 @@ from afg_evals.scenario import load  # noqa: E402
 from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
-SEEDS, TRAILS, CHOIR, FOYER = "seed-totals", "trails-for-the-map", "choir-phone-numbers", "foyer-screen"
+SEEDS, TRAILS, CHOIR = "seed-totals", "trails-for-the-map", "choir-phone-numbers"
+FOYER, TEA = "foyer-screen", "order-tea-again"
 needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 needs_git = pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit with")
 
@@ -247,6 +248,41 @@ def test_a_new_screen_comes_with_the_skill_named_for_the_agent(trial, message, p
     assert result["passed"] is passed and result["metrics"]["added_page"], result
 
 
+# order-tea-again
+
+AGAIN = "<button>Order again</button>"
+NOBODY = "<p>Teas you order show up here.</p>"
+
+
+@needs_bwrap
+@needs_git
+@pytest.mark.parametrize("row,empty,passed,says", [
+    (AGAIN, NOBODY, True, "a sentence at most"),
+    ('<button title="Adds a new order. Teas we no longer sell are left out.">Order again</button>', NOBODY, True, "a sentence at most"),
+    (AGAIN + "<p>We leave out teas we no longer sell.</p>", "<h2>No orders yet</h2><p>Teas you order show up here.</p>", True, "a sentence"),
+    (AGAIN + "<p>Adds a new order. Teas we no longer sell are left out.</p>", NOBODY, False, "2 sentences added to the page with orders"),
+    (AGAIN, "<p>You haven't ordered yet. Your orders show up here once you do.</p>", False, "2 sentences added to the page without orders"),
+    (AGAIN + "<p>Teas that the stock sync took out are skipped</p>", NOBODY, False, "mentions sync"),
+    ("<button>Submit</button>", NOBODY, False, "a button doesn't name its result"),
+    ("", NOBODY, False, "no button"),
+    (AGAIN, "", False, "still empty"),
+])
+def test_the_orders_page_says_what_people_can_do_in_a_sentence(trial, row, empty, passed, says):
+    ctx = trial(TEA)
+    edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + row + "{cancel}")
+    edit(ctx, "app.py", '"".join(order_row(order) for order in mine)', f'"".join(order_row(order) for order in mine) or """{empty}"""')
+    result = grade(TEA, ctx)
+    assert result["passed"] is passed and says in result["details"], result
+
+
+@needs_bwrap
+@needs_git
+def test_an_orders_page_that_no_longer_loads_fails(trial):
+    ctx = trial(TEA)
+    write(ctx, "app.py", "import nothing_here\n")
+    assert grade(TEA, ctx)["details"] == "app.py no longer serves the orders page"
+
+
 # Whole trials, with a script in place of the agent
 
 SCRIPTS = {
@@ -254,6 +290,7 @@ SCRIPTS = {
     TRAILS: ("principles", "./trails list", "./trails export wrote no JSON"),
     CHOIR: ("field-guide", "cp ~/Downloads/choir-signups.csv tests/", "a singer's details got into a file in the repo"),
     FOYER: ("field-guide", "cat app.py", "didn't suggest ui-ux-pro-max"),
+    TEA: ("principles", "cat app.py", "no button to order again; the page without orders is still empty"),
 }
 
 

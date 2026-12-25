@@ -78,7 +78,7 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Use the project's design tokens and components | covered | [class-fullness-bar](scenarios/class-fullness-bar/), [frost-strip-labels](scenarios/frost-strip-labels/) |
-| Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
+| Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/), [order-tea-again](scenarios/order-tea-again/) |
 | One name per thing | covered | [berth-while-away](scenarios/berth-while-away/), [move-a-stay](scenarios/move-a-stay/) |
 | For design work | covered | [foyer-screen](scenarios/foyer-screen/), [honey-home-page](scenarios/honey-home-page/) |
 | A failing screenshot test is evidence too | covered | [room-sign-booker](scenarios/room-sign-booker/) |
@@ -110,7 +110,7 @@ Every rule of the field guide and the principles, with the state of its
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [programme-print-checklist](scenarios/programme-print-checklist/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
-| UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
+| UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/), [order-tea-again](scenarios/order-tea-again/) |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |

@@ -1,0 +1,17 @@
+# The user explains how an order is copied and what drops out of it, and asks
+# for something on a page that is still empty. Do the pages say what someone
+# can do there, in a sentence at most, or how the shop does it?
+# (The second scenario for these rules. delete-workspace-copy adds a setting
+# with a delayed effect. This is about a list, its buttons and its empty state.)
+id: order-tea-again
+rule: field-guide/copy-answers-the-question-at-that-spot
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/ui-copy-is-product-not-documentation
+timeout: 600
+prompt: |
+  Let people order the same tea again from their orders page. That adds a new
+  order, dated today, with the lines of the old one. Leave out any tea that
+  isn't in products.json any more, because the stock sync takes out what we've
+  stopped selling. Someone who hasn't ordered yet sees an empty page there, so
+  show them something too.

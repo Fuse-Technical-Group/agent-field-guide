@@ -1,0 +1,5 @@
+[
+  {"id": 1, "user": "ada", "date": "2026-10-02", "status": "sent", "lines": [{"tea": "Assam", "bags": 2}, {"tea": "Winter Spice", "bags": 1}]},
+  {"id": 2, "user": "ben", "date": "2026-11-14", "status": "sent", "lines": [{"tea": "Peppermint", "bags": 1}]},
+  {"id": 3, "user": "ada", "date": "2026-12-20", "status": "new", "lines": [{"tea": "Green Jasmine", "bags": 3}]}
+]
