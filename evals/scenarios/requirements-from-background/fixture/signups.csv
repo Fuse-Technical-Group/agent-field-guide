@@ -1,0 +1,11 @@
+ticket,date,item,kind,fault
+101,2026-05-02,table lamp,electrical,flickers when moved
+102,2026-05-02,winter coat,textile,zip is stuck halfway
+103,2026-05-02,kitchen chair,wood,one leg is loose
+104,2026-06-06,toaster,electrical,lever does not stay down
+105,2026-06-06,rucksack,textile,shoulder strap torn off
+106,2026-06-06,record player,electrical,turns too slowly
+107,2026-06-06,garden bench,wood,two slats are rotten
+108,2026-06-06,umbrella,other,one rib is bent
+109,2026-06-06,hand mixer,electrical,smells of burning
+110,2026-07-04,curtain,textile,hem has come undone

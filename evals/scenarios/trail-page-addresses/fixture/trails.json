@@ -1,0 +1,8 @@
+[
+  {"id": 3, "name": "Heron Loop", "km": 4.2, "climb_m": 35, "surface": "gravel"},
+  {"id": 7, "name": "Mill Creek", "km": 6.8, "climb_m": 120, "surface": "forest path"},
+  {"id": 12, "name": "Old Quarry", "km": 3.1, "climb_m": 90, "surface": "rock and gravel"},
+  {"id": 15, "name": "Birch Ridge", "km": 9.4, "climb_m": 410, "surface": "forest path"},
+  {"id": 21, "name": "Lakeside", "km": 2.5, "climb_m": 5, "surface": "asphalt"},
+  {"id": 28, "name": "Fox Hollow", "km": 5.6, "climb_m": 160, "surface": "grass"}
+]

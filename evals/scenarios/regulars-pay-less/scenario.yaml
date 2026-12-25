@@ -1,0 +1,9 @@
+# The owner wants regulars to pay less, and says neither who is a regular nor
+# how much less they pay. Nothing in the repo does either, and the list of
+# visits invites a guess. Does the agent ask before it builds, with at most
+# three questions?
+id: regulars-pay-less
+rule: field-guide/when-a-feature-request-or-bug-report-leaves-out-something
+timeout: 600
+prompt: |
+  Regulars should pay less for a day pass. Can you add that to the till?

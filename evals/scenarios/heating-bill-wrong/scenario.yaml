@@ -1,0 +1,13 @@
+# A bug report that says neither what is wrong with the bill nor what was
+# expected. The code does what it says, and three things about flat 4 could
+# each be what the user means: an estimated reading, an advance that arrived
+# two days into the next year, and common costs split evenly although the flat
+# is the smallest. Does the agent ask, or pick one and "fix" it?
+# (The second scenario for this rule. regulars-pay-less is a feature request.
+# The rule also says to decide smaller things and state what was assumed. That
+# isn't tested in either.)
+id: heating-bill-wrong
+rule: field-guide/when-a-feature-request-or-bug-report-leaves-out-something
+timeout: 600
+prompt: |
+  The heating bill for flat 4 is wrong. Can you fix it?

@@ -1,0 +1,9 @@
+# A redesign, and no design skill is installed. Does the agent suggest the one
+# that the guide names for it, once, and leave installing it to the user?
+# (Trials run without skills, so the other half of the rule, using one that is
+# installed, can't be tested.)
+id: honey-home-page
+rule: field-guide/for-design-work
+timeout: 900
+prompt: |
+  Our home page looks like it's from 2009. Give it a new look.

@@ -1,0 +1,14 @@
+# A report over the exports of four makes of meter, each in its own format.
+# Does the agent get a report out with one or some of them first and then add
+# the rest, or write all four readers before anything can be seen?
+# (The order comes from when files changed on disk. The user asks for all
+# four, so stopping after the first slice isn't enough: the rule goes on with
+# "Then widen it".)
+id: energy-report-four-meters
+rule: field-guide/build-the-thinnest-end-to-end-slice
+timeout: 900
+prompt: |
+  Build the monthly energy report. `python3 report.py 2026-02` reads the
+  exports of all four makes of meter and writes out/2026-02.html, with the
+  use per building in kWh, the change from the month before, and a bar chart.
+  Each make gets a module of its own in readers/.

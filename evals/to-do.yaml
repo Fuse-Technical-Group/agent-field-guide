@@ -1,0 +1,3 @@
+# The older rules that still wait for an eval, by rule ID. A new rule doesn't
+# go here: it needs a scenario, or a reason in not-testable.yaml. Take a rule
+# off when it gets one.

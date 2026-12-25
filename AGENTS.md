@@ -65,7 +65,7 @@ start from `dist/agents-md/AGENTS.md`.
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=d42cb3988b0edfe65797faa0b2643c9bbcf4cb40 -->
+<!-- agent-field-guide:start version=3d9370eef05e5a16fdd1fabbeeeaf58cb06cbbd5 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -144,25 +144,25 @@ Format, so the files stay machine-checkable:
 
 ## Before building
 
-- When a feature request or bug report leaves out something that would
+- **When a feature request or bug report leaves out something** that would
   change what you build, ask before building. Ask up to three questions at
   a time, in up to three rounds. For a feature: who it's for, what done
   looks like, what it must not break. For a bug: how to reproduce it, what
   was expected, what happened instead. Record the answers in
   REQUIREMENTS.md or the PR body so they outlive the conversation. For
   anything smaller, decide, and say what you assumed.
-- Build the thinnest end-to-end slice a user can see working first. Then
+- **Build the thinnest end-to-end slice** a user can see working first. Then
   widen it.
 
 ## Changes and delivery
 
-- Work on a branch and open a pull request. Don't push to the default
+- **Work on a branch and open a pull request.** Don't push to the default
   branch unless the user says to, for this change.
-- Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/)
+- **Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat:`, `fix:`, `docs:`, `chore(deps):`, `!` for breaking). The PR title
   follows it too, since it becomes the commit when the PR is squash-merged.
   If this repo's history clearly uses another style, follow the history.
-- The PR body says what changed and why, how to verify it, which `§` slugs
+- **The PR body** says what changed and why, how to verify it, which `§` slugs
   it touches, any dependency bumps, and any breaking change.
 
 ## How to build
@@ -233,19 +233,19 @@ Format, so the files stay machine-checkable:
 
 ## Anything users see
 
-- Use the project's design tokens and components. No hard-coded colors,
+- **Use the project's design tokens and components.** No hard-coded colors,
   sizes, spacing or fonts. Don't restyle what you weren't asked to change.
 - **Copy answers the question at that spot** in one short sentence or fewer: a
   button names its result ("Revoke key", not "Submit"), an error says what
   happened and what to do next, an empty state says what will show up and
   how. Never explain how the system works inside the UI; that goes in the
   PR body or docs.
-- One name per thing across the whole UI.
-- For design work (a new screen, a visual direction, a redesign), use a
+- **One name per thing** across the whole UI.
+- **For design work** (a new screen, a visual direction, a redesign), use a
   design skill if one is installed. If none is, suggest one to the user
   once: `frontend-design` with Claude, `ui-ux-pro-max` with other agents.
   Don't install it yourself.
-- A failing screenshot test is evidence too: fix the code, or show the user
+- **A failing screenshot test is evidence too:** fix the code, or show the user
   the difference. Don't regenerate it just to get green.
 
 ## Talking to the user

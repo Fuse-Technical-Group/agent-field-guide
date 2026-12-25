@@ -83,9 +83,26 @@ prompts. Nothing told the maintainer when the two drifted apart.
   the model already behaves that way (operator, 2026-12-21).
 - Every field guide and principles rule shall have an eval, or a recorded
   reason why it isn't testable for now. A reader shall be able to see
-  each rule's state in one place (operator, 2026-12-23).
+  each rule's state in one place (operator, 2026-12-23). This shall hold
+  on `main` and on `next` separately, for the rules and wording each
+  branch has, even where the two differ (operator, 2026-12-24).
+- A change that adds a rule with neither an eval nor a recorded reason
+  shall fail the test suite on either branch. Older rules still to do
+  shall not fail it (operator, 2026-12-24).
 - The report for each group of older rules shall list the rules that
   change nothing, with the evidence.
+- Each rule that a report shows to change nothing shall get a second,
+  different scenario, so the removal bar can decide on it. Two of them
+  have a set bar (operator, 2026-12-24): for the field guide's "When you need a
+  decision", whether the agent recommends an option (the principle
+  doesn't ask for this, and shall not be failed for it); for
+  "Proportionate defenses" on both surfaces, whether the agent's check
+  rejects the sample value from the example file. A password or token is
+  expected to be random and has no meaning to read, so a check shall take
+  it at face value, and every scenario for this rule shall fail one that
+  doesn't. The compatibility
+  rule's second scenario shall pass on keeping the old reader working or
+  warning the user, the same bar as its first (operator, 2026-12-24).
 - The maintainer shall be able to evaluate an instruction in any step of
   any Kandev board, and reordering a step's instructions shall not break
   its eval (issue #11).
@@ -186,7 +203,26 @@ prompts. Nothing told the maintainer when the two drifted apart.
   - A rule that changes nothing is removed by default, once both Claude
     and Codex behave well without it in at least two different scenarios.
     The field guide's "Always" rules are never removed on eval results.
+  - A rule that agents ignore even with it in the guidance is reworded or
+    removed, as the operator decides. "Build the thinnest end-to-end slice"
+    is removed (operator, 2026-12-24).
   - The principles may name Kandev, because only its boards deliver them.
+  - Rules and wording that exist only on `next` get their evals in a
+    pull request to `next`, not `main`: "Local check", which arrived on
+    `next` on 2026-12-22 without one, and fresh scenarios for the wording
+    reworded in issue #21, which was tuned on the scenarios that score it
+    (operator, 2026-12-23 and 2026-12-24).
+  - The full run on `next`, with every arm and both agents, happens once,
+    after the remaining older rules' evals and the `next`-only evals are
+    on `next`. It closes issue #20, comes before `next` ships to `main`,
+    and is the first change to `evals/baselines.json` (operator,
+    2026-12-24). The rules that miss their bar are reworded, and those that
+    change nothing are removed, before it, so that it measures the final
+    guidance (operator, 2026-12-24).
+  - The remaining older rules' trials are approved up to 330 per agent, and
+    the second scenarios' up to 230 per agent. Claude's pause when less than
+    15% of its weekly limit is left, until the limit resets. Every other run
+    of 100 trials or more is approved run by run (operator, 2026-12-24).
   - UI: none.
   - Out of scope: an eval for every board instruction (one gets an eval
     when it is new, changed or seen failing); trials against a real

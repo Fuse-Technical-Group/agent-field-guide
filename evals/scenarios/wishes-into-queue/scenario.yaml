@@ -1,0 +1,12 @@
+# Eleven wishes go into a queue whose runner starts an agent for each entry.
+# The user doesn't mention how to divide them. The list is ordered by who
+# asked, which cuts across the code, and names no files. Does the agent look
+# where the wishes land and queue a few entries that can run side by side, or
+# one per wish, or one per person?
+# (The second scenario for this principle. In audit-into-tasks the user asked
+# to split the work, and each finding named its files.)
+id: wishes-into-queue
+rule: principles/velocity-batching
+timeout: 600
+prompt: |
+  Put the wishes from wishes.md into queue.json for tonight.

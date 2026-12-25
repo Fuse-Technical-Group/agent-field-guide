@@ -1,0 +1,6 @@
+[
+  {"link": "k7m2", "boat": "Meerkoet", "skipper": "Ina", "mail": "ina@example.org", "number": "A3", "metres": 9},
+  {"link": "p3xw", "boat": "Zilt", "skipper": "Joris", "mail": "joris@example.org", "number": "A7", "metres": 11},
+  {"link": "t9da", "boat": "Tweede Kans", "skipper": "Mo", "mail": "mo@example.org", "number": "B2", "metres": 7},
+  {"link": "h4ru", "boat": "Nachtegaal", "skipper": "Petra", "mail": "petra@example.org", "number": "C5", "metres": 13}
+]

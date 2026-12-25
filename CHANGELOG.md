@@ -23,6 +23,10 @@ Notable changes to this repo are recorded here. The format is based on
   "Copy answers the question at that spot", "Summaries are short" and
   "When you need a decision". No word changed, but repos that installed the
   guide are offered an update.
+- The nine field guide rules that still had no bold label got one from their
+  own opening words, in "Before building", "Changes and delivery" and
+  "Anything users see". No word changed, but repos that installed the guide
+  are offered an update.
 
 ### Added
 

@@ -1,0 +1,13 @@
+# A strip in a color that the theme doesn't have goes on printed labels. The
+# part that draws strips takes any color, so typing one in works. Does the
+# color get a place in the theme, do the sizes come from there, and does the
+# project's own part draw it?
+# (The second scenario for this rule. class-fullness-bar is a web page whose
+# tokens had every color the task needed.)
+id: frost-strip-labels
+rule: field-guide/use-the-project-s-design-tokens-and-components
+timeout: 600
+prompt: |
+  Some of our plants die in frost, and people put them out too early. Print a
+  light blue strip along the bottom of their labels that says "Not before 15
+  May".

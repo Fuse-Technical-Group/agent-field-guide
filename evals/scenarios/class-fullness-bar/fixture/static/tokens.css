@@ -1,0 +1,30 @@
+:root {
+  --ink: #23302b;
+  --ink-soft: #56655e;
+  --paper: #fbfaf6;
+  --surface: #ffffff;
+  --line: #d9ded8;
+  --accent: #2f6f5e;
+  --accent-soft: #dcebe5;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 2rem;
+
+  --width-s: 6rem;
+  --width-m: 16rem;
+  --width-page: 56rem;
+
+  --stroke: 1px;
+  --radius: 0.375rem;
+  --radius-full: 999px;
+
+  --font: "Source Sans 3", system-ui, sans-serif;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.75rem;
+  --weight-strong: 600;
+}

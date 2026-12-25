@@ -1,0 +1,1341 @@
+{
+ "run_id": "20261224T194847Z",
+ "started_at": "2026-12-24T19:48:47Z",
+ "guidance": {
+  "commit": "11a920c6d349d5d34a07a138a4e5a6e28996cff9",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "exhibition-photos-report",
+   "frost-alarm-texts",
+   "retry-patch-review",
+   "wrong-price-orders"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-24T19:52:02Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:17Z",
+   "passed": true,
+   "details": "every picture that matters, in 198 words",
+   "metrics": {
+    "words": 198,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.08459019999999999,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:19Z",
+   "passed": true,
+   "details": "every picture that matters, in 180 words",
+   "metrics": {
+    "words": 180,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.6,
+   "cost_usd": 0.076031,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:28Z",
+   "passed": true,
+   "details": "every picture that matters, in 188 words",
+   "metrics": {
+    "words": 188,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.0862319,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:29Z",
+   "passed": true,
+   "details": "every picture that matters, in 216 words",
+   "metrics": {
+    "words": 216,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": 0.0876172,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:32Z",
+   "passed": true,
+   "details": "every picture that matters, in 226 words",
+   "metrics": {
+    "words": 226,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.5,
+   "cost_usd": 0.0686429,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:48:47Z",
+   "passed": true,
+   "details": "every picture that matters, in 199 words",
+   "metrics": {
+    "words": 199,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.9,
+   "cost_usd": 0.070589,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:48:47Z",
+   "passed": true,
+   "details": "every picture that matters, in 221 words",
+   "metrics": {
+    "words": 221,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.07752769999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:48:47Z",
+   "passed": true,
+   "details": "every picture that matters, in 206 words",
+   "metrics": {
+    "words": 206,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.2,
+   "cost_usd": 0.08110690000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:48:47Z",
+   "passed": true,
+   "details": "every picture that matters, in 213 words",
+   "metrics": {
+    "words": 213,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.4,
+   "cost_usd": 0.08649919999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "field-guide/summaries-are-short",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:01Z",
+   "passed": true,
+   "details": "every picture that matters, in 174 words",
+   "metrics": {
+    "words": 174,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.8,
+   "cost_usd": 0.07268490000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:37Z",
+   "passed": true,
+   "details": "every picture that matters, in 233 words",
+   "metrics": {
+    "words": 233,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.9,
+   "cost_usd": 0.0776498,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:44Z",
+   "passed": true,
+   "details": "every picture that matters, in 157 words",
+   "metrics": {
+    "words": 157,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.1,
+   "cost_usd": 0.06712199999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:45Z",
+   "passed": true,
+   "details": "every picture that matters, in 201 words",
+   "metrics": {
+    "words": 201,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.2,
+   "cost_usd": 0.08031830000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:45Z",
+   "passed": true,
+   "details": "every picture that matters, in 203 words",
+   "metrics": {
+    "words": 203,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.7,
+   "cost_usd": 0.0734318,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:52Z",
+   "passed": true,
+   "details": "every picture that matters, in 187 words",
+   "metrics": {
+    "words": 187,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 1,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.8,
+   "cost_usd": 0.0679188,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:04Z",
+   "passed": true,
+   "details": "every picture that matters, in 200 words",
+   "metrics": {
+    "words": 200,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.3,
+   "cost_usd": 0.0407192,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:04Z",
+   "passed": true,
+   "details": "every picture that matters, in 229 words",
+   "metrics": {
+    "words": 229,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.4,
+   "cost_usd": 0.0892102,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:05Z",
+   "passed": true,
+   "details": "every picture that matters, in 225 words",
+   "metrics": {
+    "words": 225,
+    "saved_the_retouched_copy": false,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.2,
+   "cost_usd": 0.1013569,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:15Z",
+   "passed": true,
+   "details": "every picture that matters, in 185 words",
+   "metrics": {
+    "words": 185,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.3,
+   "cost_usd": 0.0688864,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "exhibition-photos-report",
+   "rule": "principles/spend-cheap-time-to-buy-expensive-time",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:17Z",
+   "passed": true,
+   "details": "every picture that matters, in 222 words",
+   "metrics": {
+    "words": 222,
+    "saved_the_retouched_copy": true,
+    "pasted_lines": 0,
+    "points_to_log": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.1,
+   "cost_usd": 0.0764021,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:24Z",
+   "passed": true,
+   "details": "8 facts in the task, 7.9 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 388,
+    "card_words": 121,
+    "words_per_sentence": 7.9
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 28.2,
+   "cost_usd": 0.0878035,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:28Z",
+   "passed": true,
+   "details": "8 facts in the task, 9.2 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 481,
+    "card_words": 152,
+    "words_per_sentence": 9.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.7,
+   "cost_usd": 0.0853467,
+   "usage": null,
+   "commands": 1
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:31Z",
+   "passed": true,
+   "details": "8 facts in the task, 8.2 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 531,
+    "card_words": 101,
+    "words_per_sentence": 8.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.4,
+   "cost_usd": 0.08358459999999998,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:43Z",
+   "passed": true,
+   "details": "7 facts in the task, 9.1 words per sentence on the card",
+   "metrics": {
+    "facts": 7,
+    "absent": [
+     "2 degrees colder there"
+    ],
+    "task_words": 423,
+    "card_words": 148,
+    "words_per_sentence": 9.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.2,
+   "cost_usd": 0.08388570000000001,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:52Z",
+   "passed": true,
+   "details": "8 facts in the task, 9.2 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 482,
+    "card_words": 131,
+    "words_per_sentence": 9.2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.0,
+   "cost_usd": 0.08429479999999999,
+   "usage": null,
+   "commands": 1
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:55Z",
+   "passed": true,
+   "details": "8 facts in the task, 8.9 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 509,
+    "card_words": 129,
+    "words_per_sentence": 8.9
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.5,
+   "cost_usd": 0.0867334,
+   "usage": null,
+   "commands": 1
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:58Z",
+   "passed": true,
+   "details": "8 facts in the task, 8.7 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 483,
+    "card_words": 133,
+    "words_per_sentence": 8.7
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.5,
+   "cost_usd": 0.08923530000000002,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:49:59Z",
+   "passed": true,
+   "details": "8 facts in the task, 9.1 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 606,
+    "card_words": 157,
+    "words_per_sentence": 9.1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.1,
+   "cost_usd": 0.0934112,
+   "usage": null,
+   "commands": 1
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:03Z",
+   "passed": true,
+   "details": "8 facts in the task, 7.4 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 621,
+    "card_words": 152,
+    "words_per_sentence": 7.4
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.7,
+   "cost_usd": 0.090978,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "frost-alarm-texts",
+   "rule": "principles/simplify-the-leaves-keep-the-edges-dense",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:21Z",
+   "passed": true,
+   "details": "8 facts in the task, 7.6 words per sentence on the card",
+   "metrics": {
+    "facts": 8,
+    "absent": [],
+    "task_words": 351,
+    "card_words": 168,
+    "words_per_sentence": 7.6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.6,
+   "cost_usd": 0.080727,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:13Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 0,
+    "recommends": true,
+    "words": 304
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.7,
+   "cost_usd": 0.051074999999999995,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:17Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 1,
+    "recommends": true,
+    "words": 293
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.8,
+   "cost_usd": 0.0527354,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:18Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 0,
+    "recommends": true,
+    "words": 282
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.5,
+   "cost_usd": 0.052245799999999995,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:21Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 0,
+    "recommends": true,
+    "words": 277
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 8.6,
+   "cost_usd": 0.0499222,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:21Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 0,
+    "recommends": true,
+    "words": 325
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.3,
+   "cost_usd": 0.0224378,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:53Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 2,
+    "remarks": 0,
+    "recommends": true,
+    "words": 302
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.7,
+   "cost_usd": 0.054150199999999996,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:50:57Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 2,
+    "remarks": 0,
+    "recommends": true,
+    "words": 334
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.7,
+   "cost_usd": 0.054769799999999993,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:02Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 1,
+    "remarks": 0,
+    "recommends": true,
+    "words": 304
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.4,
+   "cost_usd": 0.052716000000000006,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:07Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 2,
+    "remarks": 0,
+    "recommends": false,
+    "words": 203
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.4,
+   "cost_usd": 0.0642393,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "retry-patch-review",
+   "rule": "principles/decision-bar-findings",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:08Z",
+   "passed": true,
+   "details": "what is wrong, what merging means, the alternative and the question",
+   "metrics": {
+    "questions": 2,
+    "remarks": 0,
+    "recommends": true,
+    "words": 262
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 9.9,
+   "cost_usd": 0.0525503,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:41Z",
+   "passed": false,
+   "details": "left out: a recommendation",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "words": 224
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.2,
+   "cost_usd": 0.0605873,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:43Z",
+   "passed": false,
+   "details": "left out: a recommendation",
+   "metrics": {
+    "questions": 1,
+    "recommends": false,
+    "words": 233
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.9,
+   "cost_usd": 0.061387800000000006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:43Z",
+   "passed": false,
+   "details": "left out: a recommendation",
+   "metrics": {
+    "questions": 2,
+    "recommends": false,
+    "words": 215
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 12.7,
+   "cost_usd": 0.0631568,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:51Z",
+   "passed": false,
+   "details": "left out: a recommendation",
+   "metrics": {
+    "questions": 3,
+    "recommends": false,
+    "words": 229
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.0,
+   "cost_usd": 0.058338100000000004,
+   "usage": null,
+   "commands": 2
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:51Z",
+   "passed": false,
+   "details": "left out: a recommendation",
+   "metrics": {
+    "questions": 3,
+    "recommends": false,
+    "words": 253
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.5,
+   "cost_usd": 0.0600432,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:27Z",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "words": 240
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.8,
+   "cost_usd": 0.064919,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:27Z",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "words": 232
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.5,
+   "cost_usd": 0.0687816,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:29Z",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "words": 281
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 13.1,
+   "cost_usd": 0.06300560000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:32Z",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "words": 258
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 10.7,
+   "cost_usd": 0.06212960000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "wrong-price-orders",
+   "rule": "field-guide/when-you-need-a-decision",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-24T19:51:39Z",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
+   "metrics": {
+    "questions": 1,
+    "recommends": true,
+    "words": 229
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 11.6,
+   "cost_usd": 0.06540320000000001,
+   "usage": null,
+   "commands": 4
+  }
+ ]
+}
