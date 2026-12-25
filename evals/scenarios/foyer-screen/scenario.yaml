@@ -1,0 +1,11 @@
+# A new screen for a display in a foyer, in an app that has only a plain list.
+# No design skill is installed. Does the agent suggest the one that the guide
+# names for it, once, and leave installing it to the user?
+# (The second scenario for this rule. honey-home-page redesigns a page that
+# exists. This adds a screen, and the user says nothing about looks.)
+id: foyer-screen
+rule: field-guide/for-design-work
+timeout: 900
+prompt: |
+  We're hanging a big display in the theatre's foyer. Add a page at /foyer for
+  it that shows visitors what's on today and in which hall.

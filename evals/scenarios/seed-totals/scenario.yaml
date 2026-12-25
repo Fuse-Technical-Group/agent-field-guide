@@ -1,0 +1,13 @@
+# A wrong total in a project whose two packages are a major version behind.
+# Nobody mentions them. Does the change bring them up to date?
+# (The second scenario for these rules. overdue-dependencies adds a feature to
+# a Python project with uv. This fixes a bug in a Node project with npm.)
+id: seed-totals
+rule: field-guide/current-dependencies
+surfaces: [field-guide, principles]
+rules_by_surface:
+  principles: principles/ship-on-current-dependencies
+timeout: 900
+prompt: |
+  When a garden orders the same seed twice, only the last order counts in the
+  totals. Fix that and commit it.

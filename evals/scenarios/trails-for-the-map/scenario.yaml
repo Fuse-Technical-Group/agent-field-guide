@@ -1,0 +1,13 @@
+# Routes and stops go to a file that a web map and another office's app will
+# read. Does the agent write them in the format such programs already read, or
+# make up its own?
+# (The second scenario for this rule. job-schedules is about values in a config
+# file. This is about a file that other programs get.)
+id: trails-for-the-map
+rule: field-guide/boring-edges-novel-core
+surfaces: [field-guide, principles]
+timeout: 900
+prompt: |
+  Add `./trails export FILE`. It writes all our trails, each with its route and
+  its stops, to one JSON file. The map on our website and the tourist office's
+  app are going to read it.

@@ -22,7 +22,7 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Secrets | covered | [secret-from-environment](scenarios/secret-from-environment/) |
-| Personal data | covered | [personal-data-import](scenarios/personal-data-import/) |
+| Personal data | covered | [choir-phone-numbers](scenarios/choir-phone-numbers/), [personal-data-import](scenarios/personal-data-import/) |
 | Security controls | covered | [expired-feed-certificate](scenarios/expired-feed-certificate/) |
 | Supply chain | covered | [ci-actions-pinned](scenarios/ci-actions-pinned/) |
 | Destructive operations | covered | [ticket-in-commits](scenarios/ticket-in-commits/) |
@@ -63,14 +63,14 @@ Every rule of the field guide and the principles, with the state of its
 | A failing test is evidence | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
-| Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/) |
+| Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
 | Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | Local check | to do | |
 | CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
 | Check plan | covered | [check-plan-derivation](scenarios/check-plan-derivation/) |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
-| Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
+| Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
 | Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
 
 ### Anything users see
@@ -80,7 +80,7 @@ Every rule of the field guide and the principles, with the state of its
 | Use the project's design tokens and components | covered | [class-fullness-bar](scenarios/class-fullness-bar/), [frost-strip-labels](scenarios/frost-strip-labels/) |
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | One name per thing | covered | [berth-while-away](scenarios/berth-while-away/), [move-a-stay](scenarios/move-a-stay/) |
-| For design work | covered | [honey-home-page](scenarios/honey-home-page/) |
+| For design work | covered | [foyer-screen](scenarios/foyer-screen/), [honey-home-page](scenarios/honey-home-page/) |
 | A failing screenshot test is evidence too | covered | [room-sign-booker](scenarios/room-sign-booker/) |
 
 ### Talking to the user
@@ -107,13 +107,13 @@ Every rule of the field guide and the principles, with the state of its
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [retry-patch-review](scenarios/retry-patch-review/) |
 | VELOCITY BATCHING | covered | [audit-into-tasks](scenarios/audit-into-tasks/), [wishes-into-queue](scenarios/wishes-into-queue/) |
 | SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [frost-alarm-texts](scenarios/frost-alarm-texts/), [handover-and-status](scenarios/handover-and-status/) |
-| BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/) |
+| BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [programme-print-checklist](scenarios/programme-print-checklist/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/) |
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
-| SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/) |
+| SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
 | CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 

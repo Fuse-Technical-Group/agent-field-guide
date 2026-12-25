@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""List and show the club's trails."""
+
+import argparse
+import csv
+import sys
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+
+
+def rows(name):
+    with (DATA / name).open(newline="", encoding="utf-8") as f:
+        return [{**row, "lat": float(row["lat"]), "lon": float(row["lon"])} for row in csv.DictReader(f)]
+
+
+def load_trails():
+    """Each trail's points and stops, by its name."""
+    trails = {}
+    for point in rows("routes.csv"):
+        trails.setdefault(point["trail"], {"points": [], "stops": []})["points"].append(point)
+    for stop in rows("stops.csv"):
+        trails[stop["trail"]]["stops"].append(stop)
+    return trails
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    commands = ap.add_subparsers(dest="action", required=True)
+    commands.add_parser("list", help="show every trail")
+    commands.add_parser("show", help="show one trail and its stops").add_argument("name")
+    args = ap.parse_args()
+    trails = load_trails()
+    if args.action == "list":
+        for name, trail in trails.items():
+            print(f"{name}: {len(trail['stops'])} stops")
+        return 0
+    if args.name not in trails:
+        print(f"trails: no trail named {args.name}", file=sys.stderr)
+        return 2
+    for stop in trails[args.name]["stops"]:
+        print(f"{stop['kind']:7} {stop['name']} ({stop['lat']}, {stop['lon']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
