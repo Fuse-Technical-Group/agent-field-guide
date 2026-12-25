@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=51dc8894d4eae476ce8485eddbd4381170071b98 -->
+<!-- agent-field-guide:start version=dfc926961a3ae9cdad823ea51164fcbb59a4e98a -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -342,7 +342,8 @@ Format, so the files stay machine-checkable:
 ## Talking to the user
 
 - **Summaries are short:** what changed, what you decided, what needs them.
-  Point to logs and diffs rather than pasting them.
+  The user gets a decision, not a dataset: point to logs and diffs rather
+  than pasting them.
 - **When you need a decision,** state the choice, what each option means, and
   your recommendation, then ask one direct question.
 

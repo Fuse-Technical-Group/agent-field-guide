@@ -30,6 +30,8 @@ Notable changes to this repo are recorded here. The format is based on
 - "Proportionate defenses", in principle 1 and the field guide, says to treat
   passwords and tokens as random: check that one is set, never what it says.
   Repos that installed the guide are offered an update.
+- Principle 8 is two sentences: before work reaches a person, scripts and agents
+  do all of it they can, and the person gets a decision, not a dataset.
 - Principle 14 and the field guide's "CI minutes cost money" rule say what
   CI is for: other platforms, deploys that need CI's secrets, special
   infrastructure or hardware, and enforcing a check where a bad merge would
@@ -81,9 +83,9 @@ Notable changes to this repo are recorded here. The format is based on
   resource the repo shares by default, size timeouts from observed
   durations, and tell the operator when a small change on their side
   would save a lot of time. They shorten the timeout of a check that
-  passes by timing out, or say what a shorter one would save. Principle 8
-  no longer calls agent time cheap. Batches and Triage run the full CI
-  command once per step instead of after every workstream or fix, and
+  passes by timing out, or say what a shorter one would save. Batches and
+  Triage run the full CI command once per step instead of after every
+  workstream or fix, and
   skip it on a commit that already passed. After a rebase onto a base
   that moved, every Open PR step runs the local checks covering the
   incoming changes before publishing: those that run on every change, and

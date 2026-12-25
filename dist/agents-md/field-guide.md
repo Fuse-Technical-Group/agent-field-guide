@@ -263,7 +263,8 @@ Format, so the files stay machine-checkable:
 ## Talking to the user
 
 - **Summaries are short:** what changed, what you decided, what needs them.
-  Point to logs and diffs rather than pasting them.
+  The user gets a decision, not a dataset: point to logs and diffs rather
+  than pasting them.
 - **When you need a decision,** state the choice, what each option means, and
   your recommendation, then ask one direct question.
 
