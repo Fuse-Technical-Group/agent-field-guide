@@ -699,6 +699,16 @@ agents always fail would show nothing. "Build the thinnest end-to-end slice"
 goes this way (operator, 2026-12-24): both agents missed it in 5 of 5 trials
 with the rule and in 5 of 5 without it.
 
+"One name per thing" goes too, because no general wording worked (operator,
+2026-12-25: find one or drop the rule). Its reason is sound: a user can read a
+second name as a second thing. But when a page and a mail already had different
+names, Claude used both in the new words, in all 25 trials where it built the
+feature: 4 with the old wording and 21 with four new ones. The new ones gave the
+reason, asked to look up the name in use, asked for one word whatever the text
+nearby says, or named the case of two names. Codex used one name with the rule
+and without it. `berth-while-away` is deleted with the rule. `move-a-stay`, which
+both agents pass without it, stays as a guard.
+
 A rule can also meet the bar because its scenarios test only one part of it.
 The other part gets a scenario before the rule goes. For "Spend cheap time to
 buy expensive time", both scenarios test the short report, and none tests
