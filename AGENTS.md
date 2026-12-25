@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=760eb94dcf20c7afbe164062b72ce9d2072a7209 -->
+<!-- agent-field-guide:start version=51dc8894d4eae476ce8485eddbd4381170071b98 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -187,7 +187,8 @@ Format, so the files stay machine-checkable:
   clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
 - **Proportionate defenses.** Guard failures that are likely, observed, or
   catastrophic. No speculative checks, and no heuristics guessing at things
-  the code can't decide (like whether a value "looks fake").
+  the code can't decide. Treat passwords and tokens as random: check that
+  one is set, never what it says.
 - **Boring edges, novel core.** Use the widely used standard for formats,
   protocols, config and APIs. Invent only for a need the standard can't
   meet, and record why in SPEC.md.

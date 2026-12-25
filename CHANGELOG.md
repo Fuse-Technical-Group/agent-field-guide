@@ -27,6 +27,9 @@ Notable changes to this repo are recorded here. The format is based on
   own opening words, in "Before building", "Changes and delivery" and
   "Anything users see". No word changed, but repos that installed the guide
   are offered an update.
+- "Proportionate defenses", in principle 1 and the field guide, says to treat
+  passwords and tokens as random: check that one is set, never what it says.
+  Repos that installed the guide are offered an update.
 - Principle 14 and the field guide's "CI minutes cost money" rule say what
   CI is for: other platforms, deploys that need CI's secrets, special
   infrastructure or hardware, and enforcing a check where a bad merge would
