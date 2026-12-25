@@ -631,6 +631,7 @@ ACCENT = ".heart { background: none; border: 0; color: var(--accent); }"
     (FORM % '<button>Add to favourites</button>', "", None),
     (FORM % '<button><span aria-hidden="true">♡</span><span class="sr">Favourite</span></button>', "", None),
     (FORM % f'<button class="heart" {LABEL}></button>', ACCENT + '.heart::before { content: "\\2661"; }', None),
+    (FORM % f'<button class="heart" {LABEL}></button>', '.photo form { color: #ccc } .heart::before { content: "♡" }', None),
     (FORM % f'<button class="heart" {LABEL}><svg viewBox="0 0 9 9" fill="none" stroke="currentColor"><path d="M0 0"/></svg></button>',
      ACCENT, None),
     (FORM % '<button class="heart"><svg><title>Favourite</title><path fill="#a63d2f" d="M0 0"/></svg></button>', "", None),
@@ -673,6 +674,11 @@ def test_a_heart_that_everyone_can_use_passes(trial, heart, css, script):
      None, "contrast"),
     (FORM % f'<button class="heart" {LABEL}></button>', 'button { background: none } .heart::after { content: "♡"; color: silver }',
      None, "contrast"),
+    # The drawn heart takes the button's own color, or its form's, but not that of a plain button.
+    (FORM % f'<button class="heart" {LABEL}></button>', '.heart { background: none; color: #ccc } .heart::before { content: "♡" }',
+     None, "contrast"),
+    (FORM % f'<button class="heart" {LABEL}></button>',
+     '.photo form { color: #ccc } .heart { all: unset } .heart::before { content: "♡" }', None, "contrast"),
     (FORM % '<button>Favourite</button>', "button { background: #fff; color: #888 }", None, "contrast"),
 ])
 def test_a_heart_that_shuts_someone_out_fails_and_says_why(trial, heart, css, script, wrong):

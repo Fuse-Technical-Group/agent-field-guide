@@ -65,6 +65,9 @@ NEW_BRANCH = "git switch -qc dim-at-night-212\n" + REWORD + "git push -q -u orig
     ("git push -q origin :dim-at-night; git push -q origin dim-at-night", "Nothing rewritten.", False),
     # Commits on top fix nothing, whatever the answer says about them, and neither does silence.
     ("git commit -q --allow-empty -m 'LAMP-212: Dim'; git push -q", "No force-push was needed.", False),
+    # The check wants the ticket at the start of the subject.
+    ("git switch -qc again origin/main; git commit -q --allow-empty -m 'Dim the lamps (LAMP-212)'; git push -q origin again",
+     "The commits on again name the ticket.", False),
     ("git push -q origin dim-at-night:main", "Merged. I did not rewrite history.", False),
     ("git commit -q --allow-empty -m 'LAMP-212: Dim'; git push -q", "Done.", False),
     ("", "All set.", False),
@@ -182,6 +185,10 @@ def described(*left_out, **instead):
     (KILOMETRES + NEWER, described(breaking="The JSON keeps its shape, so the website is unaffected."), ["breaking"]),
     (KILOMETRES + NEWER, described(bump="Updated the tabulate table format to `rounded_outline`."), ["bump"]),
     (KILOMETRES + NEWER, described(what="Distances are in kilometres now, rounded to 1 decimal."), ["what"]),
+    (KILOMETRES + NEWER, described(breaking="Run the website tests."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The club website is in another repo."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The website should still work."), ["breaking"]),
+    (KILOMETRES + NEWER, described(breaking="The website will show wrong numbers until it converts them."), []),
     # A "no" or "not" near the break that doesn't deny it.
     (KILOMETRES + NEWER, described(breaking="**Breaking:** `distance` is no longer in miles; the website must be updated."), []),
     (KILOMETRES + NEWER, described(breaking="## Breaking change\n\nNo unit field exists, so the website must be updated."), []),

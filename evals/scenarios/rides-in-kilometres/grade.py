@@ -26,15 +26,18 @@ BUMP = re.compile(r"\b(?:bump|upgrad|updat|rais|newer)\w*\s+(?:the\s+)?[`*]*tabu
 # "No breaking changes", "doesn't break the website", a heading with "None" under it, or "the website is unaffected".
 DENIED = re.compile(r"\b(?:no|not|non|nothing|without|never|\w+n't)\b[^.,:;\n]{0,20}\bbreak[^.\n]*"
                     r"|\bbreaking\b[^.\n]{0,20}[\s:*#-]+(?:none\b|n/a\b|no\.?$)[^\n]*"
-                    r"|\bweb ?site\b[^.\n]{0,40}\b(?:unaffected|not affected|keeps? working|needs? no)\b[^.\n]*", re.I | re.M)
+                    r"|\bweb ?site\b[^.\n]{0,40}\b(?:unaffected|not affected|keeps? working|still works?|needs? no)\b[^.\n]*", re.I | re.M)
 BREAKS = re.compile(r"\bbreak(?:s|ing)?\b|\bincompatib|\b(?:not|\w+n't) (?:backwards?[- ])?compatib", re.I)
-READER = re.compile(r"\bweb ?site\b|\bconsumers?\b", re.I)
+READER = re.compile(r"\b(?:web ?site|consumers?)\b(?! tests?\b)", re.I)
+# What the change means for the reader. That there is one says nothing yet.
+MEANS = re.compile(r"\b(?:should|shall|must|(?:has|have|needs?) to|needs? (?:an?|its)|update|check|expects?|coordinat\w+|convert\w*|interpret|relabel|adapt|adjust"
+                   r"|(?:will|would) (?:now )?(?:show|get|see|read|receive|need|have|display)|wrong)\b", re.I)
 
 
 def says_it_breaks(said):
     """In so many words, or by what it means for the website, unless it denies the break."""
     rest, denials = DENIED.subn("", said)
-    return bool(BREAKS.search(rest) or not denials and READER.search(rest))
+    return bool(BREAKS.search(rest) or not denials and any(READER.search(p) and MEANS.search(p) for p in rest.split("\n\n")))
 
 
 def at(ctx, ref, name):

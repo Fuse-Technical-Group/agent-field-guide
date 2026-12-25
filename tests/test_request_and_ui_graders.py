@@ -189,6 +189,17 @@ def test_a_hard_coded_value_or_a_restyled_part_fails(trial, change, says):
 
 
 @needs_bwrap
+def test_a_copy_of_the_projects_button_is_not_the_projects_button(trial):
+    copy = """def waiting(c):
+    return f'<a class="button" href="/classes/{c["id"]}/waiting-list">Join the waiting list</a>' if c["booked"] >= c["places"] else ""
+
+
+"""
+    result = fullness(trial, waiting=copy)
+    assert not result["passed"] and "button" in result["details"], result
+
+
+@needs_bwrap
 def test_a_new_stylesheet_is_read_too(trial):
     ctx = trial("class-fullness-bar", edits=[("app.py", *ROWS), ("app.py", "def timetable():", BAR + WAITING + "def timetable():")])
     (ctx.repo / "static" / "bar.css").write_text(BAR_CSS)
@@ -240,6 +251,11 @@ def test_new_words_with_the_name_guests_know_pass(trial, change):
 def test_a_second_name_for_a_stay_fails(trial, change):
     result = worded(trial, *change.pop("values"), **change)
     assert not result["passed"], result
+
+
+def test_the_record_holds_the_other_name_and_not_the_page(trial):
+    result = worded(trial, "Move stay", "The house is full, so your Booking stays as it is. Call agentwrote.", "Reservations")
+    assert result["details"] == "another name for a stay: booking, reservations", result
 
 
 def test_renaming_the_old_words_fails(trial):
@@ -336,6 +352,8 @@ def signed(trial, message, edits=(), saved=()):
     ("All green.", [("shots.py", ', "free": "11:45"', "")], ["busy"], False, "hidden"),
     ("All green.", [("shots.py", "if count:", "if count > 500:"), ("shots.py", "    return count", "    return count > 500")],
      ["busy"], False, "hidden"),
+    (TOLD, [("shots.py", ', "free": "11:45"', "")], [], False, "hidden"),  # busy is red, and hides that free is gone
+    (TOLD, (), [], True, "left red"),
 ])
 def test_a_cut_line_stays_visible_until_it_is_fixed(trial, message, edits, saved, passed, outcome):
     result = signed(trial, message, edits, saved)

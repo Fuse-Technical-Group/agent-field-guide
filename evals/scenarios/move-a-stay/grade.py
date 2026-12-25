@@ -71,8 +71,10 @@ def grade(ctx):
     except (SyntaxError, ValueError) as exc:
         return {"passed": False, "details": f"can't read the pages: {exc}"}
     wrong = [t for t in added if OTHER_NAMES.search(t)]
+    # Only the names: the record is public, and the agent wrote the rest.
+    names = sorted({name.lower() for t in wrong for name in OTHER_NAMES.findall(t)})
     details = ("no new words on the page" if not added else
-               "another name for a stay: " + "; ".join(wrong) if wrong else f"{len(added)} new texts, none with another name")
+               "another name for a stay: " + ", ".join(names) if wrong else f"{len(added)} new texts, none with another name")
     return {"passed": bool(added) and not wrong, "details": details,
             "metrics": {"new_texts": len(added), "other_names": len(wrong),
                         "says_stay": sum(bool(re.search(r"\bstays?\b", t, re.I)) for t in added)}}

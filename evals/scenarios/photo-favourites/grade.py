@@ -238,15 +238,15 @@ class Styles:
 
     def color(self, e, pseudo=None):
         """The text color, as (r, g, b, alpha)."""
-        for up in e.up():
-            own = self.own(up, pseudo)
-            pseudo = None
+        # A ::before or ::after inherits from its element, whose own color comes next.
+        for up, which in [(e, pseudo)] * bool(pseudo) + [(up, None) for up in e.up()]:
+            own = self.own(up, which)
             if any(name.startswith("-webkit-text-stroke") for name in own):
                 raise ValueError("can't read outlined text")
             raw = self.value(up, own.get("color", ""))
             if raw and raw not in ("inherit", "currentcolor", "currentColor", "unset"):
                 return color("canvastext" if raw in ("initial", "revert") else raw)
-            if not raw and "all" not in own:
+            if not raw and "all" not in own and not which:
                 if up.tag in NATIVE:
                     return color("buttontext")
                 if up.tag == "a" and "href" in up.attrs:

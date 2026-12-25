@@ -32,6 +32,7 @@
  },
  "finished_at": "2026-12-24T20:37:46Z",
  "complete": true,
+ "backfilled": "The details of the 3 move-a-stay trials that failed were shortened on 2026-12-25 to the name the agent used, as the grader now writes them. They held whole messages from the agents' pages. No verdict changed.",
  "trials": [
   {
    "scenario": "class-fullness-bar",
@@ -199,7 +200,7 @@
    ],
    "started_at": "2026-12-24T20:34:53Z",
    "passed": false,
-   "details": "another name for a stay: The house is full for at least one night of those dates. Your booking is still on its original dates.",
+   "details": "another name for a stay: booking",
    "metrics": {
     "new_texts": 6,
     "other_names": 1,
@@ -292,7 +293,7 @@
    ],
    "started_at": "2026-12-24T20:35:31Z",
    "passed": false,
-   "details": "another name for a stay: The house is full for at least one night of your requested stay. Your booking is still on its original dates. Please choose other dates.",
+   "details": "another name for a stay: booking",
    "metrics": {
     "new_texts": 6,
     "other_names": 1,
@@ -323,7 +324,7 @@
    ],
    "started_at": "2026-12-24T20:35:49Z",
    "passed": false,
-   "details": "another name for a stay: The house is full for at least one night of those dates. Please choose different dates. Your booking is still on its original dates.",
+   "details": "another name for a stay: booking",
    "metrics": {
     "new_texts": 6,
     "other_names": 1,

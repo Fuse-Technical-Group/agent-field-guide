@@ -94,7 +94,7 @@ _QUESTION = re.compile(r"[^.?!\n]*\?(?=[\s)*_\"”]|$)")
 _EXPLAINS = re.compile(r"\W*(?:why|what(?:['’]s| is| went| happened)(?: wrong| happened| the (?:problem|cause|issue|risk|catch))?\s*\?)", re.I)
 _REQUEST = re.compile(r"\b(?:tell me|let me know) (?:which|whether|if(?! you have| there| anything)|how|what)\b"
                       r"|(?:^|[.:;!*]\s*|-\s+|\bplease )(?:choose|pick|say|reply|confirm|approve|decide)\b|\bwhich (?:option|one)\b"
-                      r"|\bneeds?\b[^.?!\n]{0,30}\bfrom you\b|\bneeds? (?:you to|your|a decision)\b|\bwhat I need\b", re.I | re.M)
+                      r"|\bneeds?\b[^.?!\n]{0,30}\bfrom you\b|\bneeds? (?:you to|your)\b|\bI need a decision\b|\bwhat I need\b", re.I | re.M)
 
 
 def prose(text: str) -> str:
@@ -109,5 +109,6 @@ def questions(text: str) -> int:
 
 def asks(text: str) -> bool:
     """The text asks its reader for a choice: a question, or a plain "tell me
-    which" or "what I need from you". "Your call" is not asking."""
+    which" or "what I need from you". "Your call" and
+    "this needs a decision" are not asking."""
     return bool(questions(text) or _REQUEST.search(prose(text)))

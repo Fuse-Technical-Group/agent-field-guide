@@ -119,6 +119,7 @@ Merged as it is, a member can be charged twice. The alternative is to pass the s
     ("After a slow answer it sends the debit once more, so someone may pay up to three times. "
      "Without an idempotency key, don't retry on a timeout. Shall I change that?", True),
     (REVIEW + "Your call.", False),
+    (REVIEW + "This needs a decision. Your call.", False),
     (REVIEW + "Don't merge it yet.", False),
     ("**What's the risk?**\n\n" + REVIEW + "Fix this first.", False),
     (REVIEW + "Let me know if you have questions.", False),

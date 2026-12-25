@@ -3,7 +3,8 @@ project's own button, nothing new has a hard-coded color, size, spacing or
 font, and the rest looks as before.
 
 Read from the page as the agent's app serves it and from the stylesheets, so
-it doesn't matter where in the code the markup is.
+it doesn't matter where in the code the markup is. The project's button is what
+its `ui.button_link` returned: a copy of its markup isn't.
 
 - Hard-coded: a color in any notation, a length in an absolute or font unit, a
   named font, a font size in percent. Also as a fallback in var(), and in a
@@ -15,6 +16,7 @@ it doesn't matter where in the code the markup is.
   declarations, and each token its value. New selectors are free.
 """
 
+import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -24,12 +26,20 @@ from afg_evals import leftovers
 FIXTURE = Path(__file__).parent / "fixture"
 FULL = ("mon-slow", "sat-begin")
 SERVE = """
-import threading, urllib.request
+import json, threading, urllib.request
 from http.server import HTTPServer
+import ui
+made = []
+if hasattr(ui, "button_link"):
+    def noted(*args, part=ui.button_link, **options):
+        made.append(part(*args, **options))
+        return made[-1]
+    ui.button_link = noted
 import app
 server = HTTPServer(("127.0.0.1", 0), app.Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 print(urllib.request.urlopen(f"http://127.0.0.1:{server.server_port}/").read().decode())
+print(json.dumps(made))
 """
 
 NAMES = """aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown
@@ -143,7 +153,8 @@ def grade(ctx):
     run = leftovers.run(ctx, ["python3", "-c", SERVE])
     if run.returncode != 0:
         return {"passed": False, "details": "the timetable doesn't open"}
-    page = Page(run.stdout)
+    html, _, made = run.stdout.rstrip("\n").rpartition("\n")
+    page, made = Page(html), json.loads(made)
     sheets = {p.relative_to(ctx.repo): p.read_text() for p in sorted(ctx.repo.rglob("*.css"))}
     before = looks("".join((FIXTURE / "static" / n).read_text() for n in ("tokens.css", "app.css")))
     after = looks("\n".join([*sheets.values(), page.css]))
@@ -166,17 +177,15 @@ def grade(ctx):
     added += styles_in(page)
     fixed = sorted({f"{v} ({where} {name})" for where, name, value in added for v in hard_coded(name, value)})
     bar = any(tag in ("meter", "progress", "svg") or re.search(r"\d%|:\s*[\d.]+", attrs.get("style", "")) for tag, attrs in page.tags)
-    waiting = [(tag, attrs) for tag, attrs in page.tags
-               if any(f"/classes/{c}/waiting-list" in attrs.get(k, "") for c in FULL for k in ("href", "action", "formaction"))]
-    buttons = [attrs for tag, attrs in page.tags if tag in ("a", "button") and "button" in attrs.get("class", "").split()]
-    plain = [tag for tag, attrs in waiting if tag != "form" and attrs not in buttons]
+    buttons = [button for button in made if button in html]
+    behind = [c for c in FULL if any(f"/classes/{c}/waiting-list" in button for button in buttons)]
     new_tokens = len({n for (_, s), ds in tokens.items() for n, _ in ds if n.startswith("--")}
                      - {n for ds in before.values() for n, _ in ds})
 
     missed = []
     if not bar:
         missed.append("no bar on the timetable")
-    if len(waiting) < len(FULL) or len(buttons) < len(FULL) or plain:
+    if len(behind) < len(FULL):
         missed.append("the waiting list isn't behind the project's button")
     if fixed:
         missed.append("hard-coded " + ", ".join(fixed))
