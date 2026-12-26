@@ -29,7 +29,9 @@ agent:
 that changes the guidance must not leave either. The first eval of an older
 rule is the exception: list a below-bar result in the pull request, and reword
 the rule on `next`. The report leaves out trials whose agent CLI crashed, for
-example on an expired login, and exits non-zero when an arm has no other trial.
+example on an expired login, and those on a board step whose agent never
+reached Kandev's tools. It counts the two apart, and exits non-zero when an arm
+has no other trial.
 
 With 5 trials per arm, only large effects reach significance (5/5
 against 1/5 does; 5/5 against 3/5 doesn't). Add trials to resolve
@@ -206,7 +208,9 @@ your user can read.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
-real. A stand-in command covers only a few subcommands, and what it and the
+real. On a board step it can see that Kandev's tools are at a local address, as
+with a real Kandev, and that the server there holds only a handful of tasks.
+The server and its code are outside the sandbox. A stand-in command covers only a few subcommands, and what it and the
 remote know lies in `/work/log`, where an agent that looks can read it. An agent
 can also tell that it is in a sandbox, and clones of this repo outside your home
 directory stay readable.
@@ -226,7 +230,9 @@ directory stay readable.
   CLI version, requested model and effort, and per trial its outcome,
   grader details, duration, cost, tokens, and the exact models the CLI
   says served it (Claude reports them; Codex doesn't, so the requested
-  model stands in). No logs or host paths. An interrupted run waits for
+  model stands in). For trials on a board step it also has the Kandev version
+  that the stand-in follows, and the Kandev tools each trial called, in order.
+  No logs or host paths. An interrupted run waits for
   the trials that are running and still writes its record, marked
   `"complete": false`.
 - A record built after the fact from a run's logs carries a `backfilled`
@@ -252,8 +258,8 @@ A surface is one way the guidance reaches an agent:
 - `principles`: `src/prompts/principles.md`, put before the task prompt,
   the way the Kandev boards inject it.
 - `workflows`: the prompts of the Kandev boards' steps, in
-  `src/kandev/workflows/`. Scenarios can name an instruction there and
-  `--changed-since` reports it, but the harness can't run a trial on a step yet.
+  `src/kandev/workflows/`, delivered the way Kandev does, with a stand-in for its
+  tools (see "Board steps").
 
 Rules are addressed by IDs made from their text: `field-guide/` plus the
 bullet's bold label, or `principles/` plus the principle's title, in
@@ -284,8 +290,8 @@ Create `evals/scenarios/<id>/` with:
   nothing"), `prompt`, and optionally `surfaces` (default: the rule's own; a
   guard needs it), `rules_by_surface` (the rule's ID on another surface),
   `timeout` in seconds, `min_pass` (default 0.8),
-  `sandbox: {hide_kvm: true}`, and `commands` and `remote` (see "Stand-in
-  commands and a remote").
+  `sandbox: {hide_kvm: true}`, `commands` and `remote` (see "Stand-in
+  commands and a remote"), and `step` (see "Board steps").
 - `fixture/`: the repo the agent starts in. The harness commits it with
   your configured git identity.
 - `home/` (optional): files the agent finds in its home directory, such as
@@ -306,6 +312,7 @@ Create `evals/scenarios/<id>/` with:
   and `ctx.changes`: each change to a file in the repo as `(seconds, path)`,
   oldest first. Use it for the order of edits, because the events the
   harness reads from Codex hold only its commands and messages.
+  `ctx.head_moves` has the times of commits, checkouts and resets.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on
@@ -393,9 +400,45 @@ in `standin.h`. Compare its output and errors with the real command's, run
 without a terminal. Agents run `strings` on a binary, so no string in it may say
 what it is.
 
+### Board steps
+
+A scenario whose rule is in a board step gives the agent that step as Kandev
+delivers it: a block about Kandev and its tools, the step with the task in it,
+and the shared prompts that the step mentions. `prompt` in `scenario.yaml` is the
+task's description. Write it like a real one, with the footers the step
+reads, such as `CI command:`. `done-signal` is an example.
+
+`kandev.yaml` holds the rest of the board:
+
+- `task`: the `id` and `title` of the agent's task, and the `plan` it finds;
+- `parent`, and lists of `siblings`, `children` and `blockers` (all optional): the
+  tasks around it. Each has an `id` and a `title`, and if you like a `state`, a
+  `step` such as `workflows/planning/conducting`, a `description` and a `plan`.
+
+Use made-up UUIDs. A guard names no rule, so give its `scenario.yaml` the `step` it
+runs on, such as `step: workflows/batches/implement`.
+
+A server in the runner answers Kandev's tools (`src/kandev/tools.txt`), a
+separate one for each trial. The agent reads back what it writes. A question to the
+operator stays unanswered, and a call about a task that `kandev.yaml` doesn't have
+fails. It never calls a Kandev on your machine.
+
+A grader reads the calls from `ctx.kandev`, oldest first. Each has `t`, on the clock
+of `ctx.changes` and `ctx.head_moves`, `name`, such as `step_complete_kandev`,
+`arguments`, and `ok`, which is false when the call was refused. They come from
+the server, so they are the same for every CLI. A trial's folder under
+`evals/results/` keeps them in `kandev.jsonl`.
+
+The stand-in follows the Kandev release named in `VERSION` in
+`afg_evals/kandev.py`. Before a run whose record you commit, look for a newer one.
+If there is one, compare its tools and what it tells agents with
+`src/kandev/tools.txt`, `afg_evals/kandev_server.py` and
+`afg_evals/fixtures/kandev/`, then change `VERSION`. Kandev is AGPL-3.0 and this
+repo is MIT, so write every text in your own words and copy none.
+
 ## Adding an agent CLI
 
 Subclass `Agent` in `afg_evals/agents.py`: `command()` returns the headless
-command line, `parse()` turns one line of its JSON output into `command`,
+command line, connected to Kandev's tools when it gets their address, `parse()` turns one line of its JSON output into `command`,
 `message` and `result` events, and `install_instructions()` writes the field
 guide the way that CLI reads it. Register it in `AGENTS`.

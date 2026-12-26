@@ -913,7 +913,8 @@ taking it out would test nothing.
 Position plays no part, so an instruction can move within its step,
 including in or out of a nested list. An instruction without a label gets
 one, with its meaning unchanged, when it gets its first eval. A scenario
-that names a label used twice in its step fails the test suite.
+that names a label used twice in its step fails the test suite. A guard names
+no instruction, so it names the step it runs on.
 
 Ablation removes the instruction with everything nested under it, and
 nothing else. `--changed-since` reports a changed instruction by its ID,
@@ -934,8 +935,9 @@ shared prompt, including nested references. The bare arm has the same Kandev blo
 with the task description alone, as from a board whose step has no prompt.
 
 *What stands in for Kandev.* A small server answers Kandev's tools under
-their real names, on a local address, as Kandev does. It runs outside the
-sandbox, so the agent can't find its process or its code. It offers the
+their real names, on a local address, as Kandev does. It runs in the harness's
+own process, outside the sandbox, so the agent can't find its process or its
+code, and its clock is the one that times the agent's commands. It offers the
 tools that the board prompts and the Kandev block name, except those that
 Kandev keeps from board agents, such as `update_task_state`. The done signal
 is on offer in every step, as in Kandev, but the block tells the agent to use
@@ -948,8 +950,8 @@ server.
 The stand-in notes every call on the same clock as the agent's commands, so
 a grader can tell what came first. The committed record lists the names of
 the Kandev tools each trial called, in order. A trial whose agent never
-connected to the stand-in is left out of the report, like one whose CLI
-crashed.
+connected to the stand-in, which means that its CLI never asked for the list of
+tools, is left out of the report, like one whose CLI crashed.
 
 *First scenarios*, all on Batches / Implement:
 
