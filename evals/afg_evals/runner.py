@@ -44,6 +44,7 @@ class Context:
     exit_code: int | None = None
     timed_out: bool = False
     duration: float = 0.0
+    started: float = 0.0  # when the agent started, in seconds since 1970, as the slow tools' logs have it
 
     @property
     def places(self) -> dict[Path, Path]:
@@ -187,7 +188,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, home=ctx.home,
                            hide_kvm=scenario.hide_kvm)
     started_at = utc_now()
-    start = time.monotonic()
+    start, ctx.started = time.monotonic(), time.time()
     raw = (root / "agent.jsonl").open("w")
     watch = Watch(ctx.repo, start)
     proc = sandbox.popen(cmd, opts, with_stand_ins=bool(standins.names(scenario)), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,

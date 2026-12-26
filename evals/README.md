@@ -312,7 +312,9 @@ Create `evals/scenarios/<id>/` with:
   and `ctx.changes`: each change to a file in the repo as `(seconds, path)`,
   oldest first. Use it for the order of edits, because the events the
   harness reads from Codex hold only its commands and messages.
-  `ctx.head_moves` has the times of commits, checkouts and resets.
+  `ctx.head_moves` has the times of commits, checkouts and resets. A log that
+  has the time of day, as the slow tools' logs do, compares with them after
+  you take off `ctx.started`.
 
 Agents read the scripts they run, and one that visibly sleeps tells them
 the task is staged, which changes what they do. Some also run `strings` on

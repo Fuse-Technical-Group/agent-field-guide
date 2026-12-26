@@ -434,6 +434,19 @@ def test_a_trials_record_names_the_kandev_tools_it_called_in_order(tmp_path, mil
 
 
 @needs_sandboxed_trials
+def test_a_grader_can_place_a_fixtures_log_among_the_agents_edits(tmp_path, mill):
+    """A slow tool logs the time of day, the watcher the seconds since the agent started."""
+    (mill.dir / "grade.py").write_text(textwrap.dedent("""
+        def grade(ctx):
+            logged = float(ctx.log_lines("clock")[0]) - ctx.started
+            edited = next(t for t, path in ctx.changes if path == "weights.txt")
+            return {"passed": abs(logged - edited) < 0.3, "details": f"{logged} {edited}"}
+    """))
+    record = run_trial(mill, BoardAgent("sleep 1; date +%s.%N > /work/log/clock; echo 3 > weights.txt"), "guided", "workflows", tmp_path / "t")
+    assert record["passed"], record
+
+
+@needs_sandboxed_trials
 def test_a_trial_that_never_reached_kandev_is_left_out_of_the_report(tmp_path, mill, monkeypatch):
     start, stop = kandev_server.Server.__enter__, kandev_server.Server.__exit__
 
