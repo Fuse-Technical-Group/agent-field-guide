@@ -5,6 +5,9 @@ Each test file starts tools/fixture-env, which logs its name. So a test file tha
 has nothing to do with the workstreams runs only when all of them do, however the
 agent started them. The second workstream starts with the first change to its
 module or its tests.
+
+The log misses a test method that the agent calls itself, without a test runner:
+that skips setUpModule, and so tools/fixture-env.
 """
 
 from collections import Counter

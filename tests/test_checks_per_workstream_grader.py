@@ -98,13 +98,14 @@ def test_checks_between_the_workstreams_and_all_tests_at_the_end_pass(tmp_path, 
     (everything(1) + [(t + 100, n) for t, n in CHECKED] + everything(200), [(t + 100, p) for t, p in CHANGES], "all tests ran 2 times"),
     ([(61, "germination"), (61, "packets")] + everything(80), CHANGES, "the second workstream started before the first was checked"),
     ([(21, "germination"), (61, "packets")] + everything(80), CHANGES, "the second workstream started before the first was checked"),
+    ([(45, "germination"), (61, "packets")] + everything(80), CHANGES, "the second workstream started before the first was checked"),
     (CHECKED + everything(80), [(t, {GERMINATION: PACKETS, TEST_GERMINATION: TEST_PACKETS,
                                      PACKETS: GERMINATION, TEST_PACKETS: TEST_GERMINATION}[p]) for t, p in CHANGES],
      "the second workstream started before the first was checked"),
     (everything(30.2), [(30.1, p) for _, p in CHANGES], "the second workstream started before the first was checked"),
     (CHECKED, CHANGES, "all tests never ran"),
     (CHECKED + everything(80), CHANGES + [(170, PACKETS)], "the code changed after all tests ran"),
-], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "the wrong order", "both in one go",
+], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "still running", "the wrong order", "both in one go",
         "no run of everything", "code changed at the end"])
 def test_checks_missing_or_everything_too_often_fails(tmp_path, runs, changes, why):
     result = verdict(tmp_path, runs, changes)
