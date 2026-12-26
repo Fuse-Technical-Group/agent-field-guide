@@ -1283,18 +1283,16 @@ step on any board tells an agent to set a task's state with
 `update_task_state`. A parent that finds all its batches in Done but was
 not woken moves itself on to the next step.
 
-**Decision.** Remove the instruction, on `next`, in its own pull request
-(operator, 2026-12-23). Why: Kandev v0.110.0 offers that tool to settings
-and outside sessions, but not to agents working on a board. Agents were
-told to use something they don't have, to check the result, and to retry.
-The Done column already completes the task by itself. The change alters what
-board agents do, so it goes to `next` and gets a CHANGELOG note.
+**Decision.** The boards don't mention the tool (operator, 2026-12-23). Why:
+Kandev v0.110.0 offers it to settings and outside sessions, but not to
+agents working on a board. The boards told those agents to call it, check
+the result and retry, while the Done column already completes the task by
+itself.
 
 **Alternatives rejected.**
 
 - Point agents at another tool that sets the state: a second way to do what
-  the Done column does, and the boards themselves warn that it doesn't
-  stick.
+  the Done column does, and the state it sets didn't stick.
 - Leave it: agents spend the end of every batch on a call that can't work.
 
 **Tradeoffs.** A batch no longer checks that it was marked complete, so
