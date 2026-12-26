@@ -194,7 +194,7 @@ class Scripted(Claude):
         super().__init__("x")
         self.script = script
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         wrap = ("import json, sys; print(json.dumps({'type': 'assistant', 'message': "
                 "{'content': [{'type': 'text', 'text': sys.stdin.read()}]}}))")
         return ["bash", "-c", f"set -eo pipefail; {{ {self.script}; }} | python3 -c {shlex.quote(wrap)}"]

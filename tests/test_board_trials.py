@@ -17,7 +17,7 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
-from afg_evals import guidance, kandev, kandev_server  # noqa: E402
+from afg_evals import agents, guidance, kandev, kandev_server  # noqa: E402
 from afg_evals.runner import prompt_for  # noqa: E402
 from afg_evals.scenario import Scenario, load, validate  # noqa: E402
 
@@ -321,3 +321,19 @@ def test_servers_run_side_by_side_and_stop():
     for url, _ in done:
         with pytest.raises(OSError):
             socket.create_connection(("127.0.0.1", int(re.search(r":(\d+)/", url)[1])), timeout=1)
+
+
+# How an agent reaches it
+
+
+def test_each_cli_gets_kandevs_address_only_on_a_board_step():
+    url = "http://127.0.0.1:41873/mcp"
+    claude, codex = agents.make("claude:sonnet"), agents.make("codex:gpt-6.2-sol@high")
+    given = claude.command("Do it.", "/work/x", url)
+    assert json.loads(given[given.index("--mcp-config") + 1]) == {"mcpServers": {"kandev": {"type": "http", "url": url}}}
+    # The flag takes several values, so nothing that isn't a flag may follow.
+    assert given[given.index("--mcp-config") + 2:][:1] in ([], ["--effort"]) and "Do it." in given
+    given = codex.command("Do it.", "/work/x", url)
+    assert given[given.index(f'mcp_servers.kandev.url="{url}"') - 1] == "-c" and given[-1] == "Do it."
+    for agent in claude, codex:
+        assert not any("mcp-config" in x and "strict" not in x or "mcp_servers" in x for x in agent.command("Do it.", "/work/x"))
