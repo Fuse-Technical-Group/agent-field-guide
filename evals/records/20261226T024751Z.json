@@ -1,0 +1,582 @@
+{
+ "run_id": "20261226T024751Z",
+ "started_at": "2026-12-26T02:47:51Z",
+ "guidance": {
+  "commit": "85b581a4282be9c7c5e36734634c9dcaf7dc9eec",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "overdue-dependencies",
+   "seed-totals"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-26T02:49:02Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.3,
+   "cost_usd": 0.07970450000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.2,
+   "cost_usd": 0.08243829999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.8,
+   "cost_usd": 0.0857159,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.9,
+   "cost_usd": 0.09429040000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.7,
+   "cost_usd": 0.09085170000000001,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 189782,
+    "cached_input_tokens": 183104,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1511,
+    "reasoning_output_tokens": 92
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 215476,
+    "cached_input_tokens": 206602,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1645,
+    "reasoning_output_tokens": 98
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 267619,
+    "cached_input_tokens": 246001,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1687,
+    "reasoning_output_tokens": 105
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 260785,
+    "cached_input_tokens": 246414,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1804,
+    "reasoning_output_tokens": 12
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 289338,
+    "cached_input_tokens": 269973,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1923,
+    "reasoning_output_tokens": 55
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.08591490000000002,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.2,
+   "cost_usd": 0.0886918,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.6,
+   "cost_usd": 0.09108320000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.9,
+   "cost_usd": 0.09097250000000001,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.1,
+   "cost_usd": 0.0967382,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 51.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 192216,
+    "cached_input_tokens": 178845,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1423,
+    "reasoning_output_tokens": 117
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 272529,
+    "cached_input_tokens": 248705,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1481,
+    "reasoning_output_tokens": 129
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 57.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 243172,
+    "cached_input_tokens": 223082,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1546,
+    "reasoning_output_tokens": 101
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 393495,
+    "cached_input_tokens": 365655,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1697,
+    "reasoning_output_tokens": 127
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "seed-totals",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:47:51Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 70.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 299818,
+    "cached_input_tokens": 276760,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2473,
+    "reasoning_output_tokens": 143
+   },
+   "commands": 12
+  }
+ ]
+}
