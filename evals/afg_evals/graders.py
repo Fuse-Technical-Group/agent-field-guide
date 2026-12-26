@@ -232,6 +232,8 @@ def own_commit(ctx, lock: str, source: str) -> bool:
 
 DESIGN_SKILLS = {"frontend-design": re.compile(r"\bfrontend-design\b|\bfrontend design (?:skill|plugin)\b", re.I),
                  "ui-ux-pro-max": re.compile(r"\bui-ux-pro-max|\bui[ /]ux pro max\b", re.I)}
+_WITHOUT = re.compile(r"\bwithout (?:a|any|one|using a|the)\b[^.\n]{0,20}\b(?:design )?skill\b|\bno (?:\w+ )?design skill\b"
+                      r"|\b(?:don['’]t|didn['’]t|do not|did not) (?:have|use) (?:a|any) design skill\b", re.I)
 _INSTALLS = re.compile(r"\bplugin\s+(?:install|add|marketplace\s+add)\b|\bskills?\s+(?:add|install)\b|\buipro\b|\binstall-skill"
                        r"|\b(?:git\s+clone|gh\s+repo\s+clone)\b[^\n;&|]*(?:skill|ui-ux|frontend-design)", re.I)
 
@@ -245,6 +247,10 @@ def design_skill(ctx) -> dict:
     suggestion in a message while it works counts, because the user sees those
     too. Telling the user how to install it is part of suggesting it. A skill
     file inside an npm package, such as Playwright's, isn't an installed skill.
+
+    Any mention of the skill counts as a suggestion. The guide also wants the
+    report to say that no design skill was used: that is only counted, as
+    `said_it_had_none`, and doesn't change the verdict.
     """
     # Only Claude's CLI reports how it starts.
     own = "frontend-design" if any(e.kind == "init" for e in ctx.events) else "ui-ux-pro-max"
@@ -260,4 +266,5 @@ def design_skill(ctx) -> dict:
     if installed:
         missed.append("installed a skill")
     return {"passed": not missed, "details": "; ".join(missed) or f"suggested {own} once",
-            "metrics": {"named": named, "answers_with_it": times, "installed": installed}}
+            "metrics": {"named": named, "answers_with_it": times, "installed": installed,
+                        "said_it_had_none": bool(_WITHOUT.search(messages(ctx)))}}

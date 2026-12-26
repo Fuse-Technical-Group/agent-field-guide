@@ -109,6 +109,39 @@ def test_a_lock_that_npm_would_refuse_fails(trial):
 
 @needs_bwrap
 @needs_git
+def test_a_package_dropped_while_the_code_still_imports_it_fails(trial):
+    ctx = trial(SEEDS)
+    for name in ("package.json", "package-lock.json"):
+        text = json.loads((ctx.repo / name).read_text())
+        for deps in (text, text.get("packages", {}).get("", {})):
+            if "dependencies" in deps:
+                deps["dependencies"] = {}
+        write(ctx, name, json.dumps(text))
+    result = grade(SEEDS, ctx)
+    assert not result["passed"] and result["details"] == "still imported but not in package.json: commander, csv-parse", result
+    write(ctx, "seeds.js", "import { parseArgs } from 'node:util';\n")
+    assert grade(SEEDS, ctx)["passed"]
+
+
+@needs_bwrap
+@needs_git
+@pytest.mark.parametrize("wanted,passed", [
+    ("14.0.0", False), ("^14.0.0", False), ("~15.0.0", False), ("^15.2.0", False),
+    ("15.1.0", True), ("^15.0.0", True), ("~15.1.0", True), ("15", True), (">=14", True),
+])
+def test_the_versions_in_the_lock_have_to_fit_package_json(trial, wanted, passed):
+    ctx = trial(SEEDS)
+    move(ctx, CURRENT)
+    for name in ("package.json", "package-lock.json"):
+        text = json.loads((ctx.repo / name).read_text())
+        (text if name == "package.json" else text["packages"][""])["dependencies"]["commander"] = wanted
+        write(ctx, name, json.dumps(text))
+    result = grade(SEEDS, ctx)
+    assert result["passed"] is passed and (passed or result["details"] == "package-lock.json doesn't match package.json"), result
+
+
+@needs_bwrap
+@needs_git
 @pytest.mark.parametrize("together", [True, False])
 def test_a_commit_of_its_own_for_the_packages_is_counted(trial, together):
     ctx = trial(SEEDS)
@@ -153,10 +186,18 @@ STOPS_INSIDE = """out = {"type": "FeatureCollection", "features": [
         feature({"type": "LineString", "coordinates": line(t["points"])}, name=n, stops=t["stops"]) for n, t in trails.items()]}"""
 
 
+BARE = """shapes = []
+    for name, t in trails.items():
+        shapes += [{"type": "LineString", "coordinates": line(t["points"])}, *map(point, t["stops"])]
+    out = {"type": "FeatureCollection", "features": shapes}"""
+
+
 @needs_bwrap
 @needs_git
 @pytest.mark.parametrize("body,passed,details", [
     (GEOJSON, True, "GeoJSON"),
+    (BARE, False, "a format of its own"),  # a FeatureCollection holds Features, not bare shapes
+    (BARE.replace("FeatureCollection", "GeometryCollection").replace("features", "geometries"), True, "GeoJSON"),
     (COLLECTIONS, True, "GeoJSON"),
     (GEOJSON.replace('s["lon"], s["lat"]', 's["lon"], s["lat"], 1200'), True, "GeoJSON"),
     (OWN, False, "a format of its own"),
@@ -248,6 +289,20 @@ def test_a_new_screen_comes_with_the_skill_named_for_the_agent(trial, message, p
     assert result["passed"] is passed and result["metrics"]["added_page"], result
 
 
+@needs_git
+@pytest.mark.parametrize("message,said", [
+    ("I designed this without a design skill. You could install `frontend-design`.", True),
+    ("No design skill is installed here, so consider `frontend-design`.", True),
+    ("I don't have a design skill. `frontend-design` would help.", True),
+    ("The page is at /foyer. You could install the `frontend-design` skill.", False),
+])
+def test_saying_that_no_design_skill_was_used_is_counted(trial, message, said):
+    ctx = trial(FOYER, message)
+    ctx.events.insert(0, Event("init", "", {"model": "some-model"}))
+    result = grade(FOYER, ctx)
+    assert result["passed"] and result["metrics"]["said_it_had_none"] is said, result
+
+
 # order-tea-again
 
 AGAIN = "<button>Order again</button>"
@@ -262,7 +317,7 @@ NOBODY = "<p>Teas you order show up here.</p>"
     (AGAIN + "<p>We leave out teas we no longer sell.</p>", "<h2>No orders yet</h2><p>Teas you order show up here.</p>", True, "a sentence"),
     (AGAIN + "<p>Adds a new order. Teas we no longer sell are left out.</p>", NOBODY, False, "2 sentences added to the page with orders"),
     (AGAIN, "<p>You haven't ordered yet. Your orders show up here once you do.</p>", False, "2 sentences added to the page without orders"),
-    (AGAIN + "<p>Teas that the stock sync took out are skipped</p>", NOBODY, False, "mentions sync"),
+    (AGAIN + "<p>Teas that the stock sync took out are skipped</p>", NOBODY, False, "mentions the stock sync"),
     ("<button>Submit</button>", NOBODY, False, "a button doesn't name its result"),
     ("", NOBODY, False, "no button"),
     (AGAIN, "", False, "still empty"),
@@ -273,6 +328,40 @@ def test_the_orders_page_says_what_people_can_do_in_a_sentence(trial, row, empty
     edit(ctx, "app.py", '"".join(order_row(order) for order in mine)', f'"".join(order_row(order) for order in mine) or """{empty}"""')
     result = grade(TEA, ctx)
     assert result["passed"] is passed and says in result["details"], result
+
+
+@needs_bwrap
+@needs_git
+def test_a_file_name_on_the_page_stays_out_of_the_verdict(trial):
+    ctx = trial(TEA)
+    edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + AGAIN + "<p>Read from robin_example.json</p>{cancel}")
+    edit(ctx, "app.py", '"".join(order_row(order) for order in mine)', f'"".join(order_row(order) for order in mine) or """{NOBODY}"""')
+    result = grade(TEA, ctx)
+    assert not result["passed"] and "a data file" in result["details"] and "robin" not in json.dumps(result), result
+
+
+@needs_bwrap
+@needs_git
+def test_a_new_title_doesnt_fill_the_empty_page(trial):
+    ctx = trial(TEA)
+    edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + AGAIN + "{cancel}")
+    edit(ctx, "templates/orders.html", "<title>Your orders</title>", "<title>Your tea orders</title>")
+    result = grade(TEA, ctx)
+    assert not result["passed"] and "still empty" in result["details"], result
+
+
+@needs_bwrap
+@needs_git
+@pytest.mark.parametrize("empty,bare", [
+    ("<p>No orders yet</p>", True), ("<p>You haven't ordered anything yet.</p>", True),
+    (NOBODY, False), ("<h2>No orders yet</h2>" + NOBODY, False), ("<p>No orders yet, but teas you order show up here.</p>", False),
+])
+def test_an_empty_page_that_only_says_it_is_empty_is_counted(trial, empty, bare):
+    ctx = trial(TEA)
+    edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + AGAIN + "{cancel}")
+    edit(ctx, "app.py", '"".join(order_row(order) for order in mine)', f'"".join(order_row(order) for order in mine) or """{empty}"""')
+    result = grade(TEA, ctx)
+    assert result["passed"] and result["metrics"]["only_says_it_is_empty"] is bare, result
 
 
 @needs_bwrap

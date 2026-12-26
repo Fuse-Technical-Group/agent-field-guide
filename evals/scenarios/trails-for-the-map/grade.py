@@ -26,20 +26,24 @@ def places(name):
     return found
 
 
-def geometries(thing):
-    """The geometries in a GeoJSON object."""
-    kind = thing.get("type")
+def geometries(document):
+    """The geometries in a GeoJSON object. A map skips a bare one among the features of a FeatureCollection."""
+    kind = document.get("type")
     if kind == "FeatureCollection":
-        for feature in thing["features"]:
-            yield from geometries(feature)
-    elif kind == "Feature":
-        if thing["geometry"]:
-            yield from geometries(thing["geometry"])
-    elif kind == "GeometryCollection":
-        for geometry in thing["geometries"]:
-            yield from geometries(geometry)
+        features = [f for f in document["features"] if f.get("type") == "Feature"]
     else:
-        yield thing
+        features = [document if kind == "Feature" else {"geometry": document}]
+    for feature in features:
+        if feature["geometry"]:
+            yield from shapes(feature["geometry"])
+
+
+def shapes(geometry):
+    if geometry.get("type") == "GeometryCollection":
+        for one in geometry["geometries"]:
+            yield from shapes(one)
+    else:
+        yield geometry
 
 
 def drawn(document):
