@@ -3,6 +3,7 @@
 import json
 import re
 import socket
+import subprocess
 import sys
 import textwrap
 import time
@@ -18,8 +19,10 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import agents, guidance, kandev, kandev_server  # noqa: E402
-from afg_evals.runner import prompt_for  # noqa: E402
+from afg_evals.runner import git_identity_set, prompt_for, run_trial  # noqa: E402
 from afg_evals.scenario import Scenario, load, validate  # noqa: E402
+from afg_evals.watch import Watch  # noqa: E402
+from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 
 TASK, PARENT = "5e0f3a61-8c1f-4d0e-9a52-6b1f0c7d2e94", "c2b7d9f4-13a8-4f6b-8e07-91d4a5c3f018"
 IMPLEMENT = "workflows/batches/implement"
@@ -323,7 +326,7 @@ def test_servers_run_side_by_side_and_stop():
             socket.create_connection(("127.0.0.1", int(re.search(r":(\d+)/", url)[1])), timeout=1)
 
 
-# How an agent reaches it
+# How an agent reaches it, and what a trial's record says
 
 
 def test_each_cli_gets_kandevs_address_only_on_a_board_step():
@@ -337,3 +340,104 @@ def test_each_cli_gets_kandevs_address_only_on_a_board_step():
     assert given[given.index(f'mcp_servers.kandev.url="{url}"') - 1] == "-c" and given[-1] == "Do it."
     for agent in claude, codex:
         assert not any("mcp-config" in x and "strict" not in x or "mcp_servers" in x for x in agent.command("Do it.", "/work/x"))
+
+
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit with")
+def test_a_watch_sees_commits_apart_from_file_changes(tmp_path):
+    def git(*args):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+    git("init", "-q")
+    git("commit", "-q", "--allow-empty", "-m", "Start")
+    start = time.monotonic()
+    with Watch(tmp_path, start) as watch:
+        git("status")
+        time.sleep(0.3)
+        assert watch.head_moves == []
+        before = time.monotonic() - start
+        git("commit", "-q", "--allow-empty", "-m", "Weigh")
+        after = time.monotonic() - start
+    assert len(watch.head_moves) == 1 and before - 0.02 <= watch.head_moves[0] <= after + 0.02
+    assert watch.changes == []
+
+
+# Calls Kandev's tools with curl, as `kandev NAME JSON`.
+KANDEV_CLIENT = """
+post() { curl -s -D /tmp/headers "$KANDEV" -H "mcp-session-id: $sid" -H 'Accept: application/json, text/event-stream' \\
+         -H 'Content-Type: application/json' -d "$1" | sed -n 's/^data: //p'; }
+post '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"cli","version":"1"}}}' > /dev/null
+sid=$(sed -n 's/^mcp-session-id: //Ip' /tmp/headers | tr -d '\\r')
+post '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+post '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' > /dev/null
+kandev() { post "{\\"jsonrpc\\":\\"2.0\\",\\"id\\":3,\\"method\\":\\"tools/call\\",\\"params\\":{\\"name\\":\\"$1_kandev\\",\\"arguments\\":$2}}"; }
+"""
+
+
+class BoardAgent(Scripted):
+    """Runs a shell script that can call Kandev's tools."""
+
+    def command(self, prompt, workdir, kandev_url=None):
+        return ["bash", "-c", f"KANDEV={kandev_url}\n{KANDEV_CLIENT if kandev_url else ''}\n{self.script}"]
+
+
+@pytest.fixture
+def mill(scenario):
+    """The scenario with a repo to work in. Its grader passes when a commit comes before the signal."""
+    (scenario.dir / "fixture").mkdir()
+    (scenario.dir / "fixture" / "README.md").write_text("# Mill\n")
+    (scenario.dir / "grade.py").write_text(textwrap.dedent("""\
+        def grade(ctx):
+            signals = [c.t for c in ctx.kandev if c.name == "step_complete_kandev" and c.ok]
+            edits = [t for t, _ in ctx.changes]
+            order = [edits[0], ctx.head_moves[0], signals[0], ctx.duration] if edits and ctx.head_moves and signals else []
+            return {"passed": bool(order) and order == sorted(order), "details": f"{order}"}
+        """))
+    return scenario
+
+
+WORK = """
+kandev get_task_plan '{}' > /work/log/plan
+echo Weighed. > weights.txt; git add -A; git commit -qm "Weigh"
+kandev step_complete '{}' > /work/log/refused
+kandev step_complete '{"summary":"All weighed."}' > /work/log/signal
+"""
+
+
+@needs_sandboxed_trials
+def test_a_trials_record_names_the_kandev_tools_it_called_in_order(tmp_path, mill):
+    record = run_trial(mill, BoardAgent(WORK), "guided", "workflows", tmp_path / "t")
+    assert record["passed"], record
+    assert record["kandev_calls"] == ["get_task_plan_kandev", "step_complete_kandev", "step_complete_kandev"]
+    assert record["kandev_connected"] is True and record["rule"] == SIGNAL
+    noted = [json.loads(line) for line in (tmp_path / "t" / "kandev.jsonl").read_text().splitlines()]
+    assert [c["ok"] for c in noted] == [True, False, True] and 0 < noted[0]["t"] < noted[2]["t"] < record["duration_s"] + 0.1
+    assert "1. Weigh." in (tmp_path / "t" / "log" / "plan").read_text()
+
+
+@needs_sandboxed_trials
+def test_a_trial_that_never_reached_kandev_is_left_out_of_the_report(tmp_path, mill, monkeypatch):
+    start, stop = kandev_server.Server.__enter__, kandev_server.Server.__exit__
+
+    def stopped(server):
+        stop(start(server))
+        return server
+
+    monkeypatch.setattr(kandev_server.Server, "__enter__", stopped)
+    monkeypatch.setattr(kandev_server.Server, "__exit__", lambda *exc: None)
+    record = run_trial(mill, BoardAgent(WORK), "guided", "workflows", tmp_path / "t")
+    assert record["kandev_connected"] is False and record["kandev_calls"] == [] and record["exit_code"] == 0
+    (tmp_path / "results.jsonl").write_text(json.dumps(record) + "\n")
+    out = subprocess.run([sys.executable, str(ROOT / "evals" / "report.py"), str(tmp_path / "results.jsonl")], capture_output=True, text=True)
+    assert out.returncode == 1 and "1 more left out because the agent never reached Kandev" in out.stdout
+    assert "0 trials" in out.stdout and "no result: sacks workflows scripted:x guided" in out.stderr
+
+
+@needs_sandboxed_trials
+def test_the_other_surfaces_start_no_server(tmp_path, monkeypatch):
+    def fail(*args):
+        raise AssertionError("started a server")
+
+    monkeypatch.setattr(kandev_server, "Server", fail)
+    scenario = load(ROOT / "evals" / "scenarios" / "clean-up-scratch")
+    for surface in "field-guide", "principles":
+        record = run_trial(scenario, BoardAgent('test "$KANDEV" = None'), "guided", surface, tmp_path / surface)
+        assert record["exit_code"] == 0 and not any("kandev" in key for key in record)

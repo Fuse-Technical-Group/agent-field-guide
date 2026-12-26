@@ -452,6 +452,7 @@ class Server:
     """Offers the tools of one board while the `with` block runs."""
 
     def __init__(self, board: kandev.Board):
+        self.board = board
         self.calls: list[kandev.Call] = []  # on the clock of time.monotonic()
         self.connected = False  # whether the agent's CLI fetched the tools
         tools = Tools(board)

@@ -12,8 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, utc_now  # noqa: E402
+from afg_evals import agents, guidance, kandev, sandbox  # noqa: E402
+from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, unreached, utc_now  # noqa: E402
 from afg_evals.scenario import load_all, rule_for_surface, scenarios_by_rule, validate  # noqa: E402
 
 EVALS = Path(__file__).resolve().parent
@@ -125,6 +125,8 @@ def main(argv=None) -> int:
                     "surfaces": sorted(surfaces), "trials": args.trials,
                     "changed_since": args.changed_since},
     }
+    if any(surf == "workflows" for _, _, _, surf, _ in plan):
+        manifest["kandev_version"] = kandev.VERSION
     print(f"{len(plan)} trials -> {out}", file=sys.stderr)
 
     def one(item):
@@ -142,7 +144,7 @@ def main(argv=None) -> int:
                 r = done[fut] = fut.result()
                 f.write(json.dumps(r) + "\n")
                 f.flush()
-                mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
+                mark = "CRASH" if crashed(r) else "NO KANDEV" if unreached(r) else "PASS" if r["passed"] else "FAIL"
                 print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
                       f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
 
