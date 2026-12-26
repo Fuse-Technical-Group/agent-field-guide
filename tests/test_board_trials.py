@@ -122,6 +122,9 @@ def test_a_board_scenario_brings_its_task_and_a_guard_names_its_step(scenario):
     assert validate(scenario) == [] and delivered(scenario, "guided")
     scenario.step = "workflows/batches/nope"
     assert validate(scenario) == ["sacks: no board step workflows/batches/nope"]
+    # Also where it is a guard on this surface only.
+    scenario.rule, scenario.rules_by_surface = "principles/test-first-proportionate", {"workflows": None}
+    assert validate(scenario) == ["sacks: no board step workflows/batches/nope"]
 
 
 def test_a_scenario_reads_its_board_from_kandev_yaml(tmp_path):
@@ -279,6 +282,12 @@ def test_the_board_shows_the_agents_step_as_its_arm_has_it(scenario, arm, has):
     listed = {s["id"]: s for s in tools.list_workflow_steps(flow)["steps"]}
     shown = [listed[step], tools.move_task(TASK, flow, step)["workflow_step"]]
     assert [instruction in s["prompt"] for s in shown] == [has, has]
+
+
+def test_a_task_that_never_started_has_no_session():
+    waiting = {"id": "9b1d6c70-2e4f-4a85-b3c8-0f7a5d219e6b", "title": "Sell the flour", "state": "TODO"}
+    tools = kandev_server.Tools(kandev.Board(IMPLEMENT, {**BOARD, "siblings": [waiting]}, DESCRIPTION, None))
+    assert tools.list_task_sessions(waiting["id"])["sessions"] == []
 
 
 def test_the_other_tools_agree_with_each_other(kandev_client):

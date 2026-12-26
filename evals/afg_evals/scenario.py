@@ -130,7 +130,7 @@ def validate(scenario: Scenario) -> list[str]:
             errors.append(f"{scenario.id}: a board step needs kandev.yaml with the task's id and title")
         if not scenario.board_step:
             errors.append(f"{scenario.id}: names no rule, so it needs the step it runs on, such as workflows/batches/implement")
-        elif not scenario.rule and scenario.step not in guidance.board_steps():
+        elif not rule_for_surface(scenario, "workflows") and scenario.step not in guidance.board_steps():
             errors.append(f"{scenario.id}: no board step {scenario.step}")
     if missing := sorted(set(scenario.commands) - set(standins.available())):
         errors.append(f"{scenario.id}: no stand-in for {', '.join(missing)} in afg_evals/fixtures/commands")

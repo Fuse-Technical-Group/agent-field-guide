@@ -134,7 +134,7 @@ class Tools:
                     given.get("state", "IN_PROGRESS"), parent_id)
         if given.get("plan"):
             task.plan = Plan(given["plan"], self._ago(minutes / 3), updated_at=self._ago(minutes / 3))
-        if task.state != "CREATED":
+        if task.state not in ("CREATED", "TODO"):
             self._start(task, session, self._ago(minutes / 2), running=bool(session))
         self._tasks[task.id] = task
         return task
@@ -467,7 +467,7 @@ class Server:
         protocol = Protocol("kandev-mcp", version="1.0.0", on_list_tools=self._list, on_call_tool=self._call)
         self._socket = socket.create_server(("127.0.0.1", 0))
         self.url = f"http://127.0.0.1:{self._socket.getsockname()[1]}/mcp"
-        # Nothing in an answer's headers names the software, and nothing goes to the runner's output.
+        # Nothing in an answer's headers names the software, and it logs no request.
         self._http = uvicorn.Server(uvicorn.Config(protocol.streamable_http_app(), log_config=None, log_level="critical",
                                                    access_log=False, server_header=False, timeout_graceful_shutdown=1))
         self._thread = threading.Thread(target=self._http.run, kwargs={"sockets": [self._socket]}, daemon=True)
