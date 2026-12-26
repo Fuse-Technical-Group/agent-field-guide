@@ -1170,7 +1170,7 @@ Requirements: §req:quality-attributes, §req:constraints.
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
 Kandev, a Kandev tool, a board, or a board step whose name has more than one
 word, such as "Verify & Harden". The error gives the file, the line and the
-word. It matches whole words only. "Kandev" counts in any case; board and
+word. It matches whole words only, also when a name wraps onto the next line. "Kandev" counts in any case; board and
 step names count as the boards write them, so "a security review" passes and
 "AFG - Review" fails. A tool counts with or without its `_kandev` ending,
 because the boards write both `get_task_plan` and `step_complete_kandev`. CI runs the build on every

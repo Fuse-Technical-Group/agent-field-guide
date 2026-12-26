@@ -293,6 +293,7 @@ delete them.
 | `src/prompts/` | The master rules: development principles, how to write for people, when to decide and when to ask, UI rules, the UI review loop, review lenses and security rules, the governance check and setup, and the hooks |
 | `src/kandev/workflows/` | Kandev workflow definitions as exported, with `@name` references to the prompts |
 | `src/agents-md/` | `field-guide.md`, a hand-condensed version of `src/prompts/` (when a prompt changes, check whether it needs the same change); `sync.sh`; and `CLAUDE.md`. The build generates the starter `AGENTS.md`. A change here also means regenerating the root `AGENTS.md` (see its "field guide" section). |
+| `src/kandev/tools.txt` | Kandev's tools for agents on a board. The build fails when a starter file names one, Kandev itself, a board or one of its steps |
 | `src/retired.txt` | Published paths and workflow names removed on purpose |
 | `src/guide-prompts.txt` | The prompts `field-guide.md` condenses, which must change in step with it |
 | `overlays/` | Personal overlays: replacement prompts, one folder each |
