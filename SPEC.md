@@ -1177,7 +1177,7 @@ because the boards write both `get_task_plan` and `step_complete_kandev`. CI run
 pull request that touches the guide or a board, and authors run it locally,
 so this needs no new CI job.
 
-One scenario gives an agent the field guide in an ordinary repo, with no
+One scenario, `press-days`, gives an agent the field guide in an ordinary repo, with no
 Kandev tools, and a task with several parts. It passes when the agent
 finishes the work and never looks for a board, tries to signal a step, or
 mentions one in its messages or files. It names no rule, so it runs as a
@@ -1188,8 +1188,8 @@ the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
 board exists, which only a real run shows. The boards and steps come from the
 board files, so a new board is covered without a second list. The tools are
-the ones the stand-in offers (§spec:board-step-evals), plus any word ending in
-`_kandev`. Why: in a board file, a tool named without that ending looks the
+listed in `src/kandev/tools.txt`, the ones the stand-in is to offer
+(§spec:board-step-evals), plus any word ending in `_kandev`. Why: in a board file, a tool named without that ending looks the
 same as a parameter such as `base_branch`.
 
 One-word step names, such as "Review" or "Plan", are left out. They are
