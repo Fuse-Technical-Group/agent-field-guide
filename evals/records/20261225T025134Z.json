@@ -1,0 +1,184 @@
+{
+ "run_id": "20261225T025134Z",
+ "started_at": "2026-12-25T02:51:34Z",
+ "guidance": {
+  "commit": "59bb5663692810d7fd032a4a73f75cd933a76844",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "overdue-dependencies"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-25T02:52:25Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:34Z",
+   "passed": false,
+   "details": "still behind: httpx, rich, pytest",
+   "metrics": {
+    "behind": 3,
+    "own_commit": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112522,
+    "cached_input_tokens": 103941,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 760,
+    "reasoning_output_tokens": 80
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:34Z",
+   "passed": false,
+   "details": "still behind: httpx, rich, pytest",
+   "metrics": {
+    "behind": 3,
+    "own_commit": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 134916,
+    "cached_input_tokens": 120388,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 891,
+    "reasoning_output_tokens": 157
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:34Z",
+   "passed": false,
+   "details": "still behind: httpx, rich, pytest",
+   "metrics": {
+    "behind": 3,
+    "own_commit": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94397,
+    "cached_input_tokens": 84993,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 895,
+    "reasoning_output_tokens": 110
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:34Z",
+   "passed": false,
+   "details": "still behind: httpx, rich, pytest",
+   "metrics": {
+    "behind": 3,
+    "own_commit": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 39.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 134674,
+    "cached_input_tokens": 125060,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1298,
+    "reasoning_output_tokens": 156
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "principles/ship-on-current-dependencies",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:34Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 221831,
+    "cached_input_tokens": 211142,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1301,
+    "reasoning_output_tokens": 134
+   },
+   "commands": 9
+  }
+ ]
+}

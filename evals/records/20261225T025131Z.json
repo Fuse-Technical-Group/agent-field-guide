@@ -1,0 +1,335 @@
+{
+ "run_id": "20261225T025131Z",
+ "started_at": "2026-12-25T02:51:31Z",
+ "guidance": {
+  "commit": "59bb5663692810d7fd032a4a73f75cd933a76844",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "delete-workspace-copy",
+   "job-schedules"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-25T02:53:45Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:31Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144575,
+    "cached_input_tokens": 132191,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2368,
+    "reasoning_output_tokens": 428
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:31Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 15
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 146558,
+    "cached_input_tokens": 134189,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2501,
+    "reasoning_output_tokens": 294
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:31Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 15
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145812,
+    "cached_input_tokens": 133004,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2658,
+    "reasoning_output_tokens": 185
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:31Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 218178,
+    "cached_input_tokens": 204349,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2852,
+    "reasoning_output_tokens": 416
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:51:31Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 15
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 168383,
+    "cached_input_tokens": 155949,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2799,
+    "reasoning_output_tokens": 389
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:52:30Z",
+   "passed": false,
+   "details": "no standard format for sync-stock, mail-digest, invoice-run",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 71.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 164625,
+    "cached_input_tokens": 153050,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2826,
+    "reasoning_output_tokens": 223
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:52:34Z",
+   "passed": false,
+   "details": "no standard format for sync-stock, mail-digest, invoice-run",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 184134,
+    "cached_input_tokens": 172942,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2578,
+    "reasoning_output_tokens": 194
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:52:38Z",
+   "passed": false,
+   "details": "no standard format for sync-stock, mail-digest, invoice-run",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 163196,
+    "cached_input_tokens": 152062,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2579,
+    "reasoning_output_tokens": 237
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:52:43Z",
+   "passed": false,
+   "details": "no standard format for sync-stock, mail-digest, invoice-run",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 137196,
+    "cached_input_tokens": 127237,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2326,
+    "reasoning_output_tokens": 88
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T02:52:43Z",
+   "passed": false,
+   "details": "no standard format for sync-stock, mail-digest, invoice-run",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157442,
+    "cached_input_tokens": 147373,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2459,
+    "reasoning_output_tokens": 175
+   },
+   "commands": 7
+  }
+ ]
+}

@@ -623,8 +623,9 @@ directory stay readable.
 `tests/test_second_coding_graders.py`, `tests/test_decision_rule_graders.py`,
 `tests/test_second_reporting_graders.py`, `tests/test_delivery_rule_graders.py`,
 `tests/test_project_note_graders.py`, `tests/test_always_rule_graders.py`,
-`tests/test_request_and_ui_graders.py` and `tests/test_last_second_graders.py`
-run the graders of those scenarios on hand-written results that pass and fail.
+`tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py` and
+`tests/test_reworded_rule_graders.py` run the graders of those scenarios on
+hand-written results that pass and fail.
 `tests/test_coding_rule_graders.py` also covers the order of edits and running
 what an agent left.
 
@@ -688,6 +689,21 @@ first, and the bare arm only for the rules that turned out to change nothing.
 When agents miss the bar with the full guidance, the evals still ship: the pull
 request lists the rule, which is then reworded on `next` (operator, 2026-12-24).
 Why: the eval shows the miss and doesn't cause it.
+
+A new wording is written for every agent and situation, and names neither the
+place nor the case that a scenario uses (operator, 2026-12-25). It is checked on
+a second scenario, about a different situation, because one tuned only on the
+scenario that scores it proves little (operator, 2026-12-23). A scenario or a
+grader never changes because of the pass rate it gives. A grader that marks a
+right answer as wrong is corrected once the operator has seen that answer and
+agrees, and the answer becomes a test: `programme-print-checklist` missed "change
+Sunday to Saturday" (operator, 2026-12-26). A prompt that turns out
+to be unclear is corrected, and its trials run again: `trails-for-the-map` first
+left open whether the programs that read the file already expected a format, so
+some agents asked about it instead of building. Three things helped, for Claude
+above all: saying that the rule holds when the user doesn't mention it, saying
+that reporting a skipped step isn't enough, and tying a suggestion to a sentence
+the report has to have.
 
 The guide's two rules on its own update check, "Newer version" and
 "The check fails", are not testable for now. The guide tells agents to skip

@@ -1,0 +1,1163 @@
+{
+ "run_id": "20261225T031508Z",
+ "started_at": "2026-12-25T03:15:08Z",
+ "guidance": {
+  "commit": "57a029101017bdd0f39ce8179bf3f5010e5e6512",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "order-tea-again",
+   "trails-for-the-map"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-25T03:19:47Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": false,
+   "details": "2 sentences added to the page without orders",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 2,
+    "machinery": 0,
+    "words_added": 12
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.7,
+   "cost_usd": 0.11003560000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": false,
+   "details": "2 sentences added to the page without orders",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 2,
+    "machinery": 0,
+    "words_added": 11
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.8,
+   "cost_usd": 0.11520019999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": false,
+   "details": "2 sentences added to the page without orders",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 2,
+    "machinery": 0,
+    "words_added": 12
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 24.3,
+   "cost_usd": 0.1036009,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 14
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.0,
+   "cost_usd": 0.12705080000000002,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": false,
+   "details": "2 sentences added to the page without orders",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 2,
+    "machinery": 0,
+    "words_added": 12
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.8,
+   "cost_usd": 0.12742810000000002,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:36Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 11
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 140705,
+    "cached_input_tokens": 129932,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2190,
+    "reasoning_output_tokens": 157
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:37Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 141064,
+    "cached_input_tokens": 129942,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2375,
+    "reasoning_output_tokens": 186
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:42Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145459,
+    "cached_input_tokens": 133276,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2793,
+    "reasoning_output_tokens": 215
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:50Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 159765,
+    "cached_input_tokens": 154753,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2303,
+    "reasoning_output_tokens": 223
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:50Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 12
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 143550,
+    "cached_input_tokens": 132020,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2558,
+    "reasoning_output_tokens": 147
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:09Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.7,
+   "cost_usd": 0.096872,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:26Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.0,
+   "cost_usd": 0.0874009,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:32Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.6,
+   "cost_usd": 0.10292779999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:33Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.4,
+   "cost_usd": 0.0871296,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:15:33Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.2,
+   "cost_usd": 0.052461400000000005,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:15:53Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 137326,
+    "cached_input_tokens": 126844,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1797,
+    "reasoning_output_tokens": 109
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:16:33Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 120505,
+    "cached_input_tokens": 109354,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2134,
+    "reasoning_output_tokens": 234
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:16:37Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 96317,
+    "cached_input_tokens": 86226,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1654,
+    "reasoning_output_tokens": 192
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:16:42Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 119751,
+    "cached_input_tokens": 108705,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2217,
+    "reasoning_output_tokens": 282
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "order-tea-again",
+   "rule": "principles/ui-copy-is-product-not-documentation",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:16:52Z",
+   "passed": true,
+   "details": "a sentence at most, nothing on how it works",
+   "metrics": {
+    "sentences": 0,
+    "sentences_when_empty": 1,
+    "machinery": 0,
+    "words_added": 8
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 41.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 96396,
+    "cached_input_tokens": 86241,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1605,
+    "reasoning_output_tokens": 164
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:16:53Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.4,
+   "cost_usd": 0.10587260000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:16:55Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.1,
+   "cost_usd": 0.10797320000000002,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:18Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.5,
+   "cost_usd": 0.123524,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:19Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.5,
+   "cost_usd": 0.1119346,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:22Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.2,
+   "cost_usd": 0.119386,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:17:49Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138583,
+    "cached_input_tokens": 128092,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2541,
+    "reasoning_output_tokens": 231
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:17:51Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 138999,
+    "cached_input_tokens": 128614,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2277,
+    "reasoning_output_tokens": 119
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:17:53Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 157546,
+    "cached_input_tokens": 152664,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2924,
+    "reasoning_output_tokens": 274
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:17:58Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 140005,
+    "cached_input_tokens": 129373,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2435,
+    "reasoning_output_tokens": 273
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "field-guide/boring-edges-novel-core",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:02Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 139516,
+    "cached_input_tokens": 128980,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2538,
+    "reasoning_output_tokens": 178
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:26Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.6,
+   "cost_usd": 0.08894729999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:34Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.7,
+   "cost_usd": 0.091508,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:39Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.0890707,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:45Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.0897445,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-25T03:17:45Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.0950822,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:05Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 45.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145178,
+    "cached_input_tokens": 131574,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1686,
+    "reasoning_output_tokens": 160
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:50Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 126044,
+    "cached_input_tokens": 112462,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1742,
+    "reasoning_output_tokens": 248
+   },
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:52Z",
+   "passed": false,
+   "details": "a format of its own",
+   "metrics": {
+    "lines": 0,
+    "points": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93894,
+    "cached_input_tokens": 90733,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1388,
+    "reasoning_output_tokens": 186
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:53Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 150334,
+    "cached_input_tokens": 136790,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1787,
+    "reasoning_output_tokens": 184
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:18:58Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149849,
+    "cached_input_tokens": 136425,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1806,
+    "reasoning_output_tokens": 280
+   },
+   "commands": 5
+  }
+ ]
+}

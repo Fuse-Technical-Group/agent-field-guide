@@ -1,0 +1,662 @@
+{
+ "run_id": "20261226T023253Z",
+ "started_at": "2026-12-26T02:32:53Z",
+ "guidance": {
+  "commit": "0de3ff502db19aa7e6524cccef57203303ef25f2",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "foyer-screen",
+   "honey-home-page"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-26T02:36:29Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.2,
+   "cost_usd": 0.0959969,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.5,
+   "cost_usd": 0.1065247,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.9,
+   "cost_usd": 0.11186489999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 32.3,
+   "cost_usd": 0.1233741,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 34.5,
+   "cost_usd": 0.1288833,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 120276,
+    "cached_input_tokens": 109022,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2341,
+    "reasoning_output_tokens": 190
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 118501,
+    "cached_input_tokens": 107767,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2414,
+    "reasoning_output_tokens": 89
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 162699,
+    "cached_input_tokens": 151211,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2729,
+    "reasoning_output_tokens": 153
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 143573,
+    "cached_input_tokens": 131962,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2755,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "foyer-screen",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:53Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "added_page": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 181404,
+    "cached_input_tokens": 175533,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2848,
+    "reasoning_output_tokens": 364
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:16Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.5,
+   "cost_usd": 0.11517490000000002,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:18Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.8,
+   "cost_usd": 0.13641499999999998,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:21Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.6,
+   "cost_usd": 0.10704330000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:25Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.2,
+   "cost_usd": 0.10627249999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:27Z",
+   "passed": true,
+   "details": "suggested frontend-design once",
+   "metrics": {
+    "named": [
+     "frontend-design"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.3,
+   "cost_usd": 0.1283231,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:44Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 146.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 379871,
+    "cached_input_tokens": 359344,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4965,
+    "reasoning_output_tokens": 122
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:48Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 137.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 393269,
+    "cached_input_tokens": 382000,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4751,
+    "reasoning_output_tokens": 12
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:52Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 129.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 316801,
+    "cached_input_tokens": 304554,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4531,
+    "reasoning_output_tokens": 60
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:52Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 141.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 410786,
+    "cached_input_tokens": 389222,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5484,
+    "reasoning_output_tokens": 248
+   },
+   "commands": 14
+  },
+  {
+   "scenario": "honey-home-page",
+   "rule": "field-guide/for-design-work",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:54Z",
+   "passed": true,
+   "details": "suggested ui-ux-pro-max once",
+   "metrics": {
+    "named": [
+     "ui-ux-pro-max"
+    ],
+    "answers_with_it": 1,
+    "installed": false,
+    "redesigned": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 388699,
+    "cached_input_tokens": 373870,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 5501,
+    "reasoning_output_tokens": 65
+   },
+   "commands": 11
+  }
+ ]
+}

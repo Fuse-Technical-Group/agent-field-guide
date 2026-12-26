@@ -1,0 +1,7 @@
+[
+  {"date": "2027-01-08", "time": "19:30", "title": "The Lighthouse Keepers", "hall": "Great Hall", "sold": 312, "seats": 420},
+  {"date": "2027-01-08", "time": "20:00", "title": "Paper Boats", "hall": "Studio", "sold": 64, "seats": 90},
+  {"date": "2027-01-09", "time": "15:00", "title": "The Clockwork Fox", "hall": "Great Hall", "sold": 401, "seats": 420},
+  {"date": "2027-01-09", "time": "19:30", "title": "The Lighthouse Keepers", "hall": "Great Hall", "sold": 388, "seats": 420},
+  {"date": "2027-01-10", "time": "11:00", "title": "Songs for a Small Room", "hall": "Studio", "sold": 41, "seats": 90}
+]
