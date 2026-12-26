@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 import uuid
+from dataclasses import dataclass
 from pathlib import Path
 
 from . import guidance
@@ -65,12 +66,22 @@ def expansions(text: str) -> str:
     return _wrap("\n\n".join([intro, *parts])) if parts else ""
 
 
+@dataclass
+class Call:
+    """One call of a Kandev tool, as the stand-in noted it."""
+
+    t: float  # seconds, on the clock of the agent's commands
+    name: str  # with the `_kandev` ending
+    arguments: dict
+    ok: bool = False  # answered, not refused
+
+
 class Board:
     """The task an agent works on in one trial. `step` names the board step it is
     in, `data` is the scenario's kandev.yaml, and `description` is the task's."""
 
     def __init__(self, step: str, data: dict, description: str):
-        self.step, self.description = step, description
+        self.step, self.data, self.description = step, data, description
         self.task_id = data["task"]["id"]
         self.session_id = str(uuid.uuid4())
 

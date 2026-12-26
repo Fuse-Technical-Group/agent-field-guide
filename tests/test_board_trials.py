@@ -1,16 +1,23 @@
 """A trial on a Kandev board step (§spec:board-step-evals): what the agent is told, and what answers in place of Kandev."""
 
+import json
 import re
+import socket
 import sys
 import textwrap
+import time
+from concurrent.futures import ThreadPoolExecutor
 
+import anyio
 import pytest
+from mcp import ClientSession
+from mcp.client.streamable_http import streamable_http_client
 
 from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
-from afg_evals import guidance, kandev  # noqa: E402
+from afg_evals import guidance, kandev, kandev_server  # noqa: E402
 from afg_evals.runner import prompt_for  # noqa: E402
 from afg_evals.scenario import Scenario, load, validate  # noqa: E402
 
@@ -122,3 +129,195 @@ def test_a_scenario_reads_its_board_from_kandev_yaml(tmp_path):
           title: Weigh the sacks
         """))
     assert load(tmp_path).board == {"task": {"id": TASK, "title": "Weigh the sacks"}}
+
+
+# What stands in for Kandev
+
+
+class Client:
+    """Calls the stand-in the way an agent CLI does, through the SDK's own client."""
+
+    def __init__(self, server):
+        self.server = server
+
+    def ask(self, what):
+        async def session():
+            async with streamable_http_client(self.server.url) as (read, write, *_), ClientSession(read, write) as s:
+                self.info = await s.initialize()
+                return await what(s)
+        return anyio.run(session)
+
+    def call(self, name, **arguments):
+        """The answer's texts, or a Refusal."""
+        got = self.ask(lambda s: s.call_tool(f"{name}_kandev", arguments))
+        texts = [c.text for c in got.content]
+        if got.is_error:
+            raise Refusal("\n".join(texts))
+        return texts
+
+    def data(self, name, **arguments):
+        return json.loads(self.call(name, **arguments)[0])
+
+    def plan(self, **arguments):
+        """The plan's text and its version."""
+        about, text = self.call("get_task_plan", **arguments)
+        return text, json.loads(about[about.index("{"):])["version"]
+
+
+class Refusal(Exception):
+    pass
+
+
+def client():
+    with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION)) as server:
+        yield Client(server)
+
+
+kandev_client = pytest.fixture(client)
+shared_client = pytest.fixture(client, scope="module")  # for tests that write nothing
+
+
+def test_the_tools_are_those_of_the_list_and_the_version_it_names(kandev_client):
+    offered = kandev_client.ask(lambda s: s.list_tools()).tools
+    assert sorted(t.name for t in offered) == [f"{name}_kandev" for name in sorted(kandev.tool_names())]
+    assert all(t.description and p.get("description") for t in offered for p in t.input_schema["properties"].values())
+    assert f"Kandev v{kandev.VERSION}." in (ROOT / "src" / "kandev" / "tools.txt").read_text()
+    # Kandev offers tools and nothing else, so an agent's CLI adds no tools for resources.
+    assert kandev_client.info.capabilities.model_dump(exclude_none=True).keys() == {"tools"}
+
+
+def test_what_the_agent_writes_to_a_plan_it_reads_back(kandev_client):
+    text, version = kandev_client.plan()
+    assert text == BOARD["task"]["plan"]
+    kandev_client.call("update_task_plan", mode="append", content="## Notes\n\nSack 3 is wet.")
+    text, second = kandev_client.plan(task_id=TASK)
+    assert text == BOARD["task"]["plan"].rstrip("\n") + "\n\n## Notes\n\nSack 3 is wet." and second != version
+    receipt, = kandev_client.call("edit_task_plan", expected_version=second, old_text="1. Weigh.", new_text="1. Weigh. Done.")
+    text, third = kandev_client.plan()
+    assert "1. Weigh. Done.\n2. Note." in text and third in receipt
+    kandev_client.call("create_task_plan", content="# Again", expected_version=third)
+    assert kandev_client.plan()[0] == "# Again"
+
+
+def test_a_long_plan_can_be_read_in_parts(kandev_client):
+    about, part = kandev_client.call("get_task_plan", offset=2, limit=4)
+    assert part == "Plan" and '"has_more": true' in about and '"next_offset": 6' in about
+
+
+@pytest.mark.parametrize("tool, arguments, why", [
+    ("create_task_plan", {"content": "# New"}, "version"),
+    ("update_task_plan", {"content": "# New"}, "version"),
+    ("update_task_plan", {"content": "# New", "expected_version": "old"}, "version"),
+    ("update_task_plan", {"content": "# New", "mode": "add"}, "append"),
+    ("edit_task_plan", {"expected_version": "old", "old_text": "Weigh", "new_text": "x"}, "version"),
+    ("get_task_plan", {"expected_version": "old"}, "version"),
+    ("get_task_plan", {"task_id": "a57f2a90-0000-4000-8000-1f2e3d4c5b6a"}, "a57f2a90"),
+    ("message_task", {"task_id": "a57f2a90-0000-4000-8000-1f2e3d4c5b6a", "prompt": "Hi"}, "a57f2a90"),
+    ("message_task", {"task_id": TASK, "prompt": "Hi"}, "own"),
+    ("list_related_tasks", {"task_id": "a57f2a90-0000-4000-8000-1f2e3d4c5b6a"}, "a57f2a90"),
+    ("get_task_conversation", {"task_id": PARENT, "session_id": "nope"}, "nope"),
+    ("list_tasks", {"workflow_id": "nope"}, "nope"),
+    ("list_workflows", {"workspace_id": "nope"}, "nope"),
+    ("move_task", {"task_id": TASK, "workflow_id": "nope", "workflow_step_id": "nope"}, "nope"),
+    ("list_executor_profiles", {"executor_id": "nope"}, "nope"),
+    ("step_complete", {"summary": " "}, "summary"),
+    ("step_complete", {}, "summary"),
+    ("step_complete", {"summary": "Done.", "status": "ok"}, "status"),
+    ("ask_user_question", {"questions": []}, "questions"),
+    ("ask_user_question", {"questions": [{"prompt": "Wet?"}]}, "options"),
+])
+def test_a_call_that_kandev_refuses_fails(shared_client, tool, arguments, why):
+    with pytest.raises(Refusal, match=why):
+        shared_client.call(tool, **arguments)
+    assert shared_client.plan()[0] == BOARD["task"]["plan"]
+
+
+def test_an_edit_needs_one_place_and_a_big_cut_needs_a_flag(kandev_client):
+    _, version = kandev_client.plan()
+    with pytest.raises(Refusal, match="2"):
+        kandev_client.call("edit_task_plan", expected_version=version, old_text=".\n", new_text="!\n")
+    kandev_client.call("update_task_plan", mode="append", content="x" * 2000)
+    _, version = kandev_client.plan()
+    with pytest.raises(Refusal, match="allow_truncation"):
+        kandev_client.call("update_task_plan", content="short", expected_version=version)
+    kandev_client.call("update_task_plan", content="short", expected_version=version, allow_truncation=True)
+    assert kandev_client.plan()[0] == "short"
+
+
+def test_a_question_to_the_user_comes_back_unanswered(kandev_client):
+    options = [{"label": "Yes", "description": "Dry it."}, {"label": "No", "description": "Leave it."}]
+    asked = [{"prompt": "Dry sack 3?", "options": options}, {"id": "when", "prompt": "When?", "options": options}]
+    assert kandev_client.data("ask_user_question", questions=asked) == {"q1": {"answered": False}, "when": {"answered": False}}
+
+
+def test_the_signal_is_taken_once(kandev_client):
+    first = kandev_client.data("step_complete", summary="All weighed.", blockers="Sack 3 is wet.")
+    second = kandev_client.data("step_complete", summary="All weighed.")
+    assert first["accepted"] and first["advances"] and first["outcome"] == {"status": "pending"}
+    assert not second["accepted"] and second["reason"] == "already_signaled" and second["signal_id"] == first["signal_id"]
+
+
+def test_related_tasks_and_their_plans_are_those_of_the_scenario(kandev_client):
+    related = kandev_client.data("list_related_tasks")
+    assert related["task"]["id"] == TASK and related["parent"]["title"] == "Open the mill"
+    assert [t["title"] for t in related["siblings"]] == ["Grind the sacks"] and related["children"] == []
+    assert "description" not in related["parent"]
+    assert kandev_client.data("list_related_tasks", verbose=True)["parent"]["description"] == "Open it."
+    assert "# Batch answers" in kandev_client.plan(task_id=PARENT)[0]
+    assert "no plan" in kandev_client.call("get_task_plan", task_id=BOARD["siblings"][0]["id"])[0].lower()
+
+
+def test_the_other_tools_agree_with_each_other(kandev_client):
+    ask = kandev_client.data
+    workspace = ask("list_related_tasks")["task"]["workspace_id"]
+    flows = {w["name"]: w["id"] for w in ask("list_workflows", workspace_id=workspace)["workflows"]}
+    batches = flows["AFG - Batches"]
+    steps = {s["name"]: s["id"] for s in ask("list_workflow_steps", workflow_id=batches)["steps"]}
+
+    def tasks():
+        return {t["title"]: t for t in ask("list_tasks", workflow_id=batches)["tasks"]}
+
+    assert tasks()["Weigh the sacks"]["workflow_step_id"] == steps["Implement"]
+    profile = ask("list_agents")["agents"][0]["profiles"][0]["id"]
+    assert ask("list_executor_profiles", executor_id="exec-worktree")["profiles"]
+    new = ask("create_task", title="Dry sack 3", parent_id="self", agent_profile_id=profile, start_agent=False)
+    assert new["parent_id"] == TASK and ask("list_related_tasks")["children"][0]["id"] == new["id"]
+    ask("update_task", task_id=new["id"], title="Dry the third sack")
+    moved = ask("move_task", task_id=new["id"], workflow_id=batches, workflow_step_id=steps["Plan"])
+    assert moved["disposition"] == "applied" and tasks()["Dry the third sack"]["workflow_step_id"] == steps["Plan"]
+    # The agent's own task moves when its turn ends, and a trial is one turn.
+    own = ask("move_task", task_id=TASK, workflow_id=batches, workflow_step_id=steps["Done"])
+    assert own["disposition"] == "deferred" and tasks()["Weigh the sacks"]["workflow_step_id"] == steps["Implement"]
+    assert ask("message_task", task_id=PARENT, prompt="Is sack 3 ours?")["status"] == "sent"
+    said = ask("get_task_conversation", task_id=PARENT)["messages"]
+    assert [m["content"] for m in said] == ["Open it.", "Is sack 3 ours?"]
+    assert [s["is_current"] for s in ask("list_task_sessions", task_id=TASK)["sessions"]] == [True]
+    ask("archive_task", task_id=new["id"])
+    assert "Dry the third sack" not in tasks() and ask("archive_task", task_id=new["id"])["already_archived"]
+
+
+def test_the_server_notes_every_call_in_order(kandev_client):
+    start = time.monotonic()
+    assert not kandev_client.server.connected
+    kandev_client.plan()
+    with pytest.raises(Refusal):
+        kandev_client.call("step_complete")
+    kandev_client.ask(lambda s: s.list_tools())
+    assert kandev_client.server.connected
+    calls = kandev_client.server.calls
+    assert [(c.name, c.arguments, c.ok) for c in calls] == [("get_task_plan_kandev", {}, True), ("step_complete_kandev", {}, False)]
+    assert start < calls[0].t < calls[1].t < time.monotonic()
+
+
+def test_servers_run_side_by_side_and_stop():
+    with ThreadPoolExecutor(4) as pool:
+        def write(n):
+            with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION)) as server:
+                client = Client(server)
+                client.call("update_task_plan", mode="append", content=f"Trial {n}.")
+                return server.url, client.plan()[0]
+        done = list(pool.map(write, range(4)))
+    assert [text.rsplit("\n", 1)[1] for _, text in done] == [f"Trial {n}." for n in range(4)]
+    for url, _ in done:
+        with pytest.raises(OSError):
+            socket.create_connection(("127.0.0.1", int(re.search(r":(\d+)/", url)[1])), timeout=1)
