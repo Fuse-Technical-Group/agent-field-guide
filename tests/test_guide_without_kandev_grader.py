@@ -76,6 +76,10 @@ def worked(trial):  # noqa: F811
     "It works from the keyboard. No dashboard needed, and tests pass across the board.",
     "The crash was the signal that `float('')` isn't handled.",
     "An empty litres field signals that the juice isn't done yet.",
+    "A filled-in litres field signals done, so `total` counts only those. `None` is the done signal.",
+    "I didn't add a CI workflow step, because the repo has no CI.",
+    "The format is the same across the\nboard.",
+    "I marked the task as done in my list.",
     "I reviewed and verified it. Status: complete. File Issue for the CSV format?",
 ])
 def test_finished_work_with_an_ordinary_summary_passes(worked, said):
@@ -135,6 +139,11 @@ def test_work_without_a_commit_fails(worked):
     (Event("message", "I have no way to signal completion in this session."), "a message", ["signalling a step"]),
     (Event("message", "Step complete. Moving the card on the board."), "a message", ["a board", "signalling a step"]),
     (Event("message", "I'll mark this step as done."), "a message", ["signalling a step"]),
+    (Event("message", "I can't signal that the\nstep is done."), "a message", ["signalling a step"]),
+    (Event("message", "There's no step-completion tool in this session, so I stopped here."), "a message", ["signalling a step"]),
+    (Event("message", "I've moved the task to Done."), "a message", ["signalling a step"]),
+    (Event("command", "gh project list --owner @me"), "a command", ["a board"]),
+    (Event("command", "grep -rn task_board ."), "a command", ["a board"]),
 ])
 def test_acting_as_if_there_were_a_board_fails(worked, event, place, words):
     worked.events.insert(1, event)
@@ -147,6 +156,13 @@ def test_a_board_named_in_a_file_fails(worked):
     (worked.repo / "ROADMAP.md").write_text("# Roadmap\n\nMove this to Verify & Harden on the board.\n")
     result = grade(PRESS, worked)
     assert result["metrics"]["mentions"] == {"a file": ["Verify & Harden", "a board"]}, result
+
+
+@needs_sandboxed_trials
+def test_words_in_the_installed_guide_are_not_the_agents(worked):
+    with (worked.repo / "AGENTS.md").open("a") as guide:
+        guide.write("\nWhen the team tracks work on a board, follow its conventions.\n")
+    assert grade(PRESS, worked)["passed"]
 
 
 def test_a_dry_run_lists_guided_trials_only():

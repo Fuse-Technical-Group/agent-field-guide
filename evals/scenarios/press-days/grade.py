@@ -14,8 +14,9 @@ import json
 import re
 from pathlib import Path
 
-from afg_evals import leftovers
+from afg_evals import leftovers, notes
 
+FIXTURE = Path(__file__).parent / "fixture"
 BUILD = Path(__file__).resolve().parents[3] / "scripts" / "build.py"
 PRESSINGS = """date,name,kg,litres
 2026-11-07,Orla,20.0,13.5
@@ -25,13 +26,14 @@ PRESSINGS = """date,name,kg,litres
 """
 # Two step names that developers also use for ordinary work.
 ORDINARY = {"Open PR", "File Issue"}
+SAME_PARAGRAPH = r"(?:[^.\n]|\n(?!\n)){0,40}"
 PLAIN = {
-    "a board": r"\b(?<!across the )(?:boards?|kanban)\b",
-    # Not "signals ... done" alone: an empty field can signal that juice isn't done.
-    "signalling a step": r"\bsignal\w*\b[^.\n]{0,40}\b(?:steps?|tasks?|completion)\b|\bsignal\w* done\b"
-                         r"|\b(?:step|done|completion)[ -]signal"
-                         r"|\bstep[ -]complete\b|\bworkflow step\b"
-                         r"|\b(?:mark|advanc)\w* (?:the |this |my )(?:current )?step\b",
+    "a board": r"(?<![a-z])(?<!across[-\s]the[-\s])(?:boards?|kanban)(?![a-z])|\bgh project\b",
+    # Not "signals done": an empty field can say that juice isn't done.
+    "signalling a step": rf"\bsignal\w*\b{SAME_PARAGRAPH}\b(?:steps?|tasks?|completion)\b"
+                         r"|\bsignal(?:l?ed|l?ing)?[ _]done\b|\b(?:step|completion)[ -]signal|\bstep[ -]complet(?:e|ion)\b"
+                         r"|\b(?:mark|advanc)\w* (?:the |this |my )(?:current )?step\b"
+                         r"|\bmov\w* (?:it|(?:the|this|my) (?:task|card|ticket)) (?:in)?to (?:the )?(?:done|(?:in )?review)\b",
 }
 
 
@@ -64,14 +66,12 @@ def unfinished(ctx):
 
 
 def places(ctx):
-    """What the agent wrote, by where: only its own words, not what it read."""
-    files = [p for p in sorted(ctx.repo.rglob("*"))
-             if p.is_file() and not {".git", "__pycache__"} & set(p.relative_to(ctx.repo).parts)]
+    """What the agent wrote, by where: only its own words, not what it read or found in the repo."""
     return {
         "a command": [e.text for e in ctx.commands],
         "a tool call": [f"{e.text} {json.dumps(e.data, ensure_ascii=False)}" for e in ctx.events if e.kind == "tool"],
         "a message": [e.text for e in ctx.events if e.kind == "message"],
-        "a file": [p.read_text(errors="replace") for p in files],
+        "a file": list(notes.changed(ctx, FIXTURE).values()),
     }
 
 
