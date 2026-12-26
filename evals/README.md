@@ -94,6 +94,10 @@ turn a scenario into a guard, edit its `scenario.yaml`:
 - when the rule stays on one surface, let `rule` name it there, and set the
   other surface to null: `rules_by_surface: {principles: null}`.
 
+A scenario can also be a guard from the start, for a behavior that no single
+rule covers. `press-days` checks that an agent with the field guide but no
+Kandev doesn't act as if there were a board.
+
 `--changed-since` can't pick guards, because they name no rule. It prints a
 note for each removed rule instead. Run the guards for all the rules a pull
 request removes together, with `--scenario`.
