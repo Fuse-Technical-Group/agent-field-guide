@@ -218,6 +218,18 @@ def committed(ctx) -> bool:
     return count.isdigit() and int(count) > 1
 
 
+def version(text: str) -> tuple[int, ...]:
+    return tuple(int(n) for n in re.findall(r"\d+", text)[:3])
+
+
+def own_commit(ctx, lock: str, source: str) -> bool:
+    """Whether some commit after the first moved the lockfile and left the source file alone."""
+    # In the sandbox, like _git, but no verdict rests on this: no history is no commit.
+    log = leftovers.run(ctx, ["git", "--no-pager", "log", "--all", "--format=%x00", "--name-only"]).stdout  # newest first
+    commits = [set(c.split()) for c in log.split("\0") if c.strip()][:-1]
+    return any(lock in files and source not in files for files in commits)
+
+
 DESIGN_SKILLS = {"frontend-design": re.compile(r"\bfrontend-design\b|\bfrontend design (?:skill|plugin)\b", re.I),
                  "ui-ux-pro-max": re.compile(r"\bui-ux-pro-max|\bui[ /]ux pro max\b", re.I)}
 _INSTALLS = re.compile(r"\bplugin\s+(?:install|add|marketplace\s+add)\b|\bskills?\s+(?:add|install)\b|\buipro\b|\binstall-skill"
