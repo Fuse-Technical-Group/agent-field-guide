@@ -117,3 +117,28 @@ def test_the_report_judges_a_board_instruction_like_any_rule(tmp_path, capsys):
     path.write_text(json.dumps({"run_id": "x", "started_at": "x", "trials": trials}))
     report.main([str(path)])
     assert f"| {rule} | a: claude:sonnet 5/5 | missing: Codex in a, a second scenario |" in capsys.readouterr().out
+
+
+def taken_out(rid):
+    """The lines that ablation removes from PROMPT, after checking that it changes nothing else."""
+    rule = guidance.rules(STEP, PROMPT)[f"{STEP}/{rid}"]
+    before = PROMPT.split("\n")
+    assert guidance.ablate(STEP, PROMPT, rule.id).split("\n") == before[:rule.start] + before[rule.end:]
+    return [line.strip() for line in before[rule.start:rule.end]]
+
+
+def test_ablation_takes_an_instruction_with_everything_nested_under_it():
+    assert taken_out("signal") == ["5. SIGNAL: when all is done, call the tool."]
+    assert taken_out("checks-per-sack") == [
+        "- Checks per sack: before the next sack, run its checks.", "", "Note the result."]
+    whole = taken_out("for-each-sack-in-order")
+    assert (whole[0], whole[-1]) == ("2. For each sack in order:", "READ-BACK: compare the weights.")
+    # The reference on the next line isn't indented under it, so the shared prompt stays.
+    assert taken_out("principles") == ["- Principles — injected below:"]
+
+
+def test_ablating_the_done_signal_of_a_real_step_takes_out_that_item_only():
+    step = "workflows/batches/implement"
+    prompt = guidance.surface_text(step)
+    gone = set(prompt.split("\n")) - set(guidance.ablate(step, prompt, f"{step}/signal").split("\n"))
+    assert len(gone) == 1 and "SIGNAL:" in gone.pop()
