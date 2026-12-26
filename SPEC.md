@@ -1275,7 +1275,7 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Batches finish with the tools they have §spec:batch-completion
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** A batch finishes with the done signal alone. The signal moves
 it to Done, and entering Done marks it complete, which wakes its parent. No

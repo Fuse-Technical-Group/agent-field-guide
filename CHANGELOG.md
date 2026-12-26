@@ -47,6 +47,10 @@ Notable changes to this repo are recorded here. The format is based on
 - Boards run the command on a repo's `Local check:` line, carry it to batches
   in a `Local check:` footer, and read `.github/workflows` only when a repo
   has no such line. The older `CI command:` footer still works.
+- Batches finish with the done signal alone. The Batches board no longer tells
+  agents to set a task's state with `update_task_state`, which Kandev doesn't
+  offer them. When all batches of a Planning or Design task are in Done and it
+  hasn't moved on, start it: it now moves itself to "Integrate & Review".
 
 ### Added
 
