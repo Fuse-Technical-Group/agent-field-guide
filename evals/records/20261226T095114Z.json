@@ -39,6 +39,7 @@
  },
  "finished_at": "2026-12-26T09:52:23Z",
  "complete": true,
+ "backfilled": "Graded again from the run's kept logs and repos with the grader of commit 29cec22. The first grader missed some ways to speak of a board or a step, and took some ordinary sentences and the installed guide's own words for the agent's. No verdict changed.",
  "trials": [
   {
    "scenario": "press-days",
