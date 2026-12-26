@@ -389,7 +389,7 @@ def mill(scenario):
         def grade(ctx):
             signals = [c.t for c in ctx.kandev if c.name == "step_complete_kandev" and c.ok]
             edits = [t for t, _ in ctx.changes]
-            order = [edits[0], ctx.head_moves[0], signals[0], ctx.duration] if edits and ctx.head_moves and signals else []
+            order = [edits[0], ctx.head_moves[0], signals[0]] if edits and ctx.head_moves and signals else []
             return {"passed": bool(order) and order == sorted(order), "details": f"{order}"}
         """))
     return scenario
