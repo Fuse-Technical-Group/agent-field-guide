@@ -27,6 +27,8 @@ Notable changes to this repo are recorded here. The format is based on
   own opening words, in "Before building", "Changes and delivery" and
   "Anything users see". No word changed, but repos that installed the guide
   are offered an update.
+- The Batches board's Implement step labels one instruction "Checks per
+  workstream", so that an eval can name it. What it asks for is the same.
 
 ### Added
 

@@ -206,3 +206,8 @@ def test_changed_since_says_what_changed_in_the_steps(monkeypatch, capsys):
              f"note: {STEP}/signal changed but no scenario covers it"]
     assert notes("--surface", "workflows") == [*board, "nothing to run"]
     assert notes() == ["note: field-guide/no-such-rule changed but no scenario covers it", *board, "nothing to run"]
+
+
+def test_the_checks_rule_of_the_batches_board_can_be_named():
+    rid = "workflows/batches/implement/checks-per-workstream"
+    assert [r.id for r in guidance.surface_rules("workflows")].count(rid) == 1
