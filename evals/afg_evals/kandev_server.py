@@ -102,6 +102,9 @@ class Tools:
             steps = {str(uuid.uuid4()): step for step in workflow["steps"]}
             self._workflows[flow] = {"name": workflow["name"], "order": order, "steps": steps}
             self._step_ids |= {f"workflows/{name}/{guidance.slug(s['name'])}": (flow, sid) for sid, s in steps.items()}
+        # The agent can read its step here too, so it has to be the one its arm got.
+        flow, own_step = self._step_ids[board.step]
+        self._workflows[flow]["steps"][own_step]["prompt"] = board.text or ""
         data = board.data
         parent = data.get("parent")
         self._tasks: dict[str, Task] = {}

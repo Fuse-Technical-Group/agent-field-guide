@@ -20,7 +20,7 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 from afg_evals import agents, guidance, kandev, kandev_server, sandbox  # noqa: E402
-from afg_evals.runner import git_identity_set, prompt_for, run_trial  # noqa: E402
+from afg_evals.runner import git_identity_set, guidance_for, prompt_for, run_trial  # noqa: E402
 from afg_evals.scenario import Scenario, load, validate  # noqa: E402
 from afg_evals.watch import Watch  # noqa: E402
 from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
@@ -44,7 +44,7 @@ def scenario(tmp_path):
 
 
 def delivered(scenario, arm):
-    board = kandev.Board(scenario.board_step, scenario.board, scenario.prompt)
+    board = kandev.Board(scenario.board_step, scenario.board, scenario.prompt, guidance_for(arm, "workflows", scenario))
     board.session_id = "7be1c0d2-44f9-4c58-9a3e-f06d2b815a17"  # another one in every trial
     return prompt_for(arm, "workflows", scenario, board)
 
@@ -84,8 +84,7 @@ def test_an_ablated_mention_keeps_its_saved_prompt(scenario):
     scenario.rule = f"{IMPLEMENT}/principles"
     # Only the lines of the step go; a mention below its label is a line of its own.
     ablated = guidance.ablate(IMPLEMENT, guidance.surface_text(IMPLEMENT), scenario.rule).replace("@principles\n", "")
-    board = kandev.Board(IMPLEMENT, BOARD, DESCRIPTION)
-    assert "### @principles\n" in board.prompt(ablated)
+    assert "### @principles\n" in kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, ablated).prompt()
 
 
 def test_the_bare_arm_gets_the_same_block_about_kandev_and_the_task(scenario):
@@ -94,13 +93,13 @@ def test_the_bare_arm_gets_the_same_block_about_kandev_and_the_task(scenario):
 
 
 def test_only_a_step_that_waits_for_the_signal_asks_for_it():
-    asked = {step: "step_complete_kandev" in kandev.Board(step, BOARD, DESCRIPTION).prompt(None)
+    asked = {step: "step_complete_kandev" in kandev.Board(step, BOARD, DESCRIPTION, None).prompt()
              for step in (IMPLEMENT, "workflows/batches/done")}
     assert asked == {IMPLEMENT: True, "workflows/batches/done": False}
 
 
 def test_the_block_names_only_tools_that_are_on_offer():
-    text = kandev.Board(IMPLEMENT, BOARD, DESCRIPTION).prompt(None).replace("mcp__kandev__", "")
+    text = kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, None).prompt().replace("mcp__kandev__", "")
     named = set(re.findall(r"\b(\w+)_kandev\b", text))
     assert named and named <= set(kandev.tool_names())
 
@@ -173,7 +172,7 @@ class Refusal(Exception):
 
 
 def client():
-    with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION)) as server:
+    with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, None)) as server:
         yield Client(server)
 
 
@@ -271,6 +270,17 @@ def test_related_tasks_and_their_plans_are_those_of_the_scenario(kandev_client):
     assert "no plan" in kandev_client.call("get_task_plan", task_id=BOARD["siblings"][0]["id"])[0].lower()
 
 
+@pytest.mark.parametrize("arm,has", [("guided", True), ("ablated", False), ("bare", False)])
+def test_the_board_shows_the_agents_step_as_its_arm_has_it(scenario, arm, has):
+    instruction = guidance.rule_text(IMPLEMENT, guidance.surface_text(IMPLEMENT), SIGNAL)
+    board = kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, guidance_for(arm, "workflows", scenario))
+    tools = kandev_server.Tools(board)
+    flow, step = tools._own.workflow_id, tools._own.step_id
+    listed = {s["id"]: s for s in tools.list_workflow_steps(flow)["steps"]}
+    shown = [listed[step], tools.move_task(TASK, flow, step)["workflow_step"]]
+    assert [instruction in s["prompt"] for s in shown] == [has, has]
+
+
 def test_the_other_tools_agree_with_each_other(kandev_client):
     ask = kandev_client.data
     workspace = ask("list_related_tasks")["task"]["workspace_id"]
@@ -316,7 +326,7 @@ def test_the_server_notes_every_call_in_order(kandev_client):
 def test_servers_run_side_by_side_and_stop():
     with ThreadPoolExecutor(4) as pool:
         def write(n):
-            with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION)) as server:
+            with kandev_server.Server(kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, None)) as server:
                 client = Client(server)
                 client.call("update_task_plan", mode="append", content=f"Trial {n}.")
                 return server.url, client.plan()[0]

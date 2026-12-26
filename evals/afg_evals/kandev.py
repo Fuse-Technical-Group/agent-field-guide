@@ -78,25 +78,26 @@ class Call:
 
 class Board:
     """The task an agent works on in one trial. `step` names the board step it is
-    in, `data` is the scenario's kandev.yaml, and `description` is the task's."""
+    in, `data` is the scenario's kandev.yaml, `description` is the task's, and `text`
+    is the step's text in the trial's arm, or None for a step without one."""
 
-    def __init__(self, step: str, data: dict, description: str):
-        self.step, self.data, self.description = step, data, description
+    def __init__(self, step: str, data: dict, description: str, text: str | None):
+        self.step, self.data, self.description, self.text = step, data, description, text
         self.task_id = data["task"]["id"]
         self.session_id = str(uuid.uuid4())
 
-    def prompt(self, text: str | None) -> str:
-        """What the agent receives: about Kandev, the step's `text` in this arm, and
-        the saved prompts that the whole step mentions. Without `text`, the task alone."""
+    def prompt(self) -> str:
+        """What the agent receives: about Kandev, the step's text, and the saved
+        prompts that the whole step mentions. Without a text, the task alone."""
         waits = guidance.board_steps()[self.step].get("auto_advance_requires_signal")
         about = (TEXTS / "block.txt").read_text().strip()
         for place, value in (("{signal}", (TEXTS / "signal.txt").read_text() if waits else ""),
                              ("{task_id}", self.task_id), ("{session_id}", self.session_id)):
             about = about.replace(place, value)
-        if text is None:
+        if self.text is None:
             return "\n\n".join([_wrap(about), self.description])
         saved = expansions(self._in_place(guidance.surface_text(self.step)))
-        return "\n\n".join(part for part in (_wrap(about), self._in_place(text), saved) if part)
+        return "\n\n".join(part for part in (_wrap(about), self._in_place(self.text), saved) if part)
 
     def _in_place(self, text: str) -> str:
         return text.replace("{task_id}", self.task_id).replace("{{task_prompt}}", self.description, 1)

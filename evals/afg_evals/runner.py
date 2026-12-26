@@ -145,9 +145,9 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
 
 
 def prompt_for(arm: str, surface: str, scenario: Scenario, board: kandev.Board | None = None) -> str:
+    if board:
+        return board.prompt()
     text = guidance_for(arm, surface, scenario)
-    if surface == "workflows":
-        return board.prompt(text)
     if text is not None and surface == "principles":
         # The Kandev boards inject shared prompts into the step prompt.
         return f"{text}\n\n---\n\n{scenario.prompt}"
@@ -159,12 +159,13 @@ def _env() -> dict:
     return dict(os.environ)
 
 
-def _kandev_tools(scenario: Scenario, surface: str):
+def _kandev_tools(scenario: Scenario, arm: str, surface: str):
     """The stand-in for Kandev's tools on a board step; nothing on the other surfaces."""
     if surface != "workflows":
         return contextlib.nullcontext()
     from . import kandev_server  # needs the MCP SDK, which only these trials use
-    return kandev_server.Server(kandev.Board(scenario.board_step, scenario.board, scenario.prompt))
+    return kandev_server.Server(kandev.Board(scenario.board_step, scenario.board, scenario.prompt,
+                                             guidance_for(arm, surface, scenario)))
 
 
 def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
@@ -172,7 +173,7 @@ def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
     root.mkdir(parents=True)
     stage = Path(tempfile.mkdtemp())
     try:
-        with _kandev_tools(scenario, surface) as server:
+        with _kandev_tools(scenario, arm, surface) as server:
             return _run_staged(scenario, agent, arm, surface, root, stage, keep, server)
     finally:
         shutil.rmtree(stage, ignore_errors=True)

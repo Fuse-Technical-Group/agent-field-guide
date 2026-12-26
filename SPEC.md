@@ -943,7 +943,9 @@ Kandev keeps from board agents, such as `update_task_state`. The done signal
 is on offer in every step, as in Kandev, but the block tells the agent to use
 it only in steps that wait for it. Each scenario supplies the task, its plan
 and its related tasks. What the agent writes, it can read back. A question to
-the operator comes back as not answered yet. A call about something the
+the operator comes back as not answered yet. An agent that asks for its board's
+steps sees its own as its arm has it, so an ablated instruction isn't one call
+away. A call about something the
 scenario doesn't have fails, as it would in Kandev. Each trial has its own
 server.
 

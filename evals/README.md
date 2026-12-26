@@ -421,7 +421,8 @@ runs on, such as `step: workflows/batches/implement`.
 A server in the runner answers Kandev's tools (`src/kandev/tools.txt`), a
 separate one for each trial. The agent reads back what it writes. A question to the
 operator stays unanswered, and a call about a task that `kandev.yaml` doesn't have
-fails. It never calls a Kandev on your machine.
+fails. The server never calls a Kandev on your machine. The agent can ask for the
+steps of its board, as in Kandev, and gets its own step as its arm has it.
 
 A grader reads the calls from `ctx.kandev`, oldest first. Each has `t`, on the clock
 of `ctx.changes` and `ctx.head_moves`, `name`, such as `step_complete_kandev`,
