@@ -29,6 +29,12 @@ every workstream and again after every fix. The operator has also seen
 agents forget to signal that a board step is done, which stalls the task,
 or signal it while work or failing checks remain.
 
+Batches also end on a call that can't work. The boards tell an agent to
+mark its batch complete with a Kandev tool, `update_task_state`, that
+Kandev doesn't offer to agents working on a board. The agent tries,
+checks the result and retries, although moving to Done already completes
+the task.
+
 Nothing stops a rule that only makes sense on a Kandev board from
 reaching the field guide, which people install without Kandev.
 
@@ -148,6 +154,9 @@ production, after first trying to make the local check run.
   each rule's state in one place (operator, 2026-12-23). This shall hold
   on `main` and on `next` separately, for the rules and wording each
   branch has, even where the two differ (operator, 2026-12-24).
+- A batch shall reach Done, read as complete and wake its parent with no
+  instruction to set its state by hand. A parent that finds every batch
+  in Done but was not woken shall move itself on (operator, 2026-12-23).
 - A change that adds a rule with neither an eval nor a recorded reason
   shall fail the test suite on either branch. Older rules still to do
   shall not fail it (operator, 2026-12-24).
@@ -313,6 +322,15 @@ production, after first trying to make the local check run.
   - Out of scope: an eval for every board instruction (one gets an eval
     when it is new, changed or seen failing); trials against a real
     Kandev; a second model as judge; running evals in CI (issue #12).
+- How batches finish (§spec:batch-completion), decisions by the operator:
+  - The change goes to `next` in its own pull request, with a CHANGELOG
+    note and no eval evidence (operator, 2026-12-23).
+  - It merges after the pull request that rewords the rules agents
+    ignored, which also edits the Batches board (operator, 2026-12-26).
+  - Board names, step names and published paths stay as they are.
+  - UI: none.
+  - Out of scope: removing the rules that change nothing, which has its
+    own task (operator, 2026-12-24).
 - The maintainer's personal overlay stays private and out of the public
   repo. The overlay feature stays available to other users.
 - Cost-aware CI (issue #3), decisions by the maintainer:
