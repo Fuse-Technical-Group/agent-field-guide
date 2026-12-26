@@ -1205,7 +1205,7 @@ the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
 board exists, which only a real run shows. The boards and steps come from the
 board files, so a new board is covered without a second list. The tools are
-listed in `src/kandev/tools.txt`, the ones the stand-in is to offer
+listed in `src/kandev/tools.txt`, the ones the stand-in offers
 (§spec:board-step-evals), plus any word ending in `_kandev`. Why: in a board file, a tool named without that ending looks the
 same as a parameter such as `base_branch`.
 
