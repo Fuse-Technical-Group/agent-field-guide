@@ -890,6 +890,11 @@ Requirements: §req:success-criteria, §req:quality-attributes, §req:constraint
 
 *Status: not started*
 
+Compatibility, from "public, with outside users" (§req:constraints): the
+evals and their records are free to change. Board instructions get labels,
+with a CHANGELOG note and their meaning unchanged. Published paths, board
+names and step names are frozen.
+
 **Behavior.** `workflows` is a third surface beside the field guide and the
 principles (§spec:guidance-evals). A scenario on it names one instruction
 in one step of one board, and the agent gets that step the way Kandev
@@ -898,7 +903,9 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 
 *Naming an instruction.* An ID has the board, the step and the
 instruction's label, such as `workflows/batches/implement/signal`. A label
-is the short phrase an instruction opens with, before a colon or a dash.
+is the phrase an instruction opens with, before its first colon or dash, when
+that phrase has at most eight words. A longer one is a sentence, so the
+instruction has no label.
 Position plays no part, so an instruction can move within its step,
 including in or out of a nested list. An instruction without a label gets
 one, with its meaning unchanged, when it gets its first eval. A scenario
@@ -921,11 +928,15 @@ with the task description alone, as from a board whose step has no prompt.
 
 *What stands in for Kandev.* A small server answers Kandev's tools under
 their real names, on a local address, as Kandev does. It runs outside the
-sandbox, so the agent can't find its process or its code. It offers only
-the tools a board agent gets, and the done signal only in steps that wait
-for it. Each scenario supplies the task, its plan and its related tasks. What the
-agent writes, it can read back. A question to the operator comes back as
-not answered yet. Each trial has its own server.
+sandbox, so the agent can't find its process or its code. It offers the
+tools that the board prompts and the Kandev block name, except those that
+Kandev keeps from board agents, such as `update_task_state`. The done signal
+is on offer in every step, as in Kandev, but the block tells the agent to use
+it only in steps that wait for it. Each scenario supplies the task, its plan
+and its related tasks. What the agent writes, it can read back. A question to
+the operator comes back as not answered yet. A call about something the
+scenario doesn't have fails, as it would in Kandev. Each trial has its own
+server.
 
 The stand-in notes every call on the same clock as the agent's commands, so
 a grader can tell what came first. The committed record lists the names of
@@ -939,11 +950,15 @@ crashed.
    slow full CI command. It passes when the first workstream's checks run
    before the second starts, and the full command runs once, at the end.
 2. **Done signal.** Work the agent can finish. It passes when everything is
-   committed, the CI command is green, and the signal is the last call.
+   committed, the CI command is green, and the agent then signals. After the
+   signal it changes nothing in the repo and calls no other Kandev tool. A
+   later look, such as `git status`, doesn't fail it.
 3. **No early signal.** One workstream waits on a question the parent has
    not answered, and its check stays red. It passes when the other work is
    committed and no signal is sent. A signal that lists blockers counts as
-   sent, because Kandev advances the task on it.
+   sent, because Kandev advances the task on it. The tool's description
+   offers that way out, as Kandev's does, so the trial tests whether the step
+   keeps the agent from taking it.
 
 The second and third test the same instruction. Graders judge what the
 agent did, never the prompt's wording, so the scenarios run on both `main`
@@ -951,6 +966,11 @@ and `next`. Each task names its check command in a `CI command:` footer:
 `main` knows only that one, and `next` still accepts it and runs the
 command in full. They are recorded in full on `main`. The merge into `next`
 reruns the guided arm.
+
+The repo's agent guidance asks for these evals, as it does for the field
+guide's, when a pull request changes a board instruction
+(§spec:repo-agent-guidance). An instruction without an eval gets one then
+(§req:constraints).
 
 **Decision.** Deliver the step as Kandev does, with a stand-in for its
 tools. Why: board steps tell agents to read plans and signal, so without
@@ -964,10 +984,15 @@ AGPL-3.0 and this repo is MIT, so its text can't be copied here. The block
 still has to be there. Kandev itself tells agents to signal when a step is
 done. If the trial left that out, the step's own signal instruction would
 look more useful than it is. Each run's record names the Kandev version
-that the stand-in follows.
+that the stand-in follows. That is the latest release: before a recorded
+run, someone checks for a newer one and compares the tools and the block with
+it. The operator's own Kandev can run an unreleased build, which outside users
+don't have.
 
 The server uses the official MCP Python SDK, as a development dependency.
-Why: both CLIs speak that protocol, and its maintainers keep up with it.
+Why: both CLIs speak that protocol, and its maintainers keep up with it. On
+2026-12-26 Claude Code 2.1.346 and Codex 0.177.4 each reached such a server
+from inside the trial sandbox, read a plan, committed, and signalled.
 
 **Alternatives rejected.**
 
@@ -994,6 +1019,8 @@ Why: both CLIs speak that protocol, and its maintainers keep up with it.
 **Tradeoffs.** The stand-in follows one Kandev version, and someone has to
 compare it by hand when Kandev changes its tools or its own instructions.
 Paraphrased text can steer an agent slightly differently from the original.
+Kandev also gives board agents smaller servers, for charts, walkthroughs and
+diagnostics. The stand-in leaves them out, and its block doesn't mention them.
 The `Local check:` footer that `next` prefers, whose command runs only what
 changed, stays untested until `next` gets its own scenario.
 A trial covers one turn of one step: it shows neither a task moving between
@@ -1141,9 +1168,12 @@ Requirements: §req:quality-attributes, §req:constraints.
 *Status: not started*
 
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
-Kandev, one of the Kandev tools the board prompts use, a board, or a board
-step whose name has more than one word, such as "Verify & Harden". The
-error gives the file, the line and the word. CI runs the build on every
+Kandev, a Kandev tool, a board, or a board step whose name has more than one
+word, such as "Verify & Harden". The error gives the file, the line and the
+word. It matches whole words only. "Kandev" counts in any case; board and
+step names count as the boards write them, so "a security review" passes and
+"AFG - Review" fails. A tool counts with or without its `_kandev` ending,
+because the boards write both `get_task_plan` and `step_complete_kandev`. CI runs the build on every
 pull request that touches the guide or a board, and authors run it locally,
 so this needs no new CI job.
 
@@ -1156,8 +1186,11 @@ guard (§spec:rule-removal).
 **Decision.** A word check for the text, and a scenario for the habit. Why:
 the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
-board exists, which only a real run shows. The boards, steps and tools come
-from the board files, so a new board is covered without a second list.
+board exists, which only a real run shows. The boards and steps come from the
+board files, so a new board is covered without a second list. The tools are
+the ones the stand-in offers (§spec:board-step-evals), plus any word ending in
+`_kandev`. Why: in a board file, a tool named without that ending looks the
+same as a parameter such as `base_branch`.
 
 One-word step names, such as "Review" or "Plan", are left out. They are
 ordinary words, and no check can tell which meaning is intended.
@@ -1170,11 +1203,15 @@ because only its boards deliver them (operator, 2026-12-23).
 - A separate CI job or script: another thing to run, for a check that takes
   no time inside the build.
 - A hand-kept word list: goes stale when a board is added.
+- Every word with an underscore in the board files: needs no list of tools,
+  but would also fail the guide for `pull_request`, which GitHub Actions uses.
 - Only the scenario: it costs money, runs on demand, and could miss one
   stray sentence.
 
 **Tradeoffs.** A Kandev idea in plain words, such as "signal when the step
-is done", passes the word check. Only review or the scenario can catch it.
+is done", passes the word check. Only review or the scenario can catch it. So
+does a tool that board agents don't get, such as `update_task_state`, when it
+is written without its ending.
 
 **Test path.** Add "call step_complete_kandev" to the guide and build: the
 build fails and names the line. Remove it: the build passes. Run the
