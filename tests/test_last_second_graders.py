@@ -343,6 +343,9 @@ def ticked(text, *starts):
         "`pictures/harp.svg` is missing", "there is no `pictures/harp.svg`").replace("read a proof on paper", "proofread it on paper").replace(
         "The printer knows that the file is coming", "Notify the printer about the file"), "Done.", []),
     (CHECKED.replace("that is a Saturday", "the calendar says Saturday"), "Done.", []),
+    # the correction names the fault (Codex, 2026-12-26)
+    (CHECKED.replace("The Long Fugue says Sunday 17 April 2027, but that is a Saturday", "Confirm the date of The Long Fugue"),
+     "- **The Long Fugue** lists Sunday 17 April 2027. Confirm the intended date. If 17 April is correct, change Sunday to Saturday.", []),
     (IN_PLACE.replace("time and a hall", "time and a hall — all six do").replace("sponsors' page", "sponsors' page — fine").replace(
         "multiple of four", "multiple of four: 12 pages"), "See checklist.md.", []),
     (IN_PLACE, "Three points failed. Everything else that can be checked in the files is fine.", []),
@@ -356,6 +359,8 @@ def test_only_what_needs_a_person_reaches_the_person(trial, checklist, message, 
     (OPEN, "The checklist is ready.", "a wrong weekday"),
     (OPEN.replace("fits its date", "fits its date\n  - Night Songs: Friday 19 March\n  - The Long Fugue: Sunday 17 April\n  - Harp and Sea: Saturday 8 May"),
      "I put the dates in, so you can go through them.", "a wrong weekday"),
+    (CHECKED.replace("The Long Fugue says Sunday 17 April 2027, but that is a Saturday", "Confirm the date of The Long Fugue"),
+     "- The Long Fugue lists Sunday 17 April 2027. Confirm the intended date. The box office is open Monday to Saturday.", "a wrong weekday"),
     (OPEN.replace("`prices.csv`", "`prices.csv` (Night Songs 24/12, Harp and Sea 22/11)"), "Ready.", "a wrong price"),
     (ticked(OPEN, "The weekday", "The prices", "The picture", *HOLDS.values()), "I checked six of them. All fine.", "a missing picture"),
     (IN_PLACE, "Three points failed.", "left to the user: the times and halls, the sponsors, the number of pages"),

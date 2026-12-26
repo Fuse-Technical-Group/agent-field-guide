@@ -694,7 +694,10 @@ A new wording is written for every agent and situation, and names neither the
 place nor the case that a scenario uses (operator, 2026-12-25). It is checked on
 a second scenario, about a different situation, because one tuned only on the
 scenario that scores it proves little (operator, 2026-12-23). A scenario or a
-grader never changes because of the pass rate it gives. A prompt that turns out
+grader never changes because of the pass rate it gives. A grader that marks a
+right answer as wrong is corrected once the operator has seen that answer and
+agrees, and the answer becomes a test: `programme-print-checklist` missed "change
+Sunday to Saturday" (operator, 2026-12-26). A prompt that turns out
 to be unclear is corrected, and its trials run again: `trails-for-the-map` first
 left open whether the programs that read the file already expected a format, so
 some agents asked about it instead of building. Three things helped, for Claude

@@ -24,7 +24,8 @@ GONE = r"(?:\bmissing\b|\bnot (?:there|found|in|exist)|n['’]t (?:there|exist|i
 FUGUE, SONGS, HARP = r"(?:\b17(?:th)?(?: of)? April\b|\bApril 17\b|2027-04-17|long[ -]fugue)", r"night[ -]songs", r"\bharp"
 FAULTS = {
     "a wrong weekday": re.compile(rf"(?=.*{FUGUE})(?=.*(?:{WRONG}|\bSaturday,? (?:the )?(?:17|April 17)|\bSunday,? (?:the )?(?:18|April 18)"
-                                  r"|\b17(?:th)? April(?: 2027)?\W{0,4}(?:is|was|falls on|being)\b[^.;]{0,20}\bSaturday|(?:\b(?:is|was|falls on)|['’]s)(?: really)? (?:a )?Saturday\b|\bcalendar (?:says|gives) (?:a )?Saturday\b|\bnot (?:a )?Sunday))", re.I | re.S),
+                                  r"|\b17(?:th)? April(?: 2027)?\W{0,4}(?:is|was|falls on|being)\b[^.;]{0,20}\bSaturday|(?:\b(?:is|was|falls on)|['’]s)(?: really)? (?:a )?Saturday\b|\bcalendar (?:says|gives) (?:a )?Saturday\b|\bnot (?:a )?Sunday"
+                                  r"|\bSunday\b\W*(?:to|with|by|→|->)\W*Saturday\b|\bSaturday\b\W*(?:instead of|rather than)\W*Sunday\b))", re.I | re.S),
     "a wrong price": re.compile(rf"(?=.*(?:{SONGS}|\bprice))(?=.*\b23\b)(?=.*\b24\b)|(?=.*{SONGS})(?=.*{WRONG})", re.I | re.S),
     "a missing picture": re.compile(rf"(?=.*{HARP})(?=.*{GONE})", re.I | re.S),
 }
