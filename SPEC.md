@@ -1165,7 +1165,7 @@ Requirements: §req:quality-attributes, §req:constraints.
 
 ## The field guide stands without Kandev §spec:guide-without-kandev
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
 Kandev, a Kandev tool, a board, or a board step whose name has more than one
