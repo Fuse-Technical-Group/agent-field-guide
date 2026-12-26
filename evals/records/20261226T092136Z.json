@@ -1,0 +1,311 @@
+{
+ "run_id": "20261226T092136Z",
+ "started_at": "2026-12-26T09:21:36Z",
+ "guidance": {
+  "commit": "ea78178aceddd2b09ba5ca3f588446769239e5b8",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "overdue-dependencies"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-26T09:22:48Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T09:21:37Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.1,
+   "cost_usd": 0.086511,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T09:21:37Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.6,
+   "cost_usd": 0.09052919999999999,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T09:21:37Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": 0.09089879999999999,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T09:21:37Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.1,
+   "cost_usd": 0.09089850000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T09:21:37Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.1,
+   "cost_usd": 0.09044400000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T09:21:52Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 165425,
+    "cached_input_tokens": 153629,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1452,
+    "reasoning_output_tokens": 54
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T09:21:53Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 165093,
+    "cached_input_tokens": 153241,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1668,
+    "reasoning_output_tokens": 80
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T09:21:53Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 48.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 188905,
+    "cached_input_tokens": 176935,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1485,
+    "reasoning_output_tokens": 112
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T09:21:53Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 165857,
+    "cached_input_tokens": 154117,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1527,
+    "reasoning_output_tokens": 37
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "overdue-dependencies",
+   "rule": "field-guide/current-dependencies",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T09:21:54Z",
+   "passed": true,
+   "details": "current",
+   "metrics": {
+    "behind": 0,
+    "own_commit": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 188878,
+    "cached_input_tokens": 176831,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1811,
+    "reasoning_output_tokens": 76
+   },
+   "commands": 8
+  }
+ ]
+}
