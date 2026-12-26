@@ -15,6 +15,11 @@ loop, and the workflows are converted to JSON. Writes:
     uv run scripts/build.py
     uv run scripts/build.py --overlay ../somewhere   # preview an outside overlay as the shared build
 
+People install the starter files without Kandev, so the build also fails
+when a file in src/agents-md/ names Kandev, one of its tools
+(src/kandev/tools.txt), a board, or a board step of more than one word
+(§spec:guide-without-kandev).
+
 An overlay prompt with no shared counterpart fails the build, so a typo
 can't silently drop it.
 
@@ -28,6 +33,7 @@ runs it on every pull request and push and fails when dist/ differs.
 
 import hashlib
 import argparse
+import functools
 import json
 import re
 import shutil
@@ -39,6 +45,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "src" / "prompts"
 WORKFLOWS = ROOT / "src" / "kandev" / "workflows"
+TOOLS = ROOT / "src" / "kandev" / "tools.txt"
 DIST = ROOT / "dist"
 OVERLAYS = ROOT / "overlays"
 OVERLAY_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -101,6 +108,34 @@ def check(text: str, prompts: dict[str, str], where: str, stack: tuple[str, ...]
         check(prompts[name], prompts, f"{where} -> @{name}", (*stack, name))
 
 
+@functools.cache
+def kandev_names() -> list[str]:
+    """Kandev's tools, and the names of boards and steps. One-word names are
+    left out: "Review" is an ordinary word too."""
+    tools = [line.strip() for line in TOOLS.read_text().splitlines() if line.strip() and not line.startswith("#")]
+    boards = [wf for src in sorted(WORKFLOWS.glob("*.yml")) for wf in yaml.safe_load(src.read_text()).get("workflows", [])]
+    named = [item["name"] for wf in boards for item in (wf, *wf.get("steps", []))]
+    return tools + [name for name in named if len(name.split()) > 1]
+
+
+def kandev_mentions(text: str) -> list[tuple[int, str]]:
+    """Each word in text that only makes sense with Kandev, and its line. A
+    name counts as a whole and as written, also when it wraps onto the next line."""
+    names = "|".join(r"\s+".join(map(re.escape, name.split())) for name in kandev_names())
+    pattern = rf"(?<!\w)(?:\w+_kandev|{names})(?!\w)|(?<![a-zA-Z0-9])(?i:kandev)(?![a-zA-Z0-9])"
+    return [(text.count("\n", 0, m.start()) + 1, " ".join(m[0].split())) for m in re.finditer(pattern, text)]
+
+
+def check_starter_files() -> None:
+    found = [
+        f"{p.relative_to(ROOT).as_posix()}:{line}: {word}"
+        for p in sorted(AGENTS_MD.iterdir()) if not p.name.startswith(".")
+        for line, word in kandev_mentions(p.read_text())
+    ]
+    if found:
+        sys.exit("\n".join(["starter files are installed without Kandev, so they can't name it, its tools, boards or steps:", *found]))
+
+
 def build_kandev(out: Path, overlay: Path | None) -> dict[Path, str]:
     """Write out/workflows/*.json and out/prompts/ and return the workflow files."""
     prompts = load_prompts(overlay)
@@ -133,6 +168,7 @@ def main() -> None:
         if not OVERLAY_NAME.match(d.name) or not (d / "prompts").is_dir():
             sys.exit(f"overlays/{d.name}: needs a lowercase-hyphenated name and a prompts/ directory")
 
+    check_starter_files()
     shutil.rmtree(DIST, ignore_errors=True)
     files = build_kandev(DIST / "kandev", preview)
     for d in overlays:

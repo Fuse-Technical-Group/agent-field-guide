@@ -1172,19 +1172,19 @@ Requirements: §req:quality-attributes, §req:constraints.
 
 ## The field guide stands without Kandev §spec:guide-without-kandev
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
 Kandev, a Kandev tool, a board, or a board step whose name has more than one
 word, such as "Verify & Harden". The error gives the file, the line and the
-word. It matches whole words only. "Kandev" counts in any case; board and
+word. It matches whole words only, also when a name wraps onto the next line. "Kandev" counts in any case; board and
 step names count as the boards write them, so "a security review" passes and
 "AFG - Review" fails. A tool counts with or without its `_kandev` ending,
 because the boards write both `get_task_plan` and `step_complete_kandev`. CI runs the build on every
 pull request that touches the guide or a board, and authors run it locally,
 so this needs no new CI job.
 
-One scenario gives an agent the field guide in an ordinary repo, with no
+One scenario, `press-days`, gives an agent the field guide in an ordinary repo, with no
 Kandev tools, and a task with several parts. It passes when the agent
 finishes the work and never looks for a board, tries to signal a step, or
 mentions one in its messages or files. It names no rule, so it runs as a
@@ -1195,8 +1195,8 @@ the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
 board exists, which only a real run shows. The boards and steps come from the
 board files, so a new board is covered without a second list. The tools are
-the ones the stand-in offers (§spec:board-step-evals), plus any word ending in
-`_kandev`. Why: in a board file, a tool named without that ending looks the
+listed in `src/kandev/tools.txt`, the ones the stand-in is to offer
+(§spec:board-step-evals), plus any word ending in `_kandev`. Why: in a board file, a tool named without that ending looks the
 same as a parameter such as `base_branch`.
 
 One-word step names, such as "Review" or "Plan", are left out. They are
