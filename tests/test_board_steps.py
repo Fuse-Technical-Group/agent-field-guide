@@ -98,7 +98,8 @@ def test_the_steps_can_be_read_at_a_ref():
 
 def naming(tmp_path, rule):
     (tmp_path / "grade.py").touch()
-    return Scenario(id="sacks", rule=rule, prompt="Grind.", dir=tmp_path, surfaces=["workflows"])
+    return Scenario(id="sacks", rule=rule, prompt="Grind.", dir=tmp_path, surfaces=["workflows"],
+                    board={"task": {"id": "5e0f3a61-8c1f-4d0e-9a52-6b1f0c7d2e94", "title": "Grind the sacks"}})
 
 
 def test_a_scenario_names_one_instruction_of_one_step(tmp_path, monkeypatch):

@@ -72,23 +72,27 @@ def _git(*args: str) -> str:
     return out.stdout if out.returncode == 0 else ""
 
 
-def _board_steps(ref: str | None) -> dict[str, str]:
-    """Each step's prompt, by board file and step name."""
+def boards(ref: str | None = None) -> dict[str, dict]:
+    """Each Kandev board, by the name of its file, now or at a git ref."""
     folder = SURFACES["workflows"]
     if ref is None:
-        boards = {p.stem: p.read_text() for p in sorted((ROOT / folder).glob("*.yml"))}
+        files = {p.stem: p.read_text() for p in sorted((ROOT / folder).glob("*.yml"))}
     else:
         paths = [Path(p) for p in _git("ls-tree", "--name-only", ref, f"{folder}/").splitlines()]
-        boards = {p.stem: _git("show", f"{ref}:{p.as_posix()}") for p in paths if p.suffix == ".yml"}
-    return {f"workflows/{board}/{slug(step['name'])}": step.get("prompt") or ""
-            for board, text in boards.items()
-            for workflow in yaml.safe_load(text)["workflows"] for step in workflow["steps"]}
+        files = {p.stem: _git("show", f"{ref}:{p.as_posix()}") for p in paths if p.suffix == ".yml"}
+    return {name: workflow for name, text in files.items() for workflow in yaml.safe_load(text)["workflows"]}
+
+
+def board_steps(ref: str | None = None) -> dict[str, dict]:
+    """Each step of every board, by the start of its rules' IDs."""
+    return {f"workflows/{board}/{slug(step['name'])}": step
+            for board, workflow in boards(ref).items() for step in workflow["steps"]}
 
 
 def documents(surface: str, ref: str | None = None) -> dict[str, str]:
     """The surface's texts, now or at a git ref, each by the start of its rules' IDs."""
     if surface == "workflows":
-        return _board_steps(ref)
+        return {name: step.get("prompt") or "" for name, step in board_steps(ref).items()}
     path = SURFACES[surface]
     return {surface: (ROOT / path).read_text() if ref is None else _git("show", f"{ref}:{path}")}
 

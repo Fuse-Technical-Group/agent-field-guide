@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import guidance, sandbox, standins
+from . import guidance, kandev, sandbox, standins
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
 from .watch import Watch
@@ -95,9 +95,10 @@ def git_identity_set() -> bool:
 def guidance_for(arm: str, surface: str, scenario: Scenario) -> str | None:
     if arm == "bare":
         return None
-    text = guidance.surface_text(surface)
+    name = scenario.board_step if surface == "workflows" else surface
+    text = guidance.surface_text(name)
     if arm == "ablated":
-        text = guidance.ablate(surface, text, rule_for_surface(scenario, surface))
+        text = guidance.ablate(name, text, rule_for_surface(scenario, surface))
     return text
 
 
@@ -134,8 +135,10 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
                    workdir=sandbox.WORK / name)
 
 
-def prompt_for(arm: str, surface: str, scenario: Scenario) -> str:
+def prompt_for(arm: str, surface: str, scenario: Scenario, board: kandev.Board | None = None) -> str:
     text = guidance_for(arm, surface, scenario)
+    if surface == "workflows":
+        return board.prompt(text)
     if text is not None and surface == "principles":
         # The Kandev boards inject shared prompts into the step prompt.
         return f"{text}\n\n---\n\n{scenario.prompt}"
