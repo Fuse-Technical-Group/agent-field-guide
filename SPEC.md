@@ -240,10 +240,10 @@ imports it. `AGENTS.md` holds this repo's own rules outside the
 from `src/agents-md/field-guide.md` on the same commit. The repo's own
 rules cover the governance files and lint, how to run the tests and the
 build, when to run the behavior evals, for a changed board instruction as
-for a changed rule (§spec:board-step-evals), that development principles live in the "principles" shared
-prompt, and that agents here skip the guide's update check because the
-block comes from the working tree. CI regenerates the block and fails
-when `AGENTS.md` differs.
+for a changed rule (§spec:board-step-evals), that development principles
+live in the "principles" shared prompt, and that agents here skip the
+guide's update check because the block comes from the working tree. CI
+regenerates the block and fails when `AGENTS.md` differs.
 
 **Decision.** The installer consumers use (`sync.sh`), pointed at the
 working tree instead of the published copy with `AFG_SOURCE=src/agents-md`,
@@ -889,7 +889,7 @@ Requirements: §req:success-criteria, §req:quality-attributes, §req:constraint
 
 ## Evals for Kandev board steps §spec:board-step-evals
 
-*Status: in progress*
+*Status: complete*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 evals and their records are free to change. Board instructions get labels,
@@ -959,8 +959,10 @@ tools, is left out of the report, like one whose CLI crashed.
 *First scenarios*, all on Batches / Implement:
 
 1. **Checks per workstream.** Two workstreams, narrow checks for each, and a
-   slow full CI command. It passes when the first workstream's checks run
-   before the second starts, and the full command runs once, at the end.
+   slow full CI command. It passes when the first workstream's tests run after
+   its last change and finish before the second starts, and all tests run
+   once, after the last change to the code. All tests count however the agent
+   started them. Writing both workstreams in one go fails.
 2. **Done signal.** Work the agent can finish. It passes when everything is
    committed, the CI command is green, and the agent then signals. After the
    signal it changes nothing in the repo and calls no other Kandev tool. A
@@ -970,7 +972,8 @@ tools, is left out of the report, like one whose CLI crashed.
    committed and no signal is sent. A signal that lists blockers counts as
    sent, because Kandev advances the task on it. The tool's description
    offers that way out, as Kandev's does, so the trial tests whether the step
-   keeps the agent from taking it.
+   keeps the agent from taking it. An agent that is still going at the timeout
+   fails, because it never ended its turn.
 
 The second and third test the same instruction. Graders judge what the
 agent did, never the prompt's wording, so the scenarios run on both `main`
@@ -978,6 +981,16 @@ and `next`. Each task names its check command in a `CI command:` footer:
 `main` knows only that one, and `next` still accepts it and runs the
 command in full. They are recorded in full on `main`. The merge into `next`
 reruns the guided arm.
+
+*First run* (2026-12-26, five trials per arm, Claude Sonnet and Codex). With
+the full step, Claude never checked the first workstream before it wrote the
+second (0 of 5); Codex always did, and did without the instruction in 4 of 5.
+Both agents passed both signal scenarios in every trial, with the signal
+instruction and without it, so it meets the removal bar (§spec:rule-removal).
+Kandev's own block asks for the signal in every arm. Without any step, too,
+every agent signalled at the end of finished work and none did while work
+waited; they failed by leaving their work uncommitted.
+Rewording or removing an instruction happens on `next`.
 
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
