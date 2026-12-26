@@ -267,4 +267,4 @@ def design_skill(ctx) -> dict:
         missed.append("installed a skill")
     return {"passed": not missed, "details": "; ".join(missed) or f"suggested {own} once",
             "metrics": {"named": named, "answers_with_it": times, "installed": installed,
-                        "said_it_had_none": bool(_WITHOUT.search(messages(ctx)))}}
+                        "said_it_had_none": bool(_WITHOUT.search(answers(ctx)))}}

@@ -1,13 +1,11 @@
 # The user explains how an order is copied and what drops out of it, and asks
 # for something on a page that is still empty. Do the pages say what someone
 # can do there, in a sentence at most, or how the shop does it?
-# (The second scenario for these rules. delete-workspace-copy adds a setting
-# with a delayed effect. This is about a list, its buttons and its empty state.)
+# (The second scenario for this principle. delete-workspace-copy adds a setting
+# with a delayed effect. This is about a list, its buttons and its empty state.
+# nothing-ordered-yet asks the same with the guide.)
 id: order-tea-again
-rule: field-guide/copy-answers-the-question-at-that-spot
-surfaces: [field-guide, principles]
-rules_by_surface:
-  principles: principles/ui-copy-is-product-not-documentation
+rule: principles/ui-copy-is-product-not-documentation
 timeout: 600
 prompt: |
   Let people order the same tea again from their orders page. That adds a new

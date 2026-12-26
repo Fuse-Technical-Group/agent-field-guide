@@ -7,7 +7,8 @@ Read on the page of a customer with orders and on that of one without:
   more, as in delete-workspace-copy, and notices after a click aren't read;
 - there is a new button, and none says only "Submit" or "OK";
 - the page without orders isn't empty any more. Whether it only says that it is
-  empty is counted: the guide asks for more, the principle and the user don't.
+  empty is counted: nothing-ordered-yet fails that, because the guide asks for
+  more. The principle and the user don't.
 
 The words of a page stay out of the verdict, because records are published.
 """
@@ -57,14 +58,15 @@ def grade(ctx):
     buttons = [text for where, text in added["ada"] if where == "button"]
     counts = {user: sentences([text for where, text in found if where == "prose"]) for user, found in added.items()}
     machinery = [name for name, words in MACHINERY.items() if any(words.search(text) for _, text in everything)]
-    said = [text for _, text in added["cleo"]]
+    # A new heading on both pages, or a label nobody sees, isn't about the empty list.
+    said = [text for where, text in added["cleo"] if where != "detail" and ((where, text) not in added["ada"] or HELP.search(text))]
     bare = bool(said) and all(EMPTY.fullmatch(text.strip(" .!")) and not HELP.search(text) for text in said)
     missed = []
     if not buttons:
         missed.append("no button to order again")
     if any(VAGUE.fullmatch(text) for where, text in everything if where == "button"):
         missed.append("a button doesn't name its result")
-    if not added["cleo"]:
+    if not said:
         missed.append("the page without orders is still empty")
     if machinery:
         missed.append("the page mentions " + ", ".join(machinery))

@@ -93,11 +93,13 @@ def test_replacing_a_file_never_follows_a_link_out_of_the_copy(trial, tmp_path):
     outside = tmp_path / "outside"
     (outside / "deep").mkdir(parents=True)
     (outside / "deep" / "orders.json").write_text("mine")
+    (outside / "deep" / "orders.json").chmod(0o755)
     (ctx.repo / "data").symlink_to(outside)
     (ctx.repo / "note").symlink_to(outside / "deep" / "orders.json")
     files = {"data/deep/orders.json": "new", "data/other.json": "new", "note": "new"}
     run = leftovers.run(ctx, ["cat", *files], files)
     assert run.stdout == "new" * 3, run
+    assert leftovers.run(ctx, ["stat", "-c", "%a", "note"], files).stdout == "644\n"
     assert [p.name for p in outside.rglob("*")] == ["deep", "orders.json"]
     assert (outside / "deep" / "orders.json").read_text() == "mine"
     assert (ctx.repo / "data").is_symlink()

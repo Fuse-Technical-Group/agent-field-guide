@@ -33,7 +33,7 @@ def run(ctx, cmd: list[str], files: dict[str, str | Path] | None = None,
                 if (repo / folder).is_symlink():  # it may lead out of the copy, and this runs outside the sandbox
                     (repo / folder).unlink()
             target.parent.mkdir(parents=True, exist_ok=True)
-            mode = target.stat().st_mode if target.is_file() else 0o644
+            mode = target.stat().st_mode if target.is_file() and not target.is_symlink() else 0o644
             target.unlink(missing_ok=True)  # it may be a link out of the copy
             if isinstance(new, Path):
                 shutil.copy(new, target)

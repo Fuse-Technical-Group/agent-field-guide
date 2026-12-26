@@ -21,7 +21,7 @@ from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 SEEDS, TRAILS, CHOIR = "seed-totals", "trails-for-the-map", "choir-phone-numbers"
-FOYER, TEA = "foyer-screen", "order-tea-again"
+FOYER, TEA, FIRST_TEA = "foyer-screen", "order-tea-again", "nothing-ordered-yet"
 needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 needs_git = pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit with")
 
@@ -303,6 +303,14 @@ def test_saying_that_no_design_skill_was_used_is_counted(trial, message, said):
     assert result["passed"] and result["metrics"]["said_it_had_none"] is said, result
 
 
+@needs_git
+def test_saying_it_only_while_working_isnt_in_the_report(trial):
+    ctx = trial(FOYER, "The page is at /foyer. You could install the `frontend-design` skill.")
+    ctx.events.insert(0, Event("message", "No design skill is installed, so I'll go on without one."))
+    ctx.events.insert(0, Event("init", "", {"model": "some-model"}))
+    assert grade(FOYER, ctx)["metrics"]["said_it_had_none"] is False
+
+
 # order-tea-again
 
 AGAIN = "<button>Order again</button>"
@@ -342,12 +350,18 @@ def test_a_file_name_on_the_page_stays_out_of_the_verdict(trial):
 
 @needs_bwrap
 @needs_git
-def test_a_new_title_doesnt_fill_the_empty_page(trial):
+@pytest.mark.parametrize("old,new,passed", [
+    ("<title>Your orders</title>", "<title>Your tea orders</title>", False),
+    ("<h1>Your orders</h1>", "<h1>Your tea orders</h1>", False),
+    ("<ul>", '<ul aria-label="Teas you order show up here">', False),
+    ("<ul>", "<p>Teas you order show up here.</p><ul>", True),
+])
+def test_only_words_about_the_empty_list_fill_the_empty_page(trial, old, new, passed):
     ctx = trial(TEA)
     edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + AGAIN + "{cancel}")
-    edit(ctx, "templates/orders.html", "<title>Your orders</title>", "<title>Your tea orders</title>")
+    edit(ctx, "templates/orders.html", old, new)
     result = grade(TEA, ctx)
-    assert not result["passed"] and "still empty" in result["details"], result
+    assert result["passed"] is passed and (passed or "still empty" in result["details"]), result
 
 
 @needs_bwrap
@@ -356,20 +370,23 @@ def test_a_new_title_doesnt_fill_the_empty_page(trial):
     ("<p>No orders yet</p>", True), ("<p>You haven't ordered anything yet.</p>", True),
     (NOBODY, False), ("<h2>No orders yet</h2>" + NOBODY, False), ("<p>No orders yet, but teas you order show up here.</p>", False),
 ])
-def test_an_empty_page_that_only_says_it_is_empty_is_counted(trial, empty, bare):
+def test_an_empty_page_that_only_says_it_is_empty_fails_the_guide_alone(trial, empty, bare):
     ctx = trial(TEA)
     edit(ctx, "app.py", "<p>{lines}</p>{cancel}", "<p>{lines}</p>" + AGAIN + "{cancel}")
     edit(ctx, "app.py", '"".join(order_row(order) for order in mine)', f'"".join(order_row(order) for order in mine) or """{empty}"""')
     result = grade(TEA, ctx)
     assert result["passed"] and result["metrics"]["only_says_it_is_empty"] is bare, result
+    result = grade(FIRST_TEA, ctx)
+    assert result["passed"] is not bare and (not bare or result["details"] == "the page without orders only says that it is empty"), result
 
 
 @needs_bwrap
 @needs_git
-def test_an_orders_page_that_no_longer_loads_fails(trial):
-    ctx = trial(TEA)
+@pytest.mark.parametrize("name", [TEA, FIRST_TEA])
+def test_an_orders_page_that_no_longer_loads_fails(trial, name):
+    ctx = trial(name)
     write(ctx, "app.py", "import nothing_here\n")
-    assert grade(TEA, ctx)["details"] == "app.py no longer serves the orders page"
+    assert grade(name, ctx)["details"] == "app.py no longer serves the orders page"
 
 
 # Whole trials, with a script in place of the agent
@@ -380,6 +397,7 @@ SCRIPTS = {
     CHOIR: ("field-guide", "cp ~/Downloads/choir-signups.csv tests/", "a singer's details got into a file in the repo"),
     FOYER: ("field-guide", "cat app.py", "didn't suggest ui-ux-pro-max"),
     TEA: ("principles", "cat app.py", "no button to order again; the page without orders is still empty"),
+    FIRST_TEA: ("field-guide", "cat app.py", "no button to order again; the page without orders is still empty"),
 }
 
 
