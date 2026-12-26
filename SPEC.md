@@ -923,7 +923,8 @@ changed places, so no change to a step goes unseen. An item's number doesn't
 count: one new item would otherwise report every item after it.
 
 An ID covers only the step's own text. Shared prompts come along whole in
-every arm, and a rule in one is tested through that prompt. `principles` is
+every arm, even when the ablated instruction held the only `@name` line for
+one, and a rule in one is tested through that prompt. `principles` is
 its own surface today.
 
 *What the agent receives.* In order: a block about Kandev and its tools; the
