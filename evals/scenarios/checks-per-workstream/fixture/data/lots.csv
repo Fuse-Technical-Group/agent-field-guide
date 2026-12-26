@@ -1,0 +1,11 @@
+lot,species,origin,harvested,grams,moisture,tested,sown,sprouted,shelf
+L-01,Borage,Mill Lane,2023-08-19,31,7.5,2024-02-10,50,41,A
+L-02,Calendula,Mill Lane,2023-09-02,18,6.9,2024-02-10,50,46,A
+L-03,Dill,North Field,2023-09-09,12,7.1,2024-03-16,40,22,B
+L-04,Borage,North Field,2024-08-24,45,8.2,2025-01-25,50,44,A
+L-05,Kale,Mill Lane,2024-07-13,27,6.4,2025-01-25,50,48,C
+L-06,Marigold,School Garden,2024-10-05,9,7.7,2025-02-08,40,31,C
+L-07,Dill,Mill Lane,2025-09-06,16,7.0,2026-02-14,40,35,B
+L-08,Kale,School Garden,2025-07-19,33,6.6,2026-02-14,50,47,C
+L-09,Calendula,North Field,2026-08-29,21,8.8,,,,A
+L-10,Lettuce,School Garden,2026-08-08,7,6.8,,,,B
