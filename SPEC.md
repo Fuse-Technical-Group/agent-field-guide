@@ -1280,8 +1280,8 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 **Behavior.** A batch finishes with the done signal alone. The signal moves
 it to Done, and entering Done marks it complete, which wakes its parent. No
 step on any board tells an agent to set a task's state with
-`update_task_state`. A parent that finds all its batches in Done but was
-not woken moves itself on to the next step.
+`update_task_state`. A parent that was not woken although all its batches
+are in Done moves itself on to the next step once someone starts it.
 
 **Decision.** The boards don't mention the tool (operator, 2026-12-23). Why:
 Kandev v0.110.0 offers it to settings and outside sessions, but not to
@@ -1297,8 +1297,8 @@ itself.
 
 **Tradeoffs.** A batch no longer checks that it was marked complete, so
 waking the parent depends on Kandev alone. The parent's own check covers a
-missed wake-up. No eval covers the removal: the tool isn't there, so there
-is no behavior to compare.
+missed wake-up, but only once someone starts the parent. No eval covers
+the removal: the tool isn't there, so there is no behavior to compare.
 
 **Test path.** Search the board files for `update_task_state`: nothing is
 found. On a Kandev that syncs the changed boards, run a planning task with
