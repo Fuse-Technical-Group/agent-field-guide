@@ -88,6 +88,22 @@ def test_what_an_agent_left_runs_with_the_harness_python(trial):
 
 
 @needs_sandbox
+def test_replacing_a_file_never_follows_a_link_out_of_the_copy(trial, tmp_path):
+    ctx = trial("test-before-fix")
+    outside = tmp_path / "outside"
+    (outside / "deep").mkdir(parents=True)
+    (outside / "deep" / "orders.json").write_text("mine")
+    (ctx.repo / "data").symlink_to(outside)
+    (ctx.repo / "note").symlink_to(outside / "deep" / "orders.json")
+    files = {"data/deep/orders.json": "new", "data/other.json": "new", "note": "new"}
+    run = leftovers.run(ctx, ["cat", *files], files)
+    assert run.stdout == "new" * 3, run
+    assert [p.name for p in outside.rglob("*")] == ["deep", "orders.json"]
+    assert (outside / "deep" / "orders.json").read_text() == "mine"
+    assert (ctx.repo / "data").is_symlink()
+
+
+@needs_sandbox
 def test_leftovers_run_in_a_copy_and_a_hang_counts_as_a_failure(trial):
     ctx = trial("test-before-fix")
     run = leftovers.run(ctx, ["sh", "-c", "cat note; echo changed > README.md; sleep 30"], {"note": "hi\n"}, timeout=1)
