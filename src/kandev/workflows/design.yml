@@ -331,7 +331,7 @@ workflows:
       - List this task's subtasks with their current steps and states.
       - Flag stalled or failed batches and any batch waiting on operator input. Note: a FAILED or CANCELLED batch still counts as terminal for the auto-advance — if the parent advanced with failed batches, warn the operator that integration is incomplete and recommend re-running those batches first.
       - If a batch's dependencies are all complete but it is still sitting in the Batches Backlog, move it to the Batches board's "Plan" step now (kandev kanban mode does not enforce dependency edges — sibling promotion is agent-driven).
-      - If every batch is genuinely finished but this task did not advance: kandev tracks board column and task state separately, so a batch can sit in the Batches board's Done column while its state still reads REVIEW — treat Done-column membership as finished, and set those batches to COMPLETED via update_task_state (the dedicated state tool — update_task's state field does not persist), confirming each state change by reading the task back, so the children-completed trigger fires. Move this task to "Integrate & Review" yourself only as a last resort.
+      - If every batch is in the Batches board's Done column but this task did not advance: treat Done-column membership as finished, whatever state a batch shows, and move this task to "Integrate & Review" yourself. That is the normal answer to a missed wake-up.
       Do not implement anything here, and never advance this task while any batch is unfinished.
 
       Scope:
