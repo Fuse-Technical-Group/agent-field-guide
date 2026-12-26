@@ -40,6 +40,11 @@ Notable changes to this repo are recorded here. The format is based on
   trial's paths, environment or tools tells the agent that it is a test.
   Each trial has its own home directory, so your logins stay out of reach,
   except those of the agent CLIs.
+- The build fails when a starter file in `src/agents-md/` names Kandev, one
+  of its tools (`src/kandev/tools.txt`), a board, or a board step of more
+  than one word, because people install those files without Kandev. Overlays
+  aren't affected: prompts may name Kandev. In a fork, the names of your own
+  boards count too.
 - `evals/COVERAGE.md` shows which field guide rules and principles have a
   behavior eval, which can't have one for now and why, and which still need
   one.
