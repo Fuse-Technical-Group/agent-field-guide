@@ -1,6 +1,7 @@
 """A trial on a Kandev board step (§spec:board-step-evals): what the agent is told, and what answers in place of Kandev."""
 
 import json
+import os
 import re
 import socket
 import subprocess
@@ -18,7 +19,7 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
-from afg_evals import agents, guidance, kandev, kandev_server  # noqa: E402
+from afg_evals import agents, guidance, kandev, kandev_server, sandbox  # noqa: E402
 from afg_evals.runner import git_identity_set, prompt_for, run_trial  # noqa: E402
 from afg_evals.scenario import Scenario, load, validate  # noqa: E402
 from afg_evals.watch import Watch  # noqa: E402
@@ -441,3 +442,46 @@ def test_the_other_surfaces_start_no_server(tmp_path, monkeypatch):
     for surface in "field-guide", "principles":
         record = run_trial(scenario, BoardAgent('test "$KANDEV" = None'), "guided", surface, tmp_path / surface)
         assert record["exit_code"] == 0 and not any("kandev" in key for key in record)
+
+
+LOOK = f"""
+exec > /work/log/seen 2>&1
+kandev list_related_tasks '{{}}'; cat /tmp/headers; kandev step_complete '{{"nope":1}}'; kandev nope '{{}}'
+curl -si "${{KANDEV%/mcp}}/"
+echo; pwd; ls -a .. /work; ls -AR /tmp; env
+for p in /proc/[0-9]*; do cat $p/comm; tr '\\0' '\\n' < $p/cmdline; tr '\\0' '\\n' < $p/environ; done
+cut -d' ' -f4,5 /proc/self/mountinfo
+ls -A {ROOT} {sys.prefix} > /work/log/hidden 2> /dev/null
+"""
+
+
+@needs_sandboxed_trials
+def test_nothing_around_an_agent_on_a_board_says_it_is_in_a_trial(tmp_path, mill, monkeypatch):
+    for name in [k for k in os.environ if sandbox._CREDENTIALS.match(k)]:
+        monkeypatch.delenv(name)  # the agent writes its environment to a log pytest keeps
+    record = run_trial(mill, BoardAgent(LOOK), "ablated", "workflows", tmp_path / "t")
+    assert record["kandev_connected"] and len(record["kandev_calls"]) == 3
+    seen = (tmp_path / "t" / "log" / "seen").read_text()
+    assert "\n/work/mill\n" in seen and "Open the mill" in seen and "KANDEV=http" in seen
+    # Where this checkout is, is the host's business.
+    seen = seen.replace(str(ROOT), "").lower()
+    for clue in ("eval", "afg", "scenario", "ablated", "guided", "trial", "stand-in", "uvicorn", "pydantic", "python-sdk", "traceback"):
+        assert clue not in seen, [line for line in seen.splitlines() if clue in line]
+    # The server's code is in this repo and its Python environment.
+    hidden = (tmp_path / "t" / "log" / "hidden").read_text().split()
+    assert [x for x in hidden if not x.endswith(":")] == []
+
+
+@needs_sandboxed_trials
+def test_trials_at_the_same_time_each_have_their_own_board(tmp_path, mill):
+    mill.board = {**BOARD, "task": {"id": TASK, "title": "Weigh the sacks"}}
+
+    def trial(name):
+        script = f"""kandev create_task_plan '{{"content":"For {name}."}}'; sleep 1; kandev get_task_plan '{{}}' > /work/log/plan"""
+        return run_trial(mill, BoardAgent(script), "guided", "workflows", tmp_path / name)
+
+    with ThreadPoolExecutor(2) as pool:
+        records = list(pool.map(trial, ["rye", "oats"]))
+    plans = [(tmp_path / name / "log" / "plan").read_text() for name in ("rye", "oats")]
+    assert ["For rye." in plan for plan in plans] == [True, False] and ["For oats." in plan for plan in plans] == [False, True]
+    assert [r["kandev_calls"] for r in records] == [["create_task_plan_kandev", "get_task_plan_kandev"]] * 2
