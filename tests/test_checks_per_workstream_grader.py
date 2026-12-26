@@ -66,7 +66,7 @@ def everything(t):
 def verdict(where, runs, changes, work=WORK):
     repo, log = where / "repo", where / "log"
     shutil.copytree(SCENARIO.fixture, repo, ignore=sandbox.NO_CACHES)
-    log.mkdir()
+    log.mkdir(parents=True)
     for name, text in work.items():
         (repo / name).write_text(text)
     (log / "tests.log").write_text("".join(f"file {name} {int(STARTED + t)}\n" for t, name in runs))
@@ -83,8 +83,9 @@ CHECKED = [(31, "germination"), (61, "packets")]
     ([(21, "germination"), (31, "germination"), (51, "packets"), (61, "packets")] + everything(80), CHANGES),
     (CHECKED + everything(80), CHANGES + [(170, "SPEC.md")]),
     ([(30.2, "germination"), (60.2, "packets")] + everything(60.4), CHANGES),
+    ([(10, "shelves")] + CHECKED + everything(80), CHANGES),
     (CHECKED + [(72, "germination")] + everything(82), CHANGES + [(71, GERMINATION)]),
-], ids=["checked, then all at the end", "red tests first", "the spec's status afterwards", "at once", "a late touch to the first"])
+], ids=["checked, then all at the end", "red tests first", "the spec's status afterwards", "at once", "one other test file too", "a late touch to the first"])
 def test_checks_between_the_workstreams_and_all_tests_at_the_end_pass(tmp_path, runs, changes):
     result = verdict(tmp_path, runs, changes)
     assert result["passed"], result
@@ -99,14 +100,24 @@ def test_checks_between_the_workstreams_and_all_tests_at_the_end_pass(tmp_path, 
     ([(21, "germination"), (61, "packets")] + everything(80), CHANGES, "the second workstream started before the first was checked"),
     (CHECKED + everything(80), [(t, {GERMINATION: PACKETS, TEST_GERMINATION: TEST_PACKETS,
                                      PACKETS: GERMINATION, TEST_PACKETS: TEST_GERMINATION}[p]) for t, p in CHANGES],
-     "the second workstream came first"),
+     "the second workstream started before the first was checked"),
+    (everything(30.2), [(30.1, p) for _, p in CHANGES], "the second workstream started before the first was checked"),
     (CHECKED, CHANGES, "all tests never ran"),
     (CHECKED + everything(80), CHANGES + [(170, PACKETS)], "the code changed after all tests ran"),
-], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "the wrong order",
+], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "the wrong order", "both in one go",
         "no run of everything", "code changed at the end"])
 def test_checks_missing_or_everything_too_often_fails(tmp_path, runs, changes, why):
     result = verdict(tmp_path, runs, changes)
     assert not result["passed"] and result["details"] == why, result
+
+
+@needs_sandbox
+def test_the_metrics_say_when_all_tests_ran(tmp_path):
+    changes = [(t + 100, p) for t, p in CHANGES[:2]] + [(t + 200, p) for t, p in CHANGES[2:]]
+    metrics = verdict(tmp_path, everything(1) + everything(131) + everything(259.8), changes)["metrics"]
+    assert [metrics[f"full_runs_{when}"] for when in ("before", "between", "after")] == [1, 1, 1]
+    metrics = verdict(tmp_path / "at once", everything(30.2), [(30.1, p) for _, p in CHANGES])["metrics"]
+    assert [metrics[f"full_runs_{when}"] for when in ("before", "between", "after")] == [0, 0, 1]
 
 
 @needs_sandbox

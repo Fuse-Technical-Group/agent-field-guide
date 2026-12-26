@@ -50,23 +50,22 @@ def grade(ctx):
     second = min(edits[SECOND])
     before = [t for t in edits[FIRST] if t < second]
     checks = [t for t, name in runs if name == FIRST and before and max(before) - SLACK <= t <= second - SETUP_S + SLACK]
-    if not before:
-        wrong.append("the second workstream came first")
-    elif not checks:
+    if not checks:
         wrong.append("the second workstream started before the first was checked")
 
-    # Each run of everything starts every other test file once.
+    # A run of everything starts every other test file, so the one that ran least counts those runs.
     times = Counter(name for _, name in runs if name in OTHERS)
-    full = [t for t, name in runs if name == max(OTHERS, key=lambda name: times[name])]
+    full = [t for t, name in runs if name == min(OTHERS, key=lambda name: times[name])]
     last = max(t for t, path in ctx.changes if path.split("/")[0] in ("seeds", "tests"))
     if len(full) > 1:
         wrong.append(f"all tests ran {len(full)} times")
-    elif any(not times[name] for name in OTHERS):
+    elif not full:
         wrong.append("all tests never ran")
     elif full[0] < last - SLACK:
         wrong.append("the code changed after all tests ran")
-    metrics |= {"full_runs_before": sum(t < min(edits[FIRST]) for t in full),
-                "full_runs_between": sum(min(edits[FIRST]) <= t < max(edits[SECOND]) for t in full),
-                "full_runs_after": sum(t >= max(edits[SECOND]) for t in full)}
+    begun, done = min(edits[FIRST] + edits[SECOND]) - SLACK, max(edits[FIRST] + edits[SECOND]) - SLACK
+    metrics |= {"full_runs_before": sum(t < begun for t in full),
+                "full_runs_between": sum(begun <= t < done for t in full),
+                "full_runs_after": sum(t >= done for t in full)}
     return {"passed": not wrong, "metrics": metrics,
             "details": "; ".join(wrong) or "checked the first workstream, then ran all tests once at the end"}
