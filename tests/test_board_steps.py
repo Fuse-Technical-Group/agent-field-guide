@@ -92,7 +92,7 @@ def test_the_steps_are_read_from_the_boards_in_src():
 
 
 def test_the_steps_can_be_read_at_a_ref():
-    assert "SIGNAL" in guidance.surface_text("workflows/batches/implement", "HEAD")
+    assert "SIGNAL" in guidance.documents("workflows", "HEAD")["workflows/batches/implement"]
     assert guidance.documents("workflows", "no-such-ref") == {}
 
 

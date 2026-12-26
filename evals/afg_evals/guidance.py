@@ -93,9 +93,9 @@ def documents(surface: str, ref: str | None = None) -> dict[str, str]:
     return {surface: (ROOT / path).read_text() if ref is None else _git("show", f"{ref}:{path}")}
 
 
-def surface_text(name: str, ref: str | None = None) -> str:
+def surface_text(name: str) -> str:
     """One text: the field guide, the principles, or a board step by its name."""
-    return documents(name.split("/")[0], ref).get(name, "")
+    return documents(name.split("/")[0]).get(name, "")
 
 
 def _step_rules(step: str, text: str) -> list[Rule]:
@@ -215,12 +215,12 @@ def changes(old: dict[str, str], new: dict[str, str]) -> dict[str, str]:
     text, to "changed", "added" or "removed", and a step to "reordered".
     """
     out: dict[str, str] = {}
-    for name in [*old, *(n for n in new if n not in old)]:
+    for name in old.keys() | new.keys():
         before, after = defaultdict(list), defaultdict(list)
         for found, texts in (before, old), (after, new):
             for part, own in _parts(name, texts.get(name, "")):
                 found[part].append(own)
-        for part in [*before, *(p for p in after if p not in before)]:
+        for part in before.keys() | after.keys():
             if part not in before:
                 out[part] = "added"
             elif part not in after:
