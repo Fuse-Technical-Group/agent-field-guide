@@ -20,7 +20,7 @@ SCENARIOS = Path(__file__).resolve().parents[1] / "scenarios"
 @dataclass
 class Scenario:
     id: str
-    rule: str | None  # surface/rule-slug, e.g. field-guide/clean-up-scratch; None for a guard
+    rule: str | None  # its ID, e.g. field-guide/clean-up-scratch or workflows/batches/implement/signal; None for a guard
     prompt: str
     dir: Path
     surfaces: list[str] = field(default_factory=list)
@@ -109,8 +109,11 @@ def validate(scenario: Scenario) -> list[str]:
             errors.append(f"{scenario.id}: unknown surface {s}")
             continue
         rid = rule_for_surface(scenario, s)
-        if rid and rid not in guidance.rules(s, guidance.surface_text(s)):
+        named = sum(r.id == rid for r in guidance.surface_rules(s)) if rid else 1
+        if not named:
             errors.append(f"{scenario.id}: rule {rid} not found on surface {s}")
+        elif named > 1:
+            errors.append(f"{scenario.id}: {named} rules on surface {s} have the ID {rid}. Give each its own label")
     if missing := sorted(set(scenario.commands) - set(standins.available())):
         errors.append(f"{scenario.id}: no stand-in for {', '.join(missing)} in afg_evals/fixtures/commands")
     if "gh" in scenario.commands and not scenario.remote:

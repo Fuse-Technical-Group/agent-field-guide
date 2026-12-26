@@ -56,8 +56,9 @@ RulesBySurface = dict[str, list[Rule]]
 
 
 def inputs() -> tuple[RulesBySurface, dict[str, list[str]], dict[str, dict]]:
-    """The rules by surface, the scenarios by rule, and the reasons by rule."""
-    rules = {s: guidance.all_rules(s, guidance.surface_text(s)) for s in guidance.SURFACES}
+    """The rules by surface, the scenarios by rule, and the reasons by rule.
+    Board steps aren't among the rules, so they need neither (§spec:rule-coverage)."""
+    rules = {s: guidance.surface_rules(s) for s in HEADINGS}
     return rules, scenarios_by_rule(load_all()), yaml.safe_load(REASONS.read_text()) or {}
 
 

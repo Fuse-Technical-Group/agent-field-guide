@@ -888,7 +888,7 @@ Requirements: §req:success-criteria, §req:quality-attributes, §req:constraint
 
 ## Evals for Kandev board steps §spec:board-step-evals
 
-*Status: not started*
+*Status: in progress*
 
 Compatibility, from "public, with outside users" (§req:constraints): the
 evals and their records are free to change. Board instructions get labels,
@@ -902,10 +902,14 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 --dry-run` lists its trials.
 
 *Naming an instruction.* An ID has the board, the step and the
-instruction's label, such as `workflows/batches/implement/signal`. A label
+instruction's label, such as `workflows/batches/implement/signal`. The board
+is the name of its file in `src/kandev/workflows/`, and the step is its name in
+lowercase with hyphens (`verify-harden`). A label
 is the phrase an instruction opens with, before its first colon or dash, when
 that phrase has at most eight words. A longer one is a sentence, so the
-instruction has no label.
+instruction has no label. Neither has a line that ends in a colon with nothing
+nested under it, such as `GROUND RULES:`: it only introduces what follows, and
+taking it out would test nothing.
 Position plays no part, so an instruction can move within its step,
 including in or out of a nested list. An instruction without a label gets
 one, with its meaning unchanged, when it gets its first eval. A scenario

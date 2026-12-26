@@ -1,0 +1,119 @@
+"""Kandev board steps as a surface of the evals (§spec:board-step-evals): IDs and the scenarios that name them."""
+
+import json
+import sys
+import textwrap
+
+import pytest
+
+from conftest import ROOT
+
+sys.path.insert(0, str(ROOT / "evals"))
+
+import report  # noqa: E402
+from afg_evals import guidance  # noqa: E402
+from afg_evals.scenario import Scenario, validate  # noqa: E402
+
+STEP = "workflows/mill/grind"
+PROMPT = textwrap.dedent("""\
+    GRIND the batch. Don't stop early.
+
+    GROUND RULES:
+    - Remote: fetch only.
+    - Principles — injected below:
+    @principles
+
+    1. Read the plan.
+    2. For each sack in order:
+       - Weigh it first.
+       - Checks per sack: before the next sack, run its checks.
+
+         Note the result.
+       - Write its handoff from the template (design:design-handoff) and file it: no copies.
+       READ-BACK: compare the weights.
+    4b. SACK RECORDS — keep them.
+    5. SIGNAL: when all is done, call the tool.
+
+    Batch scope:
+    {{task_prompt}}
+    """)
+
+
+def ids(prompt):
+    return [r.id.removeprefix(f"{STEP}/") for r in guidance.all_rules(STEP, prompt) if r.id]
+
+
+def move(prompt, line, before, indent=""):
+    """The prompt with one line moved in front of another, at another depth."""
+    lines = prompt.split("\n")
+    found = next(x for x in lines if line in x)
+    lines.remove(found)
+    lines.insert(next(i for i, x in enumerate(lines) if before in x), indent + found.strip())
+    return "\n".join(lines)
+
+
+def test_each_labelled_instruction_of_a_step_has_an_id_nested_ones_included():
+    assert ids(PROMPT) == ["remote", "principles", "for-each-sack-in-order", "checks-per-sack",
+                           "read-back", "sack-records", "signal"]
+
+
+def test_an_instruction_without_a_label_is_listed_by_its_opening_words():
+    assert [r.title for r in guidance.all_rules(STEP, PROMPT) if not r.id] == [
+        "GRIND the batch…", "GROUND RULES…", "@principles…", "Read the plan…", "Weigh it first…",
+        "Note the result…", "Write its handoff from the template…", "Batch scope…", "{{task_prompt}}…"]
+
+
+@pytest.mark.parametrize("line, label", [
+    ("- One two three four five six seven eight: go.", ["one-two-three-four-five-six-seven-eight"]),
+    ("- One two three four five six seven eight nine: go.", []),
+    ("- Copy it to host:path and stop.", []),
+    ("- SIGNAL — the last action: call it.", ["signal"]),
+    ('- Tasks on "AFG - Review": leave them.', ["tasks-on-afg-review"]),
+    ("- READ-ONLY. No edits.", []),
+])
+def test_a_label_is_the_phrase_before_the_first_colon_or_dash_of_at_most_eight_words(line, label):
+    assert ids(line) == label
+
+
+def test_an_id_stays_when_its_instruction_moves():
+    for moved in (move(PROMPT, "Checks per sack", "GROUND RULES"),
+                  move(PROMPT, "SACK RECORDS", "Weigh it first", "   "),
+                  move(PROMPT, "SIGNAL", "1. Read")):
+        assert moved != PROMPT
+        assert sorted(ids(moved)) == sorted(ids(PROMPT))
+
+
+def test_the_steps_are_read_from_the_boards_in_src():
+    steps = guidance.documents("workflows")
+    assert "workflows/batches/verify-harden" in steps
+    assert {s.split("/")[1] for s in steps} == {p.stem for p in (ROOT / "src/kandev/workflows").glob("*.yml")}
+    assert "workflows/batches/implement/signal" in {r.id for r in guidance.surface_rules("workflows")}
+
+
+def test_the_steps_can_be_read_at_a_ref():
+    assert "SIGNAL" in guidance.surface_text("workflows/batches/implement", "HEAD")
+    assert guidance.documents("workflows", "no-such-ref") == {}
+
+
+def naming(tmp_path, rule):
+    (tmp_path / "grade.py").touch()
+    return Scenario(id="sacks", rule=rule, prompt="Grind.", dir=tmp_path, surfaces=["workflows"])
+
+
+def test_a_scenario_names_one_instruction_of_one_step(tmp_path, monkeypatch):
+    twice = PROMPT + "- Signal: again.\n"
+    monkeypatch.setattr(guidance, "documents", lambda surface, ref=None: {STEP: PROMPT, "workflows/mill/pack": twice})
+    assert validate(naming(tmp_path, f"{STEP}/signal")) == []
+    assert validate(naming(tmp_path, f"{STEP}/gone")) == [f"sacks: rule {STEP}/gone not found on surface workflows"]
+    assert validate(naming(tmp_path, "workflows/mill/pack/signal")) == [
+        "sacks: 2 rules on surface workflows have the ID workflows/mill/pack/signal. Give each its own label"]
+
+
+def test_the_report_judges_a_board_instruction_like_any_rule(tmp_path, capsys):
+    rule = "workflows/batches/implement/signal"
+    trials = [{"scenario": "a", "rule": rule, "surface": "workflows", "agent": "claude:sonnet", "arm": arm,
+               "passed": True, "duration_s": 1} for arm in ("guided", "ablated") for _ in range(5)]
+    path = tmp_path / "run.json"
+    path.write_text(json.dumps({"run_id": "x", "started_at": "x", "trials": trials}))
+    report.main([str(path)])
+    assert f"| {rule} | a: claude:sonnet 5/5 | missing: Codex in a, a second scenario |" in capsys.readouterr().out

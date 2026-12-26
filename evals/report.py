@@ -237,8 +237,7 @@ def main(argv=None) -> int:
                      *(fmt(r["arms"].get(x)) for x in ("guided", "ablated", "bare")),
                      pv, ", ".join(r["signals"]) or "-"]
             print("| " + " | ".join(cells) + " |")
-        sections = {rid: rule.section for s in guidance.SURFACES
-                    for rid, rule in guidance.rules(s, guidance.surface_text(s)).items()}
+        sections = {rule.id: rule.section for s in guidance.SURFACES for rule in guidance.surface_rules(s) if rule.id}
         if listed := changes_nothing(rows, sections):
             print("\nRules that change nothing in at least one scenario:\n")
             print("| rule | pass rates without it | removal bar |")
