@@ -11,6 +11,7 @@ from conftest import ROOT
 sys.path.insert(0, str(ROOT / "evals"))
 
 import report  # noqa: E402
+import run  # noqa: E402
 from afg_evals import guidance  # noqa: E402
 from afg_evals.scenario import Scenario, validate  # noqa: E402
 
@@ -142,3 +143,66 @@ def test_ablating_the_done_signal_of_a_real_step_takes_out_that_item_only():
     prompt = guidance.surface_text(step)
     gone = set(prompt.split("\n")) - set(guidance.ablate(step, prompt, f"{step}/signal").split("\n"))
     assert len(gone) == 1 and "SIGNAL:" in gone.pop()
+
+
+def changes(new, old=PROMPT):
+    """What changed, by its name inside the step."""
+    found = guidance.changes({STEP: old}, {STEP: new})
+    return {k.removeprefix(STEP).lstrip("/, "): how for k, how in found.items()}
+
+
+def test_a_change_is_reported_by_the_innermost_instruction():
+    assert changes(PROMPT.replace("run its checks", "run all checks")) == {"checks-per-sack": "changed"}
+    assert changes(PROMPT.replace("compare the weights", "note the weights")) == {"read-back": "changed"}
+    assert changes(PROMPT.replace("sack in order:", "sack in order: twice")) == {"for-each-sack-in-order": "changed"}
+    assert changes(PROMPT) == {}
+
+
+def test_a_change_to_unlabelled_text_is_reported_by_its_opening_words():
+    assert changes(PROMPT.replace("Don't stop early", "Stop early")) == {'"GRIND the batch…"': "changed"}
+    assert changes(PROMPT.replace("Weigh it first", "Weigh it last")) == {
+        '"Weigh it first…"': "removed", '"Weigh it last…"': "added"}
+    assert changes(PROMPT.replace("@principles\n", "")) == {'"@principles…"': "removed"}
+
+
+def test_an_instruction_that_comes_or_goes_does_not_report_the_renumbered_ones():
+    assert changes(PROMPT.replace("1. Read the plan.\n2. ", "1. ").replace("5. SIGNAL", "4. SIGNAL")) == {
+        '"Read the plan…"': "removed"}
+    assert changes(PROMPT.replace("5. SIGNAL", "5. SWEEP: clean up.\n6. SIGNAL")) == {"sweep": "added"}
+
+
+def test_one_of_two_instructions_with_the_same_label_can_change():
+    twice = PROMPT + "- Signal: again.\n"
+    assert changes(twice) == {"signal": "changed"}
+    assert changes(twice.replace("again", "once more"), old=twice) == {"signal": "changed"}
+
+
+def test_instructions_that_only_change_places_are_reported_as_their_step():
+    assert changes(move(PROMPT, "SACK RECORDS", "1. Read")) == {"": "reordered"}
+    # Into the nested list, with its neighbours the same.
+    assert changes(PROMPT.replace("4b. SACK", "   4b. SACK")) == {"": "reordered"}
+
+
+def test_steps_and_boards_that_are_new_or_gone_report_their_instructions():
+    old = {"workflows/mill/pack": "- Tie: twice.", "workflows/barn/stack": "Stack it."}
+    new = {"workflows/mill/weigh": "- Tie: twice.\nRest."}
+    assert guidance.changes(old, new) == {
+        "workflows/mill/pack/tie": "removed", 'workflows/barn/stack, "Stack it…"': "removed",
+        "workflows/mill/weigh/tie": "added", 'workflows/mill/weigh, "Rest…"': "added"}
+
+
+def test_changed_since_says_what_changed_in_the_steps(monkeypatch, capsys):
+    monkeypatch.setattr(guidance, "changed_rules", lambda ref: {
+        f"{STEP}/signal": "changed", f'{STEP}, "Weigh it…"': "added", f'{STEP}, "Rest…"': "removed",
+        STEP: "reordered", "field-guide/no-such-rule": "changed"})
+
+    def notes(*args):
+        assert run.main(["--agent", "claude:sonnet", "--dry-run", "--changed-since", "main", *args]) == 0
+        return capsys.readouterr().err.splitlines()
+
+    board = [f"note: {STEP}: its instructions changed places",
+             f'note: {STEP}, "Rest…" removed',
+             f'note: {STEP}, "Weigh it…" added but it has no label, so no scenario covers it',
+             f"note: {STEP}/signal changed but no scenario covers it"]
+    assert notes("--surface", "workflows") == [*board, "nothing to run"]
+    assert notes() == ["note: field-guide/no-such-rule changed but no scenario covers it", *board, "nothing to run"]

@@ -58,17 +58,24 @@ def main(argv=None) -> int:
         return 2
     if args.scenario:
         scenarios = [s for s in scenarios if s.id in args.scenario]
+    surfaces = set(args.surface or guidance.SURFACES)
     if args.changed_since:
         changed = guidance.changed_rules(args.changed_since)
         covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
-            if how == "removed":
+            if rid.split("/")[0] not in surfaces:
+                continue
+            if how == "reordered":
+                print(f"note: {rid}: its instructions changed places", file=sys.stderr)
+            elif rid.endswith('"'):  # text without an ID, by its opening words
+                print(f"note: {rid} {how}" + ("" if how == "removed" else
+                      " but it has no label, so no scenario covers it"), file=sys.stderr)
+            elif how == "removed":
                 print(f"note: {rid} removed. If it has guards, run them with --scenario", file=sys.stderr)
             elif rid not in covered:
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
         scenarios = [s for s in scenarios
                      if any(rule_for_surface(s, surf) in changed for surf in s.surfaces)]
-    surfaces = set(args.surface or guidance.SURFACES)
     arms = args.arm or list(ARMS)
     agent_list = [agents.make(a) for a in args.agent]
 

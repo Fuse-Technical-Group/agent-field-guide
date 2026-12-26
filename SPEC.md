@@ -918,7 +918,9 @@ that names a label used twice in its step fails the test suite.
 Ablation removes the instruction with everything nested under it, and
 nothing else. `--changed-since` reports a changed instruction by its ID,
 naming the innermost one that changed. It reports a change to unlabelled
-text by board, step and opening words, so no change to a step goes unseen.
+text by board, step and opening words, and names a step whose instructions
+changed places, so no change to a step goes unseen. An item's number doesn't
+count: one new item would otherwise report every item after it.
 
 An ID covers only the step's own text. Shared prompts come along whole in
 every arm, and a rule in one is tested through that prompt. `principles` is

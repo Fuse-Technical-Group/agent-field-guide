@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -177,21 +178,61 @@ def ablate(surface: str, text: str, rule_id: str) -> str:
     return "\n".join(lines[:r.start] + lines[r.end:])
 
 
-def changed_rules(ref: str) -> dict[str, str]:
-    """Rule IDs whose text differs between `ref` and the working tree.
+def _parts(name: str, text: str) -> list[tuple[str, str]]:
+    """What a change in the text can touch: each part's name and its own words.
 
-    Maps each to "changed", "added" or "removed".
+    A board step has a part per line, without its number, so a change belongs
+    to the innermost instruction and one more item doesn't change the next
+    ones. Lines without an ID go by the step and their opening words. The other
+    surfaces have a part per rule with an ID.
+    """
+    lines = text.split("\n")
+    if name.startswith("workflows/"):
+        return [(r.id or f'{name}, "{r.title}"', _STEP_LINE.match(lines[r.start])["text"].strip())
+                for r in all_rules(name, text)]
+    return [(rid, rule_text(name, text, rid)) for rid in rules(name, text)]
+
+
+def _outline(step: str, text: str) -> list[tuple[int, str]]:
+    """The step's lines in order, each with the number of instructions it is nested under."""
+    listed = all_rules(step, text)
+    return [(sum(o.start < r.start < o.end for o in listed), own)
+            for r, (_, own) in zip(listed, _parts(step, text))]
+
+
+def _reordered(step: str, old: str, new: str) -> bool:
+    """Whether the lines that both versions have changed places, or moved in or out of a list."""
+    before, after = _outline(step, old), _outline(step, new)
+    n_before, n_after = (Counter(own for _, own in outline) for outline in (before, after))
+    return ([x for x in before if n_before[x[1]] == n_after[x[1]]]
+            != [x for x in after if n_before[x[1]] == n_after[x[1]]])
+
+
+def changes(old: dict[str, str], new: dict[str, str]) -> dict[str, str]:
+    """What differs between two versions of a surface's texts (see `documents`).
+
+    Maps each rule ID, or the step and opening words of a board's unlabelled
+    text, to "changed", "added" or "removed", and a step to "reordered".
     """
     out: dict[str, str] = {}
-    for surface in SURFACES:
-        old_text, new_text = surface_text(surface, ref), surface_text(surface)
-        old_ids = {k: rule_text(surface, old_text, k) for k in rules(surface, old_text)}
-        new_ids = {k: rule_text(surface, new_text, k) for k in rules(surface, new_text)}
-        for k in new_ids.keys() - old_ids.keys():
-            out[k] = "added"
-        for k in old_ids.keys() - new_ids.keys():
-            out[k] = "removed"
-        for k in new_ids.keys() & old_ids.keys():
-            if new_ids[k] != old_ids[k]:
-                out[k] = "changed"
+    for name in [*old, *(n for n in new if n not in old)]:
+        before, after = defaultdict(list), defaultdict(list)
+        for found, texts in (before, old), (after, new):
+            for part, own in _parts(name, texts.get(name, "")):
+                found[part].append(own)
+        for part in [*before, *(p for p in after if p not in before)]:
+            if part not in before:
+                out[part] = "added"
+            elif part not in after:
+                out[part] = "removed"
+            elif sorted(before[part]) != sorted(after[part]):
+                out[part] = "changed"
+        if name.startswith("workflows/") and _reordered(name, old.get(name, ""), new.get(name, "")):
+            out[name] = "reordered"
     return out
+
+
+def changed_rules(ref: str) -> dict[str, str]:
+    """What differs in the guidance between `ref` and the working tree (see `changes`)."""
+    return {part: how for surface in SURFACES
+            for part, how in changes(documents(surface, ref), documents(surface)).items()}
