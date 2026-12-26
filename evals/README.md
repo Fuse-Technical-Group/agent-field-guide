@@ -56,7 +56,9 @@ gh pr comment <number> --body-file report.md
 A comment rather than an edit to the description, so each run's report
 stays in the pull request's history next to the commit it tested.
 
-`--changed-since` also prints the changed rules that no scenario covers.
+`--changed-since` also prints the changed rules that no scenario covers. For a
+board step it names the innermost instruction that changed, shows text without
+a label by its opening words, and says when instructions changed places.
 A new rule needs a scenario or a reason (see "Which rules have an eval").
 Run everything after a model upgrade to see which rules broke or became
 redundant.
@@ -101,8 +103,9 @@ request removes together, with `--scenario`.
 ## Which rules have an eval
 
 [COVERAGE.md](COVERAGE.md) lists every field guide rule and every principle
-as covered, not testable for now, or to do. It is generated from the
-guidance, the scenarios and the reasons in `not-testable.yaml`:
+as covered, not testable for now, or to do. It lists an instruction in a board
+step only once it has a scenario; the others don't fail the test suite. It is
+generated from the guidance, the scenarios and the reasons in `not-testable.yaml`:
 
 ```shell
 uv run evals/rule_coverage.py
@@ -244,11 +247,30 @@ A surface is one way the guidance reaches an agent:
   `uv run scripts/build.py` first so `dist/` matches your changes.
 - `principles`: `src/prompts/principles.md`, put before the task prompt,
   the way the Kandev boards inject it.
+- `workflows`: the prompts of the Kandev boards' steps, in
+  `src/kandev/workflows/`. Scenarios can name an instruction there and
+  `--changed-since` reports it, but the harness can't run a trial on a step yet.
 
 Rules are addressed by IDs made from their text: `field-guide/` plus the
 bullet's bold label, or `principles/` plus the principle's title, in
 lowercase with hyphens (`field-guide/clean-up-scratch`). Renumbering
 doesn't change an ID; renaming a rule does, and the scenario must follow.
+
+An instruction in a board step has the board's file name, the step's name and
+its own label in its ID: `workflows/batches/verify-harden/signal`. Its label is
+the phrase it opens with, before the first colon or dash, of at most eight
+words. Nested instructions have IDs too, and an instruction keeps its ID
+wherever it moves in its step. The ablated arm leaves it out together with
+everything nested under it.
+
+- An instruction that opens with a longer phrase, or has no colon or dash, has
+  no label. Give it one with its first eval, in front of the text it has, and
+  keep its meaning.
+- A line that only introduces the next ones, such as `GROUND RULES:`, has no ID.
+- A few labels appear twice in their step. The test suite fails when a scenario
+  names one: give each its own label first.
+- An ID covers the step's own text. To test a rule of a shared prompt, use that
+  prompt's surface.
 
 ## Adding a scenario
 
