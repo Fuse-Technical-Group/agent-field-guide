@@ -75,7 +75,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=63767bc9c2bc7bfbfd990c5de1393089470b0eab -->
+<!-- agent-field-guide:start version=98676808656a78820480858684488c1cccc5ea41 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -304,18 +304,16 @@ Format, so the files stay machine-checkable:
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
   isn't recorded and it matters, ask.
-- **Current dependencies.** Every change to code includes an upgrade. Before
-  you report, list what is outdated and bring all of it up to the latest
-  stable versions, in a separate `chore(deps):` commit on the same branch.
-  Do it without being asked, however small the change; saying that you
-  skipped it isn't enough. Read versions from the registry or tool, never
-  from memory.
-  Keep lockfiles and move them forward. When an upgrade breaks something,
-  adapt the code; don't pin or downgrade to get green. Hold a version back
-  only for a security problem, a bug you can't work around, or a constraint
-  REQUIREMENTS.md states, with a comment next to the pin saying why and
-  when to lift it. Use the toolchain the repo already has; don't add a new
-  tool manager.
+- **Current dependencies.** Every change to code includes an upgrade, once per
+  pull request. Before you report, list what is outdated and bring all of it up
+  to the latest stable versions, in a separate `chore(deps):` commit on the same
+  branch. Do it without being asked, however small the change; saying that you
+  skipped it isn't enough. Read versions from the registry or tool, never from
+  memory. Keep lockfiles and move them forward. When an upgrade breaks
+  something, adapt the code; don't pin or downgrade to get green. Hold a version
+  back only for a security problem, a bug you can't work around, or a constraint
+  REQUIREMENTS.md states, with a comment next to the pin saying why and when to
+  lift it. Use the toolchain the repo already has; don't add a new tool manager.
 - **Clean up scratch.** Long work leaves a trail: build caches, disk
   images, container images and volumes, `node_modules`, test folders and
   logs, with more on every attempt. Put what doesn't belong in the repo
