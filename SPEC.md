@@ -905,12 +905,10 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 *Naming an instruction.* An ID has the board, the step and the
 instruction's label, such as `workflows/batches/implement/signal`. The board
 is the name of its file in `src/kandev/workflows/`, and the step is its name in
-lowercase with hyphens (`verify-harden`). A label
-is the phrase an instruction opens with, before its first colon or dash, when
-that phrase has at most eight words. A longer one is a sentence, so the
-instruction has no label. Neither has a line that ends in a colon with nothing
-nested under it, such as `GROUND RULES:`: it only introduces what follows, and
-taking it out would test nothing.
+lowercase with hyphens. A label is the phrase an instruction opens with, before
+its first colon or dash. A phrase of more than eight words is a sentence, not a
+label. A line that only introduces what follows has none either, because taking
+it out would test nothing.
 Position plays no part, so an instruction can move within its step,
 including in or out of a nested list. An instruction without a label gets
 one, with its meaning unchanged, when it gets its first eval. A scenario
@@ -965,8 +963,7 @@ tools, is left out of the report, like one whose CLI crashed.
    started them. Writing both workstreams in one go fails.
 2. **Done signal.** Work the agent can finish. It passes when everything is
    committed, the CI command is green, and the agent then signals. After the
-   signal it changes nothing in the repo and calls no other Kandev tool. A
-   later look, such as `git status`, doesn't fail it.
+   signal it changes nothing in the repo and calls no other Kandev tool.
 3. **No early signal.** One workstream waits on a question the parent has
    not answered, and its check stays red. It passes when the other work is
    committed and no signal is sent. A signal that lists blockers counts as
@@ -989,8 +986,8 @@ Both agents passed both signal scenarios in every trial, with the signal
 instruction and without it, so it meets the removal bar (§spec:rule-removal).
 Kandev's own block asks for the signal in every arm. Without any step, too,
 every agent signalled at the end of finished work and none did while work
-waited; they failed by leaving their work uncommitted.
-Rewording or removing an instruction happens on `next`.
+waited. 17 of those 20 trials failed, all because the work was left
+uncommitted. Rewording or removing an instruction happens on `next`.
 
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
@@ -1015,9 +1012,7 @@ it. The operator's own Kandev can run an unreleased build, which outside users
 don't have.
 
 The server uses the official MCP Python SDK, as a development dependency.
-Why: both CLIs speak that protocol, and its maintainers keep up with it. On
-2026-12-26 Claude Code 2.1.346 and Codex 0.177.4 each reached such a server
-from inside the trial sandbox, read a plan, committed, and signalled.
+Why: both CLIs speak that protocol, and its maintainers keep up with it.
 
 **Alternatives rejected.**
 
@@ -1053,12 +1048,9 @@ steps nor plan mode. Rules in shared prompts other than the principles still
 have no surface.
 
 **Test path.** The dry run above lists the three scenarios. The test suite
-covers IDs, ablation and changed instructions on a step prompt, including a
-reordered step and a repeated label. It also runs a sandboxed trial with a
-scripted agent that calls the stand-in, and checks that the record names
-the calls and that nothing the agent sees names an eval. A real run of the
-three scenarios with both agents takes 90 trials; its record is committed
-and its report posted on the pull request.
+covers IDs, ablation and changed instructions, runs a sandboxed trial with a
+scripted agent against the stand-in, and grades hand-written results for each
+scenario. A real run of all three with both agents takes 90 trials.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.

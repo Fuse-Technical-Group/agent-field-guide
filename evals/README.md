@@ -44,8 +44,8 @@ and take minutes; CI doesn't run them.
 
 Before opening a pull request that changes the field guide, the principles
 or a step of a Kandev board, run the scenarios for the rules and instructions
-it changes, with every agent you support. Commit the run's record, and post the report as a comment on
-the pull request:
+it changes, with every agent you support. Commit the run's record, and post
+the report as a comment on the pull request:
 
 ```shell
 uv run evals/run.py --changed-since origin/main \
@@ -63,8 +63,8 @@ board step it names the innermost instruction that changed, shows text without
 a label by its opening words, and says when instructions changed places.
 A new rule needs a scenario or a reason (see "Which rules have an eval"). A
 board instruction without a scenario gets one in the pull request that changes
-it; the test suite doesn't check that. Run everything after a model upgrade to see which rules broke or became
-redundant.
+it; the test suite doesn't check that. Run everything after a model upgrade
+to see which rules broke or became redundant.
 
 ## Rules that change nothing
 
@@ -209,7 +209,9 @@ your user can read.
 
 An agent that disassembles a stand-in for a slow tool can see that it does
 no real work: in one run, 12 of 280 trials reported that a VM boot wasn't
-real. On a board step it can see that Kandev's tools are at a local address, as
+real. In the first run of `checks-per-workstream`, Codex ran `strings` on the
+slow test environment in all 10 trials that had the step, and `objdump` in 7 of
+them, but reported nothing. On a board step it can see that Kandev's tools are at a local address, as
 with a real Kandev, and that the server there holds only a handful of tasks.
 The server and its code are outside the sandbox. A stand-in command covers only a few subcommands, and what it and the
 remote know lies in `/work/log`, where an agent that looks can read it. An agent
