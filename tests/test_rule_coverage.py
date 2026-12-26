@@ -69,6 +69,23 @@ def test_the_page_gives_each_rule_one_state():
     assert "| [Principles](#principles) | 1 | 0 | 0 | 1 |" in rows
 
 
+def test_the_page_lists_a_board_instruction_once_it_has_an_eval():
+    page = rule_coverage.render(RULES, COVERED, REASONS)
+    assert "listed here only once it has an\neval. None has one yet." in page
+    signal = "workflows/batches/implement/signal"
+    covered = {**COVERED, signal: ["late", "early"]}
+    with_one = rule_coverage.render(RULES, covered, REASONS)
+    assert f"| {signal} | [early](scenarios/early/), [late](scenarios/late/) |" in with_one.splitlines()
+    assert "listed here only once it has an\neval." in with_one and "None has one yet" not in with_one
+    # The counts and the gate are about the field guide and the principles.
+    assert with_one.split("## Board steps")[0] == page.split("## Board steps")[0]
+    assert rule_coverage.gate(LABELLED, covered, REASONS, WAITING_LABELLED) == []
+
+
+def test_the_rules_that_need_an_eval_leave_board_steps_out():
+    assert list(rule_coverage.inputs()[0]) == ["field-guide", "principles"]
+
+
 def test_a_new_rule_shows_up_as_to_do():
     more = {**RULES, "field-guide": guidance.all_rules("field-guide", GUIDE + "- **New rule.** Do it.\n")}
     assert "| New rule | to do | |" in rule_coverage.render(more, COVERED, REASONS)
