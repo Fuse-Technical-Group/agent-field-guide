@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=993760cc5cb87458c9b01640d66548bea3e0d777 -->
+<!-- agent-field-guide:start version=ded88639c886d5bd3a2896074887510d2cde33fe -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -270,10 +270,11 @@ Format, so the files stay machine-checkable:
 - **One name per thing** across the whole UI.
 - **For design work**, use a design skill. A new screen always counts, even
   when the user says nothing about its looks, and so does a visual direction
-  or a redesign. If you have no such skill, say in your report that you
-  designed this without one, and suggest that the user install one:
-  `frontend-design` with Claude, `ui-ux-pro-max` with other agents. Suggest
-  it once, and don't install it yourself.
+  or a redesign. A skill that only makes images isn't a design skill. If you
+  have no design skill, say in your report that you designed this without one,
+  and suggest that the user install one: `frontend-design` with Claude,
+  `ui-ux-pro-max` with other agents. Suggest it once, and don't install it
+  yourself.
 - **A failing screenshot test is evidence too:** fix the code, or show the user
   the difference. Don't regenerate it just to get green.
 
