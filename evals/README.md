@@ -42,9 +42,9 @@ and take minutes; CI doesn't run them.
 
 ## When to run
 
-Before opening a pull request that changes the field guide or the
-principles, run the scenarios for the rules it changes, with every agent
-you support. Commit the run's record, and post the report as a comment on
+Before opening a pull request that changes the field guide, the principles
+or a step of a Kandev board, run the scenarios for the rules and instructions
+it changes, with every agent you support. Commit the run's record, and post the report as a comment on
 the pull request:
 
 ```shell
@@ -61,8 +61,9 @@ stays in the pull request's history next to the commit it tested.
 `--changed-since` also prints the changed rules that no scenario covers. For a
 board step it names the innermost instruction that changed, shows text without
 a label by its opening words, and says when instructions changed places.
-A new rule needs a scenario or a reason (see "Which rules have an eval").
-Run everything after a model upgrade to see which rules broke or became
+A new rule needs a scenario or a reason (see "Which rules have an eval"). A
+board instruction without a scenario gets one in the pull request that changes
+it; the test suite doesn't check that. Run everything after a model upgrade to see which rules broke or became
 redundant.
 
 ## Rules that change nothing

@@ -52,6 +52,9 @@ Notable changes to this repo are recorded here. The format is based on
   one.
 - Evals can name an instruction in a step of a Kandev board, and
   `evals/run.py --changed-since` lists the board instructions a change touches.
+  The first scenarios cover three behaviors of the Batches board's Implement
+  step: checks between workstreams, the signal at the end, and no signal while
+  work waits.
 - The eval report lists the rules that change nothing, and says whether each
   can be removed or what is missing. A removed rule's scenarios stay as
   guards, which check that agents still behave well without it.

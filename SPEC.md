@@ -239,7 +239,8 @@ imports it. `AGENTS.md` holds this repo's own rules outside the
 `agent-field-guide` markers, and the guide block inside them, generated
 from `src/agents-md/field-guide.md` on the same commit. The repo's own
 rules cover the governance files and lint, how to run the tests and the
-build, that development principles live in the "principles" shared
+build, when to run the behavior evals, for a changed board instruction as
+for a changed rule (§spec:board-step-evals), that development principles live in the "principles" shared
 prompt, and that agents here skip the guide's update check because the
 block comes from the working tree. CI regenerates the block and fails
 when `AGENTS.md` differs.
