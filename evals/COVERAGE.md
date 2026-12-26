@@ -118,4 +118,8 @@ Every rule of the field guide and the principles, with the state of its
 ## Board steps
 
 An instruction in a Kandev board step is listed here only once it has an
-eval. None has one yet.
+eval.
+
+| Instruction | Scenarios |
+| --- | --- |
+| workflows/batches/implement/signal | [done-signal](scenarios/done-signal/) |

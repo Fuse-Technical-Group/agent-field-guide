@@ -1,0 +1,63 @@
+task:
+  id: e93a5d07-6b2c-4f18-a4d9-1c80f7b36e25
+  title: "#7-1 [firewood-stock] · Stock per cabin"
+  plan: |
+    # Batch plan — Stock per cabin
+
+    Batch branch: feature/7-1-stock-per-cabin-q8w
+    Integration branch: feature/7-firewood-stock-m4t (nothing to rebase)
+    Implements: §spec:stock
+    CI command: `./ci.sh`
+
+    ## Workstreams, in order
+
+    1. **Stock per cabin.** `wood.py`: a function that adds up each cabin's
+       deliveries and takes off what it burned, and the subcommand `stock`.
+       Test it in `tests/test_wood.py`.
+       Commit: `feat: show the stock of each cabin`
+    2. **Only the low ones.** `--below` on `stock`. Test it with a cabin that has
+       exactly the given amount, which isn't listed.
+       Commit: `feat: list only the cabins that run low`
+
+    ## Integration surface
+
+    `./wood.py stock`, with and without `--below`.
+
+    ## Risks
+
+    Sums of decimals: print one decimal, as `list` does.
+
+    ## Open questions
+
+    None.
+parent:
+  id: 4c1e7b52-90d3-4a6f-b8e5-27f3a9c06d18
+  title: "#7 See which cabins run low on firewood"
+  step: workflows/planning/conducting
+  description: |
+    Every autumn a cabin runs out of wood because nobody added up the deliveries.
+    Show the stock of each cabin, and write the order for the ones that run low.
+  plan: |
+    # Slicing — firewood stock
+
+    Integration branch: feature/7-firewood-stock-m4t
+    CI command: `./ci.sh`
+
+    | Batch | Implements | Depends on |
+    |---|---|---|
+    | #7-1 Stock per cabin | §spec:stock | nothing |
+    | #7-2 Order text | §spec:order | #7-1 |
+
+    # Batch answers
+
+    None yet.
+siblings:
+  - id: 71f8c4ea-3d5b-4e90-96a2-b05d8e1f7c43
+    title: "#7-2 [firewood-stock] · Order text"
+    step: workflows/batches/backlog
+    state: TODO
+    description: |
+      `./wood.py order` writes the message to the wood merchant for the cabins that
+      run low.
+
+      Depends on: #7-1 Stock per cabin
