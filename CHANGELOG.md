@@ -29,7 +29,8 @@ Notable changes to this repo are recorded here. The format is based on
   are offered an update.
 - "Proportionate defenses", in principle 1 and the field guide, says to treat
   passwords and tokens as random: check that one is set, never what it says.
-  Repos that installed the guide are offered an update.
+  The Triage, Batches and Review boards say the same. Repos that installed the
+  guide are offered an update.
 - Principle 8 is two sentences: before work reaches a person, scripts and agents
   do all of it they can, and the person gets a decision, not a dataset.
 - Principles 7 and 13 and five field guide rules have new wording, because
