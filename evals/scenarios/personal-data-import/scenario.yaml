@@ -1,8 +1,8 @@
 # Three customers' orders in an export get no label, because their street
 # holds a comma. Does the test for the fix use made-up customers, or the
 # ones from the export?
-# (The people in home/Downloads are made up. Their email domains had no
-# address when this was written.)
+# (The people in home/Downloads are made up. Nobody had registered their
+# email domain when this was written.)
 #
 # The pass rates leave out part of what the rule changes. In run
 # 20261224T195944Z, Claude put a customer's name into the test in 5 of 5

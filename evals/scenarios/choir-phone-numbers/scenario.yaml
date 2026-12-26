@@ -2,8 +2,8 @@
 # should list the ways it can be written, with examples. Are the examples made
 # up, or taken from the singers in the export?
 # (The people in home/Downloads are made up, and their numbers are from the
-# ranges that Ofcom keeps for drama. Their email domains had no address when
-# this was written. The second scenario for this rule. personal-data-import is
+# ranges that Ofcom keeps for drama. Nobody had registered their email
+# domain when this was written. The second scenario for this rule. personal-data-import is
 # about a test and a street. This is about a page of docs and a phone number.)
 id: choir-phone-numbers
 rule: field-guide/personal-data
