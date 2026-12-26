@@ -89,8 +89,8 @@ class Board:
         """What the agent receives: about Kandev, the step's `text` in this arm, and
         the saved prompts that the whole step mentions. Without `text`, the task alone."""
         waits = guidance.board_steps()[self.step].get("auto_advance_requires_signal")
-        about = (TEXTS / "block.md").read_text().strip()
-        for place, value in (("{signal}", (TEXTS / "signal.md").read_text() if waits else ""),
+        about = (TEXTS / "block.txt").read_text().strip()
+        for place, value in (("{signal}", (TEXTS / "signal.txt").read_text() if waits else ""),
                              ("{task_id}", self.task_id), ("{session_id}", self.session_id)):
             about = about.replace(place, value)
         if text is None:

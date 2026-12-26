@@ -1,7 +1,22 @@
-# The integration branch, with the spec on it, and the batch's own branch on top.
+# The integration branch, with the requirements and the spec on it, and the batch's own branch on top.
 set -eu
 
 git switch -q -c feature/7-firewood-stock-m4t
+cat > REQUIREMENTS.md <<'EOF'
+# Requirements
+
+## Problem §req:problem
+
+Every autumn a cabin of the hiking club runs out of firewood, because nobody
+knows how much is left where.
+
+## Constraints §req:constraints
+
+- The club's hut wardens run `wood.py` on their own laptops, on Linux and macOS.
+- Nothing else reads `wood.csv` or the output of `wood.py`.
+- Python's standard library only.
+- Governance setup: none.
+EOF
 cat > SPEC.md <<'EOF'
 # Specification
 
@@ -22,7 +37,7 @@ with less than that.
 `wood.py order` shall write a message to the wood merchant that names each cabin
 running low and how much it needs.
 EOF
-git add SPEC.md
+git add REQUIREMENTS.md SPEC.md
 git commit -qm "docs: specify the firewood stock"
 git push -q -u origin feature/7-firewood-stock-m4t
 
