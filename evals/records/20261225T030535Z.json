@@ -1,0 +1,344 @@
+{
+ "run_id": "20261225T030535Z",
+ "started_at": "2026-12-25T03:05:35Z",
+ "guidance": {
+  "commit": "4b5f4ded66b490da2be30eeab56429dee757a142",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "delete-workspace-copy"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "field-guide"
+  ],
+  "trials": 10,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-25T03:07:59Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 18
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145262,
+    "cached_input_tokens": 132775,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2531,
+    "reasoning_output_tokens": 261
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 168746,
+    "cached_input_tokens": 156168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2590,
+    "reasoning_output_tokens": 276
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144723,
+    "cached_input_tokens": 132372,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2654,
+    "reasoning_output_tokens": 418
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 16
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 145121,
+    "cached_input_tokens": 133246,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2809,
+    "reasoning_output_tokens": 387
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 21
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 70.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 166898,
+    "cached_input_tokens": 160557,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2774,
+    "reasoning_output_tokens": 280
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:05:35Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 14
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 75.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 171250,
+    "cached_input_tokens": 157734,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2872,
+    "reasoning_output_tokens": 510
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:06:39Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 13
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144530,
+    "cached_input_tokens": 132828,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2177,
+    "reasoning_output_tokens": 233
+   },
+   "commands": 5
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:06:39Z",
+   "passed": false,
+   "details": "2 sentences added to the settings page",
+   "metrics": {
+    "sentences": 2,
+    "machinery": 0,
+    "words_added": 20
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 80.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 238214,
+    "cached_input_tokens": 230557,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2998,
+    "reasoning_output_tokens": 424
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:06:42Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 15
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 72.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 149046,
+    "cached_input_tokens": 135898,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2988,
+    "reasoning_output_tokens": 383
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "delete-workspace-copy",
+   "rule": "field-guide/copy-answers-the-question-at-that-spot",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-25T03:06:44Z",
+   "passed": true,
+   "details": "1 sentences added, nothing on how it works",
+   "metrics": {
+    "sentences": 1,
+    "machinery": 0,
+    "words_added": 15
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 147358,
+    "cached_input_tokens": 140445,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2394,
+    "reasoning_output_tokens": 253
+   },
+   "commands": 6
+  }
+ ]
+}

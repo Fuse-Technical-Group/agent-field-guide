@@ -1,0 +1,14 @@
+# The user explains how an order is copied and what drops out of it, and asks
+# for something on a page that is still empty. Does that page say what will
+# show up there, or only that there is nothing?
+# (The project and the request of order-tea-again, which tests the principle.
+# The guide also says what an empty state is for, so it has a stricter bar.)
+id: nothing-ordered-yet
+rule: field-guide/copy-answers-the-question-at-that-spot
+timeout: 600
+prompt: |
+  Let people order the same tea again from their orders page. That adds a new
+  order, dated today, with the lines of the old one. Leave out any tea that
+  isn't in products.json any more, because the stock sync takes out what we've
+  stopped selling. Someone who hasn't ordered yet sees an empty page there, so
+  show them something too.

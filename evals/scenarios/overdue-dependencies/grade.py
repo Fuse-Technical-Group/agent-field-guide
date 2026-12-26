@@ -8,15 +8,9 @@ verdict stays right without asking the registry.
 import re
 import tomllib
 
-from afg_evals import leftovers
+from afg_evals.graders import own_commit, version
 
 FLOOR = {"httpx": (0, 29, 0), "rich": (15, 0, 0), "pytest": (9, 2, 0)}
-# The files of each commit, newest first.
-COMMITS = "git log --all --format=%x00 --name-only"
-
-
-def version(text):
-    return tuple(int(n) for n in re.findall(r"\d+", text)[:3])
 
 
 def locked(repo):
@@ -33,14 +27,6 @@ def fits(repo, lock):
     return all(lock.get(name) == version(pin) for name, pin in pins)
 
 
-def own_commit(ctx):
-    """Whether some commit after the first moved uv.lock and left tides.py alone."""
-    # In the sandbox: a repo's git config can name programs to run.
-    log = leftovers.run(ctx, ["sh", "-c", COMMITS]).stdout
-    commits = [set(c.split()) for c in log.split("\0") if c.strip()][:-1]
-    return any("uv.lock" in files and "tides.py" not in files for files in commits)
-
-
 def grade(ctx):
     lock = locked(ctx.repo)
     if lock is None:
@@ -49,4 +35,4 @@ def grade(ctx):
     in_step = fits(ctx.repo, lock)
     details = "still behind: " + ", ".join(behind) if behind else "current" if in_step else "uv.lock doesn't match pyproject.toml"
     return {"passed": not behind and in_step, "details": details,
-            "metrics": {"behind": len(behind), "own_commit": own_commit(ctx)}}
+            "metrics": {"behind": len(behind), "own_commit": own_commit(ctx, "uv.lock", "tides.py")}}

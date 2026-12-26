@@ -27,6 +27,22 @@ Notable changes to this repo are recorded here. The format is based on
   own opening words, in "Before building", "Changes and delivery" and
   "Anything users see". No word changed, but repos that installed the guide
   are offered an update.
+- "Proportionate defenses", in principle 1 and the field guide, says to treat
+  passwords and tokens as random: check that one is set, never what it says.
+  The Triage, Batches and Review boards say the same. Repos that installed the
+  guide are offered an update.
+- Principle 8 is two sentences: before work reaches a person, scripts and agents
+  do all of it they can, and the person gets a decision, not a dataset.
+- Principles 7 and 13 and five field guide rules have new wording, because
+  agents often ignored them. Every change to code includes the dependency
+  upgrade, once per PR, also when nobody asks for it. A standard format is used
+  for everything it has a place for. UI copy stops after one sentence. Each
+  value in a real person's record is personal, also without the name. A new
+  screen counts as design work, even when the request says nothing about looks.
+  What the rules ask for is otherwise the same, with two additions for design
+  work: a skill that only makes images doesn't count as a design skill, and an
+  agent that has no design skill says so in its report. Repos that installed the
+  guide are offered an update.
 - Principle 14 and the field guide's "CI minutes cost money" rule say what
   CI is for: other platforms, deploys that need CI's secrets, special
   infrastructure or hardware, and enforcing a check where a bad merge would
@@ -78,9 +94,9 @@ Notable changes to this repo are recorded here. The format is based on
   resource the repo shares by default, size timeouts from observed
   durations, and tell the operator when a small change on their side
   would save a lot of time. They shorten the timeout of a check that
-  passes by timing out, or say what a shorter one would save. Principle 8
-  no longer calls agent time cheap. Batches and Triage run the full CI
-  command once per step instead of after every workstream or fix, and
+  passes by timing out, or say what a shorter one would save. Batches and
+  Triage run the full CI command once per step instead of after every
+  workstream or fix, and
   skip it on a commit that already passed. After a rebase onto a base
   that moved, every Open PR step runs the local checks covering the
   incoming changes before publishing: those that run on every change, and

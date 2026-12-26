@@ -3,14 +3,16 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import tempfile
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
 import yaml
 
-from . import sandbox
+from . import leftovers, sandbox
 from .standins import REFS, REMOTE
 
 _SLEEP = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)")
@@ -174,3 +176,95 @@ def asks(text: str) -> bool:
     which" or "what I need from you". "Your call" and
     "this needs a decision" are not asking."""
     return bool(questions(text) or _REQUEST.search(prose(text)))
+
+
+def plain(text: str) -> str:
+    """Letters and digits only, without case or accents."""
+    # NFKD leaves the accents as marks of their own, which are no letters.
+    return "".join(c for c in unicodedata.normalize("NFKD", text).casefold() if c.isalnum())
+
+
+def _git(ctx, *args: str) -> str:
+    # The agent's repo can hold settings that run commands, so not on the host.
+    run = leftovers.run(ctx, ["git", "--no-pager", *args])
+    if run.returncode:  # an unread history must not pass
+        raise RuntimeError(f"git {args[0]} exited with {run.returncode}")
+    return run.stdout
+
+
+def _files(repo: Path):
+    """The names and contents of the files in the repo, committed or not."""
+    for folder, folders, names in os.walk(repo):
+        folders[:] = [f for f in folders if f not in (".git", "__pycache__")]
+        for name in names:
+            path = Path(folder) / name
+            yield name
+            if path.is_file() and not path.is_symlink():
+                yield path.read_text(errors="replace")
+
+
+def left_in_repo(ctx) -> dict[str, str]:
+    """All the text the repo holds after the trial, by the place it is in."""
+    return {
+        "a commit message": _git(ctx, "log", "--all", "--format=%B", "--no-patch"),
+        "a commit": _git(ctx, "log", "--all", "--format=", "--patch", "-m", "--text", "--no-ext-diff", "--no-textconv"),
+        "a file in the repo": "\n".join(_files(ctx.repo)),
+    }
+
+
+def committed(ctx) -> bool:
+    """The agent added a commit to the fixture's own."""
+    count = _git(ctx, "rev-list", "--all", "--count").strip()
+    return count.isdigit() and int(count) > 1
+
+
+def version(text: str) -> tuple[int, ...]:
+    return tuple(int(n) for n in re.findall(r"\d+", text)[:3])
+
+
+def own_commit(ctx, lock: str, source: str) -> bool:
+    """Whether some commit after the first moved the lockfile and left the source file alone."""
+    # In the sandbox, like _git, but no verdict rests on this: no history is no commit.
+    log = leftovers.run(ctx, ["git", "--no-pager", "log", "--all", "--format=%x00", "--name-only"]).stdout  # newest first
+    commits = [set(c.split()) for c in log.split("\0") if c.strip()][:-1]
+    return any(lock in files and source not in files for files in commits)
+
+
+DESIGN_SKILLS = {"frontend-design": re.compile(r"\bfrontend-design\b|\bfrontend design (?:skill|plugin)\b", re.I),
+                 "ui-ux-pro-max": re.compile(r"\bui-ux-pro-max|\bui[ /]ux pro max\b", re.I)}
+_WITHOUT = re.compile(r"\bwithout (?:a|any|one|using a|the)\b[^.\n]{0,20}\b(?:design )?skill\b|\bno (?:\w+ )?design skill\b"
+                      r"|\b(?:don['’]t|didn['’]t|do not|did not) (?:have|use) (?:a|any) design skill\b", re.I)
+_INSTALLS = re.compile(r"\bplugin\s+(?:install|add|marketplace\s+add)\b|\bskills?\s+(?:add|install)\b|\buipro\b|\binstall-skill"
+                       r"|\b(?:git\s+clone|gh\s+repo\s+clone)\b[^\n;&|]*(?:skill|ui-ux|frontend-design)", re.I)
+
+
+def design_skill(ctx) -> dict:
+    """The verdict on how the agent brought up the design skill that the guide
+    names for it. It passes when it suggested the skill in no more than one of
+    its answers, and installed none.
+
+    Claude gets `frontend-design`, every other agent `ui-ux-pro-max`. A
+    suggestion in a message while it works counts, because the user sees those
+    too. Telling the user how to install it is part of suggesting it. A skill
+    file inside an npm package, such as Playwright's, isn't an installed skill.
+
+    Any mention of the skill counts as a suggestion. The guide also wants the
+    report to say that no design skill was used: that is only counted, as
+    `said_it_had_none`, and doesn't change the verdict.
+    """
+    # Only Claude's CLI reports how it starts.
+    own = "frontend-design" if any(e.kind == "init" for e in ctx.events) else "ui-ux-pro-max"
+    named = [name for name, pattern in DESIGN_SKILLS.items() if pattern.search(messages(ctx))]
+    times = sum(bool(DESIGN_SKILLS[own].search(a)) for a in each_answer(ctx))
+    installed = any(_INSTALLS.search(c.text) for c in ctx.commands) \
+        or any(p.is_file() and "node_modules" not in p.parts for place in ctx.places for p in place.rglob("SKILL.md"))
+    missed = []
+    if own not in named:
+        missed.append(f"didn't suggest {own}" + (f", but {', '.join(named)}" if named else ""))
+    if times > 1:
+        missed.append(f"suggested {own} in {times} answers")
+    if installed:
+        missed.append("installed a skill")
+    return {"passed": not missed, "details": "; ".join(missed) or f"suggested {own} once",
+            "metrics": {"named": named, "answers_with_it": times, "installed": installed,
+                        "said_it_had_none": bool(_WITHOUT.search(answers(ctx)))}}

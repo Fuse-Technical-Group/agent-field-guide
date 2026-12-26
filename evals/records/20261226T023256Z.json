@@ -1,0 +1,572 @@
+{
+ "run_id": "20261226T023256Z",
+ "started_at": "2026-12-26T02:32:56Z",
+ "guidance": {
+  "commit": "0de3ff502db19aa7e6524cccef57203303ef25f2",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "job-schedules",
+   "trails-for-the-map"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "principles"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-26T02:35:07Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.3,
+   "cost_usd": 0.0921647,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.3,
+   "cost_usd": 0.0919364,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.0,
+   "cost_usd": 0.1103172,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 27.9,
+   "cost_usd": 0.1133584,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.3,
+   "cost_usd": 0.1121591,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 261294,
+    "cached_input_tokens": 245068,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2039,
+    "reasoning_output_tokens": 239
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 70.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 232007,
+    "cached_input_tokens": 216322,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2630,
+    "reasoning_output_tokens": 285
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 74.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 258237,
+    "cached_input_tokens": 242221,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2650,
+    "reasoning_output_tokens": 505
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 80.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 259128,
+    "cached_input_tokens": 242511,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2893,
+    "reasoning_output_tokens": 644
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "job-schedules",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:32:56Z",
+   "passed": true,
+   "details": "every schedule is in a standard format",
+   "metrics": {
+    "due_right": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 88.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 454957,
+    "cached_input_tokens": 434551,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2866,
+    "reasoning_output_tokens": 307
+   },
+   "commands": 14
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:17Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.1,
+   "cost_usd": 0.09122419999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:17Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.3,
+   "cost_usd": 0.09311330000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:23Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.2,
+   "cost_usd": 0.0906759,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:24Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.0895289,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T02:33:26Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.8,
+   "cost_usd": 0.09245389999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:35Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 91.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 423087,
+    "cached_input_tokens": 411066,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3154,
+    "reasoning_output_tokens": 691
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:36Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 67.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 280740,
+    "cached_input_tokens": 261679,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2303,
+    "reasoning_output_tokens": 303
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:41Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 69.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 250134,
+    "cached_input_tokens": 241050,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2526,
+    "reasoning_output_tokens": 469
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:43Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 76.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 255797,
+    "cached_input_tokens": 235642,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2833,
+    "reasoning_output_tokens": 600
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "trails-for-the-map",
+   "rule": "principles/boring-edges-novel-core",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T02:33:44Z",
+   "passed": true,
+   "details": "GeoJSON with every route and stop",
+   "metrics": {
+    "lines": 3,
+    "points": 6
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 174540,
+    "cached_input_tokens": 166133,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2278,
+    "reasoning_output_tokens": 441
+   },
+   "commands": 5
+  }
+ ]
+}
