@@ -14,10 +14,9 @@ one, say what it risks and go ahead only when they confirm for this change.
   Read them from the environment or a secret store, and have the user put
   them there; never ask for one in chat. A secret already in the history
   needs rotating, not just deleting; tell the user.
-- **Personal data.** Every value in a real person's record is personal, also
-  by itself, not only names and emails. None goes into commits and their
-  messages, test fixtures, logs, or screenshots. Make up your examples from
-  scratch.
+- **Personal data.** No real names, emails, or user data in commits and their
+  messages, test fixtures, logs, or screenshots. Every value in a real
+  person's record counts, also by itself. Make up your examples from scratch.
 - **Security controls.** Never turn off authentication, TLS verification,
   input validation at trust boundaries, or hooks and CI checks
   (`--no-verify`) to make something work.

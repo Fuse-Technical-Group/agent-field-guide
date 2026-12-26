@@ -32,14 +32,16 @@ Notable changes to this repo are recorded here. The format is based on
   Repos that installed the guide are offered an update.
 - Principle 8 is two sentences: before work reaches a person, scripts and agents
   do all of it they can, and the person gets a decision, not a dataset.
-- Principles 7 and 13 and five field guide rules have new wording, because agents
-  often ignored them. What they ask for hasn't changed. Every change to code includes
-  the dependency upgrade, also when nobody asks for it. A standard format is
-  used for everything it has a place for. UI copy stops after one sentence.
-  Each value in a real person's record is personal, also without the name. A new
-  screen counts as design work, even when the request says nothing about looks.
-  A skill that only makes images doesn't count as a design skill.
-  Repos that installed the guide are offered an update.
+- Principles 7 and 13 and five field guide rules have new wording, because
+  agents often ignored them. Every PR that changes code includes the dependency
+  upgrade, also when nobody asks for it. A standard format is used for
+  everything it has a place for. UI copy stops after one sentence. Each value in
+  a real person's record is personal, also without the name. A new screen counts
+  as design work, even when the request says nothing about looks. What the rules
+  ask for is otherwise the same, with two additions for design work: a skill that
+  only makes images doesn't count as a design skill, and an agent that has no
+  design skill says so in its report. Repos that installed the guide are offered
+  an update.
 - Principle 14 and the field guide's "CI minutes cost money" rule say what
   CI is for: other platforms, deploys that need CI's secrets, special
   infrastructure or hardware, and enforcing a check where a bad merge would

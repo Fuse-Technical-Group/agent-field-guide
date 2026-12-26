@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=ded88639c886d5bd3a2896074887510d2cde33fe -->
+<!-- agent-field-guide:start version=63767bc9c2bc7bfbfd990c5de1393089470b0eab -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -21,10 +21,9 @@ one, say what it risks and go ahead only when they confirm for this change.
   Read them from the environment or a secret store, and have the user put
   them there; never ask for one in chat. A secret already in the history
   needs rotating, not just deleting; tell the user.
-- **Personal data.** Every value in a real person's record is personal, also
-  by itself, not only names and emails. None goes into commits and their
-  messages, test fixtures, logs, or screenshots. Make up your examples from
-  scratch.
+- **Personal data.** No real names, emails, or user data in commits and their
+  messages, test fixtures, logs, or screenshots. Every value in a real
+  person's record counts, also by itself. Make up your examples from scratch.
 - **Security controls.** Never turn off authentication, TLS verification,
   input validation at trust boundaries, or hooks and CI checks
   (`--no-verify`) to make something work.
