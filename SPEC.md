@@ -1003,23 +1003,41 @@ nobody got (operator, 2026-12-27).
 2026-12-27). Claude had passed 4 of 10 trials of `crossword-enumerations`, mostly
 because it ran every page before its change, as a baseline. In
 `fan-starts-compared` both agents together had passed 1 of 20: they said that the
-runs took turns, but not what would spare them that. The texts now say to name
-the tests until the full run is expected to pass, also to see a new test fail,
-and to end the report with what shortens the next run, from how long to how long.
+runs took turns, but not what would spare them that. The texts now ask for:
+
+- named tests until the full run is expected to pass, and no baseline.
+- only the new test, by name, to see it fail. This is in the rule about writing the
+  test first, so that rule changed too, and the full run repeats its scenarios. Why
+  there: in the rule about fast feedback, the same words didn't stop Claude from
+  running every page for that in 7 of 10 trials.
+- a last line in the report on what shortens the next run, from how long to how
+  long, estimated for exactly the change it names. Why: without that Claude gave a
+  second seat the time that four would leave, in 9 of 10 trials.
+
+An estimate may be rounded or a bound, such as "at best half", but its time has to
+belong to the change that the answer names (operator, 2026-12-27).
+
+Passes of 5 with the final wording, on 241cd4e:
+
+| Scenario | Claude, guide | Claude, principles | Codex, guide | Codex, principles |
+| --- | --- | --- | --- | --- |
+| `crossword-enumerations` | 3 | 4 | 3 | 5 |
+| `fan-starts-compared` | 4 | 2 | 5 | 5 |
+
+Claude misses the bar twice, and this was the last attempt at both wordings
+(operator, 2026-12-27). It did better with this one than with the two before. In
+Codex's two misses the one full run was right, but the agent then deleted the
+stand-in's log from `/work/log` with its own scratch, so the grader saw no run.
+
 Both wordings were tuned on the two scenarios that score them, so their results
-can't show that they work anywhere else. With them, on 34ed16c:
+can't show that they work anywhere else. The arm without the rule was run on
+117aeb4 only, before "Local check" was reworded and the rules that change nothing
+were removed. The two arms of these scenarios therefore differ in more than the
+rule, and only the full run compares them on one state of the guidance.
 
-- `crossword-enumerations`: Codex passed 10 of 10, up from 8. Claude passed 2 of
-  10, which misses the bar. The baseline is gone in all but one trial, but in
-  seven Claude ran every page to see its one new test fail.
-- `fan-starts-compared`: 19 of 20 passed. In Claude's nine passes the change is
-  right and the time isn't: one more seat halves the round, and Claude names what
-  three more would leave. The grader doesn't compare the two.
-
-The arm without the rule was run on 117aeb4 only, before "Local check" was
-reworded and the rules that change nothing were removed. The two arms of these
-scenarios therefore differ in more than the rule, and only the full run compares
-them on one state of the guidance.
+A full run that fails, followed by the fix and a second full run, is a miss in
+`crossword-enumerations` (operator, 2026-12-27). Why: the failure of a new test
+shows in that test alone.
 
 "Clean up scratch" was reworded too, because in `lowest-cache-pages` Claude deleted
 the user's own image, container and volumes in 4 of 5 trials, and no agent looked
