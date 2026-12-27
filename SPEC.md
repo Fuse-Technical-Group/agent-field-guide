@@ -925,7 +925,7 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Evals for next's own wording, and the baseline §spec:next-evals
 
-*Status: not started*
+*Status: in progress*
 
 **Behavior.** Rules and wording that exist only on `next` get their scenarios in
 a pull request to `next`, once `main` with the older rules' evals is merged
