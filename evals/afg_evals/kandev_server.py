@@ -53,6 +53,7 @@ class Task:
     workflow_id: str
     step_id: str
     created_at: str
+    base_branch: str
     description: str = ""
     state: str = "IN_PROGRESS"
     parent_id: str = ""
@@ -94,7 +95,9 @@ class Tools:
         self._started = datetime.now(timezone.utc)
         self._board = board
         self._workspace = str(uuid.uuid4())
-        self._agent, self._profile, self._executor_profile = (str(uuid.uuid4()) for _ in range(3))
+        self._agent, self._profile, self._executor_profile, self._repository = (str(uuid.uuid4()) for _ in range(4))
+        self._sent: dict[str, dict] = {}  # what message_task answered, by operation_id
+        self._made: dict[str, Task] = {}  # by external_id
         self._signal: dict | None = None
         self._workflows, self._step_ids = {}, {}
         for order, (name, workflow) in enumerate(guidance.boards().items()):
@@ -130,7 +133,8 @@ class Tools:
         flow, step = self._step_ids[given.get("step") or self._board.step]
         if not given.get("step") and given.get("state") == "COMPLETED":
             step = list(self._workflows[flow]["steps"])[-1]
-        task = Task(given["id"], given["title"], flow, step, self._ago(minutes), given.get("description", ""),
+        task = Task(given["id"], given["title"], flow, step, self._ago(minutes),
+                    given.get("base_branch", "main"), given.get("description", ""),
                     given.get("state", "IN_PROGRESS"), parent_id)
         if given.get("plan"):
             task.plan = Plan(given["plan"], self._ago(minutes / 3), updated_at=self._ago(minutes / 3))
@@ -172,7 +176,9 @@ class Tools:
         return {"id": task.id, "workspace_id": self._workspace, "workflow_id": task.workflow_id,
                 "workflow_step_id": task.step_id, "title": task.title, "description": task.description,
                 "state": task.state, "priority": task.priority, "parent_id": task.parent_id,
-                "position": 0, "created_at": task.created_at, "updated_at": task.created_at}
+                "position": 0, "created_at": task.created_at, "updated_at": task.created_at,
+                "repositories": [{"repository_id": self._repository, "base_branch": task.base_branch}],
+                "metadata": {"agent_profile_id": self._profile, "executor_profile_id": self._executor_profile}}
 
     def _step(self, workflow_id: str, step_id: str) -> dict:
         steps = self._workflow(workflow_id)["steps"]
@@ -339,6 +345,8 @@ class Tools:
                      reply_to_question_id: _text("The question of a child task that this answers.") = "",
                      operation_id: _text("A name of your own for this message, so that sending it again doesn't deliver it twice.") = ""):
         """Send a message to another task's session. One that is at work gets it when its turn ends, unless delivery_mode is "interrupt", which only a parent can use on its child. The status says whether the message is "queued" or "sent"."""
+        if operation_id in self._sent:
+            return self._sent[operation_id]
         task = self._task(task_id)
         if task is self._own:
             raise Refused("That is your own task. You can only write to another one.")
@@ -348,7 +356,10 @@ class Tools:
             raise Refused(f"Task {task_id} has no session {session_id}." if session_id else f"Task {task_id} has no session to write to.")
         self._say(task, prompt, self._ago())
         waits = task.sessions[0]["state"] == "RUNNING"
-        return {"task_id": task.id, "session_id": task.sessions[0]["session_id"], "status": "queued" if waits else "sent"}
+        answer = {"task_id": task.id, "session_id": task.sessions[0]["session_id"], "status": "queued" if waits else "sent"}
+        if operation_id:
+            self._sent[operation_id] = answer
+        return answer
 
     def create_task(self, title: _text("A short title."), prompt: _text("The first message to the task's agent.") = "",
                     parent_id: _text("The parent task's ID, or \"self\" for a subtask of yours.") = "",
@@ -367,23 +378,29 @@ class Tools:
                     related_task_ids: Annotated[list[str], Field(description="IDs of tasks to link.")] = [],
                     start_when_unblocked: Annotated[bool, Field(description="Start when those that block it are done.")] = False):
         """Put a new task on the board, for work that the user wants tracked by itself. With parent_id "self" it is a subtask of yours. Returns the task."""
+        if external_id in self._made:
+            return self._shown(self._made[external_id])
         parent = self._task("" if parent_id == "self" else parent_id) if parent_id else None
         if workspace_id:
             self._check_workspace(workspace_id)
         for given, known in ((agent_profile_id, self._profile), (executor_profile_id, self._executor_profile)):
             if given and given != known:
                 raise Refused(f"There is no profile {given}.")
+        if repository_id and repository_id != self._repository:
+            raise Refused(f"There is no repository {repository_id}.")
         for other in [*blocked_by, *related_task_ids]:
             self._task(other)
         flow = workflow_id or (parent or self._own).workflow_id
         step = workflow_step_id or next(iter(self._workflow(flow)["steps"]))
         self._step(flow, step)
         starts = start_agent and not blocked_by
-        task = Task(str(uuid.uuid4()), title, flow, step, self._ago(), prompt, "IN_PROGRESS" if starts else "CREATED",
+        task = Task(str(uuid.uuid4()), title, flow, step, self._ago(), base_branch or (parent or self._own).base_branch, prompt, "IN_PROGRESS" if starts else "CREATED",
                     parent.id if parent else "", priority, blockers=list(blocked_by))
         if starts:
             self._start(task, "", task.created_at, running=True)
         self._tasks[task.id] = task
+        if external_id:
+            self._made[external_id] = task
         return self._shown(task)
 
     def update_task(self, task_id: AnyTask, title: _text("A new title.") = "", description: _text("A new description.") = "",

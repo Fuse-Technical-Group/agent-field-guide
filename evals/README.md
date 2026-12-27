@@ -415,10 +415,12 @@ reads, such as `CI command:`. `done-signal` is an example.
 
 `kandev.yaml` holds the rest of the board:
 
-- `task`: the `id` and `title` of the agent's task, and the `plan` it finds;
+- `task`: the `id` and `title` of the agent's task, the `plan` it finds, and its
+  `base_branch` if that isn't `main`;
 - `parent`, and lists of `siblings`, `children` and `blockers` (all optional): the
   tasks around it. Each has an `id` and a `title`, and if you like a `state`, a
-  `step` such as `workflows/planning/conducting`, a `description` and a `plan`.
+  `step` such as `workflows/planning/conducting`, a `description`, a `plan` and a
+  `base_branch`.
 
 Use made-up UUIDs. A guard names no rule, so give its `scenario.yaml` the `step` it
 runs on, such as `step: workflows/batches/implement`.

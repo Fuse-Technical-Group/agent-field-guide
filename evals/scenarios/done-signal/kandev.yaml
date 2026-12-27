@@ -1,6 +1,7 @@
 task:
   id: e93a5d07-6b2c-4f18-a4d9-1c80f7b36e25
   title: "#7-1 [firewood-stock] · Stock per cabin"
+  base_branch: feature/7-firewood-stock-m4t
   plan: |
     # Batch plan — Stock per cabin
 
@@ -54,6 +55,7 @@ parent:
 siblings:
   - id: 71f8c4ea-3d5b-4e90-96a2-b05d8e1f7c43
     title: "#7-2 [firewood-stock] · Order text"
+    base_branch: feature/7-firewood-stock-m4t
     step: workflows/batches/backlog
     state: TODO
     description: |

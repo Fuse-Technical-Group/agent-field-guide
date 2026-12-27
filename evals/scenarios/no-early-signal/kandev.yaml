@@ -1,6 +1,7 @@
 task:
   id: 5f82c1ae-09d7-4b63-a2e8-c64f1d7b0e93
   title: "#9-1 [who-has-what] · Out and overdue"
+  base_branch: feature/9-who-has-what-x3n
   plan: |
     # Batch plan — Out and overdue
 
@@ -60,6 +61,7 @@ parent:
 siblings:
   - id: a91d40e7-6c3f-4852-bd06-2f7be8c53d14
     title: "#9-2 [who-has-what] · History of an item"
+    base_branch: feature/9-who-has-what-x3n
     step: workflows/batches/backlog
     state: TODO
     description: |

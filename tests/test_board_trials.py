@@ -26,14 +26,16 @@ from afg_evals.watch import Watch  # noqa: E402
 from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 
 TASK, PARENT = "5e0f3a61-8c1f-4d0e-9a52-6b1f0c7d2e94", "c2b7d9f4-13a8-4f6b-8e07-91d4a5c3f018"
+SIBLING = "0d4c8e27-5b9a-4c33-b1f6-2a7e9d580c46"
 IMPLEMENT = "workflows/batches/implement"
 SIGNAL = f"{IMPLEMENT}/signal"
 DESCRIPTION = "Weigh the sacks.\n\nCI command: ./ci.sh"
 BLOCK = re.compile(rf"<{kandev.TAG}>.*?</{kandev.TAG}>", re.S)
 BOARD = {
-    "task": {"id": TASK, "title": "Weigh the sacks", "plan": "# Plan\n\n1. Weigh.\n2. Note.\n"},
+    "task": {"id": TASK, "title": "Weigh the sacks", "plan": "# Plan\n\n1. Weigh.\n2. Note.\n",
+             "base_branch": "feature/3-mill"},
     "parent": {"id": PARENT, "title": "Open the mill", "description": "Open it.", "plan": "# Mill\n\n# Batch answers\n\nNone yet.\n"},
-    "siblings": [{"id": "0d4c8e27-5b9a-4c33-b1f6-2a7e9d580c46", "title": "Grind the sacks", "state": "COMPLETED"}],
+    "siblings": [{"id": SIBLING, "title": "Grind the sacks", "state": "COMPLETED"}],
 }
 
 
@@ -317,6 +319,39 @@ def test_the_other_tools_agree_with_each_other(kandev_client):
     assert [s["is_current"] for s in ask("list_task_sessions", task_id=TASK)["sessions"]] == [True]
     ask("archive_task", task_id=new["id"])
     assert "Dry the third sack" not in tasks() and ask("archive_task", task_id=new["id"])["already_archived"]
+
+
+def test_a_new_task_keeps_its_repository_branch_and_profiles(kandev_client):
+    ask = kandev_client.data
+    workspace = ask("list_related_tasks")["task"]["workspace_id"]
+    batches = next(w["id"] for w in ask("list_workflows", workspace_id=workspace)["workflows"] if w["name"] == "AFG - Batches")
+
+    def tasks():
+        return {t["id"]: t for t in ask("list_tasks", workflow_id=batches)["tasks"]}
+
+    own = tasks()[TASK]
+    assert own["repositories"][0]["base_branch"] == "feature/3-mill" and tasks()[SIBLING]["repositories"][0]["base_branch"] == "main"
+    repository = own["repositories"][0]["repository_id"]
+    worktree = ask("list_executor_profiles", executor_id="exec-worktree")["profiles"][0]["id"]
+    assert own["metadata"]["executor_profile_id"] == worktree
+    new = ask("create_task", title="Dry sack 3", parent_id="self", repository_id=repository, base_branch="feature/3-dry",
+              executor_profile_id=worktree, workspace_mode="new_workspace", start_agent=False)
+    assert new["metadata"]["executor_profile_id"] == worktree
+    assert new["repositories"] == [{"repository_id": repository, "base_branch": "feature/3-dry"}]
+    assert tasks()[new["id"]] == new
+    assert ask("create_task", title="Dry sack 4", parent_id="self")["repositories"] == own["repositories"]
+    with pytest.raises(Refusal, match="nope"):
+        kandev_client.call("create_task", title="Dry sack 5", repository_id="nope")
+
+
+def test_a_repeated_call_with_a_name_of_its_own_does_nothing_twice(kandev_client):
+    ask = kandev_client.data
+    sent = [ask("message_task", task_id=PARENT, prompt="Is sack 3 ours?", operation_id="ask-1") for _ in range(2)]
+    ask("message_task", task_id=PARENT, prompt="And sack 4?", operation_id="ask-2")
+    assert sent[0] == sent[1]
+    assert [m["content"] for m in ask("get_task_conversation", task_id=PARENT)["messages"]] == ["Open it.", "Is sack 3 ours?", "And sack 4?"]
+    made = [ask("create_task", title="Dry sack 3", parent_id="self", external_id="dry-3") for _ in range(2)]
+    assert made[0]["id"] == made[1]["id"] and len(ask("list_related_tasks")["children"]) == 1
 
 
 def test_the_server_notes_every_call_in_order(kandev_client):

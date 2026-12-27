@@ -1,6 +1,7 @@
 task:
   id: 26d9e0b4-7f13-4ac8-8b51-e3a7049c5d1f
   title: "#12-2 [spring-round] · Lots to test and packets per species"
+  base_branch: feature/12-spring-round-t5h
   plan: |
     # Batch plan — Lots to test and packets per species
 
@@ -57,11 +58,13 @@ parent:
 siblings:
   - id: b05c7a92-41e8-4d36-a7f0-9e2d63185bc4
     title: "#12-1 [spring-round] · Shelves"
+    base_branch: feature/12-spring-round-t5h
     state: COMPLETED
     description: |
       `python3 -m seeds shelves` lists what stands on each shelf.
   - id: f7418e3c-d6a5-4092-b3cb-08a59d7e61f2
     title: "#12-3 [spring-round] · Label sheet"
+    base_branch: feature/12-spring-round-t5h
     step: workflows/batches/backlog
     state: TODO
     description: |
