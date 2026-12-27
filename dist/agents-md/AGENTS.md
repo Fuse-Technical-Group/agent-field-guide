@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=98676808656a78820480858684488c1cccc5ea41 -->
+<!-- agent-field-guide:start version=e51451fb662b4c7ca926ab10e112e9df556f1f6d -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -131,12 +131,14 @@ Format, so the files stay machine-checkable:
   it runs only the checks that the files changed since that ref need; with
   no argument, it runs them all, including those the check plan runs once
   per PR. Before-release checks run outside both, by the name in their
-  check plan row. Run it for what you changed before every push, in full
-  once on a pull request's final tree, and after a rebase given the base
-  you left. If the line is missing, add it when one command already runs
-  the repo's checks, with a small wrapper script if that command can't take
-  a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
-  runs the same command for the pushed files. Never turn a hook on or set
+  check plan row. Before every push, run it given a ref. On the pull
+  request's final tree, usually before your last push, run it once with no
+  argument instead: a run given a ref doesn't replace that one, even when it
+  ran every test. After a rebase, run it given the base you left. If the
+  line is missing, add it when one command already runs the repo's checks,
+  with a small wrapper script if that command can't take a ref; otherwise
+  propose one to the user. An optional `.githooks/pre-push` runs the same
+  command for the pushed files. Never turn a hook on or set
   `core.hooksPath` yourself; tell the user the command that does,
   `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
   that hook and leaves the clone's other hooks alone.
