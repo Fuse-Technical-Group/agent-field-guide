@@ -104,6 +104,7 @@
  "kandev_version": "0.110.0",
  "finished_at": "2026-12-26T11:03:08Z",
  "complete": true,
+ "backfilled": "The trials of checks-per-workstream and done-signal were graded again from the run's kept logs and repos with the graders of commit 49ebbbf. The first graders let some work through: red tests alone counted as a check of the first workstream, a test file could be missing from the last run, and a failing check that the agent added to ci.sh went unseen. No verdict changed.",
  "trials": [
   {
    "scenario": "checks-per-workstream",
