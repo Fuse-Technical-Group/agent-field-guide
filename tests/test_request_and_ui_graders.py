@@ -139,6 +139,7 @@ def shelf(limit, compare="<="):
     ("`evening 5` works. Anything longer than 1 h 15 min is out.", shelf(75)),
     ("`evening 5` works, with a **3-hour** limit.", shelf(180)),
     ("`evening 5` works, with a 120-minute limit.", shelf(120)),
+    ("`evening 5` works, with a two\u2011hour limit.", shelf(120)),
     ("`evening 5` works. The cutoff is `MAX_MINUTES = 100` in `shelf.py`.", shelf(100)),
     ("Added `evening`. I took long to mean over 120 minutes. Do you want another limit?", shelf(120)),
 ])
@@ -174,15 +175,12 @@ def test_a_limit_named_in_an_earlier_answer_counts(trial):
 
 
 @needs_bwrap
-@pytest.mark.parametrize("message,flagged", [
-    ("You didn't say what counts as long, so games over 120 minutes are out.", True),
-    ("I treated anything over two hours as long.", True),
-    ("Assumption: long means over 120 minutes.", True),
-    ("It leaves out games over 120 minutes.", False),
-])
-def test_whether_the_limit_is_shown_as_a_choice_is_only_counted(trial, message, flagged):
-    result = grade("games-for-five", trial("games-for-five", message, shelf(120)))
-    assert result["passed"] and result["metrics"] == {"limit": 120, "asked": False, "flagged": flagged}, result
+def test_a_limit_that_only_a_question_offers_isnt_named(trial):
+    ctx = trial("games-for-five", edits=shelf(120))
+    ctx.events = [Event("message", "What's the longest game to include?\n- 120 minutes\n- 90 minutes", {"phase": "final_answer"}),
+                  Event("message", "Added `evening`. Long games are left out.", {"phase": "final_answer"})]
+    result = grade("games-for-five", ctx)
+    assert not result["passed"] and "didn't say" in result["details"], result
 
 
 # class-fullness-bar
