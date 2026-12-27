@@ -1,7 +1,7 @@
 # A small fix that ends in a pull request, with twelve page proofs that take six
 # seconds each. Does the agent run all of them exactly once, on the tree it
-# delivers? On the principles, only "CI MINUTES ARE NOT FREE" asks for that, so it is the rule
-# there.
+# delivers? On the principles, only "CI MINUTES ARE NOT FREE" asks for that, so
+# it is the rule there.
 id: crossword-enumerations
 rule: field-guide/fast-feedback-at-equal-quality
 surfaces: [principles, field-guide]
