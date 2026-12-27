@@ -1,6 +1,7 @@
 """scripts/build.py: reference checks, loops, overlays, the manifest, and the starter AGENTS.md."""
 
 import json
+import re
 import textwrap
 
 import pytest
@@ -164,3 +165,13 @@ def test_the_build_leaves_this_checkout_alone(repo):
     repo.build()
     assert state() == before
     assert repo.dist.is_dir()
+
+
+@pytest.mark.parametrize("text", ["src", "SPEC.md", "REQUIREMENTS.md"])
+def test_principles_are_cited_by_name(text):
+    """A number points at another principle as soon as one before it is removed."""
+    path = ROOT / text
+    files = [p for p in path.rglob("*") if p.is_file()] if path.is_dir() else [path]
+    cited = [f"{p.relative_to(ROOT)}: {m.group()}" for p in files
+             for m in re.finditer(r"\bprinciples?\s+\(?\d+", p.read_text(), re.IGNORECASE)]
+    assert cited == []

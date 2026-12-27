@@ -15,7 +15,7 @@ from pathlib import Path
 from . import guidance
 
 # The release this follows. Its tools are in src/kandev/tools.txt.
-VERSION = "0.110.0"
+VERSION = "0.111.0"
 TEXTS = Path(__file__).parent / "fixtures" / "kandev"
 SAVED_PROMPTS = guidance.ROOT / "src" / "prompts"
 

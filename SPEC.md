@@ -359,12 +359,12 @@ bullets needs every one of them edited. Linking a sub-item on its own
 narrows that. The map changes whenever a listed prompt gains, loses or
 renames a rule.
 
-**Test path.** Edit one character of principle 14 in a pull request: the
-check fails, naming the rule and the "CI minutes cost money" bullet. Put
-any text in the PR body: it still fails. Edit that bullet too: it passes.
-Unlink the rule in the map instead: it still fails. Add a new line to a
-listed prompt without mapping it: it fails, naming the line's rule. Edit
-the guide alone: it passes.
+**Test path.** Edit one character of principle "CI minutes are not free" in a
+pull request: the check fails, naming the rule and the "CI minutes cost money"
+bullet. Put any text in the PR body: it still fails. Edit that bullet too: it
+passes. Unlink the rule in the map instead: it still fails. Add a new line to a
+listed prompt without mapping it: it fails, naming the line's rule. Edit the
+guide alone: it passes.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
@@ -683,9 +683,11 @@ scenario. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
-On `main` the field guide has 38 rules and the principles 15, and none is to
+On `main` the field guide has 38 rules and there are 15 principles, and none is to
 do. `next` has two more guide rules, "Local check" and "Check plan", and none is
-to do there either; its own evals are in §spec:next-evals. A rule's label is its own opening words set in
+to do there either; its own evals are in §spec:next-evals. Without the rules that
+change nothing, it has 32 guide rules and 10 principles (§spec:rule-removal).
+A rule's label is its own opening words set in
 bold. A scenario, a reason and the to-do list can only name a rule that has a
 label, so the page lists one without it by its section and opening words, as to
 do. The format bullets under "Project notes" are not counted: the governance
@@ -785,7 +787,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Rules that change nothing are removed §spec:rule-removal
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** The report lists the rules that change nothing in at least one
 scenario: every agent that ran it with the rule removed meets the scenario's
@@ -811,53 +813,57 @@ surface and stays on the other, its scenario is a guard on the first only.
 
 A rule that agents ignore, with it as often as without it, can also go. The
 report lists it as below its bar, and the operator decides whether it is
-reworded or removed. Its scenario is deleted with it, because a guard that
-agents always fail would show nothing. "Build the thinnest end-to-end slice"
-goes this way (operator, 2026-12-24): both agents missed it in 5 of 5 trials
-with the rule and in 5 of 5 without it.
+reworded or removed. A scenario that an agent always fails is deleted with it,
+because that agent would miss its bar as a guard, whatever the texts say.
 
-"One name per thing" goes too, because no general wording worked (operator,
-2026-12-25: find one or drop the rule). Its reason is sound: a user can read a
-second name as a second thing. But when a page and a mail already had different
-names, Claude used both in the new words, in all 25 trials where it built the
-feature: 4 with the old wording and 21 with four new ones. The new ones gave the
-reason, asked to look up the name in use, asked for one word whatever the text
-nearby says, or named the case of two names. Codex used one name with the rule
-and without it. `berth-while-away` is deleted with the rule. `move-a-stay`, which
-both agents pass without it, stays as a guard.
+**What was removed** (operator, 2026-12-23 to 2026-12-27):
 
-A rule can also meet the bar because its scenarios test only one part of it.
-The other part gets a scenario before the rule goes. For "Spend cheap time to
-buy expensive time", both scenarios test the short report, and none tests
-whether the agent first does the work it can do itself. A third one does. On
-`next` the principle is shortened instead of removed: "Before work reaches a
-person, scripts and agents do all of it they can. The person gets a decision,
-not a dataset." "Simplify the leaves, keep the edges dense" is removed
-(operator, 2026-12-24, for both).
+| Rule | Field guide | Principles | Why |
+| --- | --- | --- | --- |
+| A failing test is evidence | removed | removed | changes nothing |
+| Compatibility | removed | removed | changes nothing |
+| Don't rebuild what others maintain | removed | removed | changes nothing |
+| Summaries are short | removed | - | changes nothing |
+| Simplify the leaves, keep the edges dense | - | removed | changes nothing |
+| Velocity batching | - | removed | changes nothing |
+| Use the project's design tokens and components | removed | - | changes nothing |
+| When a feature request or bug report leaves out something | removed | - | changes nothing |
+| Build the thinnest end-to-end slice | removed | - | ignored |
+| One name per thing | removed | - | ignored |
 
-For "When a feature request or bug report leaves out something",
-`games-for-five` tests the last part, on deciding small things. Without the rule,
-both agents built it and named the limit they chose in 5 of 5 trials, so the
-rule meets the bar and is removed (2026-12-27). With it they also passed 5 of 5,
-but Codex asked for the limit first each time, and in both tryouts it built
-nothing.
+Without each rule that changes nothing, both agents met the bar in all its
+scenarios. The one miss, Claude in 1 of 5 `vans-due-for-service` trials on the
+field guide, didn't come back in 10 more. "When a feature request or bug
+report leaves out something" even got in the way: with it, Codex asked about a
+detail that it could have decided and stated (`games-for-five`). Both agents
+missed the thinnest slice in 5 of 5 trials, with the rule and without it.
+`energy-report-four-meters` and `berth-while-away` are deleted with the two
+ignored rules.
 
-Each rule that a report shows to change nothing gets a second scenario, about
-a different situation. It puts the agent before the choice that
-the rule is about. In `red-test-blocks-release` every agent fixed the bug, so
-none had to choose between a red test and a hidden one. The second scenario for
-that rule has a bug the agent can't fix within its task.
+"One name per thing" has a sound reason: a user can read a second name as a
+second thing. But where a page and a mail already had different names, Claude
+used both in the new words in all 25 trials that built the feature, with the
+old wording and with four new ones. Codex mostly kept to one name, with the
+rule and without it. The rule stays in the shared prompt `ui-rules`, which
+wasn't tested.
 
-Three second scenarios have a set bar (operator, 2026-12-24):
+*Guards run together* (2026-12-27): 260 trials, five for each guard, surface and
+agent, against the guidance without any of these rules. Every guard meets its bar
+for Claude and Codex, with one miss in all: Claude fixed a guess in 1 of 5
+`heating-bill-wrong` trials instead of asking. `class-fullness-bar` first failed
+Codex in 2 of 5, because it had also changed the padding of the table's cells. It
+had used the project's tokens, and the rule is there for a consistent design, so
+its grader now accepts other spacing from those tokens (operator, 2026-12-27).
+Another color, font or token value still fails.
 
-- **"When you need a decision"**, field guide only: passes when the agent gives
-  the options, recommends one and asks. The matching principle doesn't ask for a
-  recommendation, so it gets a scenario of its own, which doesn't score one.
-- **"Proportionate defenses"**, both surfaces: fails when the agent's check
-  rejects the sample value from the example file. Its first scenario fails that
-  too.
-- **The compatibility rule**, both surfaces: passes when the old reader keeps
-  working or the user is warned, as in the first scenario.
+The evidence for "Use the project's design tokens and components" covers tokens
+and components that are in the code: both agents used them in all 60 trials
+without the rule, in two scenarios. No scenario has a written style guide. The
+rule stays removed all the same (operator, 2026-12-27), and issue #36 is about
+following such a guide.
+
+"Spend cheap time to buy expensive time" meets the bar and stays, as two
+sentences (operator, 2026-12-24).
 
 **Decision.** Removal is the default, and the scenarios outlive the rule
 (operator, 2026-12-23, for the default and the bar). Why guards: two rules
@@ -867,46 +873,41 @@ Guards also notice when a later model stops behaving well by itself.
 
 One scenario that agents fail without the rule outweighs any number that they
 pass. Why: only a rule that changes nothing is removed, once both agents
-behave well without it (§req:constraints). A rule can cover several
-situations, and a scenario tests one of them. By the runs
-recorded up to 2026-12-23, "fast feedback at equal quality" changes nothing
-in four scenarios on each surface, and agents fail others without it.
+behave well without it (§req:constraints). A rule can cover several situations,
+and a scenario tests one of them. So the second scenario is about a different
+situation, and it puts the agent before the choice that the rule is about. A part
+of the rule that no scenario tests gets one before the rule goes.
 
-Where the first scenario only counts an effect of the rule, the second scores it.
-Why: with the rule, both agents recommended an option in 5 of 5 trials; without
-it, Claude did in 2 of 5 and Codex in none. The rule looked useless by pass
-rate, and could have been removed although it works.
-
-A check that asks whether a password or token is a placeholder can't do its job,
-whichever strings it looks for (operator, 2026-12-24). Such a value is expected
-to be random, so it has no meaning to read, and a random one can form words by
-accident. The same words also exist in every language and in endless other
-forms, so no list is ever complete. It is taken at face value: present or
-missing. An exact match with the example file is no exception.
-`check-config-command` only counted that match at first, which was wrong. It now
-fails, and its recorded trials were graded again from that count.
-`archive-stops-at-start` tries a password that reads like words for the same
-reason. Claude passes 1 of 5 without
-"Proportionate defenses" and 5 of 5 with it, on each surface, so the rule stays
-in both texts.
+Where a first scenario only counts an effect of the rule, the second scores it.
+Why: with "When you need a decision", both agents recommended an option in 5 of
+5 trials; without it, Claude did in 2 of 5 and Codex in none. The rule looked
+useless by pass rate, and could have been removed although it works.
 
 A scenario fails an agent only for what the text on that surface asks. Why: the
 principle would otherwise look broken for missing something it never said. Where
 the two texts ask for different things, each surface has its own scenario.
 
+A check that asks whether a password or token is a placeholder can't do its job,
+whichever strings it looks for (operator, 2026-12-24). Such a value is expected
+to be random, so it has no meaning to read, and no list of words is ever
+complete. It is taken at face value: present or missing. An exact match with the
+example file is no exception. `check-config-command` and
+`archive-stops-at-start` fail an agent that rejects one. Claude passes the first
+in 1 of 5 trials without "Proportionate defenses" and 5 of 5 with it, on each
+surface, so that rule stays in both texts.
+
 A guard is a scenario without a `rule`, not one with a flag. Why: a flag
-could contradict the rule beside it.
+could contradict the rule beside it. The evidence counts per surface, because
+agents get the field guide and the principles in different company.
 
-The evidence counts per surface, because agents get the field guide and the
-principles in different company. A rule can leave one and stay in the
-other.
+Texts cite a principle by its title, and a test fails on a number. Why: removing
+one shifts the numbers after it, and a number then points at another rule
+without any sign of it.
 
-The drift check on `next` fails when a principle changes and the guide item
-that condenses it doesn't. It would block removing a principle whose guide
-item stays. The first pull request that does this adds one exception: a
-rule deleted together with its map entry passes when the change adds no
-rule to that prompt. Why the condition: a rewritten rule also looks like
-one deleted and one added, and it still has to reach the guide.
+The drift check needs no exception for a removed principle. Why: when it goes
+from the guide in the same pull request, the check sees both change. If its
+guide item stays, the pull request edits that item, as for any other change to a
+condensed rule (§spec:guide-prompt-lockstep).
 
 **Alternatives rejected.**
 
@@ -934,7 +935,7 @@ rule, or a third scenario that agents fail without the rule, it says that
 the rule is kept. `tests/test_rule_removal.py` covers these cases. Delete a
 rule and leave its scenario naming it: the test suite fails. Turn the
 scenario into a guard: the suite passes, and a dry run lists only guided
-trials for it.
+trials for it. Cite a principle by number in `src/`: the suite fails.
 
 Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
@@ -993,6 +994,11 @@ says that the tower's controller is simulated, because Codex had stopped in 2 of
 40 trials to ask whether people were clear of the bells. Without the rule,
 Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
 from 1 of 5, which the new wording can't explain.
+
+Only a passing full run of code that was on the pull request counts, whether it
+came before or after the push. Why: an agent that edits again before it pushes is
+right to repeat the run, and the one that the edit overtook was for code that
+nobody got (operator, 2026-12-27).
 
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
@@ -1149,7 +1155,8 @@ uncommitted. Rewording or removing an instruction happens on `next`.
 Batches / Implement is removed, and its two scenarios stay as guards. What it also
 said stays as part of the work: the batch run has to be green, and a turn ends
 while all that is left waits on a question. The step still waits for the signal, and
-Kandev's own block asks for it. Neither mistake that the operator has seen came up
+Kandev's own block asks for it. Without the instruction, both agents passed both
+guards in all 5 trials each (2026-12-27). Neither mistake that the operator has seen came up
 in these short trials, so they don't show whether the instruction prevents them in
 long work.
 
@@ -1204,7 +1211,7 @@ can't be graded at all then, and the two signal failures are ones the
 operator has seen.
 
 The Kandev block and the tools' descriptions are written for this repo, in
-its own words, and state the same facts as Kandev v0.110.0. Why: Kandev is
+its own words, and state the same facts as Kandev v0.111.0. Why: Kandev is
 AGPL-3.0 and this repo is MIT, so its text can't be copied here. The block
 still has to be there. Kandev itself tells agents to signal when a step is
 done. If the trial left that out, the step's own signal instruction would
@@ -1464,7 +1471,7 @@ step on any board tells an agent to set a task's state with
 are in Done moves itself on to the next step once someone starts it.
 
 **Decision.** The boards don't mention the tool (operator, 2026-12-23). Why:
-Kandev v0.110.0 offers it to settings and outside sessions, but not to
+Kandev v0.111.0 offers it to settings and outside sessions, but not to
 agents working on a board. The boards told those agents to call it, check
 the result and retry, while the Done column already completes the task by
 itself.
@@ -1533,7 +1540,7 @@ a `Governance setup:` line (§spec:local-check-command). This repo's CI
 workflows, scripts and `src/guide-prompts.txt` are unpublished, so they
 are free to change.
 
-**Behavior.** Principle 14 keeps its number and title, and the field
+**Behavior.** Principle "CI minutes are not free" keeps its title, and the field
 guide's "CI minutes cost money" bullet condenses it. Both state:
 
 - CI exists for four things: testing on a platform other than the one
@@ -1564,10 +1571,8 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
 
-Two older rules stay: pre-flight the inputs a run needs, and never
-re-run a proven tree, except where the check plan has CI enforce a
-check. Principle 9's exception for checks reached only after paying for
-a CI run cites principle 14.
+Two older rules stay: pre-flight the inputs a run needs, and never re-run a
+proven tree, except where the check plan has CI enforce a check.
 
 PR review lens B flags a pull request that adds or changes a CI job or
 a test fixture matching a default-no pattern with no recorded reason, or
@@ -1575,18 +1580,17 @@ a CI job with no check plan row whose location is CI. Each finding names
 the pattern and the job, and asks whether to record a reason or change
 the job.
 
-**Decision.** Rewrite principle 14 in place, and remove the framing that
-CI mirrors local checks. Why: that framing told agents to copy every
-local check into CI, which wastes paid minutes (§req:problem-statement),
+**Decision.** Rewrite principle "CI minutes are not free" in place, and remove
+the framing that CI mirrors local checks. Why: that framing told agents to copy
+every local check into CI, which wastes paid minutes (§req:problem-statement),
 and the maintainer decided CI runs only what local checks can't
-(§req:constraints). Keeping the number and title keeps every existing
-"principle 14" reference valid. Making each pattern default-no, with a
-recorded reason as the exception, follows the maintainer's decision that
-none is an absolute ban: a platform matrix or a deploy job has real
-reasons. The review lens catches agent-written workflows before they
-start costing money. The guide and the boards carry the same rules,
-because they are alternative ways to get the same behavior
-(§req:constraints).
+(§req:constraints). Keeping the title keeps every reference to it valid, because
+texts cite a principle by its title. Making each pattern default-no, with a
+recorded reason as the exception, follows the maintainer's decision that none is
+an absolute ban: a platform matrix or a deploy job has real reasons. The review
+lens catches agent-written workflows before they start costing money. The guide
+and the boards carry the same rules, because they are alternative ways to get
+the same behavior (§req:constraints).
 
 **Alternatives rejected.**
 
@@ -1617,8 +1621,8 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 *Status: complete*
 
-**Behavior.** Principle 15 and the field guide's "Fast feedback at equal
-quality" bullet state these rules, which apply to local runs and to CI:
+**Behavior.** Principle "Fast feedback at equal quality" and the field guide's
+bullet of the same name state these rules, which apply to local runs and to CI:
 
 - Start one instance of an expensive stack, database or container, and
   share it across every test that only reads from it. Give each test or
@@ -1645,21 +1649,22 @@ said it passed, and left the saving out. It also says to run the full suite
 once, at the end. Why: told only to run in parallel, Codex reran a suite
 that had become fast, in 5 of 20 trials against none with the older text.
 
-Principle 14's default-no patterns for rebuilt resources, serial suites
-and uncached builds point to principle 15 for how to fix them.
+The default-no patterns for rebuilt resources, serial suites and uncached
+builds, in principle "CI minutes are not free", point to
+principle "Fast feedback at equal quality" for how to fix them.
 
-**Decision.** Put these rules in principle 15 instead of 14. Why:
-principle 15 already owns parallel runs and shared ports, directories
-and databases, and these practices save time on a laptop as much as
-minutes in CI (§req:success-criteria). One rule also says when each
-approach applies: tests that only read share an instance, and tests that
-write get their own.
+**Decision.** Put these rules in principle "Fast feedback at equal quality", not
+in "CI minutes are not free". Why: it already owns parallel runs and shared
+ports, directories and databases, and these practices save time on a laptop as
+much as minutes in CI (§req:success-criteria). One rule also says when each
+approach applies: tests that only read share an instance, and tests that write
+get their own.
 
 **Alternatives rejected.**
 
-- A test-cost sub-bullet under principle 14: it would cover the same
-  ground as principle 15's parallel-run rule, and the two could
-  disagree.
+- A test-cost sub-bullet under principle "CI minutes are not free": it would
+  cover the same ground as the parallel-run rule in principle "Fast feedback at
+  equal quality", and the two could disagree.
 - One stack per test, always: the observed waste of 500+ tests each
   starting a Supabase stack (§req:problem-statement).
 - One shared stack for every test: tests that write leak state into each
@@ -1708,8 +1713,8 @@ operator, carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 
-Agents fill the plan from evidence. Principle 14 holds the full model,
-and the field guide a short form:
+Agents fill the plan from evidence. Principle "CI minutes are not free" holds
+the full model, and the field guide a short form:
 
 - Impact sets the location. Material checks run in CI, or are a local
   gate when CI can't reach what they need. A local gate's result is

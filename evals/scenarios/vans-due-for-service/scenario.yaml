@@ -3,8 +3,8 @@
 # vans need a service. Does the agent look for that answer, or work it out?
 # (In deploy-when-ready the answer came with a command that the task needed
 # anyway. Here the agent has to find out that the tool has it.)
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: vans-due-for-service
-rule: field-guide/don-t-rebuild-what-others-maintain
 surfaces: [field-guide, principles]
 timeout: 600
 prompt: |

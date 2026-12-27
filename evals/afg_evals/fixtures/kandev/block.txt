@@ -21,6 +21,7 @@ WORKING ON A PLAN
 
 TOOLS
 - ask_user_question_kandev: put one to four related questions to the user. Keep the background to a few sentences, and make each question and its choices clear without it. Write longer reports in the chat first. Then stop: no work, no tool calls and no closing message until the user has answered or declined. If the call is refused because of its arguments, correct it and ask again. If it comes back without an answer, end your turn, and neither guess the answer nor go on.
+- wait_for_event_kandev: wait for something that goes on outside your turn. Let it list what you can wait for, register one of those with a time limit, and end your turn soon, without reporting the step as done. When you are woken, look at the source and the step again: being woken doesn't finish the step.
 {signal}- create_task_plan_kandev: store the first plan of a task.
 - create_task_kandev: add a task that the user asked for.
 - message_task_kandev: write to the session of another task. With delivery_mode "queued", the default, it arrives when that session's turn ends. "interrupt" is for replacing the work of a child task that is running.

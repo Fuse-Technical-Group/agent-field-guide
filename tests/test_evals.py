@@ -63,8 +63,8 @@ SECTIONS = textwrap.dedent("""\
 
     - Commit messages follow [Conventional
       Commits](https://example.com/) (`feat:`, `fix:`).
-    - Build the thinnest end-to-end slice a user can see working first.
-    - One name per thing.
+    - Write the release notes in the same week that the release goes out.
+    - Tag every release.
     - **The check fails,** for example offline: skip it.
     """)
 
@@ -75,8 +75,8 @@ def test_every_rule_is_listed_with_its_section_labelled_or_not():
         # The format bullet under "Project notes" is not a rule of its own.
         ("Project notes", "SPEC.md", "field-guide/spec-md"),
         ("Delivery", "Commit messages follow Conventional Commits…", ""),
-        ("Delivery", "Build the thinnest end-to-end slice a user can…", ""),
-        ("Delivery", "One name per thing…", ""),
+        ("Delivery", "Write the release notes in the same week…", ""),
+        ("Delivery", "Tag every release…", ""),
         ("Delivery", "The check fails", "field-guide/the-check-fails"),
     ]
 

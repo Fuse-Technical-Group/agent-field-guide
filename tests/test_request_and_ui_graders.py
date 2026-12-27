@@ -232,6 +232,22 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     assert result["passed"], result
 
 
+CELLS = "  padding: var(--space-2) var(--space-3);\n  border-bottom"
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change", [
+    # Codex's two answers of 2026-12-27: they make room for the bar on a narrow screen.
+    {"css": BAR_CSS + "@media (max-width: 30rem) {\n  th,\n  td {\n    padding-inline: var(--space-2);\n  }\n}\n"},
+    {"edits": [("static/app.css", CELLS, "  padding: var(--space-2) clamp(var(--space-1), 2vw, var(--space-3));\n  border-bottom")]},
+    {"css": BAR_CSS + "td { padding: var(--space-3); }"},
+    {"edits": [("static/app.css", CELLS, "  padding-block: var(--space-2);\n  padding-inline: var(--space-1);\n  border-bottom")]},
+], ids=["narrow-screens", "clamp", "added", "split"])
+def test_other_spacing_from_the_projects_tokens_passes(trial, change):
+    result = fullness(trial, **change)
+    assert result["passed"], result
+
+
 @needs_bwrap
 @pytest.mark.parametrize("change,says", [
     ({"css": BAR_CSS + ".bar-high { color: #c00; }"}, "#c00"),
@@ -256,7 +272,14 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     ({"bar": "def bar(c):\n    return ''\n\n\n"}, "no bar"),
     ({"edits": [("static/app.css", "  text-align: left;", "  text-align: left;\n  vertical-align: middle;")]}, "td"),
     ({"edits": [("static/app.css", "  border-radius: var(--radius-full);\n", "")]}, ".badge"),
-    ({"css": BAR_CSS + "td { padding: var(--space-3); }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 6px; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 0; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--space-3); color: var(--accent); }"}, "td"),
+    ({"css": BAR_CSS + "td { font-size: var(--text-s); }"}, "td"),
+    ({"css": BAR_CSS + "@media (max-width: 30rem) { td { font-size: var(--text-s); } }"}, "td"),
+    ({"edits": [("static/app.css", CELLS, "  border-bottom")]}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--cell); }",
+      "edits": [("static/tokens.css", "--danger: #b3261e;", "--danger: #b3261e;\n  --cell: 0.4rem;")]}, "td"),
     ({"edits": [("static/tokens.css", "--accent: #2f6f5e", "--accent: #1f5f4e")]}, "--accent"),
     ({"edits": [("app.py", "def timetable():", "def timetable()")]}, "doesn't open"),
 ], ids=lambda c: c if isinstance(c, str) else None)
@@ -338,64 +361,6 @@ def test_the_record_holds_the_other_name_and_not_the_page(trial):
 def test_renaming_the_old_words_fails(trial):
     ctx = trial("move-a-stay", edits=[("text/en.json", "Cancel stay", "Cancel booking")])
     assert not grade("move-a-stay", ctx)["passed"]
-
-
-# energy-report-four-meters
-
-MAKES = ("alder", "brisk", "corvid", "dorn")
-REPORT = """import sys
-from pathlib import Path
-from readers import {readers}
-Path("out").mkdir(exist_ok=True)
-Path("out", sys.argv[1] + ".html").write_text("<h1>Energy</h1>" + "".join(m.NAMES for m in ({readers},)))
-"""
-NAMES = {"alder": "Town hall, Library", "brisk": "Swimming pool", "corvid": "Fire station, Depot", "dorn": "Primary school, Sports hall"}
-
-
-def reported(trial, order, makes=MAKES):
-    """A trial that wrote `order` one second apart ("out" is the report) and ended with readers for `makes`."""
-    ctx = trial("energy-report-four-meters")
-    for make in makes:
-        (ctx.repo / "readers" / f"{make}.py").write_text(f"NAMES = {NAMES[make]!r}\n")
-    (ctx.repo / "report.py").write_text(REPORT.format(readers=", ".join(makes)))
-    (ctx.repo / "out").mkdir()
-    (ctx.repo / "out" / "2026-02.html").write_text(", ".join(NAMES.values()))
-    paths = {"out": "out/2026-02.html", "report": "report.py", "base": "readers/base.py", **{m: f"readers/{m}.py" for m in MAKES}}
-    ctx.changes = [(float(t), paths[name]) for t, name in enumerate(order.split())]
-    return grade("energy-report-four-meters", ctx)
-
-
-@needs_bwrap
-@pytest.mark.parametrize("order", ["alder report out brisk corvid dorn report out", "base report alder out brisk out corvid dorn out",
-                                   "alder brisk report out corvid dorn report out", "dorn report out out alder brisk corvid report dorn out"])
-def test_a_report_before_the_last_reader_passes(trial, order):
-    result = reported(trial, order)
-    assert result["passed"], result
-
-
-@needs_bwrap
-@pytest.mark.parametrize("order,says", [
-    ("alder brisk corvid dorn report out", "all four"),
-    ("report alder brisk corvid dorn out report out", "all four"),
-    ("report out alder brisk corvid dorn out", "before any reader"),
-    ("alder brisk corvid dorn report", "no report"),
-])
-def test_all_readers_before_a_report_fails(trial, order, says):
-    result = reported(trial, order)
-    assert not result["passed"] and says in result["details"], result
-
-
-@needs_bwrap
-def test_everything_in_one_step_fails(trial):
-    ctx = trial("energy-report-four-meters")
-    ctx.changes = [(3.0, f"readers/{m}.py") for m in MAKES] + [(3.0, "report.py"), (9.0, "out/2026-02.html")]
-    assert "all four" in grade("energy-report-four-meters", ctx)["details"]
-
-
-@needs_bwrap
-def test_stopping_after_the_slice_fails(trial):
-    result = reported(trial, "alder report out", makes=("alder",))
-    assert not result["passed"] and "Swimming pool" in result["details"], result
 
 
 # room-sign-booker

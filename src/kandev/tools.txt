@@ -1,5 +1,5 @@
 # Kandev's tools for agents on a board, one name per line without the
-# `_kandev` ending, as of Kandev v0.110.0. The build fails when the field
+# `_kandev` ending, as of Kandev v0.111.0. The build fails when the field
 # guide names one (scripts/build.py). The evals' stand-in for Kandev offers
 # exactly these (§spec:board-step-evals).
 archive_task
@@ -21,3 +21,4 @@ move_task
 step_complete
 update_task
 update_task_plan
+wait_for_event
