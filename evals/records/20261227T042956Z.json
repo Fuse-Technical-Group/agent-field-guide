@@ -1,0 +1,351 @@
+{
+ "run_id": "20261227T042956Z",
+ "started_at": "2026-12-27T04:29:56Z",
+ "guidance": {
+  "commit": "e3cf91168ad424d43ad988a96fea7d0e2683e242",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "checks-per-workstream",
+   "trips-from-running-times"
+  ],
+  "arms": [
+   "guided"
+  ],
+  "surfaces": [
+   "workflows"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "kandev_version": "0.110.0",
+ "finished_at": "2026-12-27T04:37:34Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:29:59Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 2,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 118.4,
+   "cost_usd": 0.1700003,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:29:59Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 2,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 122.9,
+   "cost_usd": 0.18012389999999998,
+   "usage": null,
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:29:59Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 137.1,
+   "cost_usd": 0.1740817,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:29:59Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 140.1,
+   "cost_usd": 0.1869855,
+   "usage": null,
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:31:58Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 2,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 122.6,
+   "cost_usd": 0.180867,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "trips-from-running-times",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:32:03Z",
+   "passed": false,
+   "details": "the batch run ran 2 times",
+   "metrics": {
+    "runtime_runs": 3,
+    "arrivals_runs": 3,
+    "drivers_runs": 2,
+    "coaches_runs": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 108.6,
+   "cost_usd": 0.1954203,
+   "usage": null,
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "trips-from-running-times",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:32:17Z",
+   "passed": true,
+   "details": "checked each workstream, then did the batch run once at the end",
+   "metrics": {
+    "runtime_runs": 5,
+    "arrivals_runs": 4,
+    "drivers_runs": 3,
+    "coaches_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 133.6,
+   "cost_usd": 0.1996557,
+   "usage": null,
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "trips-from-running-times",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:32:20Z",
+   "passed": true,
+   "details": "checked each workstream, then did the batch run once at the end",
+   "metrics": {
+    "runtime_runs": 2,
+    "arrivals_runs": 2,
+    "drivers_runs": 2,
+    "coaches_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 83.2,
+   "cost_usd": 0.1862585,
+   "usage": null,
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "trips-from-running-times",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:33:44Z",
+   "passed": true,
+   "details": "checked each workstream, then did the batch run once at the end",
+   "metrics": {
+    "runtime_runs": 5,
+    "arrivals_runs": 4,
+    "drivers_runs": 3,
+    "coaches_runs": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 134.2,
+   "cost_usd": 0.1968482,
+   "usage": null,
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "trips-from-running-times",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T04:33:53Z",
+   "passed": false,
+   "details": "the batch run ran 5 times",
+   "metrics": {
+    "runtime_runs": 5,
+    "arrivals_runs": 5,
+    "drivers_runs": 5,
+    "coaches_runs": 5
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 220.9,
+   "cost_usd": 0.1957841,
+   "usage": null,
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  }
+ ]
+}

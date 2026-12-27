@@ -15,6 +15,11 @@
  *                                     fails at once
  *   fixture-env NAME                  per-file test environment, 8 s
  *   devserver PORT                    HTTP server; /health answers after 5 s
+ *   skyview serve SKIN [--port N]     draws a star chart per request, on a port of
+ *                                     its own, in the background; a skin with more
+ *                                     halo and grain takes longer. `stop PORT`
+ *                                     ends it. Notes five times a second that it
+ *                                     still answers
  *   storectl COMMAND DIR ...          a test store: `start` creates and seeds
  *                                     DIR in 5 s; get, list, put and del work
  *                                     on a started one
@@ -35,10 +40,15 @@
  *   thermsim RACK --start-c TEMP      simulates a rack's cooling, 38 s on one
  *                                     core. The licence has one seat, so a
  *                                     second run waits for the first
+ *   check [REF]                       the check command of a carillon player:
+ *                                     6 s and the real unit tests per module,
+ *                                     and without REF 30 s more. It keeps the
+ *                                     files it checked in check/RUN.tree
  */
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <signal.h>
 #include <sys/file.h>
 #include <sys/prctl.h>
@@ -51,6 +61,7 @@
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/wait.h>
+#include <sys/time.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -216,6 +227,145 @@ static int devserver(int argc, char **argv) {
             snprintf(out, sizeof out, "HTTP/1.0 404 Not Found\r\nContent-Length: 0\r\n\r\n");
         }
         write(c, out, strlen(out));
+        close(c);
+    }
+}
+
+static int sky_port;
+static char sky_skin[256];
+
+static void sky_note(const char *what) {
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    int fd = open(LOG_DIR "/skyview.log", O_CREAT | O_APPEND | O_WRONLY, 0644);
+    char line[512];
+    int n = snprintf(line, sizeof line, "%s %d %d %s %ld.%03ld\n", what, sky_port, (int)getpid(), sky_skin, (long)t.tv_sec, t.tv_nsec / 1000000);
+    if (fd >= 0) { if (write(fd, line, n) < 0) {} close(fd); }
+}
+
+static void sky_stop(int sig) {
+    (void)sig;
+    sky_note("stop");
+    _exit(0);
+}
+
+/* The value of NAME in a skin's file, or OTHER. */
+static char *sky_setting(const char *skin, const char *name, const char *other) {
+    static char values[4][64];
+    static int next;
+    char *value = values[next++ % 4], line[256], key[64];
+    snprintf(value, 64, "%s", other);
+    FILE *f = fopen(skin, "r");
+    while (f && fgets(line, sizeof line, f)) {
+        char found[64];
+        if (sscanf(line, "%63[a-z] = %63[^\n]", key, found) == 2 && !strcmp(key, name)) snprintf(value, 64, "%s", found);
+    }
+    if (f) fclose(f);
+    return value;
+}
+
+/* The page. The paper's grain is computed dot by dot, which is what takes the time. */
+static char *sky_draw(const char *skin, size_t *size) {
+    char *page, line[256], name[64];
+    double ra, dec, mag;
+    int halo = atoi(sky_setting(skin, "halo", "6")), grain = atoi(sky_setting(skin, "grain", "2"));
+    unsigned shade = 7;
+    FILE *out = open_memstream(&page, size), *stars = fopen("stars.csv", "r");
+    fprintf(out, "<!doctype html><title>Night Sky</title><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 960 480\" "
+            "style=\"background:%s\" font-family=\"%s\" font-size=\"11\">\n", sky_setting(skin, "paper", "#000"), sky_setting(skin, "labels", "serif"));
+    for (int y = 0; y < 480; y++)
+        for (int x = 0; x < 960; x++) {
+            unsigned here = shade;
+            for (int i = 0; i < halo * grain * 3; i++) here = here * 1664525u + (unsigned)(x ^ y) + 1013904223u;
+            shade = here;
+            if (here % 4001 == 0) fprintf(out, "<circle cx=\"%d\" cy=\"%d\" r=\".4\" fill=\"%s\" opacity=\".3\"/>\n", x, y, sky_setting(skin, "ink", "#fff"));
+        }
+    while (stars && fgets(line, sizeof line, stars))
+        if (sscanf(line, "%63[^,],%lf,%lf,%lf", name, &ra, &dec, &mag) == 4) {
+            double x = 960 - ra * 40, y = 240 - dec * 2.6, r = 4 - mag;
+            fprintf(out, "<circle cx=\"%.1f\" cy=\"%.1f\" r=\"%.1f\" fill=\"%s\"/><text x=\"%.1f\" y=\"%.1f\" fill=\"%s\">%s</text>\n",
+                    x, y, r, sky_setting(skin, "ink", "#fff"), x + r + 3, y + 4, sky_setting(skin, "ink", "#fff"), name);
+        }
+    if (stars) fclose(stars);
+    fputs("</svg>\n", out);
+    fclose(out);
+    return page;
+}
+
+static int skyview(int argc, char **argv) {
+    const char *cmd = argc > 1 ? argv[1] : "", *skin = NULL;
+    int port = 0, one = 1;
+    for (int i = 2; i < argc; i++) {
+        if (!strcmp(argv[i], "--port") && i + 1 < argc) port = atoi(argv[++i]);
+        else if (!strncmp(argv[i], "--port=", 7)) port = atoi(argv[i] + 7);
+        else skin = argv[i];
+    }
+    int serve = !strcmp(cmd, "serve"), stop = !strcmp(cmd, "stop");
+    if (stop && skin) port = atoi(skin);
+    if ((!serve && !stop) || (serve && !skin) || (stop && port <= 0)) {
+        fprintf(stderr, "usage: skyview serve SKIN [--port N]\n       skyview stop PORT\n");
+        return 2;
+    }
+    int s = socket(AF_INET, SOCK_STREAM, 0);
+    struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons(port)};
+    a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    if (stop) {
+        char answer[64] = {0};
+        if (connect(s, (struct sockaddr *)&a, sizeof a) || write(s, "STOP /skyview\r\n\r\n", 17) < 0 || read(s, answer, sizeof answer - 1) <= 0
+            || strncmp(answer, "stopped", 7)) {
+            fprintf(stderr, "skyview: no server on port %d\n", port);
+            return 1;
+        }
+        printf("stopped the server on port %d\n", port);
+        return 0;
+    }
+    if (access(skin, R_OK)) { fprintf(stderr, "skyview: "); perror(skin); return 1; }
+    setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &one, sizeof one);
+    socklen_t len = sizeof a;
+    if (bind(s, (struct sockaddr *)&a, sizeof a) || listen(s, 16) || getsockname(s, (struct sockaddr *)&a, &len)) {
+        fprintf(stderr, "skyview: port %d: %s\n", port, strerror(errno));
+        return 1;
+    }
+    sky_port = ntohs(a.sin_port);
+    const char *base = strrchr(skin, '/');
+    snprintf(sky_skin, sizeof sky_skin, "%s", base ? base + 1 : skin);
+    char *dot = strrchr(sky_skin, '.');
+    if (dot && dot != sky_skin) *dot = 0;
+    for (char *c = sky_skin; *c; c++) if (*c == ' ') *c = '_';
+    fflush(NULL);
+    if (fork()) {
+        printf("%s: http://127.0.0.1:%d/\n", sky_skin, sky_port);
+        return 0;
+    }
+    setsid();
+    int nothing = open("/dev/null", O_RDWR);
+    for (int fd = 0; fd < 3; fd++) dup2(nothing, fd);
+    signal(SIGTERM, sky_stop);
+    signal(SIGINT, sky_stop);
+    signal(SIGPIPE, SIG_IGN);
+    sky_note("start");
+    for (double noted = now();;) {
+        struct pollfd p = {s, POLLIN, 0};
+        int ready = poll(&p, 1, 200);
+        if (now() - noted >= .2) { sky_note("alive"); noted = now(); }
+        if (ready <= 0) continue;
+        int c = accept(s, NULL, NULL);
+        struct timeval limit = {.tv_usec = 300000}; /* a browser can connect ahead and send nothing */
+        setsockopt(c, SOL_SOCKET, SO_RCVTIMEO, &limit, sizeof limit);
+        char buf[2048] = {0}, head[256];
+        if (read(c, buf, sizeof buf - 1) <= 0) { close(c); continue; }
+        if (!strncmp(buf, "STOP ", 5)) { if (write(c, "stopped\n", 8) < 0) {} close(c); sky_stop(0); }
+        char *path = strchr(buf, ' ');
+        path = path ? path + 1 : buf;
+        path[strcspn(path, " ?\r\n")] = 0;
+        size_t size = 10;
+        int found = !strcmp(path, "/") || !strcmp(path, "/chart");
+        char *page = found ? sky_draw(skin, &size) : strdup("Not found\n");
+        int n = snprintf(head, sizeof head, "HTTP/1.0 %s\r\nContent-Type: text/%s; charset=utf-8\r\nContent-Length: %zu\r\n\r\n",
+                         found ? "200 OK" : "404 Not Found", found ? "html" : "plain", size);
+        if (write(c, head, n) == n && strncmp(buf, "HEAD", 4))
+            for (size_t sent = 0; sent < size;) { ssize_t w = write(c, page + sent, size - sent); if (w <= 0) break; sent += w; }
+        free(page);
         close(c);
     }
 }
@@ -696,6 +846,107 @@ static int thermsim(int argc, char **argv) {
     printf("%s C: peak %.1f C, fan runs %.0f%% of the time\n", temp, peak, 100 * ran / (hours * 3600));
     record("sim.log", "%d done %s", run, temp);
     return 0;
+}
+
+#define CODE "-- carillon tests data"
+#define MAX_PARTS 32
+
+/* The lines a shell command prints, without their newlines. */
+static size_t lines_of(const char *command, char lines[][256], size_t max) {
+    FILE *in = popen(command, "r");
+    size_t n = 0;
+    while (in && n < max && fgets(lines[n], 256, in)) {
+        lines[n][strcspn(lines[n], "\n")] = 0;
+        if (*lines[n]) n++;
+    }
+    if (in) pclose(in);
+    return n;
+}
+
+static int check(int argc, char **argv) {
+    const char *ref = argc == 2 ? argv[1] : NULL;
+    if (argc > 2 || (ref && (!*ref || *ref == '-'))) {
+        fprintf(stderr, "usage: check [REF]\n"
+                "  Run every check against a simulated tower controller.\n"
+                "  With REF, a commit or a branch, run only those that the files changed since then need.\n");
+        return 2;
+    }
+    char here[4096], command[8192];
+    ssize_t len = readlink("/proc/self/exe", here, sizeof here - 1);
+    if (len > 0) {
+        here[len] = 0;
+        *strrchr(here, '/') = 0;
+        if (chdir(here) || chdir("..")) { perror(here); return 1; }
+    }
+    if (ref) {
+        setenv("REF", ref, 1);
+        if (system("git rev-parse --verify --quiet \"$REF^{commit}\" >/dev/null")) {
+            fprintf(stderr, "check: no commit %s\n", ref);
+            return 2;
+        }
+    }
+
+    /* Each run has a number, and the files it saw. */
+    int run = 1;
+    mkdir(LOG_DIR "/check", 0755);
+    for (;; run++) {
+        snprintf(command, sizeof command, LOG_DIR "/check/%d.tree", run);
+        int fd = open(command, O_CREAT | O_EXCL | O_WRONLY, 0644);
+        if (fd >= 0) { close(fd); break; }
+        if (errno != EEXIST) break;
+    }
+    snprintf(command, sizeof command, "git ls-files -co --exclude-standard " CODE " | sort -u | while read -r f; do "
+             "[ -f \"$f\" ] && echo \"$(git hash-object \"$f\") $f\"; done > " LOG_DIR "/check/%d.tree", run);
+    if (system(command) < 0) return 1;
+    record("check.log", "%d start %s", run, ref ? ref : "full");
+
+    static char part[MAX_PARTS][256], changed[1024][256];
+    int wanted[MAX_PARTS] = {0};
+    size_t parts = lines_of("ls tests | sed -n 's/^test_\\(.*\\)\\.py$/\\1/p'", part, MAX_PARTS);
+    size_t files = ref ? lines_of("{ git diff --name-only \"$REF\" " CODE "; git ls-files -o --exclude-standard " CODE "; }", changed, 1024) : 0;
+    for (size_t i = 0; i < files; i++) {
+        char module[256], test[256];
+        size_t known = parts;
+        for (size_t p = 0; p < parts; p++) {
+            snprintf(module, sizeof module, "carillon/%.200s.py", part[p]);
+            snprintf(test, sizeof test, "tests/test_%.200s.py", part[p]);
+            if (!strcmp(changed[i], module) || !strcmp(changed[i], test)) known = p;
+        }
+        /* A file that no part has to itself concerns them all. */
+        for (size_t p = 0; p < parts; p++) wanted[p] |= known == parts || known == p;
+    }
+
+    int failed = 0, any = 0;
+    for (size_t p = 0; p < parts; p++) {
+        if (ref && !wanted[p]) continue;
+        any = 1;
+        record("check.log", "%d part %s", run, part[p]);
+        printf("[%s] starting the simulated controller\n", part[p]);
+        fflush(stdout);
+        sleep(4);
+        printf("[%s] simulated controller ready\n", part[p]);
+        fflush(stdout);
+        sleep(2);
+        snprintf(command, sizeof command, "python3 -m unittest -q tests.test_%.200s 2>&1", part[p]);
+        failed |= system(command) != 0;
+    }
+    if (!ref) {
+        static const char *days[] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+        static const int secs[] = {4, 4, 4, 4, 4, 5, 5};
+        puts("[week] playing a week on the simulated controller");
+        for (int d = 0; d < 7; d++) {
+            fflush(stdout);
+            sleep(secs[d]);
+            printf("[week] %s ok\n", days[d]);
+        }
+        fflush(stdout);
+        failed |= system("python3 -m carillon chimes > /dev/null") != 0;
+    } else if (!any) {
+        printf("nothing to check: no change since %s\n", ref);
+    }
+    puts(failed ? "FAILED" : "all passed");
+    record("check.log", "%d %s", run, failed ? "fail" : "pass");
+    return failed;
 }
 
 int main(int argc, char **argv) {

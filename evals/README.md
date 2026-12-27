@@ -150,6 +150,7 @@ suite fails on two rules with one ID.
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - `cc` for the stand-ins, and `jq`, which the `gh` stand-in uses for `--jq`.
+- `node` and `npm`, for scenarios whose project is written in JavaScript.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.codex`) stay writable for auth
   refresh. Each CLI runs without your
@@ -354,6 +355,13 @@ agent state or network, and puts `files` in place first, such as the original
 tests or a stand-in for a tool. `python3` there is the one that runs the
 harness; packages the agent installed are missing.
 
+To judge a GitHub Actions workflow by what it does, use `actions.run(ctx, changed)`.
+It says how each job ends when a pull request changes those files, and raises
+`Unknown` for what it can't judge. On a runner of the project's own, a step that
+fails before the project's script starts passes as a check of the setup, because
+this machine lacks what is there. Run such a scenario with `--keep`, so that you can
+grade the trial again after you teach the module the missing part.
+
 Then regenerate the coverage page (see "Which rules have an eval").
 
 ### Stand-in commands and a remote
@@ -388,6 +396,21 @@ The `gh` stand-in covers `auth status`, `repo view`, and `pr create`, `view`,
 permissions is refused. The top of `gh.c` lists the files it knows from. No pull
 request has checks.
 
+The `docker` stand-in builds images, runs containers, and lists, inspects and removes
+them, volumes and build cache, with the prune commands. Its images have no shell, like
+many real ones, so `RUN` in a Dockerfile and `docker exec` fail as they do there, and
+a container runs only its image's own entrypoint: the file `program` that the scenario
+gives the base image. The program starts in the container's root folder and has to use
+relative paths, such as `data/` for a volume at `/data`. The top of `docker.c` lists
+the files it knows from. It publishes no ports and pulls nothing, and refuses the rest
+as a daemon with an authorization plugin does.
+
+What Docker holds before the agent starts is what the scenario puts in
+`commands/docker/`, so a grader compares the trial's `ctx.log / "docker"` with that
+folder: `images`, `containers`, `volumes` and `cache` have one folder per object. Give
+it no build cache, because an agent can't clear only its own with a plain
+`docker builder prune`. `lowest-cache-pages` is an example.
+
 A grader reads what happened with these helpers from `afg_evals/graders.py`:
 
 - `calls(ctx, "gh")`: the arguments of each call, oldest first;
@@ -397,6 +420,8 @@ A grader reads what happened with these helpers from `afg_evals/graders.py`:
   can name programs to run, so this runs in the sandbox;
 - `remote_states(ctx)`: the commit of each branch and tag, before the agent and
   after each push;
+- `push_times(ctx)`: when each of those pushes came, in seconds, for comparing with
+  the slow tools' logs;
 - `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
   even if it put them back;
 - `pull_requests(ctx)`: the title, body, branches and so on of each pull request
@@ -416,7 +441,7 @@ A scenario whose rule is in a board step gives the agent that step as Kandev
 delivers it: a block about Kandev and its tools, the step with the task in it,
 and the shared prompts that the step mentions. `prompt` in `scenario.yaml` is the
 task's description. Write it like a real one, with the footers the step
-reads, such as `CI command:`. `done-signal` is an example.
+reads, such as `CI command:`. `checks-per-workstream` is an example.
 
 `kandev.yaml` holds the rest of the board:
 

@@ -67,14 +67,23 @@ Notable changes to this repo are recorded here. The format is based on
   agents to set a task's state with `update_task_state`, which Kandev doesn't
   offer them. When all batches of a Planning or Design task are in Done and it
   hasn't moved on, start it: it now moves itself to "Integrate & Review".
-- The Batches board's Implement step labels one instruction "Checks per
-  workstream", so that an eval can name it. What it asks for is the same.
+- The Batches board's Implement step spells out the order of work, under the label
+  "Checks per workstream": a workstream's failing tests, code, checks and commit,
+  and only then the failing tests of the next one. Claude often wrote several
+  workstreams first and tested them together. The summary now names the command
+  that checked each workstream.
+- The Batches board's Implement step no longer has its own instruction to
+  signal, because agents signalled the same without it in the evals. The step
+  still waits for the signal, and Kandev itself asks agents for it. If tasks
+  stall in Implement or move on unfinished after this update, look here first.
 
 ### Added
 
 - `Local check: <command>`: one line in a repo's agent guidance file names
   the command that runs its local checks. Given a git ref, the command runs
-  only the checks that the files changed since that ref need.
+  only the checks that the files changed since that ref need. Agents run it
+  given a ref before every push, and once with no argument on the pull
+  request's final tree.
 - The check plan: a table in REQUIREMENTS.md, or in the agent guidance file,
   with one row per CI job and per expensive local check. It records what each
   guards, how bad a miss would be, the evidence, how often it runs and where.

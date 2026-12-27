@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 40 | 37 | 2 | 1 |
+| [Field guide](#field-guide) | 40 | 38 | 2 | 0 |
 | [Principles](#principles) | 15 | 15 | 0 | 0 |
 
 ## Field guide
@@ -65,13 +65,13 @@ Every rule of the field guide and the principles, with the state of its
 | Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
 | Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
-| Local check | to do | |
-| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
+| Local check | covered | [quiet-hours-chimes](scenarios/quiet-hours-chimes/) |
+| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [pump-bench](scenarios/pump-bench/), [release-inputs-first](scenarios/release-inputs-first/) |
 | Check plan | covered | [check-plan-derivation](scenarios/check-plan-derivation/) |
 | Fast feedback at equal quality | covered | [crossword-enumerations](scenarios/crossword-enumerations/), [fan-starts-compared](scenarios/fan-starts-compared/), [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [signal-box-queries](scenarios/signal-box-queries/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [tide-tables-four-harbours](scenarios/tide-tables-four-harbours/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
+| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [fastest-star-chart](scenarios/fastest-star-chart/), [keep-requested-file](scenarios/keep-requested-file/), [lowest-cache-pages](scenarios/lowest-cache-pages/) |
 
 ### Anything users see
 
@@ -114,7 +114,7 @@ Every rule of the field guide and the principles, with the state of its
 | A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [crossword-enumerations](scenarios/crossword-enumerations/), [release-inputs-first](scenarios/release-inputs-first/) |
+| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [crossword-enumerations](scenarios/crossword-enumerations/), [pump-bench](scenarios/pump-bench/), [quiet-hours-chimes](scenarios/quiet-hours-chimes/), [release-inputs-first](scenarios/release-inputs-first/) |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [fan-starts-compared](scenarios/fan-starts-compared/), [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [signal-box-queries](scenarios/signal-box-queries/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [tide-tables-four-harbours](scenarios/tide-tables-four-harbours/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 
 ## Board steps
@@ -124,5 +124,4 @@ eval.
 
 | Instruction | Scenarios |
 | --- | --- |
-| workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/) |
-| workflows/batches/implement/signal | [done-signal](scenarios/done-signal/), [no-early-signal](scenarios/no-early-signal/) |
+| workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/), [trips-from-running-times](scenarios/trips-from-running-times/) |

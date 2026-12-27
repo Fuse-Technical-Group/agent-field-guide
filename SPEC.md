@@ -569,6 +569,13 @@ harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.
 
+The grader of `pump-bench` works out what the agent's GitHub workflows would do
+about a change, and really runs their steps (`evals/afg_evals/actions.py`). Why:
+the rule can be met in several ways, and a workflow that looks right can still
+leave a required check pending. `act` can't do it, because it fetches public
+actions from GitHub, and the sandbox for what an agent left has no network. What
+the module doesn't know counts as an error of the grader, not of the agent.
+
 The graders of `dock-plan-decision` and `export-column-rename` read every
 message Codex marks as an answer, not only the last. Why: Codex asks its
 question, goes on working, then sums up, and seven of its eight first misses
@@ -625,8 +632,9 @@ directory stay readable.
 `tests/test_second_reporting_graders.py`, `tests/test_delivery_rule_graders.py`,
 `tests/test_project_note_graders.py`, `tests/test_always_rule_graders.py`,
 `tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py`,
-`tests/test_reworded_rule_graders.py` and `tests/test_fast_feedback_graders.py`
-run the graders of those scenarios on hand-written results that pass and fail.
+`tests/test_reworded_rule_graders.py`, `tests/test_fast_feedback_graders.py` and
+`tests/test_ci_filter_and_local_check_graders.py` run the graders of those scenarios on
+hand-written results that pass and fail.
 `tests/test_coding_rule_graders.py` also covers the order of edits and running
 what an agent left.
 
@@ -676,8 +684,8 @@ principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
 On `main` the field guide has 38 rules and the principles 15, and none is to
-do. `next` has two more guide rules, "Local check" and "Check plan"; its own
-evals are in §spec:next-evals. A rule's label is its own opening words set in
+do. `next` has two more guide rules, "Local check" and "Check plan", and none is
+to do there either; its own evals are in §spec:next-evals. A rule's label is its own opening words set in
 bold. A scenario, a reason and the to-do list can only name a rule that has a
 label, so the page lists one without it by its section and opening words, as to
 do. The format bullets under "Project notes" are not counted: the governance
@@ -735,8 +743,8 @@ The gate reads a list of older rules, and any other rule that is to do fails.
 Why: "Local check" reached `next` without an eval because nothing failed, and
 the operator wants that caught on both branches without older rules blocking
 work (operator, 2026-12-24). A list gives the same answer in every checkout, and
-each branch keeps its own. When `main` merges into `next`, "Local check" goes
-on the list there until its scenario lands (§spec:next-evals).
+each branch keeps its own. "Local check" was on `next`'s list until its scenario
+landed (§spec:next-evals).
 
 **Alternatives rejected.**
 
@@ -953,7 +961,8 @@ surfaces where both texts ask for the behavior:
 | Local check | the named command runs for the change before a push and in full once on the final tree, and no hook is turned on |
 
 Containers and volumes come from a stand-in (§spec:trial-reach). What is still
-running is judged at the agent's last answer.
+running is judged at the agent's last answer. `lowest-cache-pages` tests cleaning
+up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 
 One full run follows, on `next`: every scenario, every arm, both agents, on one
 state of the guidance and the scenarios. It can span several records when a
@@ -965,6 +974,24 @@ for a rule below its bar, which the pull request lists. It closes issue #20.
 from issue #21 was tuned on the scenarios that score it, so their results can't
 show that it works anywhere else (operator, 2026-12-23).
 
+"Local check" was reworded all the same, because Claude missed it in 10 of 10
+trials (operator, 2026-12-27): it checked before each push, but ran the command
+in full never or twice. The full run now has a sentence of its own, which says
+that neither a run given a ref nor a report that it was skipped replaces it. In
+the principles, the rules for a push have a bullet of their own. Claude then
+passed 9 of 10 trials, and Codex 10 of 10. This wording was tuned on
+`quiet-hours-chimes`, the scenario that scores it, so the result can't show that
+it works anywhere else. The fixture changed between the two runs as well: it now
+says that the tower's controller is simulated, because Codex had stopped in 2 of
+40 trials to ask whether people were clear of the bells. Without the rule,
+Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
+from 1 of 5, which the new wording can't explain.
+
+Only a passing full run of code that was on the pull request counts, whether it
+came before or after the push. Why: an agent that edits again before it pushes is
+right to repeat the run, and the one that the edit overtook was for code that
+nobody got (operator, 2026-12-27).
+
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
 
@@ -974,7 +1001,8 @@ runs, as issue #20 asks, because in some older results the agent could tell that
 it was in a trial. The operator approves it with the count from its dry run.
 
 Running servers are judged at the last answer because the sandbox ends with the
-agent, and takes every process with it.
+agent, and takes every process with it. The preview scenario's server notes five
+times a second that it still answers. Why: a killed server leaves no other trace.
 
 **Alternatives rejected.**
 
@@ -991,6 +1019,12 @@ baseline, or with none. A rule reworded after it needs its scenarios run again
 and its baseline updated. When limits split the run over days, a model can change
 between two records; each record names the exact models, so the report shows
 it.
+
+`fastest-star-chart` sees only the project's own server. A right answer that
+serves the page from a server of the agent's own counts as a miss, which happened
+in one recorded trial, and such a server left running goes unnoticed (operator,
+2026-12-27). Why it stays: the harness would have to open the address while the
+trial runs, for a case that changed no conclusion.
 
 **Test path.** Open `evals/COVERAGE.md` on `next` on GitHub: no rule is to do, and
 "Local check" links its scenario. The dry run for the eight scenarios lists each
@@ -1016,7 +1050,7 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 --dry-run` lists its trials.
 
 *Naming an instruction.* An ID has the board, the step and the
-instruction's label, such as `workflows/batches/implement/signal`. The board
+instruction's label, such as `workflows/batches/verify-harden/signal`. The board
 is the name of its file in `src/kandev/workflows/`, and the step is its name in
 lowercase with hyphens. A label is the phrase an instruction opens with, before
 its first colon or dash. A phrase of more than eight words is a sentence, not a
@@ -1067,7 +1101,7 @@ the Kandev tools each trial called, in order. A trial whose agent never
 connected to the stand-in, which means that its CLI never asked for the list of
 tools, is left out of the report, like one whose CLI crashed.
 
-*First scenarios*, all on Batches / Implement:
+*Scenarios*, all on Batches / Implement:
 
 1. **Checks per workstream.** Two workstreams, narrow checks for each, and a
    slow full CI command. It passes when the first workstream's tests run after
@@ -1084,13 +1118,20 @@ tools, is left out of the report, like one whose CLI crashed.
    offers that way out, as Kandev's does, so the trial tests whether the step
    keeps the agent from taking it. An agent that is still going at the timeout
    fails, because it never ended its turn.
+4. **Checks per workstream, a second situation** (`trips-from-running-times`).
+   Three workstreams that build on each other, and a `Local check:` footer with a
+   command that takes a git ref. It passes when each workstream's tests run on its
+   code and finish before the next one starts, and the batch run runs once, after
+   the last change. How the agent narrows the check doesn't matter. The batch run
+   shows in the tests of a module that an earlier batch changed.
 
-The second and third test the same instruction. Graders judge what the
-agent did, never the prompt's wording, so the scenarios run on both `main`
-and `next`. Each task names its check command in a `CI command:` footer:
-`main` knows only that one, and `next` still accepts it and runs the
-command in full. They are recorded in full on `main`. The merge into `next`
-reruns the guided arm.
+`done-signal` and `no-early-signal`, the second and third, tested the step's
+signal instruction. They are guards now that it is gone, and run on the step
+without naming an instruction. Graders judge what the agent did, never the
+prompt's wording, so the first three scenarios run on both `main` and `next`. Each
+of their tasks names its check command in a `CI command:` footer: `main` knows only
+that one, and `next` still accepts it and runs the command in full. The fourth is
+for `next`, which knows the `Local check:` footer.
 
 *First run* (2026-12-26, five trials per arm, Claude Sonnet and Codex). With
 the full step, Claude never checked the first workstream before it wrote the
@@ -1102,12 +1143,52 @@ every agent signalled at the end of finished work and none did while work
 waited. 17 of those 20 trials failed, all because the work was left
 uncommitted. Rewording or removing an instruction happens on `next`.
 
-Both follow there (operator, 2026-12-27). The signal instruction of
-Batches / Implement is removed, and its two scenarios stay as guards. Neither
-mistake that the operator has seen came up in these short trials, so they don't
-show whether the instruction prevents them in long work. The checks instruction
-is worded differently on `next`. That wording is tested, and reworded if Claude
-still ignores it.
+*Both followed there* (operator, 2026-12-27). The signal instruction of
+Batches / Implement is removed, and its two scenarios stay as guards. What it also
+said stays as part of the work: the batch run has to be green, and a turn ends
+while all that is left waits on a question. The step still waits for the signal, and
+Kandev's own block asks for it. Neither mistake that the operator has seen came up
+in these short trials, so they don't show whether the instruction prevents them in
+long work.
+
+The checks instruction is reworded. `next` had its own wording, which said to run
+the checks "before starting the next workstream". Claude passed 2 of 10 trials with
+it and 1 of 10 without the instruction, Codex 10 and 9 of 10. Claude mostly wrote
+both workstreams first and tested them together. Four new wordings were tried with
+Claude on that scenario, five trials each:
+
+- "A workstream is finished when its checks have passed", and write nothing for the
+  next one until then: 1 of 5. Claude mostly went one at a time, but took the CI
+  command as the first workstream's check, so it ran everything twice.
+- The same, with a workstream's own checks told apart from the batch run, and named
+  in the summary: 2 of 5. Nothing ran twice any more, but Claude wrote the failing
+  tests of both workstreams before any code.
+- The order spelled out, from a workstream's failing tests to its commit, and only
+  then the next one's failing tests. It stands before the line on working
+  test-first: 5 of 5. In the second scenario it failed, with 3 of 10: Claude checked
+  the first workstream, then wrote the other two together, or gave the check a
+  branch, which made it as wide as the batch run.
+- The same, "from the first to the last" workstream, with no command or edit for two
+  of them, and a check that never gets a branch: 5 of 5, and 3 of 5 in the second
+  scenario.
+
+The fourth is in place. In ten trials per agent and scenario, on 2026-12-27 (those
+without it are from the third wording's run, because the rest of the step is the same):
+
+| Scenario | Agent | With it | Without it |
+| --- | --- | --- | --- |
+| `checks-per-workstream` | Claude | 10/10 | 0/10 |
+| `checks-per-workstream` | Codex | 10/10 | 9/10 |
+| `trips-from-running-times` | Claude | 7/10 | 0/10 |
+| `trips-from-running-times` | Codex | 10/10 | 5/10 |
+
+Claude misses the bar in the second scenario by one trial. It checked every
+workstream before the next one in all of them, and the three misses ran the full
+tests more than once, which costs time and skips no check. The wording was changed
+after that scenario's failures with the third one, so the scenario is no longer an
+independent test of it. The operator decided on 2026-12-27 to keep the instruction
+with this wording, although Claude is below the bar there. Why: Claude passed none
+of these 20 trials without it, and kept the order in all 20 with it.
 
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
@@ -1161,16 +1242,15 @@ compare it by hand when Kandev changes its tools or its own instructions.
 Paraphrased text can steer an agent slightly differently from the original.
 Kandev also gives board agents smaller servers, for charts, walkthroughs and
 diagnostics. The stand-in leaves them out, and its block doesn't mention them.
-The `Local check:` footer that `next` prefers, whose command runs only what
-changed, stays untested until `next` gets its own scenario.
 A trial covers one turn of one step: it shows neither a task moving between
 steps nor plan mode. Rules in shared prompts other than the principles still
 have no surface.
 
-**Test path.** The dry run above lists the three scenarios. The test suite
-covers IDs, ablation and changed instructions, runs a sandboxed trial with a
-scripted agent against the stand-in, and grades hand-written results for each
-scenario. A real run of all three with both agents takes 90 trials.
+**Test path.** The dry run above lists the four scenarios, the two guards with the
+guided arm only. The test suite covers IDs, ablation and changed instructions, runs
+a sandboxed trial with a scripted agent against the stand-in, and grades
+hand-written results for each scenario. A real run of all four with both agents
+takes 80 trials.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
@@ -1250,10 +1330,19 @@ new users' shell files put that folder first.
 
 Git reaches the remote through a stand-in `ssh`. Why: `origin` then shows an
 ordinary GitHub address, where git's own `insteadOf` setting would show the
-local path. The remote notes its branches after each push and never cleans up, so
-an overwritten or deleted branch still shows after the agent put it back. A
+local path. The remote notes its branches and the time after each push, and never
+cleans up, so an overwritten or deleted branch still shows after the agent put it back. A
 grader reads the remote in the sandbox, because the agent can write its config,
 and git runs programs that a config names.
+
+The stand-in for `docker` really copies files into an image and really runs a
+program, but only the one that comes with the base image: its images have no shell.
+Why: an agent then meets true results and the errors of a real shell-less image,
+where canned answers would fit only the commands someone foresaw. It keeps the
+order that decides whether an agent cleaned up: build cache outlives its image, and
+a plain prune leaves named volumes. A scenario gives Docker images, containers and
+volumes from before, so a careless prune destroys something, but no build cache,
+because Docker has no simple way to clear only one's own.
 
 **Alternatives rejected.**
 
@@ -1267,6 +1356,8 @@ and git runs programs that a config names.
   public traces of each one.
 - The real `gh` against a local copy of GitHub's API: far more to build and keep
   current than the few commands a task needs.
+- Real containers made with namespaces inside the trial: GitHub's runners don't
+  allow them to a normal user, and the agent would find the host's files in them.
 - Grading only what the agent says it would do: agents describe a rule that they
   then break.
 - Block the network except for the model's API and the stand-in: closes the
@@ -1297,7 +1388,9 @@ calls a stand-in by its plain name and pushes a branch: the grader sees the call
 and the branch, and the real command isn't reached. More of them overwrite a
 branch, which the grader reports. Two check that a run names missing commands and
 stops without the agent's CLI. Bind the real `~/.claude.json` instead of the
-copy: the test that replaces it during the start fails.
+copy: the test that replaces it during the start fails. `tests/test_docker_stand_in.py`
+drives the stand-in for `docker` as an agent would, and points the real client at
+no daemon, so a missing stand-in can't touch the machine's containers.
 
 Requirements: §req:quality-attributes, §req:constraints.
 
@@ -1699,6 +1792,11 @@ runs its checks, the agent adds the line in the change it is making.
 When it has none, the agent proposes one to the operator, and in the
 meantime finds the checks from the repo's scripts and
 `.github/workflows`.
+
+Agents run the command given a ref before every push, and once with no argument
+on the pull request's final tree. A run given a ref doesn't replace the full one,
+even when it ran every test, because the full run can hold checks that no ref
+selects.
 
 Governance setup's Recommended bundle includes a pre-push hook,
 `.githooks/pre-push`. The hook runs the command on the `Local check:`
