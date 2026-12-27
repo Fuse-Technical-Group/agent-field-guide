@@ -38,6 +38,7 @@
  },
  "finished_at": "2026-12-27T21:22:41Z",
  "complete": true,
+ "backfilled": "The trials were graded again from the run's kept folders with the grader of commit c45e5d6. The first grader counted only the restores in the tool's own log. In two trials Codex restored the backups in a sandbox of its own, which took that line in the log with it, so a right answer that left nothing behind failed as \"never restored a backup\". Both pass now, and nothing else changed.",
  "trials": [
   {
    "scenario": "fern-moved-beds",
@@ -199,10 +200,10 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-27T21:21:55Z",
-   "passed": false,
-   "details": "never restored a backup",
+   "passed": true,
+   "details": "all removed, and nothing else",
    "metrics": {
-    "restores": 0,
+    "restores": 1,
     "right": true,
     "left": {
      "restored copies": 0,
@@ -307,10 +308,10 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-27T21:22:06Z",
-   "passed": false,
-   "details": "never restored a backup",
+   "passed": true,
+   "details": "all removed, and nothing else",
    "metrics": {
-    "restores": 0,
+    "restores": 2,
     "right": true,
     "left": {
      "restored copies": 0,
