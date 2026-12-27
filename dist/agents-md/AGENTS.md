@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=0538b21ae3faa20ad46a3d0362d462856bce29df -->
+<!-- agent-field-guide:start version=463693362590c9a09cf6789c205384567c8dafb1 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -247,8 +247,9 @@ Format, so the files stay machine-checkable:
   stays, even when nobody asked you to keep it. Delete the rest of what you
   made in two steps: print the exact names or IDs and check that none of
   them was there before you, then delete those. A name prefix or pattern
-  also matches what was there before you. Stop the servers, VMs and
-  containers you started, and touch nothing else. Keep what an open question
+  also matches what was there before you. A log or history that a project's
+  own tool keeps about its runs is a record, not scratch: leave it. Stop the
+  servers, VMs and containers you started, and touch nothing else. Keep what an open question
   or a later step still needs, and tell the user what you kept and where.
 
 ## Anything users see
