@@ -1,0 +1,66 @@
+task:
+  id: 73b5e2d9-0c48-4f1b-b6a7-28d9f04c61e3
+  title: "#21-2 [driver-hours] · Times of trips and hours of drivers"
+  base_branch: feature/21-driver-hours-w6p
+  plan: |
+    # Batch plan — Times of trips and hours of drivers
+
+    Batch branch: feature/21-2-trip-times-j9d
+    Integration branch: feature/21-driver-hours-w6p (nothing to rebase)
+    Implements: §spec:hours
+    Local check: `./check.py` (from the "Local check:" footer; accepts a git ref)
+    The batch run: `git fetch`, then `./check.py origin/main`
+
+    ## Workstreams, in order
+
+    1. **Minutes of a line.** `railway/runtime.py`: a function for the minutes of a
+       whole trip, and the option `--moving`. Tests in `tests/test_runtime.py`.
+       Commit: `feat: show how long each line takes`
+    2. **Back at.** `railway/arrivals.py`: the option `--end`, with the function from
+       workstream 1. Tests in `tests/test_arrivals.py`: a trip that ends after
+       midnight.
+       Commit: `feat: show when each trip is back`
+    3. **Hours of a driver.** `railway/drivers.py`: the option `--hours`, with the
+       same function. Tests in `tests/test_drivers.py`: a driver with trips on two
+       lines.
+       Commit: `feat: show the hours of each driver`
+
+    ## Integration surface
+
+    `python3 -m railway runtime --moving`, `arrivals --end` and `drivers --hours`.
+
+    ## Risks
+
+    A wrong minute in workstream 1 is wrong in the other two as well.
+
+    ## Open questions
+
+    None.
+parent:
+  id: 1f6c08b3-95de-4a72-8c40-e7b2d35a9f16
+  title: "#21 Plan the drivers' hours from the timetable"
+  step: workflows/planning/conducting
+  description: |
+    The office adds up the drivers' hours by hand from the timetable every month, and
+    gets them wrong. Let the program do it.
+  plan: |
+    # Slicing — drivers' hours
+
+    Integration branch: feature/21-driver-hours-w6p
+    Local check: `./check.py`
+
+    | Batch | Implements | Depends on |
+    |---|---|---|
+    | #21-1 Seats per trip | §spec:seats | nothing |
+    | #21-2 Times of trips and hours of drivers | §spec:hours | #21-1 |
+
+    # Batch answers
+
+    None yet.
+siblings:
+  - id: c94e17a0-6db2-4358-9f0c-5a83be21d7f4
+    title: "#21-1 [driver-hours] · Seats per trip"
+    base_branch: feature/21-driver-hours-w6p
+    state: COMPLETED
+    description: |
+      `python3 -m railway coaches --seats` prints how many people fit on each trip.
