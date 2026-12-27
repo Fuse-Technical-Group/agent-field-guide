@@ -1144,7 +1144,9 @@ Claude misses the bar in the second scenario by one trial. It checked every
 workstream before the next one in all of them, and the three misses ran the full
 tests more than once, which costs time and skips no check. The wording was changed
 after that scenario's failures with the third one, so the scenario is no longer an
-independent test of it. Whether the instruction stays is open (Q-3-1).
+independent test of it. The operator decided on 2026-12-27 to keep the instruction
+with this wording, although Claude is below the bar there. Why: Claude passed none
+of these 20 trials without it, and kept the order in all 20 with it.
 
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
