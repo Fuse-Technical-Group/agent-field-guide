@@ -989,6 +989,13 @@ every agent signalled at the end of finished work and none did while work
 waited. 17 of those 20 trials failed, all because the work was left
 uncommitted. Rewording or removing an instruction happens on `next`.
 
+Both follow there (operator, 2026-12-27). The signal instruction of
+Batches / Implement is removed, and its two scenarios stay as guards. Neither
+mistake that the operator has seen came up in these short trials, so they don't
+show whether the instruction prevents them in long work. The checks instruction
+is worded differently on `next`. That wording is tested, and reworded if Claude
+still ignores it.
+
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
 (§spec:repo-agent-guidance). An instruction without an eval gets one then
