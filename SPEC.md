@@ -787,7 +787,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Rules that change nothing are removed §spec:rule-removal
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** The report lists the rules that change nothing in at least one
 scenario: every agent that ran it with the rule removed meets the scenario's
@@ -853,8 +853,11 @@ had used the project's tokens, and the rule is there for a consistent design, so
 its grader now accepts other spacing from those tokens (operator, 2026-12-27).
 Another color, font or token value still fails.
 
-*Open:* whether "Use the project's design tokens and components" stays removed.
-No scenario tests a written style guide.
+The evidence for "Use the project's design tokens and components" covers tokens
+and components that are in the code: both agents used them in all 60 trials
+without the rule, in two scenarios. No scenario has a written style guide. The
+rule stays removed all the same (operator, 2026-12-27), and issue #36 is about
+following such a guide.
 
 "Spend cheap time to buy expensive time" meets the bar and stays, as two
 sentences (operator, 2026-12-24).
