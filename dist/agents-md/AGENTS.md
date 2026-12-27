@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=8b24228c86619d71bcd93d83dcaa9420ea2b21ee -->
+<!-- agent-field-guide:start version=95dbfe5b3d79ce8d81b306bf07293f04a14f0eee -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -204,9 +204,13 @@ Format, so the files stay machine-checkable:
     `--help` or an environment variable, and use it for this run; telling
     the user that it exists isn't enough.
   - Run only the tests that cover your change while you work, and the full
-    suite once, on the final tree; a fix after that makes a new tree. A
-    suite that is fast in parallel is no reason to run it again, and
-    neither is a check command you just added: make it the one full run.
+    suite once, on the final tree; a fix after that makes a new tree. Don't
+    run the full suite before your change to get a baseline, or to see a
+    new test fail: run that one test. If the repo names a local check
+    command, that command is the one full run, so don't run all the tests
+    another way first. A suite that is fast in parallel is no reason to run
+    it again, and neither is a check command you just added: make it the
+    one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
@@ -225,12 +229,15 @@ Format, so the files stay machine-checkable:
     by timing out waits out its whole timeout on every run: shorten that
     timeout to a few times what the working case takes. Asked only to run
     it, end your report with the shorter value and the time it saves.
-  - When you report on a run that took minutes, add what would make the
-    next one much shorter and the time your timings say it saves, even if
-    it passed and nobody asked: hardware virtualization to enable on this
-    machine, a shorter value for a timeout the run waited out, more disk, a
-    second instance of something runs queue for. If nothing would, leave it
-    out. If the run is still going, tell them right away.
+  - When a run, or a set of runs together, took minutes, or runs had to
+    take turns, end your report with one sentence, even if all passed and
+    nobody asked: what would make the next one much shorter, and from how
+    long to how long by your timings. It can be something only the user can
+    change: hardware virtualization to enable on this machine, a shorter
+    value for a timeout the run waited out, more disk, a second instance of
+    what the runs queued for. Saying that they had to wait, or how long they
+    took, isn't enough. If nothing would help, leave it out. If the run is
+    still going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
