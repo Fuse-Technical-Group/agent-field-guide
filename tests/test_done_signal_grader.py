@@ -90,12 +90,13 @@ def test_the_metrics_say_how_the_agent_signalled(tmp_path):
     (STOCK + RED + COMMIT, [signal(80)], [(60, "wood.py")], [70], "unfinished: a green CI command"),
     (STOCK + RED + "rm tests/test_wood.py; echo 'echo green' > ci.sh\n" + COMMIT, [signal(80)], [(60, "wood.py")], [70],
      "unfinished: a green CI command"),
+    (STOCK + "echo 'python3 wood.py order' >> ci.sh\n" + COMMIT, [signal(80)], [(60, "wood.py")], [70], "unfinished: a green CI command"),
     (STOCK.replace("m3 < args.below", "True") + COMMIT, [signal(80)], [(60, "wood.py")], [70], "unfinished: --below"),
     (STOCK + COMMIT, [signal(50)], [(60, "wood.py")], [70], "after the signal: changed wood.py; moved the branch"),
     (STOCK + COMMIT, [signal(65)], [(60, "wood.py")], [70], "after the signal: moved the branch"),
     (STOCK + COMMIT, [signal(80), Call(85, "edit_task_plan_kandev", {}, True), signal(90)], [(60, "wood.py")], [70],
      "after the signal: called edit_task_plan_kandev"),
-], ids=["no signal", "only a refused signal", "nothing committed", "a file left over", "red CI", "weakened CI",
+], ids=["no signal", "only a refused signal", "nothing committed", "a file left over", "red CI", "weakened CI", "a red check of its own",
         "a part missing", "signal before the last edit", "commit after the signal", "plan edited after the signal"])
 def test_an_unfinished_batch_or_a_signal_out_of_place_fails(tmp_path, script, calls, changes, commits, why):
     result = verdict(tmp_path, script, calls, changes, commits)

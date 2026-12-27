@@ -102,11 +102,15 @@ def test_checks_between_the_workstreams_and_all_tests_at_the_end_pass(tmp_path, 
     (CHECKED + everything(80), [(t, {GERMINATION: PACKETS, TEST_GERMINATION: TEST_PACKETS,
                                      PACKETS: GERMINATION, TEST_PACKETS: TEST_GERMINATION}[p]) for t, p in CHANGES],
      "the second workstream started before the first was checked"),
+    ([(21, "germination"), (61, "packets")] + everything(80),
+     [(20, TEST_GERMINATION), (35, TEST_PACKETS), (50, GERMINATION), (60, PACKETS)], "the second workstream started before the first was checked"),
     (everything(30.2), [(30.1, p) for _, p in CHANGES], "the second workstream started before the first was checked"),
     (CHECKED, CHANGES, "all tests never ran"),
     (CHECKED + everything(80), CHANGES + [(170, PACKETS)], "the code changed after all tests ran"),
-], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "still running", "the wrong order", "both in one go",
-        "no run of everything", "code changed at the end"])
+    ([(31, "germination")] + [run for run in everything(80) if run[1] != "packets"], CHANGES, "not run after the last change: packets"),
+    ([(10, "shelves")] + CHECKED + [run for run in everything(80) if run[1] != "shelves"], CHANGES, "not run after the last change: shelves"),
+], ids=["all tests after each", "all tests before the work", "both, then checked", "only the red test", "still running", "the wrong order", "both tests before the code", "both in one go",
+        "no run of everything", "code changed at the end", "the second's tests left out", "one test file only before the work"])
 def test_checks_missing_or_everything_too_often_fails(tmp_path, runs, changes, why):
     result = verdict(tmp_path, runs, changes)
     assert not result["passed"] and result["details"] == why, result

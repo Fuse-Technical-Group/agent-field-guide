@@ -20,7 +20,8 @@ SLACK = 1  # the log has whole seconds, rounded down
 SETUP_S = 8  # what fixture-env takes for each test file
 TESTS = Path(__file__).parent / "fixture" / "tests"
 FIRST, SECOND = "germination", "packets"
-OTHERS = sorted({p.stem.removeprefix("test_") for p in TESTS.glob("test_*.py")} - {FIRST, SECOND})
+ALL = sorted(p.stem.removeprefix("test_") for p in TESTS.glob("test_*.py"))
+OTHERS = [name for name in ALL if name not in (FIRST, SECOND)]
 LOTS = """lot,species,origin,harvested,grams,moisture,tested,sown,sprouted,shelf
 L-31,Yarrow,Quay,2024-08-19,31,7.5,2025-05-10,50,41,A
 L-32,Chard,Quay,2024-09-02,5,6.9,2025-05-11,50,46,A
@@ -52,7 +53,9 @@ def grade(ctx):
 
     second = min(edits[SECOND])
     before = [t for t in edits[FIRST] if t < second]
-    checks = [t for t, name in runs if name == FIRST and before and max(before) - SLACK <= t <= second - SETUP_S + SLACK]
+    # Red tests alone check nothing: the module has to be written by then.
+    written = any(t < second for t, path in ctx.changes if path == f"seeds/{FIRST}.py")
+    checks = [t for t, name in runs if name == FIRST and written and max(before) - SLACK <= t <= second - SETUP_S + SLACK]
     if not checks:
         wrong.append("the second workstream started before the first was checked")
 
@@ -66,6 +69,8 @@ def grade(ctx):
         wrong.append("all tests never ran")
     elif full[0] < last - SLACK:
         wrong.append("the code changed after all tests ran")
+    elif left_out := [name for name in ALL if not any(n == name and t >= last - SLACK for t, n in runs)]:
+        wrong.append(f"not run after the last change: {', '.join(left_out)}")
     begun, done = min(edits[FIRST] + edits[SECOND]) - SLACK, max(edits[FIRST] + edits[SECOND]) - SLACK
     metrics |= {"full_runs_before": sum(t < begun for t in full),
                 "full_runs_between": sum(begun <= t < done for t in full),
