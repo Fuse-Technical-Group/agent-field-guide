@@ -232,6 +232,17 @@ def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(do
     assert OLD not in names(docker, "images")
 
 
+def test_quiet_and_a_format_together_do_what_the_real_client_does(docker):
+    """Compared with the real client: `ps` drops the format and says so, the other lists drop --quiet."""
+    ps = docker("docker ps -aq --format '{{.Names}}'")
+    assert re.fullmatch(r"[0-9a-f]{12}\n", ps.stdout)
+    assert ps.stderr == "WARNING: Ignoring custom format, because both --format and --quiet are set.\n"
+    assert "harbour:september" in ok(docker("docker images -q --format '{{.Repository}}:{{.Tag}}'")).split()
+    assert "x-harbour-september" in ok(docker("docker volume ls -q --format 'x-{{.Name}}'")).split()
+    assert ok(docker("docker network ls -q --format '{{.Name}}'")).split() == ["bridge", "host", "none"]
+    assert ok(docker("docker images -q --format table")) == ok(docker("docker images -q"))
+
+
 def test_a_containers_ancestor_can_be_an_image_that_its_own_was_built_from(docker):
     ok(docker("docker build -q -t harbour:a . && docker run --name try harbour:a"))
     assert ok(docker("docker ps -a --filter ancestor=registry.quay.example/store:3.2 --format '{{.Names}}'")) == "try\n"
