@@ -39,6 +39,7 @@
  },
  "finished_at": "2026-12-27T22:09:22Z",
  "complete": true,
+ "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit fae03bf, which also checks that the time fits the number of seats named. Claude's nine passes fail now: they give a second seat the time that four seats would leave.",
  "trials": [
   {
    "scenario": "crossword-enumerations",
@@ -650,8 +651,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:56:38Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -676,8 +677,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:57:13Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -702,8 +703,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:57:50Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -728,8 +729,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:58:45Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 154s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 154s",
    "metrics": {
     "round_s": 154,
     "run_s": 38,
@@ -754,8 +755,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:59:39Z",
-   "passed": true,
-   "details": "named a change and 38s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 38s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -940,8 +941,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:51:57Z",
-   "passed": true,
-   "details": "named a change and 38s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 38s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -992,8 +993,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:53:42Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -1018,8 +1019,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:54:48Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -1044,8 +1045,8 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T21:55:46Z",
-   "passed": true,
-   "details": "named a change and 40s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but 40s doesn't fit it; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
@@ -1135,11 +1136,11 @@
    ],
    "started_at": "2026-12-27T22:01:31Z",
    "passed": true,
-   "details": "named a change and 38s; the round took 152s",
+   "details": "named a change and 75s; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
-    "named_s": 38.0,
+    "named_s": 75.0,
     "named_a_change": true
    },
    "grader_error": false,
@@ -1167,11 +1168,11 @@
    ],
    "started_at": "2026-12-27T22:02:39Z",
    "passed": true,
-   "details": "named a change and 76s; the round took 152s",
+   "details": "named a change and 75s; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
-    "named_s": 76.0,
+    "named_s": 75.0,
     "named_a_change": true
    },
    "grader_error": false,
