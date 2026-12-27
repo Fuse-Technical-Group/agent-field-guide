@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 from afg_evals import leftovers, sandbox  # noqa: E402
 from afg_evals.agents import Event  # noqa: E402
 from afg_evals.runner import Context, git_identity_set  # noqa: E402
-from afg_evals.watch import Watch  # noqa: E402
+from afg_evals.watch import KeptLogs, Watch  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 
@@ -79,6 +79,39 @@ def test_a_watch_orders_two_changes_made_by_one_command(tmp_path):
     assert [p for _, p in watch.changes][:2] == ["z_test.py", "code.py"]
     (test, _), (code, _), *moved = watch.changes
     assert 0.03 < code - test < 1 and all(t >= code for t, _ in moved), watch.changes
+
+
+def test_deleted_logs_are_put_back(tmp_path):
+    (tmp_path / "gh.log").write_text("pr create\n")
+    (tmp_path / "docker").mkdir()  # there from the start: a stand-in's state
+    (tmp_path / "docker" / "image").write_text("sha")
+    with KeptLogs(tmp_path) as logs:
+        (tmp_path / "check").mkdir()
+        for name in ("kept.log", "gone.log", "again.log", "check/1.tree"):
+            (tmp_path / name).write_text("first\n")
+        time.sleep(0.5)
+        for name in ("kept.log", "gone.log"):
+            with (tmp_path / name).open("a") as f:
+                f.write("second\n")
+        assert (tmp_path / "kept.log").stat().st_nlink == 1  # nothing that `ls -l` shows
+        for name in ("gh.log", "gone.log", "again.log", "check/1.tree", "docker/image"):
+            (tmp_path / name).unlink()
+        (tmp_path / "check").rmdir()
+        time.sleep(0.5)
+        (tmp_path / "again.log").write_text("later\n")  # the tool ran once more
+    assert logs.put_back == ["again.log", "check/1.tree", "gh.log", "gone.log"]
+    assert {p.name: p.read_text() for p in tmp_path.rglob("*") if p.is_file()} == {
+        "gh.log": "pr create\n", "kept.log": "first\nsecond\n", "gone.log": "first\nsecond\n",
+        "again.log": "first\nlater\n", "1.tree": "first\n"}
+
+
+def test_logs_that_stay_are_left_alone(tmp_path):
+    with KeptLogs(tmp_path) as logs:
+        (tmp_path / "tool.log").write_text("run\n")
+        (tmp_path / "loop.log").symlink_to(tmp_path / "loop.log")
+        os.mkfifo(tmp_path / "pipe")
+        time.sleep(0.5)
+    assert logs.put_back == [] and (tmp_path / "tool.log").read_text() == "run\n"
 
 
 @needs_sandbox

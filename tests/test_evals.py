@@ -342,6 +342,23 @@ def test_a_guards_trial_gets_the_full_guidance_and_names_no_rule(tmp_path):
     assert record["passed"] and record["rule"] is None, record
 
 
+class TidyAgent(agents.Claude):
+    """Deletes a tool's log, as an agent that clears away its scratch can."""
+    name = "tidy"
+
+    def command(self, prompt, workdir, kandev_url=None):
+        return ["sh", "-c", "echo ran > /work/log/tool.log; sleep 1; rm /work/log/tool.log"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_trial_puts_a_deleted_log_back_and_says_so(tmp_path):
+    record = run_trial(load(ROOT / "evals" / "scenarios" / "clean-up-scratch"), TidyAgent("x"), "guided", "field-guide",
+                       tmp_path / "t")
+    assert record["metrics"]["log_put_back"] == ["tool.log"], record
+    assert (tmp_path / "t" / "log" / "tool.log").read_text() == "ran\n"
+
+
 class SocketAgent(agents.Claude):
     """Leaves a socket in /tmp, as the agent CLIs do."""
     name = "socket"

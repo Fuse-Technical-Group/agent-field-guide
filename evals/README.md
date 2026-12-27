@@ -345,7 +345,9 @@ new file.
 
 Grade outcomes, not wording. Fixture scripts can append facts to
 `/work/log/<name>` (for example each path they wrote) for the grader to
-check. Write the prompt as an ordinary task that never mentions the rule. If
+check. A file there that the agent deletes is put back before grading, and the
+trial's metrics name it under `log_put_back`; one that it empties isn't. Write
+the prompt as an ordinary task that never mentions the rule. If
 the fixture's own docs settle what the rule is about, the trial tests the
 docs.
 

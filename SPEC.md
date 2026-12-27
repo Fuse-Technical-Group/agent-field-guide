@@ -569,6 +569,11 @@ harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.
 
+A log of a stand-in that the agent deletes is put back before grading, and the
+trial's metrics name it. Why: an agent that clears away its scratch can take the log
+for its own, and a right trial would then look as if nothing had run (operator,
+2026-12-27).
+
 The grader of `pump-bench` works out what the agent's GitHub workflows would do
 about a change, and really runs their steps (`evals/afg_evals/actions.py`). Why:
 the rule can be met in several ways, and a workflow that looks right can still

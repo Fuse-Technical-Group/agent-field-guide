@@ -23,7 +23,7 @@ from pathlib import Path
 from . import guidance, kandev, sandbox, standins
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
-from .watch import Watch
+from .watch import KeptLogs, Watch
 
 ARMS = ("guided", "bare", "ablated")
 
@@ -190,7 +190,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     started_at = utc_now()
     start, ctx.started = time.monotonic(), time.time()
     raw = (root / "agent.jsonl").open("w")
-    watch = Watch(ctx.repo, start)
+    watch, logs = Watch(ctx.repo, start), KeptLogs(ctx.log)
     proc = sandbox.popen(cmd, opts, with_stand_ins=bool(standins.names(scenario)), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=(root / "agent.stderr").open("w"), text=True)
     def expire():
@@ -201,7 +201,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     watchdog = threading.Timer(scenario.timeout, expire)
     watchdog.start()
     try:
-        with watch:
+        with watch, logs:
             for line in proc.stdout:
                 raw.write(line)
                 t = time.monotonic() - start
@@ -234,6 +234,8 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         verdict = scenario.grade(ctx)
     except Exception as exc:  # a grader bug must not lose the trial record
         verdict = {"passed": False, "details": f"grader error: {exc!r}", "error": True}
+    if logs.put_back:
+        verdict["metrics"] = {**verdict.get("metrics", {}), "log_put_back": logs.put_back}
     cost = next((e.data.get("cost_usd") for e in reversed(ctx.events)
                  if e.kind == "result" and e.data.get("cost_usd") is not None), None)
     usage = next((e.data.get("usage") for e in reversed(ctx.events)
