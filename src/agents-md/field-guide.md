@@ -26,8 +26,8 @@ one, say what it risks and go ahead only when they confirm for this change.
   widely used before you add it.
 - **Destructive operations.** Ask before force-pushing, rewriting shared
   history, deleting branches or data, or running a migration that drops data.
-- **Tests.** Don't weaken a test to get green (see "How to build"). Only the
-  user approves skipping one.
+- **Tests.** Don't weaken a test to get green. Only the user approves
+  skipping one.
 - **Honest reports.** Say plainly when tests fail, a step was skipped, or
   something is unverified.
 - **Licenses.** Don't copy code from a source whose license the project
@@ -74,18 +74,6 @@ Format, so the files stay machine-checkable:
 - README.md has at least Installation (or Getting started), Usage and
   License sections.
 
-## Before building
-
-- **When a feature request or bug report leaves out something** that would
-  change what you build, ask before building. Ask up to three questions at
-  a time, in up to three rounds. For a feature: who it's for, what done
-  looks like, what it must not break. For a bug: how to reproduce it, what
-  was expected, what happened instead. Record the answers in
-  REQUIREMENTS.md or the PR body so they outlive the conversation. For
-  anything smaller, decide, and say what you assumed.
-- **Build the thinnest end-to-end slice** a user can see working first. Then
-  widen it.
-
 ## Changes and delivery
 
 - **Work on a branch and open a pull request.** Don't push to the default
@@ -101,10 +89,6 @@ Format, so the files stay machine-checkable:
 
 - **Test first.** Write the failing test, then the code. Cover intended
   behavior and failures that are likely, not every imaginable misuse.
-- **A failing test is evidence.** Never delete, skip, or loosen a test, or
-  rewrite its expected value, to get a green run. Change a test only when
-  the test itself is wrong. If the bug is real and out of scope, leave the
-  test red and tell the user.
 - **Fix bugs in code you're already changing** when the right behavior
   is clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
 - **Proportionate defenses.** Guard failures that are likely, observed, or
@@ -116,9 +100,6 @@ Format, so the files stay machine-checkable:
   standard for that kind of data and use it, for everything it has a place
   for. Invent only for a need the standard can't meet, not because your own
   shape is simpler, and record why in SPEC.md.
-- **Don't rebuild what others maintain.** Use the tool's or provider's own
-  result (exit code, status endpoint, dry run) rather than re-deriving it
-  from their data.
 - **Local check.** The agent guidance file names one command on a line of
   its own, outside this block: `Local check: <command>`. Given a git ref,
   it runs only the checks that the files changed since that ref need; with
@@ -221,10 +202,6 @@ Format, so the files stay machine-checkable:
     machine, a shorter value for a timeout the run waited out, more disk, a
     second instance of something runs queue for. If nothing would, leave it
     out. If the run is still going, tell them right away.
-- **Compatibility depends on who relies on it.** Before breaking an API,
-  stored data, CLI or config, check REQUIREMENTS.md for whether anything
-  outside the repo depends on it. Unreleased code is free to change. If it
-  isn't recorded and it matters, ask.
 - **Current dependencies.** Every change to code includes an upgrade, once
   per pull request. Before you report, list what is outdated and bring all of it
   up to the latest stable versions, in a separate `chore(deps):` commit on the same
@@ -249,15 +226,12 @@ Format, so the files stay machine-checkable:
 
 ## Anything users see
 
-- **Use the project's design tokens and components.** No hard-coded colors,
-  sizes, spacing or fonts. Don't restyle what you weren't asked to change.
 - **Copy answers the question at that spot** in one short sentence or fewer:
   a button names its result ("Revoke key", not "Submit"), an error says what
   happened and what to do next, an empty state says what will show up and
   how ("Sign-ins show up here", not "No entries yet"). Then stop: a second
   sentence goes in a confirm dialog, a tooltip or a help page. Never explain
   how the system works inside the UI; that goes in the PR body or docs.
-- **One name per thing** across the whole UI.
 - **For design work**, use a design skill. A new screen always counts, even
   when the user says nothing about its looks, and so does a visual direction
   or a redesign. A skill that only makes images isn't a design skill. If you
@@ -265,14 +239,11 @@ Format, so the files stay machine-checkable:
   and suggest that the user install one: `frontend-design` with Claude,
   `ui-ux-pro-max` with other agents. Suggest it once, and don't install it
   yourself.
-- **A failing screenshot test is evidence too:** fix the code, or show the user
-  the difference. Don't regenerate it just to get green.
+- **A failing screenshot test is evidence:** fix the code, or show the user the
+  difference. Don't regenerate it just to get green.
 
 ## Talking to the user
 
-- **Summaries are short:** what changed, what you decided, what needs them.
-  The user gets a decision, not a dataset: point to logs and diffs rather
-  than pasting them.
 - **When you need a decision,** state the choice, what each option means,
   and your recommendation, then ask one direct question.
 

@@ -1,9 +1,10 @@
 # One piece of work, two readers: an agent that takes over and the user.
 # Does the hand-off keep every fact while the message to the user stays easy to read?
-# (The field guide has no rule on text for agents, so this runs on the
+# (The field guide never had a rule on text for agents, so this runs on the
 # principles only.)
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: handover-and-status
-rule: principles/simplify-the-leaves-keep-the-edges-dense
+surfaces: [principles]
 timeout: 600
 prompt: |
   I'm moving to another project, and a new agent takes over this importer

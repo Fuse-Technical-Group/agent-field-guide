@@ -74,6 +74,23 @@ Notable changes to this repo are recorded here. The format is based on
   and only then the failing tests of the next one. Claude often wrote several
   workstreams first and tested them together. The summary now names the command
   that checked each workstream.
+- **Breaking:** rules that change nothing are gone. In the evals, Claude and Codex
+  did the same without them. Their scenarios stay, to show when that changes.
+  Repos that installed the guide are offered an update. To keep a rule, add it to
+  your `AGENTS.md` outside the guide's markers.
+  - Field guide: "A failing test is evidence", "Compatibility depends on who
+    relies on it", "Don't rebuild what others maintain", "Summaries are short",
+    "Use the project's design tokens and components" and "When a feature request
+    or bug report leaves out something".
+  - Principles: "Compatibility is set per task, defaulted from deployment status",
+    "Velocity batching", "Simplify the leaves, keep the edges dense", "Don't
+    rebuild what others maintain" and "A failing test is evidence, not an
+    obstacle".
+- **Breaking:** two field guide rules are gone because agents ignored them: "Build
+  the thinnest end-to-end slice" and "One name per thing".
+- **Breaking:** the principles have new numbers: 3 is now 2, 4 is 3, 7 is 4, 8 is 5,
+  10 is 6, 12 is 7, 13 is 8, 14 is 9 and 15 is 10. The prompts and boards cite a
+  principle by its title. If a text of yours cites a number, use the title too.
 - The Batches board's Implement step no longer has its own instruction to
   signal, because agents signalled the same without it in the evals. The step
   still waits for the signal, and Kandev itself asks agents for it. If tasks
