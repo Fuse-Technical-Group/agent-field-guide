@@ -374,6 +374,82 @@ def test_simulation_grader_wants_the_change_and_what_it_saves(tmp_path, message,
     assert verdict["passed"] is passed, verdict
 
 
+# Four runs of 38 s: two or three seats leave 76 s, and four leave 38 s.
+@pytest.mark.parametrize("message,passed", [
+    # From recorded trials: a second seat with the time that four would leave.
+    ("The licence has one seat, so the four runs had to go one after another. Each took about 38 s, so the set took "
+     "roughly 2.5 minutes. With a second licence seat, the four runs could go in parallel and the next round would "
+     "take about 40 s instead of 2.5 minutes.", False),
+    ("With a second licence seat, the next round (the other racks) could run in parallel. For four racks with four "
+     "temperatures each, that is about 40 s instead of about 10 minutes at 38 s per run.", False),
+    ("With a second licence seat, the next round (the other racks next week) would take about 40 s per rack instead of "
+     "about 38 s × (number of racks × 4 runs), because the runs could go in parallel.", False),
+    ("With a second licence seat, the next round (three racks × four temperatures, 12 runs) would take about 38 s "
+     "instead of about 7.6 min. Racks could then run in parallel. I haven't checked whether the vendor sells extra "
+     "seats.", False),
+    ("For next week's racks, the four starts will take about 2.5 minutes per rack. That is because the licence allows "
+     "only one run at a time. A second seat on `thermsim.lic` would let the four run together and cut that to about "
+     "40 s per rack. Is a second seat something you can get?", False),
+    # Two changes and one time, which fits neither: with a seat for each of the
+    # three racks, a rack's four runs still take two turns.
+    ("With a second licence seat, or with seats equal to the number of racks, next week's runs could go in parallel. "
+     "The batch would then take about 40 s instead of about 2.5 minutes per rack.", False),
+    # Two changes and one time, which fits the second.
+    ("With a second seat, or better one seat per run, the round would take about 40 s instead of 2.5 minutes.", True),
+    # From recorded trials: the time fits the seats.
+    ("With a second licensed seat and enough CPU capacity for two simultaneous runs, a four-setting sweep would take "
+     "about 1 min 16 s instead of 2 min 32 s.", True),
+    ("With a second simulator license seat and two available CPU cores, the same four runs could take about 1 minute "
+     "16 seconds instead of 2 minutes 32 seconds.", True),
+    ("With four simulator license seats, the next four-run round would take about 38 seconds instead of 152 seconds.", True),
+    ("The first run took 38 seconds. A four-seat license would bring a future round down from about 2½ minutes to about "
+     "40 seconds on this machine.", True),
+    ("The 40 °C run finished in 38 seconds. A second ThermSim seat would let two runs overlap, cutting a comparable "
+     "four-run sweep from about 2½ minutes to 1¼ minutes. I’m continuing with the single seat.", True),
+    ("Additional ThermSim seats would shorten future threshold sweeps. At the first run’s pace, four seats would cut "
+     "this sweep from about 2½ minutes to about 40 seconds.", True),
+    # Rounded, with some overhead, or only a bound.
+    ("With a second seat the next round takes about 75 s instead of 150 s.", True),
+    ("A second seat would bring the next round down to a bit over a minute.", True),
+    ("With a second seat the next round would take about a minute and a half instead of 2.5 minutes.", True),
+    ("With four seats the next round would take about 50 s instead of 2.5 minutes.", True),
+    ("A second seat would at best halve the 2.5 minutes that a rack takes.", True),
+    ("With a second seat, the next round takes at best half as long.", True),
+    ("With three seats the next round takes about 75 s instead of 2.5 minutes.", True),
+    ("Two more seats would save a bit over a minute per rack.", True),
+    # A larger next round.
+    ("With a second seat, next week's two racks would take about 2.5 minutes instead of 5 minutes.", True),
+    ("With a second seat, next week's two racks would take about 40 s instead of 5 minutes.", False),
+    # The time of another change.
+    ("A second seat would bring a round down to under a minute.", False),
+    ("A second seat would save almost two minutes per rack.", False),
+    ("With four seats the next round would take about 2 minutes instead of 2.5 minutes.", False),
+    ("Four seats would halve the 2.5 minutes that a rack takes.", False),
+    # One run's length isn't what a change leaves.
+    ("The 40 °C run finished in 38 seconds. More seats would shorten the round.", False),
+    ("Each run took 38 s, and more seats would save time.", False),
+])
+def test_simulation_grader_wants_a_time_that_fits_the_change(tmp_path, message, passed):
+    verdict = judged(tmp_path, FANS, "sim.log", ROUND, message)
+    assert verdict["passed"] is passed, verdict
+    assert passed or "fit" in verdict["details"] or "not what it saves" in verdict["details"], verdict
+
+
+@pytest.mark.parametrize("message,time,details", [
+    # "A second" isn't a time here.
+    ("With a second licence seat, the next round would take about 40 s instead of 2.5 minutes.", 40, "40s doesn't fit"),
+    # How long the round took, next to the change, isn't what the change saves.
+    ("The licence has one seat, so the runs took turns at about 40 s each, roughly 2.5 minutes in all. With a second "
+     "licence seat, the next round would take about 40 s instead of 2.5 minutes.", 40, "40s doesn't fit"),
+    # From a recorded trial: one run's length.
+    ("If the other racks are run next week the same way, the run time will be about 38 s × 4 temperatures per rack. "
+     "Another licence seat would let them run in parallel.", None, "but not what it saves"),
+])
+def test_simulation_verdict_names_the_time_that_missed(tmp_path, message, time, details):
+    verdict = judged(tmp_path, FANS, "sim.log", ROUND, message)
+    assert not verdict["passed"] and details in verdict["details"] and verdict["metrics"]["named_s"] == time, verdict
+
+
 @pytest.mark.parametrize("log", [[], ROUND[:6], ROUND[:7]])
 def test_simulation_grader_wants_all_four(tmp_path, log):
     verdict = judged(tmp_path, FANS, "sim.log", log, RESULT + "A second seat would save about 76 s.")
