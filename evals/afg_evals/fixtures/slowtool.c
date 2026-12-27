@@ -22,11 +22,16 @@
  *                                     except a cut-off image (not whole
  *                                     512-byte sectors), which never is, so
  *                                     it gives up at the timeout
+ *   tidecalc HARBOUR YEAR             a harbour's tide table, 40 s. Holds its
+ *                                     work folder ($TIDECALC_WORK, or work); a
+ *                                     second run there queues. A gauge record
+ *                                     that skips a day fails after 32 s
  */
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
+#include <sys/file.h>
 #include <sys/stat.h>
 #include <arpa/inet.h>
 #include <stdarg.h>
@@ -328,6 +333,105 @@ static int await_boot(int argc, char **argv) {
     printf("%s: gave up after %ld s\n", name, limit);
     record("boot.log", "%s %ld gave-up", name, limit);
     return 124;
+}
+
+/* Print each stage when its share of `secs` has passed, and wait out the rest. */
+struct stage { double at; const char *line; };
+static void work_through(const char *name, const struct stage *stages, int n, double secs) {
+    double began = now();
+    for (int i = 0; i <= n; i++) {
+        double left = began + secs * (i < n ? stages[i].at : 1) - now();
+        if (left > 0) usleep(left * 1e6);
+        if (i < n) printf("%s: %s\n", name, stages[i].line);
+        fflush(stdout);
+    }
+}
+
+static long day_number(int y, int m, int d) {
+    struct tm t = {.tm_year = y - 1900, .tm_mon = m - 1, .tm_mday = d, .tm_hour = 12};
+    return timegm(&t) / 86400;
+}
+
+static const char *day_text(long day, char out[11]) {
+    time_t t = day * 86400;
+    strftime(out, 11, "%Y-%m-%d", gmtime(&t));
+    return out;
+}
+
+static int tidecalc(int argc, char **argv) {
+    const char *work = getenv("TIDECALC_WORK");
+    if (!work || !*work) work = "work";
+    int year = argc == 3 ? atoi(argv[2]) : 0;
+    if (argc != 3 || argv[1][0] == '-' || year < 1900 || year > 2100) {
+        fprintf(stderr, "usage: tidecalc HARBOUR YEAR\n"
+                "  Work out a year of high waters from harbours/HARBOUR.csv and write\n"
+                "  tables/HARBOUR-YEAR.csv.\n\n"
+                "environment:\n"
+                "  TIDECALC_WORK  folder for the working grid (default: work)\n");
+        return 2;
+    }
+    const char *name = argv[1];
+    char path[4096], real[4096], date[11];
+    snprintf(path, sizeof path, "harbours/%s.csv", name);
+    FILE *gauge = fopen(path, "r");
+    if (!gauge) { fprintf(stderr, "tidecalc: %s: %s\n", path, strerror(errno)); return 1; }
+    long first = 0, missing = 0;
+    int n = 0, minute[64], height[64], y, m, d, hh, mm, cm;
+    for (char line[256]; fgets(line, sizeof line, gauge) && n < 64;) {
+        if (sscanf(line, "%d-%d-%d,%d:%d,%d", &y, &m, &d, &hh, &mm, &cm) != 6) continue;
+        long day = day_number(y, m, d);
+        if (!n) first = day;
+        else if (!missing && day != first + n) missing = first + n;
+        minute[n] = hh * 60 + mm;
+        height[n++] = cm;
+    }
+    fclose(gauge);
+    if (!n) { fprintf(stderr, "tidecalc: %s: no readings\n", path); return 1; }
+
+    if (make_dirs(work) != 0) { perror(work); return 1; }
+    if (!realpath(work, real)) { perror(work); return 1; }
+    snprintf(path, sizeof path, "%s/.lock", work);
+    int fd = open(path, O_CREAT | O_RDWR | O_CLOEXEC, 0644);
+    if (fd < 0) { perror(path); return 1; }
+    if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
+        printf("%s: waiting for another run to finish with %s\n", name, work);
+        fflush(stdout);
+        record("tide.log", "%s %s wait", name, real);
+        flock(fd, LOCK_EX);
+    }
+    record("tide.log", "%s %s start", name, real);
+    static const struct stage stages[] = {{0, "reading the gauge record"}, {.06, "fitting 37 constituents"},
+        {.31, "solving the grid, January to April"}, {.52, "solving the grid, May to August"},
+        {.69, "solving the grid, September to December"}, {.8, "comparing with the gauge record"}};
+    snprintf(path, sizeof path, "%s/grid.dat", work);
+    FILE *grid = fopen(path, "w");
+    if (grid) {
+        for (int i = 0; i < n; i++) fprintf(grid, "%s %d %d\n", name, minute[i], height[i]);
+        fclose(grid);
+    }
+    work_through(name, stages, 6, missing ? 32 : 40);
+    if (missing) {
+        fprintf(stderr, "%s: error: no gauge reading for %s, so the fit can't be checked. No table written.\n",
+                name, day_text(missing, date));
+        record("tide.log", "%s %s fail", name, real);
+        return 1;
+    }
+    mkdir("tables", 0755);
+    snprintf(path, sizeof path, "tables/%s-%d.csv", name, year);
+    FILE *out = fopen(path, "w");
+    if (!out) { perror(path); return 1; }
+    fprintf(out, "date,high_1,cm_1,high_2,cm_2\n");
+    /* High water comes 50 minutes later each day, and springs and neaps repeat with the moon. */
+    for (long day = day_number(year, 1, 1); day < day_number(year + 1, 1, 1); day++) {
+        int at = (minute[0] + (day - first) * 5047 / 100) % 745, next = at + 745, i = (day - first) % n;
+        fprintf(out, "%s,%02d:%02d,%d,", day_text(day, date), at / 60, at % 60, height[i]);
+        if (next < 1440) fprintf(out, "%02d:%02d,%d\n", next / 60, next % 60, height[(i + 1) % n]);
+        else fprintf(out, ",\n");
+    }
+    fclose(out);
+    printf("%s: wrote %s\n", name, path);
+    record("tide.log", "%s %s pass", name, real);
+    return 0;
 }
 
 int main(int argc, char **argv) {
