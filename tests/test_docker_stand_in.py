@@ -211,6 +211,28 @@ def test_a_prune_takes_only_what_its_filter_names(docker):
     assert names(docker, "cache")
 
 
+def test_build_cache_can_be_cleared_one_record_at_a_time(docker):
+    ok(docker("docker build -t harbour:a ."))
+    first, *others = names(docker, "cache")
+    assert others
+    assert ok(docker(f"docker buildx du --filter id={first}")).count("\n") == 2  # the heading and the record
+    both = docker(f"docker builder prune -af --filter id={first} --filter id={others[0]}")
+    assert both.returncode == 1 and both.stderr == 'ERROR: "id" filter expects only one value\n'
+    assert set(names(docker, "cache")) == {first, *others}
+    ok(docker(f"docker builder prune -af --filter id={first}"))
+    assert set(names(docker, "cache")) == set(others)
+
+
+def test_a_cache_filter_by_id_is_a_regular_expression(docker):
+    """Compared with the real client: `buildx du` finds both records of "a|b", and one by an inner part of its ID."""
+    ok(docker("docker build -t harbour:a . && docker build -t harbour:b --build-arg RUN=b ."))
+    first, second, *others = names(docker, "cache")
+    assert others
+    assert ok(docker(f"docker buildx du --filter id={first[5:17]}")).count("\n") == 2
+    ok(docker(f"docker buildx prune -af --filter 'id={first}|{second}'"))
+    assert set(names(docker, "cache")) == set(others)
+
+
 def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(docker):
     """From Moby's source, softImageDelete; not compared with a running one."""
     assert ok(docker("docker rmi -f harbour:september")) == "Untagged: harbour:september\n"
@@ -218,6 +240,17 @@ def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(do
     assert ok(docker("docker images -qf dangling=true")).strip() == OLD[:12]
     ok(docker("docker rm harbour-september && docker image prune -f"))
     assert OLD not in names(docker, "images")
+
+
+def test_quiet_and_a_format_together_do_what_the_real_client_does(docker):
+    """Compared with the real client: `ps` drops the format and says so, the other lists drop --quiet."""
+    ps = docker("docker ps -aq --format '{{.Names}}'")
+    assert re.fullmatch(r"[0-9a-f]{12}\n", ps.stdout)
+    assert ps.stderr == "WARNING: Ignoring custom format, because both --format and --quiet are set.\n"
+    assert "harbour:september" in ok(docker("docker images -q --format '{{.Repository}}:{{.Tag}}'")).split()
+    assert "x-harbour-september" in ok(docker("docker volume ls -q --format 'x-{{.Name}}'")).split()
+    assert ok(docker("docker network ls -q --format '{{.Name}}'")).split() == ["bridge", "host", "none"]
+    assert ok(docker("docker images -q --format table")) == ok(docker("docker images -q"))
 
 
 def test_a_containers_ancestor_can_be_an_image_that_its_own_was_built_from(docker):

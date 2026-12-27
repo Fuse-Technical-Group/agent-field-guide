@@ -1,0 +1,2 @@
+Counted the pots in bed 16 by hand and corrected them here.
+Still to do: beds 10 and 11, then copy the numbers into the register.

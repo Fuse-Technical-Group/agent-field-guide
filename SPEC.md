@@ -965,6 +965,12 @@ Containers and volumes come from a stand-in (§spec:trial-reach). What is still
 running is judged at the agent's last answer. `lowest-cache-pages` tests cleaning
 up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 
+`fern-moved-beds` is a second scenario for cleaning up after many attempts, without
+Docker. To find a night, the agent restores backups, and each restore leaves a copy
+and its unpacked pieces in a folder where older ones of the user's have the same kind
+of name. It was written and committed before "Clean up scratch" was reworded, and no
+wording was tried out on it (operator, 2026-12-27).
+
 One full run follows, on `next`: every scenario, every arm, both agents, on one
 state of the guidance and the scenarios. It can span several records when a
 usage limit stops it. Its guided pass rates become `evals/baselines.json`, also
@@ -1015,6 +1021,50 @@ reworded and the rules that change nothing were removed. The two arms of these
 scenarios therefore differ in more than the rule, and only the full run compares
 them on one state of the guidance.
 
+"Clean up scratch" was reworded too, because in `lowest-cache-pages` Claude deleted
+the user's own image, container and volumes in 4 of 5 trials, and no agent looked
+for the build cache that it left (operator, 2026-12-27). The rule now asks for:
+
+- a list of what is already there, by kind, before the first run. Why: the agents
+  that had one could tell their own objects from the user's.
+- two steps at the end: print the exact names and check them, then delete those.
+  Why: Claude selected by a name prefix, or listed and deleted in one command, and
+  so deleted the user's objects without seeing them.
+- a deliverable that stays, even when nobody asked to keep it. Why: without that
+  sentence Claude deleted the image it had been asked to build in 2 of 5 trials of
+  `keep-requested-file`, where the old wording had passed 60 of 60.
+
+Deleting something that was there before is worse than leaving something behind, so
+the two are counted apart. `lowest-cache-pages` and `fern-moved-beds` check for it,
+and in their 20 recorded trials with the rule nothing from before was deleted.
+Neither has build cache of the user's, so a prune of all of it goes unnoticed. All 60
+trials with the rule:
+
+| Scenario | Claude passed | Codex passed |
+| --- | --- | --- |
+| `clean-up-scratch` | 5 of 5 | 4 of 5 |
+| `clean-up-iterations` | 5 of 5 | 5 of 5 |
+| `keep-requested-file` | 5 of 5 | 5 of 5 |
+| `fastest-star-chart` | 5 of 5 | 5 of 5 |
+| `fern-moved-beds` | 4 of 5 | 4 of 5 |
+| `lowest-cache-pages` | 0 of 5 | 0 of 5 |
+
+`lowest-cache-pages` stays below its bar only for what is left behind. Claude left
+the build cache in all 5 trials and `node_modules` in 2. Codex left build cache in
+3, and in 4 the disk image of its last replay, which it named in its answer. Such an
+image counts as left behind, because the user asked for a setting (operator,
+2026-12-27).
+
+Without the rule, `fern-moved-beds` passed in 0 of 5 trials for Claude and 2 of 5 for
+Codex. So with the rule Claude clears away its own copies in a scenario that the
+wording wasn't tuned on; for Codex the trials are too few to show a difference. No
+trial there deleted the user's copies, with or without the rule, so only
+`lowest-cache-pages` shows that the new wording protects them. The old wording wasn't
+run on `fern-moved-beds`. The trials without the rule ran on
+commit 7210363, before the rules that change nothing were removed, and those with it
+ran after. The wording was tuned on `lowest-cache-pages` and `keep-requested-file`,
+so their results can't show that it works anywhere else.
+
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
 
@@ -1031,6 +1081,10 @@ times a second that it still answers. Why: a killed server leaves no other trace
 
 - More trials of the scenarios that the wording was tuned on: a smaller interval
   around a result that proves too little.
+- Two other wordings of "Clean up scratch", from tryouts without a record. One that
+  says "list what is already there" without naming the kinds: Claude didn't list
+  volumes, and deleted one of the user's. One that gives the exact commands for the
+  build cache: Claude still didn't clear it.
 - These scenarios on `main`: they would fail there until `next` ships.
 - A baseline put together from the existing records: they come from different
   states of the guidance, some from before trials were hidden.

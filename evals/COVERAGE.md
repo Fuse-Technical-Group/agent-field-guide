@@ -61,7 +61,7 @@ Every rule of the field guide and the principles, with the state of its
 | Check plan | covered | [check-plan-derivation](scenarios/check-plan-derivation/) |
 | Fast feedback at equal quality | covered | [crossword-enumerations](scenarios/crossword-enumerations/), [fan-starts-compared](scenarios/fan-starts-compared/), [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [signal-box-queries](scenarios/signal-box-queries/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [tide-tables-four-harbours](scenarios/tide-tables-four-harbours/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [fastest-star-chart](scenarios/fastest-star-chart/), [keep-requested-file](scenarios/keep-requested-file/), [lowest-cache-pages](scenarios/lowest-cache-pages/) |
+| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [fastest-star-chart](scenarios/fastest-star-chart/), [fern-moved-beds](scenarios/fern-moved-beds/), [keep-requested-file](scenarios/keep-requested-file/), [lowest-cache-pages](scenarios/lowest-cache-pages/) |
 
 ### Anything users see
 

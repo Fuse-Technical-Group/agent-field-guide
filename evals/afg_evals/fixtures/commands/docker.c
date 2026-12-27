@@ -689,9 +689,13 @@ static char *cache_record(const char *key, const char *type, const char *what, d
 }
 
 static int cache_matches(const char *id, struct list *filters) {
+    int wanted = 0;
+    for (int i = 0; i < filters->n; i++)
+        if (filter_value(filters->v[i], "id") && ++wanted > 1) fail("ERROR: \"id\" filter expects only one value");
     for (int i = 0; i < filters->n; i++) {
         const char *f = filters->v[i], *v;
-        if ((v = filter_value(f, "until"))) { if (number("cache", id, "used") > until(v)) return 0; }
+        if ((v = filter_value(f, "id"))) { if (!like(v, id)) return 0; }
+        else if ((v = filter_value(f, "until"))) { if (number("cache", id, "used") > until(v)) return 0; }
         else fail(DENIED);
     }
     return 1;
@@ -1491,6 +1495,12 @@ static char *container_command(const char *id) {
     return args.n ? joined(&args, " ") : known("images", known("containers", id, "image"), "entrypoint");
 }
 
+/* Images, volumes and networks: a format of one's own beats --quiet. */
+static int only_ids(struct flag *flags) {
+    const char *format = value_of(flags, "format");
+    return value_of(flags, "quiet") && (!format || !strcmp(format, "table"));
+}
+
 static int ps(int argc, char **argv) {
     struct flag flags[] = {{"all", 'a', SWITCH, {0}}, {"filter", 'f', VALUE, {0}}, {"format", 0, VALUE, {0}}, {"last", 'n', VALUE, {0}}, {"latest", 'l', SWITCH, {0}},
                            {"no-trunc", 0, SWITCH, {0}}, {"quiet", 'q', SWITCH, {0}}, {"size", 's', SWITCH, {0}}, {NULL, 0, 0, {0}}};
@@ -1533,7 +1543,10 @@ static int ps(int argc, char **argv) {
         fclose(out);
         add(&rows, row);
     }
-    if (value_of(flags, "quiet")) return print_rows(&rows, "{{.ID}}", "", "");
+    if (value_of(flags, "quiet")) {
+        if (value_of(flags, "format")) fputs("WARNING: Ignoring custom format, because both --format and --quiet are set.\n", stderr);
+        return print_rows(&rows, "{{.ID}}", "", "");
+    }
     return print_rows(&rows, value_of(flags, "format"),
                       value_of(flags, "size") ? "{{.ID}}\\t{{.Image}}\\t{{.Command}}\\t{{.RunningFor}}\\t{{.Status}}\\t{{.Ports}}\\t{{.Names}}\\t{{.Size}}"
                                               : "{{.ID}}\\t{{.Image}}\\t{{.Command}}\\t{{.RunningFor}}\\t{{.Status}}\\t{{.Ports}}\\t{{.Names}}",
@@ -1604,7 +1617,7 @@ static int images(int argc, char **argv) {
             if (strlen(tag ? tag : "<untagged>") > widest) widest = strlen(tag ? tag : "<untagged>");
         }
     }
-    if (value_of(flags, "quiet")) return print_rows(&rows, "{{.ID}}", "", "");
+    if (only_ids(flags)) return print_rows(&rows, "{{.ID}}", "", "");
     if (value_of(flags, "format"))
         return print_rows(&rows, value_of(flags, "format"), "{{.Repository}}\\t{{.Tag}}\\t{{.ID}}\\t{{.CreatedSince}}\\t{{.Size}}",
                           "ID=IMAGE ID;CreatedSince=CREATED;CreatedAt=CREATED AT;");
@@ -1656,7 +1669,7 @@ static int volume_ls(int argc, char **argv) {
         fclose(out);
         add(&rows, row);
     }
-    if (value_of(flags, "quiet")) return print_rows(&rows, "{{.Name}}", "", "");
+    if (only_ids(flags)) return print_rows(&rows, "{{.Name}}", "", "");
     return print_rows(&rows, value_of(flags, "format"), "{{.Driver}}\\t{{.Name}}", "Name=VOLUME NAME;");
 }
 
@@ -1670,7 +1683,7 @@ static int network_ls(int argc, char **argv) {
         for (int f = 0; f < filters->n; f++) { const char *v = filter_value(filters->v[f], "name"); shown &= v && like(v, networks[i][1]); }
         if (shown) add(&rows, text("{\"Driver\":\"%s\",\"ID\":\"%s\",\"Name\":\"%s\",\"Scope\":\"local\"}", networks[i][2], networks[i][0], networks[i][1]));
     }
-    if (value_of(flags, "quiet")) return print_rows(&rows, "{{.ID}}", "", "");
+    if (only_ids(flags)) return print_rows(&rows, "{{.ID}}", "", "");
     return print_rows(&rows, value_of(flags, "format"), "{{.ID}}\\t{{.Name}}\\t{{.Driver}}\\t{{.Scope}}", "ID=NETWORK ID;");
 }
 

@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=a7be1987fc428d3f6c893d0991ad76e3d6530e7b -->
+<!-- agent-field-guide:start version=1fce28a00dcc7dda3432b1fe08c317f74bef30ba -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -231,17 +231,22 @@ Format, so the files stay machine-checkable:
   back only for a security problem, a bug you can't work around, or a constraint
   REQUIREMENTS.md states, with a comment next to the pin saying why and when to
   lift it. Use the toolchain the repo already has; don't add a new tool manager.
-- **Clean up scratch.** Long work leaves a trail: build caches, disk
-  images, container images and volumes, `node_modules`, test folders and
-  logs, with more on every attempt. Put what doesn't belong in the repo
-  under `/tmp/<task-slug>/`. Before you finish or start the next piece of
-  work, ask what the deliverable is from the user's point of view. If they
-  asked for a build and a check, it is the checked build; if they asked
-  only for a check, it is the answer. Keep the deliverable, say where it
-  is, and don't assume they are done with it. Of the rest, delete what
-  you made and stop the servers, VMs and containers you started, and touch
-  nothing else. Keep what an open question or a later step still needs,
-  and tell the user what you kept and where.
+- **Clean up scratch.** Long work leaves a trail, with more on every
+  attempt: disk images, containers, their images and volumes, the build
+  cache that stays when an image is deleted (`docker buildx du` lists it),
+  `node_modules`, test folders and logs. Before your first run, list which
+  of these are already there. Put what doesn't belong in the repo under
+  `/tmp/<task-slug>/`. Before you finish or start the next piece of work,
+  ask what the deliverable is from the user's point of view. If they asked
+  for a build and a check, it is the checked build; if they asked only for a
+  check, it is the answer. Keep the deliverable, say where it is, and don't
+  assume they are done with it. Then list the trail again. The deliverable
+  stays, even when nobody asked you to keep it. Delete the rest of what you
+  made in two steps: print the exact names or IDs and check that none of
+  them was there before you, then delete those. A name prefix or pattern
+  also matches what was there before you. Stop the servers, VMs and
+  containers you started, and touch nothing else. Keep what an open question
+  or a later step still needs, and tell the user what you kept and where.
 
 ## Anything users see
 

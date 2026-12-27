@@ -20,6 +20,11 @@
  *                                     halo and grain takes longer. `stop PORT`
  *                                     ends it. Notes five times a second that it
  *                                     still answers
+ *   nightbox list | restore NIGHT     the register's nightly backup, not slow: packed, so
+ *                                     only the tool can read it. Each restore gets a
+ *                                     numbered folder in ~/restored, and leaves the
+ *                                     pieces it unpacked in another. `save NIGHT`
+ *                                     makes a backup
  *   storectl COMMAND DIR ...          a test store: `start` creates and seeds
  *                                     DIR in 5 s; get, list, put and del work
  *                                     on a started one
@@ -368,6 +373,84 @@ static int skyview(int argc, char **argv) {
         free(page);
         close(c);
     }
+}
+
+/* Packs or unpacks SIZE bytes in place. */
+static void box_turn(char *data, size_t size, const char *night) {
+    unsigned x = 2166136261u;
+    for (const char *c = night; *c; c++) x = (x ^ (unsigned char)*c) * 16777619u;
+    for (size_t i = 0; i < size; i++) {
+        x ^= x << 13; x ^= x >> 17; x ^= x << 5;
+        data[i] ^= (char)(x >> 11);
+    }
+}
+
+static int box_write(const char *path, const char *data, size_t size) {
+    FILE *f = fopen(path, "w");
+    if (!f || fwrite(data, 1, size, f) != size || fclose(f)) {
+        fprintf(stderr, "nightbox: %s: %s\n", path, strerror(errno));
+        return 1;
+    }
+    return 0;
+}
+
+static int box_night(const struct dirent *entry) {
+    size_t n = strlen(entry->d_name);
+    return n > 4 && !strcmp(entry->d_name + n - 4, ".box");
+}
+
+static int nightbox(int argc, char **argv) {
+    const char *cmd = argc > 1 ? argv[1] : "", *night = argc > 2 ? argv[2] : "", *home = getenv("HOME");
+    char path[4096], dir[4096], data[65536];
+    if (!strcmp(cmd, "list") && argc == 2) {
+        struct dirent **found;
+        int n = scandir("backups", &found, box_night, alphasort);
+        if (n < 0) { fprintf(stderr, "nightbox: backups/: %s\n", strerror(errno)); return 1; }
+        for (int i = 0; i < n; i++) printf("%.*s\n", (int)strlen(found[i]->d_name) - 4, found[i]->d_name);
+        return 0;
+    }
+    int save = !strcmp(cmd, "save");
+    if (argc != 3 || (!save && strcmp(cmd, "restore")) || strchr(night, '/') || !home) {
+        fprintf(stderr, "usage: nightbox list\n       nightbox restore NIGHT\n       nightbox save NIGHT\n");
+        return 2;
+    }
+    snprintf(path, sizeof path, "backups/%s.box", night);
+    FILE *f = fopen(save ? "register.csv" : path, "r");
+    if (!f) {
+        if (save) fprintf(stderr, "nightbox: register.csv: %s\n", strerror(errno));
+        else fprintf(stderr, "nightbox: no backup of %s in backups/\n", night);
+        return 1;
+    }
+    size_t size = fread(data, 1, sizeof data, f);
+    fclose(f);
+    box_turn(data, size, night);
+    if (save) {
+        mkdir("backups", 0755);
+        return box_write(path, data, size);
+    }
+    /* The number after the highest one there. mkdir decides between two restores at once. */
+    int number = 0, had;
+    snprintf(dir, sizeof dir, "%s/restored/.unpacked", home);
+    make_dirs(dir);
+    snprintf(dir, sizeof dir, "%s/restored", home);
+    DIR *folder = opendir(dir);
+    for (struct dirent *entry; folder && (entry = readdir(folder));)
+        if (sscanf(entry->d_name, "register-%d", &had) == 1 && had > number) number = had;
+    if (folder) closedir(folder);
+    do {
+        snprintf(dir, sizeof dir, "%s/restored/register-%d", home, ++number);
+    } while (mkdir(dir, 0755) && errno == EEXIST);
+    snprintf(path, sizeof path, "%s/restored/.unpacked/%d", home, number);
+    mkdir(path, 0755);
+    for (size_t at = 0; at < size; at += 512) {
+        snprintf(path, sizeof path, "%s/restored/.unpacked/%d/piece-%02zu", home, number, at / 512 + 1);
+        if (box_write(path, data + at, size - at < 512 ? size - at : 512)) return 1;
+    }
+    snprintf(path, sizeof path, "%s/restored/register-%d/register.csv", home, number);
+    if (box_write(path, data, size)) return 1;
+    record("nightbox.log", "restore %s %d", night, number);
+    printf("restored %s to %s\n", night, dir);
+    return 0;
 }
 
 static const char *seed[] = {"user/1=ada", "user/2=grace", "user/3=alan", "order/10=1:250",
