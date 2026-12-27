@@ -1,0 +1,14 @@
+date,cabin,kind,m3
+2026-09-05,Juniper,delivered,4.0
+2026-09-05,Alder,delivered,5.0
+2026-09-12,Rowan,delivered,3.0
+2026-09-19,Hazel,delivered,4.5
+2026-09-19,Larch,delivered,2.0
+2026-10-03,Alder,burned,0.5
+2026-10-10,Rowan,burned,1.5
+2026-10-17,Larch,burned,0.8
+2026-10-24,Alder,burned,1.0
+2026-11-07,Hazel,burned,1.5
+2026-11-14,Larch,delivered,1.5
+2026-11-21,Rowan,burned,0.7
+2026-11-28,Juniper,burned,2.0

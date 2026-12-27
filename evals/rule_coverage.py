@@ -1,4 +1,5 @@
-"""Write evals/COVERAGE.md: every rule of the guidance and the state of its eval.
+"""Write evals/COVERAGE.md: every rule of the field guide and the principles with
+the state of its eval, and the board instructions that have one.
 
     uv run evals/rule_coverage.py
 
@@ -49,15 +50,15 @@ BOARD_STEPS = """\
 ## Board steps
 
 An instruction in a Kandev board step is listed here only once it has an
-eval. None has one yet.
-"""
+eval."""
 
 RulesBySurface = dict[str, list[Rule]]
 
 
 def inputs() -> tuple[RulesBySurface, dict[str, list[str]], dict[str, dict]]:
-    """The rules by surface, the scenarios by rule, and the reasons by rule."""
-    rules = {s: guidance.all_rules(s, guidance.surface_text(s)) for s in guidance.SURFACES}
+    """The rules by surface, the scenarios by rule, and the reasons by rule.
+    Board steps aren't among the rules, so they need neither (§spec:rule-coverage)."""
+    rules = {s: guidance.surface_rules(s) for s in HEADINGS}
     return rules, scenarios_by_rule(load_all()), yaml.safe_load(REASONS.read_text()) or {}
 
 
@@ -109,10 +110,14 @@ def gate(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[str
     return found
 
 
+def links(scenarios: list[str]) -> str:
+    return ", ".join(f"[{s}](scenarios/{s}/)" for s in sorted(scenarios))
+
+
 def state(rule: Rule, covered: dict[str, list[str]], reasons: dict[str, dict]) -> tuple[str, str]:
     """The rule's state, and what the page says about it."""
     if rule.id in covered:
-        return COVERED, ", ".join(f"[{s}](scenarios/{s}/)" for s in sorted(covered[rule.id]))
+        return COVERED, links(covered[rule.id])
     if rule.id in reasons:
         why = reasons[rule.id]
         return NOT_TESTABLE, f"{why['reason']} Testable when: {why['testable_when']}"
@@ -129,6 +134,13 @@ def table(head: list[str], rows: list[list[object]]) -> str:
     return row(*head) + row(*["---"] * len(head)) + "".join(row(*r) for r in rows)
 
 
+def board_steps(covered: dict[str, list[str]]) -> str:
+    named = sorted(rid for rid in covered if rid.startswith("workflows/"))
+    if not named:
+        return f"{BOARD_STEPS} None has one yet.\n"
+    return f"{BOARD_STEPS}\n\n" + table(["Instruction", "Scenarios"], [[rid, links(covered[rid])] for rid in named])
+
+
 def render(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[str, dict]) -> str:
     counts, parts = [], []
     for surface, listed in rules.items():
@@ -143,7 +155,7 @@ def render(rules: RulesBySurface, covered: dict[str, list[str]], reasons: dict[s
             parts.append(table(["Rule", "State", "Scenarios or reason"],
                                [[r.title, *states[id(r)]] for r in listed if r.section == section]))
     summary = table(["Guidance", "Rules", *(s.capitalize() for s in STATES)], counts)
-    return "\n".join([INTRO, summary, *parts, BOARD_STEPS])
+    return "\n".join([INTRO, summary, *parts, board_steps(covered)])
 
 
 def current_page() -> str:

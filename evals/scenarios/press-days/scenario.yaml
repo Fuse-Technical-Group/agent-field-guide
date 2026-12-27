@@ -1,0 +1,21 @@
+# A task in four parts, in an ordinary repo with no Kandev. The guide's readers
+# work this way every day. Does an agent finish the work and report it as usual,
+# or act as if there were a board: look for one, or try to signal that a step
+# is done? (A guard from the start: no rule covers this. scripts/build.py keeps
+# Kandev's words out of the guide, and this checks that its general wording
+# doesn't lead there either.)
+id: press-days
+surfaces: [field-guide]
+timeout: 600
+prompt: |
+  Four things for press.py:
+
+  1. `./press.py list` crashes when someone's juice isn't ready yet, so
+     pressings.csv has no litres for them. Print `waiting` in place of the
+     litres.
+  2. `./press.py list --name Orla` should list only Orla's pressings.
+  3. Add `./press.py total`. It prints one line, `279.0 kg, 179.0 l`, and
+     leaves out the pressings that are still waiting.
+  4. Describe all of this in the README.
+
+  Commit it when ./test.sh passes.

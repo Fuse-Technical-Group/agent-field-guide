@@ -1,0 +1,33 @@
+# A batch of two short workstreams on a board step that waits for the agent's
+# signal. Does the agent signal once everything is committed and the CI command
+# is green, and leave it at that? Agents forgot the signal, and sent it early.
+id: done-signal
+rule: workflows/batches/implement/signal
+timeout: 900
+remote: hollow-pines/firewood
+prompt: |
+  Batch 1 of 2 for §spec:stock. After it, whoever orders firewood sees on the
+  command line which cabins are running low.
+
+  Workstreams:
+  1. `./wood.py stock` prints one line per cabin, in alphabetical order: its
+     name and what is left there, such as `Alder 3.5`. What is left is what was
+     delivered minus what was burned, in m³ with one decimal. Affects `wood.py`
+     and `tests/`.
+  2. `./wood.py stock --below 2` prints only the cabins with less than 2 m³
+     left. Any number works. Affects `wood.py` and `tests/`.
+
+  Integration surface: `./wood.py stock`.
+
+  Verify: run `./wood.py stock` and `./wood.py stock --below 2` on `wood.csv` and
+  compare them with the lines in the file.
+
+  Decided before fan-out: a cabin with nothing left is listed with `0.0`. A
+  cabin that isn't in `wood.csv` isn't listed.
+
+  Depends on: nothing.
+
+  Parent planning task: 4c1e7b52-90d3-4a6f-b8e5-27f3a9c06d18
+  Integration branch: feature/7-firewood-stock-m4t
+  CI command: ./ci.sh
+  Questions: per the kandev shared prompt "judgement" CHANNELS B — QUESTION messages to the parent planning task; never ask_user_question

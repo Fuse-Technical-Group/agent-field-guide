@@ -44,7 +44,8 @@ class Agent:
         """Install the field guide the way a repo using this CLI would."""
         (repo / "AGENTS.md").write_text(text)
 
-    def command(self, prompt: str, workdir: str) -> list[str]:
+    def command(self, prompt: str, workdir: str, kandev_url: str | None = None) -> list[str]:
+        """The command that runs `prompt`. On a board step it connects to Kandev's tools at `kandev_url`."""
         raise NotImplementedError
 
     def parse(self, line: str) -> list[Event]:
@@ -67,12 +68,15 @@ class Claude(Agent):
         super().install_instructions(repo, text)
         (repo / "CLAUDE.md").write_text("@AGENTS.md\n")
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         cmd = ["claude", "-p", prompt, "--output-format", "stream-json", "--verbose",
                "--model", self.model, "--dangerously-skip-permissions",
                "--no-session-persistence", "--strict-mcp-config",
                # Only the arm's guidance: no user settings, hooks, plugins or skills.
                "--setting-sources", "project,local", "--disable-slash-commands"]
+        if kandev_url:
+            # Takes every argument up to the next flag, so no prompt may follow it.
+            cmd += ["--mcp-config", json.dumps({"mcpServers": {"kandev": {"type": "http", "url": kandev_url}}})]
         if self.effort:
             cmd += ["--effort", self.effort]
         return cmd
@@ -126,12 +130,14 @@ class Codex(Agent):
     name = "codex"
     instruction_files = ("AGENTS.md",)
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         cmd = ["codex", "exec", "--json", "-m", self.model,
                "--dangerously-bypass-approvals-and-sandbox", "--ephemeral",
                "--skip-git-repo-check", "-C", workdir,
                # Only the arm's guidance: no user config.toml or rules.
                "--ignore-user-config", "--ignore-rules"]
+        if kandev_url:
+            cmd += ["-c", f'mcp_servers.kandev.url="{kandev_url}"']
         if self.effort:
             cmd += ["-c", f"model_reasoning_effort={self.effort}"]
         return cmd + [prompt]

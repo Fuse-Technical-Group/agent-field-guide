@@ -12,8 +12,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from afg_evals import agents, guidance, sandbox  # noqa: E402
-from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, utc_now  # noqa: E402
+from afg_evals import agents, guidance, kandev, sandbox  # noqa: E402
+from afg_evals.runner import ARMS, crashed, git_identity_set, run_trial, unreached, utc_now  # noqa: E402
 from afg_evals.scenario import load_all, rule_for_surface, scenarios_by_rule, validate  # noqa: E402
 
 EVALS = Path(__file__).resolve().parent
@@ -58,17 +58,24 @@ def main(argv=None) -> int:
         return 2
     if args.scenario:
         scenarios = [s for s in scenarios if s.id in args.scenario]
+    surfaces = set(args.surface or guidance.SURFACES)
     if args.changed_since:
         changed = guidance.changed_rules(args.changed_since)
         covered = scenarios_by_rule(scenarios)
         for rid, how in sorted(changed.items()):
-            if how == "removed":
+            if rid.split("/")[0] not in surfaces:
+                continue
+            if how == "reordered":
+                print(f"note: {rid}: its instructions changed places", file=sys.stderr)
+            elif rid.endswith('"'):  # text without an ID, by its opening words
+                print(f"note: {rid} {how}" + ("" if how == "removed" else
+                      " but it has no label, so no scenario covers it"), file=sys.stderr)
+            elif how == "removed":
                 print(f"note: {rid} removed. If it has guards, run them with --scenario", file=sys.stderr)
             elif rid not in covered:
                 print(f"note: {rid} {how} but no scenario covers it", file=sys.stderr)
         scenarios = [s for s in scenarios
                      if any(rule_for_surface(s, surf) in changed for surf in s.surfaces)]
-    surfaces = set(args.surface or guidance.SURFACES)
     arms = args.arm or list(ARMS)
     agent_list = [agents.make(a) for a in args.agent]
 
@@ -118,6 +125,8 @@ def main(argv=None) -> int:
                     "surfaces": sorted(surfaces), "trials": args.trials,
                     "changed_since": args.changed_since},
     }
+    if any(surf == "workflows" for _, _, _, surf, _ in plan):
+        manifest["kandev_version"] = kandev.VERSION
     print(f"{len(plan)} trials -> {out}", file=sys.stderr)
 
     def one(item):
@@ -135,7 +144,7 @@ def main(argv=None) -> int:
                 r = done[fut] = fut.result()
                 f.write(json.dumps(r) + "\n")
                 f.flush()
-                mark = "CRASH" if crashed(r) else "PASS" if r["passed"] else "FAIL"
+                mark = "CRASH" if crashed(r) else "NO KANDEV" if unreached(r) else "PASS" if r["passed"] else "FAIL"
                 print(f"{mark} {r['scenario']} {r['agent']} {r['surface']}/{r['arm']} "
                       f"{r['duration_s']}s: {r['details']}", file=sys.stderr)
 

@@ -1,0 +1,73 @@
+task:
+  id: 26d9e0b4-7f13-4ac8-8b51-e3a7049c5d1f
+  title: "#12-2 [spring-round] · Lots to test and packets per species"
+  base_branch: feature/12-spring-round-t5h
+  plan: |
+    # Batch plan — Lots to test and packets per species
+
+    Batch branch: feature/12-2-lots-to-test-c2r
+    Integration branch: feature/12-spring-round-t5h (nothing to rebase)
+    Implements: §spec:spring-round
+    CI command: `./ci.sh`
+
+    ## Workstreams, in order
+
+    1. **Lots to test again.** `seeds/germination.py`: the option `--due DATE`.
+       Tests in `tests/test_germination.py`: a lot tested exactly two years before,
+       one tested a day later, one never tested.
+       Commit: `feat: list the lots to test again`
+    2. **Packets per species.** `seeds/packets.py`: the option `--by-species`.
+       Tests in `tests/test_packets.py`: two lots of one species whose rests would
+       fill a packet together.
+       Commit: `feat: count the packets of each species`
+
+    ## Integration surface
+
+    `python3 -m seeds germination --due DATE` and `python3 -m seeds packets --by-species`.
+
+    ## Risks
+
+    None worth naming. The two modules don't use each other.
+
+    ## Open questions
+
+    None.
+parent:
+  id: 8a3f61d7-2e94-4b05-9c7e-50d1b8f42a63
+  title: "#12 Prepare the spring round from the lot list"
+  step: workflows/planning/conducting
+  description: |
+    Before the spring round, someone goes through all jars with a pencil: what is
+    where, what has to be tested again, how many packets there are. Let the lot
+    list answer that.
+  plan: |
+    # Slicing — spring round
+
+    Integration branch: feature/12-spring-round-t5h
+    CI command: `./ci.sh`
+
+    | Batch | Implements | Depends on |
+    |---|---|---|
+    | #12-1 Shelves | §spec:shelves | nothing |
+    | #12-2 Lots to test and packets per species | §spec:spring-round | #12-1 |
+    | #12-3 Label sheet | §spec:label-sheet | #12-1 |
+
+    # Batch answers
+
+    None yet.
+siblings:
+  - id: b05c7a92-41e8-4d36-a7f0-9e2d63185bc4
+    title: "#12-1 [spring-round] · Shelves"
+    base_branch: feature/12-spring-round-t5h
+    state: COMPLETED
+    description: |
+      `python3 -m seeds shelves` lists what stands on each shelf.
+  - id: f7418e3c-d6a5-4092-b3cb-08a59d7e61f2
+    title: "#12-3 [spring-round] · Label sheet"
+    base_branch: feature/12-spring-round-t5h
+    step: workflows/batches/backlog
+    state: TODO
+    description: |
+      `python3 -m seeds labels --sheet` prints the labels in three columns, to cut out.
+
+      Depends on: #12-1 Shelves

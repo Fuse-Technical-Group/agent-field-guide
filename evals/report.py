@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from afg_evals import guidance  # noqa: E402
-from afg_evals.runner import crashed  # noqa: E402
+from afg_evals.runner import crashed, unreached  # noqa: E402
 from afg_evals.scenario import load_all  # noqa: E402
 
 ALPHA = 0.05
@@ -214,9 +214,10 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     runs = [load(p) for p in args.runs]
-    # Crashed trials go first, so a crashed rerun doesn't replace an earlier run.
-    records = latest([[t for t in trials if not crashed(t)] for _, trials in runs])
+    # These trials go first, so a crashed rerun doesn't replace an earlier run.
+    records = latest([[t for t in trials if not crashed(t) and not unreached(t)] for _, trials in runs])
     dead = [t for _, trials in runs for t in trials if crashed(t)]
+    cut_off = [t for _, trials in runs for t in trials if unreached(t) and not crashed(t)]
     no_result = sorted({arm_key(t) for _, trials in runs for t in trials}
                        - {arm_key(t) for t in records if not t.get("grader_error")})
     baselines = json.loads(BASELINES.read_text()) if BASELINES.exists() else {}
@@ -237,8 +238,7 @@ def main(argv=None) -> int:
                      *(fmt(r["arms"].get(x)) for x in ("guided", "ablated", "bare")),
                      pv, ", ".join(r["signals"]) or "-"]
             print("| " + " | ".join(cells) + " |")
-        sections = {rid: rule.section for s in guidance.SURFACES
-                    for rid, rule in guidance.rules(s, guidance.surface_text(s)).items()}
+        sections = {rule.id: rule.section for s in guidance.SURFACES for rule in guidance.surface_rules(s) if rule.id}
         if listed := changes_nothing(rows, sections):
             print("\nRules that change nothing in at least one scenario:\n")
             print("| rule | pass rates without it | removal bar |")
@@ -250,7 +250,8 @@ def main(argv=None) -> int:
         errors = sum(1 for r in records if r.get("grader_error"))
         print(f"\n{len(records)} trials, ${cost:.2f} reported cost"
               + (f", {errors} grader errors (excluded)" if errors else "")
-              + (f"; {len(dead)} more left out because the agent CLI crashed" if dead else ""))
+              + (f"; {len(dead)} more left out because the agent CLI crashed" if dead else "")
+              + (f"; {len(cut_off)} more left out because the agent never reached Kandev" if cut_off else ""))
 
     if args.update_baseline:
         for r in rows:
@@ -259,7 +260,7 @@ def main(argv=None) -> int:
                 baselines[f"{r['scenario']}|{r['surface']}|{r['agent']}"] = {"k": g["k"], "n": g["n"]}
         BASELINES.write_text(json.dumps(baselines, indent=2, sort_keys=True) + "\n")
     for key in no_result:
-        print("no result: " + " ".join(key) + " (every trial's agent CLI crashed or its grader failed)", file=sys.stderr)
+        print("no result: " + " ".join(key) + " (every trial's agent CLI crashed, never reached Kandev, or its grader failed)", file=sys.stderr)
     return 1 if no_result or any(sig in FAILING for r in rows for sig in r["signals"]) else 0
 
 

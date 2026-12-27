@@ -220,9 +220,15 @@ prompts. Nothing told the maintainer when the two drifted apart.
     change nothing are removed, before it, so that it measures the final
     guidance (operator, 2026-12-24).
   - The remaining older rules' trials are approved up to 330 per agent, and
-    the second scenarios' up to 230 per agent. Claude's pause when less than
-    15% of its weekly limit is left, until the limit resets. Every other run
-    of 100 trials or more is approved run by run (operator, 2026-12-24).
+    the second scenarios' up to 230 per agent (operator, 2026-12-24). The
+    board steps' trials, with the scenario for the guide without Kandev, are
+    approved up to 100 per agent (operator, 2026-12-26). Claude's pause when
+    less than 15% of its weekly limit is left, until the limit resets. Every
+    other run of 100 trials or more is approved run by run (operator,
+    2026-12-24).
+  - The board-step evals merge into `main` after the rewording of the rules
+    that agents ignored (pull request #33) has merged into `next` (operator,
+    2026-12-26). Building them doesn't wait for it.
   - UI: none.
   - Out of scope: an eval for every board instruction (one gets an eval
     when it is new, changed or seen failing); trials against a real
