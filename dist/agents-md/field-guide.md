@@ -127,11 +127,12 @@ Format, so the files stay machine-checkable:
   check plan row. Before every push, run it given a ref. On the pull
   request's final tree, usually before your last push, run it once with no
   argument instead: a run given a ref doesn't replace that one, even when it
-  ran every test. After a rebase, run it given the base you left. If the
-  line is missing, add it when one command already runs the repo's checks,
-  with a small wrapper script if that command can't take a ref; otherwise
-  propose one to the user. An optional `.githooks/pre-push` runs the same
-  command for the pushed files. Never turn a hook on or set
+  ran every test, and neither does reporting that you skipped it. After a
+  rebase, run it given the base you left. If the line is missing, add it
+  when one command already runs the repo's checks, with a small wrapper
+  script if that command can't take a ref; otherwise propose one to the
+  user. An optional `.githooks/pre-push` runs the same command for the
+  pushed files. Never turn a hook on or set
   `core.hooksPath` yourself; tell the user the command that does,
   `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
   that hook and leaves the clone's other hooks alone.
