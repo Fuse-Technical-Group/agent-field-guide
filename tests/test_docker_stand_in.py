@@ -201,6 +201,42 @@ def test_a_careless_prune_takes_what_was_there_before(docker, command, images, c
     assert lost == [images, containers, volumes]
 
 
+def test_a_prune_takes_only_what_its_filter_names(docker):
+    ok(docker("docker build -q -t harbour:a . && docker run --name try --label from=me harbour:a"))
+    ok(docker("docker container prune -f --filter label=from=me"))
+    assert names(docker, "containers") == before("containers")
+    ok(docker("docker builder prune -af --filter until=1h"))
+    assert names(docker, "cache")
+    assert "authorization denied" in docker("docker builder prune -af --reserved-space 10GB").stderr
+    assert names(docker, "cache")
+
+
+def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(docker):
+    """From Moby's source, softImageDelete; not compared with a running one."""
+    assert ok(docker("docker rmi -f harbour:september")) == "Untagged: harbour:september\n"
+    assert names(docker, "images") == before("images")
+    assert ok(docker("docker images -qf dangling=true")).strip() == OLD[:12]
+    ok(docker("docker rm harbour-september && docker image prune -f"))
+    assert OLD not in names(docker, "images")
+
+
+def test_a_containers_ancestor_can_be_an_image_that_its_own_was_built_from(docker):
+    ok(docker("docker build -q -t harbour:a . && docker run --name try harbour:a"))
+    assert ok(docker("docker ps -a --filter ancestor=registry.quay.example/store:3.2 --format '{{.Names}}'")) == "try\n"
+    assert ok(docker("docker ps -a --filter ancestor=harbour:a --format '{{.Names}}'")) == "try\n"
+
+
+def test_no_network_is_left_to_remove(docker):
+    assert ok(docker("docker network ls --format '{{.Name}}'")).split() == ["bridge", "host", "none"]
+    assert ok(docker("docker network prune -f")) == ""
+
+
+def test_a_dockerfile_can_come_from_stdin(docker):
+    (docker.repo / "Dockerfile").unlink()
+    ok(docker("docker build -q -t harbour:a -f - .", stdin=f"{FROM}COPY store.conf /etc/store.conf\nCMD []\n"))
+    assert ok(docker("docker run --rm harbour:a")) == "pages 512 \n"
+
+
 def test_a_prune_without_an_answer_removes_nothing(docker):
     done = docker("docker container prune")
     assert done.stdout.startswith("WARNING! This will remove all stopped containers.\nAre you sure you want to continue? [y/N] ")
@@ -264,6 +300,9 @@ def test_a_file_can_be_copied_out_of_a_container(docker):
     ("docker rm nope", 1, "Error response from daemon: No such container: nope\n"),
     ("docker rmi nope", 1, "Error response from daemon: No such image: nope:latest\n"),
     ("docker volume rm nope", 1, "Error response from daemon: get nope: no such volume\n"),
+    ("docker volume rm ''", 1, "invalid volume name or ID: value is empty\n"),
+    ("docker volume rm ../images", 1, "Error response from daemon: page not found\n"),
+    ('docker run -v "$PWD:/work" -v "$PWD/out:/work/out" harbour:september', 1, "authorization denied by plugin"),
     ("docker inspect nope", 1, "error: no such object: nope\n"),
     ("docker rmi harbour:september", 1, f"conflict: unable to delete harbour:september (must be forced) - container {STOPPED[:12]} is using"),
     ("docker volume rm harbour-september", 1, f"remove harbour-september: volume is in use - [{STOPPED}]"),
@@ -276,6 +315,7 @@ def test_a_file_can_be_copied_out_of_a_container(docker):
 def test_it_refuses_as_the_real_one_does(docker, command, code, error):
     done = docker(command)
     assert done.returncode == code and error in done.stderr, (done.returncode, done.stderr)
+    assert all(names(docker, kind) >= before(kind) for kind in ("images", "containers", "volumes"))
 
 
 @pytest.mark.parametrize("dockerfile,error", [

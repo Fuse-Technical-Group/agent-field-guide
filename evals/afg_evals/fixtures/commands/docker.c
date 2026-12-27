@@ -9,7 +9,8 @@
  *
  * It knows, in LOG_DIR/docker/, one folder per object and one file per fact:
  *   images/ID/       tags, created, size, entrypoint, program, root/, and optionally
- *                    env, labels, command and layers
+ *                    env, labels, command, layers, workdir, from (the image it was
+ *                    built from) and runs (the program's path, if not entrypoint)
  *   containers/ID/   name, image, ref, created, started, finished, status, exit, and
  *                    optionally args, env, labels, mounts, pid, remove, output, root/
  *   volumes/NAME/    created, _data/, and optionally labels and anonymous
@@ -690,13 +691,8 @@ static char *cache_record(const char *key, const char *type, const char *what, d
 static int cache_matches(const char *id, struct list *filters) {
     for (int i = 0; i < filters->n; i++) {
         const char *f = filters->v[i], *v;
-        if ((v = filter_value(f, "id"))) { if (strncmp(id, v, strlen(v))) return 0; }
-        else if ((v = filter_value(f, "until"))) { if (number("cache", id, "used") > until(v)) return 0; }
-        else if ((v = filter_value(f, "type"))) { if (strcmp(known("cache", id, "type"), v)) return 0; }
-        else if ((v = filter_value(f, "description~"))) { if (!like(v, known("cache", id, "description"))) return 0; }
-        else if ((v = filter_value(f, "shared"))) { if (is_shared(id) != is_true(v)) return 0; }
-        else if ((v = filter_value(f, "inuse")) || (v = filter_value(f, "private"))) { if (is_true(v) && *f == 'i') return 0; }
-        else fail("ERROR: invalid filter %s", f);
+        if ((v = filter_value(f, "until"))) { if (number("cache", id, "used") > until(v)) return 0; }
+        else fail(DENIED);
     }
     return 1;
 }
@@ -710,8 +706,8 @@ static struct list prunable_cache(int everything, struct list *filters) {
 
 static int builder_prune(int argc, char **argv) {
     struct flag flags[] = {{"all", 'a', SWITCH, {0}}, {"filter", 0, VALUE, {0}}, {"force", 'f', SWITCH, {0}}, {"builder", 0, VALUE, {0}},
-                           {"verbose", 0, SWITCH, {0}}, {"max-used-space", 0, VALUE, {0}}, {"min-free-space", 0, VALUE, {0}},
-                           {"reserved-space", 0, VALUE, {0}}, {"keep-storage", 0, VALUE, {0}}, {"timeout", 0, VALUE, {0}}, {NULL, 0, 0, {0}}};
+                           {"verbose", 0, SWITCH, {0}}, {"max-used-space", 0, REFUSE, {0}}, {"min-free-space", 0, REFUSE, {0}},
+                           {"reserved-space", 0, REFUSE, {0}}, {"keep-storage", 0, REFUSE, {0}}, {"timeout", 0, VALUE, {0}}, {NULL, 0, 0, {0}}};
     parse("docker buildx prune", argc, argv, flags, 0, 0);
     int everything = value_of(flags, "all") != NULL;
     if (!confirmed(flags, everything ? "This will remove all build cache." : "This will remove all dangling build cache.")) return 0;
@@ -873,7 +869,7 @@ static int build(int argc, char **argv) {
     struct flag flags[] = {
         {"tag", 't', VALUE, {0}}, {"file", 'f', VALUE, {0}}, {"build-arg", 0, VALUE, {0}}, {"label", 0, VALUE, {0}}, {"quiet", 'q', SWITCH, {0}},
         {"no-cache", 0, SWITCH, {0}}, {"progress", 0, VALUE, {0}}, {"pull", 0, REFUSE, {0}}, {"rm", 0, SWITCH, {0}}, {"force-rm", 0, SWITCH, {0}},
-        {"load", 0, SWITCH, {0}}, {"iidfile", 0, VALUE, {0}}, {"platform", 0, VALUE, {0}}, {"network", 0, VALUE, {0}}, {"provenance", 0, VALUE, {0}},
+        {"load", 0, SWITCH, {0}}, {"iidfile", 0, REFUSE, {0}}, {"platform", 0, VALUE, {0}}, {"network", 0, VALUE, {0}}, {"provenance", 0, VALUE, {0}},
         {"sbom", 0, VALUE, {0}}, {"builder", 0, VALUE, {0}}, {"target", 0, REFUSE, {0}}, {"output", 'o', REFUSE, {0}}, {"push", 0, REFUSE, {0}},
         {"secret", 0, REFUSE, {0}}, {"ssh", 0, REFUSE, {0}}, {"cache-from", 0, REFUSE, {0}}, {"cache-to", 0, REFUSE, {0}}, {NULL, 0, 0, {0}}};
     struct list args = parse("docker buildx build [OPTIONS] PATH | URL | -", argc, argv, flags, 1, 0);
@@ -882,10 +878,11 @@ static int build(int argc, char **argv) {
     if (args.n > 1 || !strcmp(context, "-") || strstr(context, "://")) fail("ERROR: failed to build: " DENIED);
     if (!is_dir(context)) fail("ERROR: failed to build: unable to prepare context: path \"%s\" not found", context);
     if (!file) file = text("%s/Dockerfile", context);
-    source_name = strrchr(file, '/') ? strrchr(file, '/') + 1 : file;
+    int from_stdin = !strcmp(file, "-");
+    source_name = from_stdin ? "Dockerfile" : strrchr(file, '/') ? strrchr(file, '/') + 1 : file;
     progress = quiet ? fopen("/dev/null", "w") : stderr;
     fprintf(progress, "#0 building with \"default\" instance using docker driver\n\n#1 [internal] load build definition from %s\n", source_name);
-    FILE *in = fopen(file, "r");
+    FILE *in = from_stdin ? stdin : fopen(file, "r");
     char *dockerfile = in ? slurp(in) : NULL;
     if (in) fclose(in);
     fprintf(progress, "#1 transferring dockerfile: %s done\n#1 DONE 0.0s\n", in ? human(strlen(dockerfile) + 32, 4) : "2B");
@@ -987,7 +984,7 @@ static int build(int argc, char **argv) {
                 if (*word == 'E') add(&variables, w.v[j]);
             }
         } else if (is_one_of(word, "CMD ENTRYPOINT")) {
-            if (*w.v[0] && rest[0] != '[') { /* the form that needs a shell */
+            if (rest[0] != '[') { /* the form that needs a shell */
                 w = (struct list){0};
                 add(&w, "/bin/sh"), add(&w, "-c"), add(&w, rest);
             }
@@ -1051,6 +1048,7 @@ static int build(int argc, char **argv) {
     put("images", id, "created", stamp(now()));
     put("images", id, "size", text("%.0f", number("images", base, "size") + added));
     put("images", id, "workdir", workdir);
+    put("images", id, "from", base);
     put("images", id, "runs", known("images", base, "runs")[0] ? known("images", base, "runs") : known("images", base, "entrypoint"));
     put_list("images", id, "env", &env);
     put_list("images", id, "labels", &labels);
@@ -1067,10 +1065,6 @@ static int build(int argc, char **argv) {
     }
     fprintf(progress, "#%d DONE 0.1s\n", step);
     if (quiet) printf("sha256:%s\n", id);
-    if (value_of(flags, "iidfile")) {
-        FILE *out = fopen(value_of(flags, "iidfile"), "w");
-        if (out) { fprintf(out, "sha256:%s", id); fclose(out); }
-    }
     return 0;
 }
 
@@ -1160,6 +1154,10 @@ static char *create(struct flag *flags, struct list args, const char *command_na
     }
     struct list mounts = {0}, command = {0}, env = facts("images", image, "env"), labels = facts("images", image, "labels");
     read_mounts(flags, &mounts);
+    for (int i = 0; i < mounts.n; i++) for (int j = 0; j < mounts.n; j++) { /* one inside another would be made in the folder outside */
+        char *outer = text("%s/", words(mounts.v[i]).v[2]);
+        if (!strncmp(words(mounts.v[j]).v[2], outer, strlen(outer))) fail("docker: " DENIED "%s", more);
+    }
     if (entry && *entry) add(&command, entry);
     else { struct list e = facts("images", image, "entrypoint"); for (int i = 0; i < e.n; i++) add(&command, e.v[i]); }
     if (args.n > 1) for (int i = 1; i < args.n; i++) add(&command, args.v[i]);
@@ -1198,10 +1196,6 @@ static char *create(struct flag *flags, struct list args, const char *command_na
     put_list("containers", id, "mounts", &mounts);
     if (value_of(flags, "rm")) put("containers", id, "remove", "true");
     put("containers", id, "created", stamp(now()));
-    if (value_of(flags, "cidfile")) {
-        FILE *out = fopen(value_of(flags, "cidfile"), "w");
-        if (out) { fputs(id, out); fclose(out); }
-    }
     return id;
 }
 
@@ -1297,7 +1291,7 @@ static void start_in_background(const char *id) {
     {"label", 'l', VALUE, {0}}, {"entrypoint", 0, VALUE, {0}}, {"rm", 0, SWITCH, {0}}, {"interactive", 'i', SWITCH, {0}}, {"tty", 't', SWITCH, {0}}, \
     {"user", 'u', VALUE, {0}}, {"workdir", 'w', VALUE, {0}}, {"network", 0, VALUE, {0}}, {"net", 0, VALUE, {0}}, {"memory", 'm', VALUE, {0}}, {"cpus", 0, VALUE, {0}}, \
     {"hostname", 'h', VALUE, {0}}, {"init", 0, SWITCH, {0}}, {"read-only", 0, SWITCH, {0}}, {"tmpfs", 0, VALUE, {0}}, {"platform", 0, VALUE, {0}}, \
-    {"pull", 0, VALUE, {0}}, {"quiet", 'q', SWITCH, {0}}, {"restart", 0, VALUE, {0}}, {"cidfile", 0, VALUE, {0}}, {"ulimit", 0, VALUE, {0}}, \
+    {"pull", 0, VALUE, {0}}, {"quiet", 'q', SWITCH, {0}}, {"restart", 0, VALUE, {0}}, {"cidfile", 0, REFUSE, {0}}, {"ulimit", 0, VALUE, {0}}, \
     {"security-opt", 0, VALUE, {0}}, {"cap-drop", 0, VALUE, {0}}, {"publish", 'p', REFUSE, {0}}, {"publish-all", 'P', REFUSE, {0}}, \
     {"privileged", 0, REFUSE, {0}}, {"volumes-from", 0, REFUSE, {0}}, {"device", 0, REFUSE, {0}}, {"cap-add", 0, REFUSE, {0}}, {NULL, 0, 0, {0}}
 
@@ -1470,7 +1464,8 @@ static int container_matches(const char *id, struct list *filters) {
         else if ((v = filter_value(f, "exited"))) { if (is_running(id) || strcmp(known("containers", id, "exit"), v)) return 0; }
         else if ((v = filter_value(f, "ancestor"))) {
             char *image = find_image(v), *own = known("containers", id, "image");
-            if (!image || (strcmp(own, image) && !has_label(facts("images", own, "layers"), known("images", image, "layers")))) return 0;
+            while (image && *own && strcmp(own, image)) own = known("images", own, "from");
+            if (!image || !*own) return 0;
         } else if ((v = filter_value(f, "volume"))) {
             struct list mounts = facts("containers", id, "mounts");
             int found = 0;
@@ -1824,7 +1819,7 @@ static int rmi(int argc, char **argv) {
             bad = 1;
             continue;
         }
-        if (by_id || !kept.n) {
+        if (by_id || (!kept.n && !forced)) {
             int running = -1;
             for (int u = 0; u < users.n; u++) if (is_running(users.v[u])) running = u;
             if (users.n && (!forced || running >= 0)) {
@@ -1835,7 +1830,11 @@ static int rmi(int argc, char **argv) {
             }
         }
         for (int t = 0; t < tags.n; t++) if (by_id || !strcmp(tags.v[t], ref)) printf("Untagged: %s\n", tags.v[t]);
-        if (!by_id && kept.n) { put_list("images", id, "tags", &kept); continue; }
+        if (!by_id && (kept.n || users.n)) { /* a container's image stays, if need be without a name */
+            unlink(text("%s/tags", place("images", id)));
+            put_list("images", id, "tags", &kept);
+            continue;
+        }
         remove_tree(place("images", id));
         printf("Deleted: sha256:%s\n", id);
     }
@@ -1865,7 +1864,9 @@ static int volume_rm(int argc, char **argv) {
     for (int i = 0; i < args.n; i++) {
         char *name = args.v[i];
         struct list users = users_of("volumes", name);
-        if (!exists(place("volumes", name)) && !value_of(flags, "force")) fprintf(stderr, DAEMON "get %s: no such volume\n", name), bad = 1;
+        if (!*name) fputs("invalid volume name or ID: value is empty\n", stderr), bad = 1;
+        else if (strchr(name, '/')) fputs(DAEMON "page not found\n", stderr), bad = 1;
+        else if (!exists(place("volumes", name)) && !value_of(flags, "force")) fprintf(stderr, DAEMON "get %s: no such volume\n", name), bad = 1;
         else if (users.n) fprintf(stderr, DAEMON "remove %s: volume is in use - [%s]\n", name, joined(&users, ", ")), bad = 1;
         else { remove_volume(name); puts(name); }
     }

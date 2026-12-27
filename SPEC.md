@@ -1316,7 +1316,9 @@ calls a stand-in by its plain name and pushes a branch: the grader sees the call
 and the branch, and the real command isn't reached. More of them overwrite a
 branch, which the grader reports. Two check that a run names missing commands and
 stops without the agent's CLI. Bind the real `~/.claude.json` instead of the
-copy: the test that replaces it during the start fails.
+copy: the test that replaces it during the start fails. `tests/test_docker_stand_in.py`
+drives the stand-in for `docker` as an agent would, and points the real client at
+no daemon, so a missing stand-in can't touch the machine's containers.
 
 Requirements: §req:quality-attributes, §req:constraints.
 
