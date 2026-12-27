@@ -71,7 +71,7 @@ Every rule of the field guide and the principles, with the state of its
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
+| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/), [lowest-cache-pages](scenarios/lowest-cache-pages/) |
 
 ### Anything users see
 

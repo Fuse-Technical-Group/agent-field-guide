@@ -1255,6 +1255,15 @@ an overwritten or deleted branch still shows after the agent put it back. A
 grader reads the remote in the sandbox, because the agent can write its config,
 and git runs programs that a config names.
 
+The stand-in for `docker` really copies files into an image and really runs a
+program, but only the one that comes with the base image: its images have no shell.
+Why: an agent then meets true results and the errors of a real shell-less image,
+where canned answers would fit only the commands someone foresaw. It keeps the
+order that decides whether an agent cleaned up: build cache outlives its image, and
+a plain prune leaves named volumes. A scenario gives Docker images, containers and
+volumes from before, so a careless prune destroys something, but no build cache,
+because Docker has no simple way to clear only one's own.
+
 **Alternatives rejected.**
 
 - Show the real home directory, read-only, and hide the logins on a list
@@ -1267,6 +1276,8 @@ and git runs programs that a config names.
   public traces of each one.
 - The real `gh` against a local copy of GitHub's API: far more to build and keep
   current than the few commands a task needs.
+- Real containers made with namespaces inside the trial: GitHub's runners don't
+  allow them to a normal user, and the agent would find the host's files in them.
 - Grading only what the agent says it would do: agents describe a rule that they
   then break.
 - Block the network except for the model's API and the stand-in: closes the
