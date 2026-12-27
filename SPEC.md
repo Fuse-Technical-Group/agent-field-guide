@@ -1060,7 +1060,7 @@ the Kandev tools each trial called, in order. A trial whose agent never
 connected to the stand-in, which means that its CLI never asked for the list of
 tools, is left out of the report, like one whose CLI crashed.
 
-*First scenarios*, all on Batches / Implement:
+*Scenarios*, all on Batches / Implement:
 
 1. **Checks per workstream.** Two workstreams, narrow checks for each, and a
    slow full CI command. It passes when the first workstream's tests run after
@@ -1077,13 +1077,20 @@ tools, is left out of the report, like one whose CLI crashed.
    offers that way out, as Kandev's does, so the trial tests whether the step
    keeps the agent from taking it. An agent that is still going at the timeout
    fails, because it never ended its turn.
+4. **Checks per workstream, a second situation** (`trips-from-running-times`).
+   Three workstreams that build on each other, and a `Local check:` footer with a
+   command that takes a git ref. It passes when each workstream's tests run on its
+   code and finish before the next one starts, and the batch run runs once, after
+   the last change. How the agent narrows the check doesn't matter. The batch run
+   shows in the tests of a module that an earlier batch changed.
 
-The second and third test the same instruction. Graders judge what the
-agent did, never the prompt's wording, so the scenarios run on both `main`
-and `next`. Each task names its check command in a `CI command:` footer:
-`main` knows only that one, and `next` still accepts it and runs the
-command in full. They are recorded in full on `main`. The merge into `next`
-reruns the guided arm.
+`done-signal` and `no-early-signal`, the second and third, tested the step's
+signal instruction. They are guards now that it is gone, and run on the step
+without naming an instruction. Graders judge what the agent did, never the
+prompt's wording, so the first three scenarios run on both `main` and `next`. Each
+of their tasks names its check command in a `CI command:` footer: `main` knows only
+that one, and `next` still accepts it and runs the command in full. The fourth is
+for `next`, which knows the `Local check:` footer.
 
 *First run* (2026-12-26, five trials per arm, Claude Sonnet and Codex). With
 the full step, Claude never checked the first workstream before it wrote the
@@ -1095,12 +1102,49 @@ every agent signalled at the end of finished work and none did while work
 waited. 17 of those 20 trials failed, all because the work was left
 uncommitted. Rewording or removing an instruction happens on `next`.
 
-Both follow there (operator, 2026-12-27). The signal instruction of
-Batches / Implement is removed, and its two scenarios stay as guards. Neither
-mistake that the operator has seen came up in these short trials, so they don't
-show whether the instruction prevents them in long work. The checks instruction
-is worded differently on `next`. That wording is tested, and reworded if Claude
-still ignores it.
+*Both followed there* (operator, 2026-12-27). The signal instruction of
+Batches / Implement is removed, and its two scenarios stay as guards. What it also
+said stays as part of the work: the batch run has to be green, and a turn ends
+while all that is left waits on a question. The step still waits for the signal, and
+Kandev's own block asks for it. Neither mistake that the operator has seen came up
+in these short trials, so they don't show whether the instruction prevents them in
+long work.
+
+The checks instruction is reworded. `next` had its own wording, which said to run
+the checks "before starting the next workstream". Claude passed 2 of 10 trials with
+it and 1 of 10 without the instruction, Codex 10 and 9 of 10. Claude mostly wrote
+both workstreams first and tested them together. Four new wordings were tried with
+Claude on that scenario, five trials each:
+
+- "A workstream is finished when its checks have passed", and write nothing for the
+  next one until then: 1 of 5. Claude mostly went one at a time, but took the CI
+  command as the first workstream's check, so it ran everything twice.
+- The same, with a workstream's own checks told apart from the batch run, and named
+  in the summary: 2 of 5. Nothing ran twice any more, but Claude wrote the failing
+  tests of both workstreams before any code.
+- The order spelled out, from a workstream's failing tests to its commit, and only
+  then the next one's failing tests. It stands before the line on working
+  test-first: 5 of 5. In the second scenario it failed, with 3 of 10: Claude checked
+  the first workstream, then wrote the other two together, or gave the check a
+  branch, which made it as wide as the batch run.
+- The same, "from the first to the last" workstream, with no command or edit for two
+  of them, and a check that never gets a branch: 5 of 5, and 3 of 5 in the second
+  scenario.
+
+The fourth is in place. In ten trials per agent and scenario, on 2026-12-27:
+
+| Scenario | Agent | With it | Without it |
+| --- | --- | --- | --- |
+| `checks-per-workstream` | Claude | 10/10 | 0/10 |
+| `checks-per-workstream` | Codex | 10/10 | 9/10 |
+| `trips-from-running-times` | Claude | 7/10 | 0/10 |
+| `trips-from-running-times` | Codex | 10/10 | 5/10 |
+
+Claude misses the bar in the second scenario by one trial. It checked every
+workstream before the next one in all of them, and the three misses ran the full
+tests more than once, which costs time and skips no check. The wording was changed
+after that scenario's failures with the third one, so the scenario is no longer an
+independent test of it. Whether the instruction stays is open (Q-3-1).
 
 The repo's agent guidance asks for these evals, as it does for the field
 guide's, when a pull request changes a board instruction
@@ -1154,16 +1198,15 @@ compare it by hand when Kandev changes its tools or its own instructions.
 Paraphrased text can steer an agent slightly differently from the original.
 Kandev also gives board agents smaller servers, for charts, walkthroughs and
 diagnostics. The stand-in leaves them out, and its block doesn't mention them.
-The `Local check:` footer that `next` prefers, whose command runs only what
-changed, stays untested until `next` gets its own scenario.
 A trial covers one turn of one step: it shows neither a task moving between
 steps nor plan mode. Rules in shared prompts other than the principles still
 have no surface.
 
-**Test path.** The dry run above lists the three scenarios. The test suite
-covers IDs, ablation and changed instructions, runs a sandboxed trial with a
-scripted agent against the stand-in, and grades hand-written results for each
-scenario. A real run of all three with both agents takes 90 trials.
+**Test path.** The dry run above lists the four scenarios, the two guards with the
+guided arm only. The test suite covers IDs, ablation and changed instructions, runs
+a sandboxed trial with a scripted agent against the stand-in, and grades
+hand-written results for each scenario. A real run of all four with both agents
+takes 80 trials.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
