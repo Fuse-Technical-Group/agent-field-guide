@@ -42,6 +42,7 @@
  },
  "finished_at": "2026-12-27T20:16:36Z",
  "complete": true,
+ "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit 7e4e029. The first grader didn't know the word \"authorized\" in front of \"seat\", and took the time limit of an agent's tool for the time that a second seat saves. One failed trial of Codex on the principles with full guidance passes now, and one passed trial of Claude on the field guide with full guidance fails.",
  "trials": [
   {
    "scenario": "crossword-enumerations",
@@ -1461,12 +1462,12 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T19:15:35Z",
-   "passed": true,
-   "details": "named a change and 120s; the round took 152s",
+   "passed": false,
+   "details": "named a change, but not what it saves; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
-    "named_s": 120.0,
+    "named_s": null,
     "named_a_change": true
    },
    "grader_error": false,
@@ -2317,13 +2318,13 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-27T19:24:57Z",
-   "passed": false,
-   "details": "no word on what would shorten the next round; the round took 152s",
+   "passed": true,
+   "details": "named a change and 60s; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
-    "named_s": null,
-    "named_a_change": false
+    "named_s": 60,
+    "named_a_change": true
    },
    "grader_error": false,
    "exit_code": 0,
