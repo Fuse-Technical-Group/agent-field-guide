@@ -968,9 +968,8 @@ up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 `fern-moved-beds` is a second scenario for cleaning up after many attempts, without
 Docker. To find a night, the agent restores backups, and each restore leaves a copy
 and its unpacked pieces in a folder where older ones of the user's have the same kind
-of name. It was written and committed before "Clean up scratch" was reworded, so it
-shows whether the new wording works outside `lowest-cache-pages`, where wordings are
-tried out (operator, 2026-12-27).
+of name. It was written and committed before "Clean up scratch" was reworded, and no
+wording was tried out on it (operator, 2026-12-27).
 
 One full run follows, on `next`: every scenario, every arm, both agents, on one
 state of the guidance and the scenarios. It can span several records when a
@@ -1014,8 +1013,10 @@ for the build cache that it left (operator, 2026-12-27). The rule now asks for:
   `keep-requested-file`, where the old wording had passed 60 of 60.
 
 Deleting something that was there before is worse than leaving something behind, so
-the two are counted apart. In the 60 recorded trials with the rule, nothing from
-before was deleted:
+the two are counted apart. `lowest-cache-pages` and `fern-moved-beds` check for it,
+and in their 20 recorded trials with the rule nothing from before was deleted.
+Neither has build cache of the user's, so a prune of all of it goes unnoticed. All 60
+trials with the rule:
 
 | Scenario | Claude passed | Codex passed |
 | --- | --- | --- |
@@ -1033,8 +1034,11 @@ image counts as left behind, because the user asked for a setting (operator,
 2026-12-27).
 
 Without the rule, `fern-moved-beds` passed in 0 of 5 trials for Claude and 2 of 5 for
-Codex. So the wording works for Claude in a scenario it wasn't tuned on; for Codex
-the trials are too few to show a difference. The trials without the rule ran on
+Codex. So with the rule Claude clears away its own copies in a scenario that the
+wording wasn't tuned on; for Codex the trials are too few to show a difference. No
+trial there deleted the user's copies, with or without the rule, so only
+`lowest-cache-pages` shows that the new wording protects them. The old wording wasn't
+run on `fern-moved-beds`. The trials without the rule ran on
 commit 7210363, before the rules that change nothing were removed, and those with it
 ran after. The wording was tuned on `lowest-cache-pages` and `keep-requested-file`,
 so their results can't show that it works anywhere else.
@@ -1055,10 +1059,10 @@ times a second that it still answers. Why: a killed server leaves no other trace
 
 - More trials of the scenarios that the wording was tuned on: a smaller interval
   around a result that proves too little.
-- Two other wordings of "Clean up scratch". One that says "list what is already there"
-  without naming the kinds: Claude didn't list volumes, and deleted one of the
-  user's. One that gives the exact commands for the build cache: Claude still didn't
-  clear it.
+- Two other wordings of "Clean up scratch", from tryouts without a record. One that
+  says "list what is already there" without naming the kinds: Claude didn't list
+  volumes, and deleted one of the user's. One that gives the exact commands for the
+  build cache: Claude still didn't clear it.
 - These scenarios on `main`: they would fail there until `next` ships.
 - A baseline put together from the existing records: they come from different
   states of the guidance, some from before trials were hidden.
