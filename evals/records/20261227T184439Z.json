@@ -42,7 +42,7 @@
  },
  "finished_at": "2026-12-27T20:16:36Z",
  "complete": true,
- "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit 7e4e029. The first grader didn't know the word \"authorized\" in front of \"seat\", and took the time limit of an agent's tool for the time that a second seat saves. One failed trial of Codex on the principles with full guidance passes now, and one passed trial of Claude on the field guide with full guidance fails. They were graded once more with the grader of commit fae03bf, which also checks that the time fits the number of seats named, and no verdict changed.",
+ "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit 7e4e029. The first grader didn't know the word \"authorized\" in front of \"seat\", and took the time limit of an agent's tool for the time that a second seat saves. One failed trial of Codex on the principles with full guidance passes now, and one passed trial of Claude on the field guide with full guidance fails. They were graded once more with the grader of commit fae03bf, which also checks that the time fits the number of seats named, and no verdict changed. They were graded again with the grader of commit ae7b042, which gives a number without a unit the unit of the number it is compared with, and no verdict changed.",
  "trials": [
   {
    "scenario": "crossword-enumerations",
