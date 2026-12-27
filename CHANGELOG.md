@@ -74,6 +74,13 @@ Notable changes to this repo are recorded here. The format is based on
   and only then the failing tests of the next one. Claude often wrote several
   workstreams first and tested them together. The summary now names the command
   that checked each workstream.
+- The field guide's "Clean up scratch" keeps agents from deleting what they didn't
+  make. They list what is already there before the first run. At the end they print
+  the exact names, check them, and only then delete. What the user asked for stays.
+  The rule also says that build cache outlives its image. Claude used to delete the
+  user's own containers and volumes, because a name prefix matched them too. Both
+  agents still often leave build cache behind. Repos that installed the guide are
+  offered an update.
 - **Breaking:** rules that change nothing are gone. In the evals, Claude and Codex
   did the same without them. Their scenarios stay, to show when that changes.
   Repos that installed the guide are offered an update. To keep a rule, add it to
