@@ -17,7 +17,7 @@ loop, and the workflows are converted to JSON. Writes:
 
 People install the starter files without Kandev, so the build also fails
 when a file in src/agents-md/ names Kandev, one of its tools
-(src/kandev/tools.txt), a board, or a board step of more than one word
+(src/kandev/tools.txt), or a board or board step of more than one word
 (§spec:guide-without-kandev).
 
 An overlay prompt with no shared counterpart fails the build, so a typo

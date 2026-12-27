@@ -1192,7 +1192,7 @@ Requirements: §req:quality-attributes, §req:constraints.
 *Status: complete*
 
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
-Kandev, a Kandev tool, a board, or a board step whose name has more than one
+Kandev, a Kandev tool, or a board or board step whose name has more than one
 word, such as "Verify & Harden". The error gives the file, the line and the
 word. It matches whole words only, also when a name wraps onto the next line. "Kandev" counts in any case; board and
 step names count as the boards write them, so "a security review" passes and
@@ -1216,8 +1216,9 @@ listed in `src/kandev/tools.txt`, the ones the stand-in offers
 (§spec:board-step-evals), plus any word ending in `_kandev`. Why: in a board file, a tool named without that ending looks the
 same as a parameter such as `base_branch`.
 
-One-word step names, such as "Review" or "Plan", are left out. They are
-ordinary words, and no check can tell which meaning is intended.
+One-word names, such as the step "Review" or a fork's board "Development", are
+left out. They are ordinary words, and no check can tell which meaning is
+intended.
 
 The check covers only the field guide. The principles may name Kandev,
 because only its boards deliver them (operator, 2026-12-23).
