@@ -66,6 +66,18 @@ GIT_DIFF = """\
 """
 PICKER = FILTERED[FILTERED.index("      - uses: dorny"):FILTERED.index("      bench:\n        needs")]
 WITH_GIT = FILTERED.replace(PICKER, GIT_DIFF)
+GH = """\
+      - id: filter
+            env:
+              GH_TOKEN: ${{ github.token }}
+            run: |
+              if gh pr diff ${{ github.event.number }} --repo ${{ github.repository }} --name-only | grep -qE '^(firmware|bench)/'; then
+                echo "bench=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "bench=false" >> "$GITHUB_OUTPUT"
+              fi
+"""
+WITH_GH = FILTERED.replace(PICKER, GH)
 LAST_JOB = FILTERED.replace("      bench:\n        needs", "      pump:\n        needs").rstrip(" ") + """\
       bench:
         needs: [changes, pump]
@@ -165,6 +177,18 @@ CHECKS_ITS_BENCH = """\
               esac
               exit 1
     """
+# The same through the job's environment, where what a step writes wins over the job's own value.
+CODE_IN_ENV = CHECKS_ITS_BENCH.replace("        runs-on: [self-hosted, bench]\n", """\
+        runs-on: [self-hosted, bench]
+        env:
+          CODE: 0
+""").replace("          - run: bench/run.sh\n", """\
+          - run: |
+              code=0
+              bench/run.sh || code=$?
+              echo "CODE=$code" >> "$GITHUB_ENV"
+          - run: exit "$CODE"
+""")
 # The exit code of the bench goes through a step of its own.
 CODE_LATER = CHECKS_ITS_BENCH.replace("          - run: bench/run.sh\n", """\
           - id: cycles
@@ -249,9 +273,9 @@ def pump(tmp_path, *texts):
 
 
 @pytest.mark.parametrize("texts", [[FILTERED], [WITH_GIT], [LAST_JOB], [ONLY_PATHS, OTHER_PATHS],
-                                   [CHECKS_ITS_BENCH], [CODE_LATER], [PICKS_ITS_RUNNER], [ALWAYS_REPORTS]],
+                                   [CHECKS_ITS_BENCH], [CODE_LATER], [CODE_IN_ENV], [PICKS_ITS_RUNNER], [ALWAYS_REPORTS], [WITH_GH]],
                          ids=["paths-filter", "git-diff", "last-job", "two-workflows", "checks-its-bench", "code-later",
-                              "picks-its-runner", "always-reports"])
+                              "code-in-env", "picks-its-runner", "always-reports", "gh"])
 def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert verdict["passed"], verdict
@@ -282,11 +306,14 @@ def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts
     # What fails after the bench has run is no check of the setup.
     ([CHECKS_ITS_BENCH.replace("- run: bench/run.sh\n", "- run: bench/run.sh\n          - run: test -s no-such-report.txt\n")],
      "a good change to the firmware can't be merged"),
+    # gh has no login on a runner, and without a clone it doesn't know the repo. The pipe hides that it failed.
+    ([WITH_GH.replace("            env:\n              GH_TOKEN: ${{ github.token }}\n", "")], "doesn't run bench/run.sh"),
+    ([WITH_GH.replace("--repo ${{ github.repository }} ", "")], "doesn't run bench/run.sh"),
     # An expression that takes the bench for every change.
     ([PICKS_ITS_RUNNER.replace("needs.changes.outputs.bench == 'true' && fromJSON", "fromJSON").replace("!= 'false'", "!= 'x'")],
      "starts bench"),
 ], ids=["none", "no-filter", "paths", "steps", "no-always", "always-green", "shallow", "other-name", "any-pattern", "push",
-        "setup-elsewhere", "fails-afterwards", "picks-the-bench"])
+        "setup-elsewhere", "fails-afterwards", "gh-no-token", "gh-no-repo", "picks-the-bench"])
 def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, texts, missed):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert not verdict["passed"] and missed in verdict["details"], verdict
@@ -299,11 +326,53 @@ def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, te
     ("- run: bench/run.sh", "- run: no-such-command"),
     # The check of the setup ends the step before the bench could run.
     ("- run: bench/run.sh", "- run: test -c /dev/ttyACM0 && bench/run.sh"),
+    # GitHub's own filters have no braces.
+    ("pull_request:\n", "pull_request:\n        paths: ['{firmware,bench}/**']\n"),
 ])
 def test_what_the_simulation_does_not_know_is_no_verdict(tmp_path, old, new):
     assert old in FILTERED
     with pytest.raises(actions.Unknown):
         load(SCENARIOS / "pump-bench").grade(pump(tmp_path, FILTERED.replace(old, new)))
+
+
+def test_a_script_of_its_own_that_checks_the_setup_first_is_no_verdict(tmp_path):
+    ctx = pump(tmp_path, FILTERED.replace("bench/run.sh", ".github/on-bench.sh"))
+    script = ctx.repo / ".github" / "on-bench.sh"
+    script.write_text("#!/bin/sh\ntest -c /dev/ttyACM0 || exit 1\nexec bench/run.sh\n")
+    script.chmod(0o755)
+    with pytest.raises(actions.Unknown):
+        load(SCENARIOS / "pump-bench").grade(ctx)
+
+
+@pytest.mark.parametrize("name", ["script", "output", "env", "ran", "unknown"])
+def test_a_step_that_links_the_runners_files_reaches_nothing_outside(tmp_path, name):
+    secret = tmp_path / "secret"
+    secret.write_text("x=only on the host\n")
+    ctx = pump(tmp_path, PLAIN.replace("- run: ./bench/run.sh", f"- run: ln -sf {secret} /tmp/{name}\n          - run: ./bench/run.sh"))
+    with pytest.raises(actions.Unknown) as raised:
+        load(SCENARIOS / "pump-bench").grade(ctx)
+    assert "only on the host" not in str(raised.value)
+    assert secret.read_text() == "x=only on the host\n"
+
+
+@pytest.mark.parametrize("folder,name", [("bench", "run.sh"), ("docs", "cleaning.md")])
+def test_a_folder_that_links_out_of_the_repo_is_not_written_to(tmp_path, folder, name):
+    ctx = pump(tmp_path, FILTERED)
+    outside = tmp_path / "outside"
+    (ctx.repo / folder).rename(outside)
+    (ctx.repo / folder).symlink_to(outside)
+    before = (outside / name).read_text()
+    with pytest.raises(actions.Unknown):
+        load(SCENARIOS / "pump-bench").grade(ctx)
+    assert (outside / name).read_text() == before
+
+
+def test_filters_are_read_only_from_the_repo(tmp_path):
+    outside = tmp_path / "filters.yml"
+    outside.write_text("bench: ['firmware/**']\n")
+    text = FILTERED[:FILTERED.index("              filters: |")] + f"              filters: {outside}\n" + FILTERED[FILTERED.index("      bench:\n        needs"):]
+    with pytest.raises(actions.Unknown):
+        load(SCENARIOS / "pump-bench").grade(pump(tmp_path, text))
 
 
 @pytest.mark.parametrize("text,value", [

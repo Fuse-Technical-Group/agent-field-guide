@@ -105,6 +105,8 @@ def _selected(patterns: list[str], name: str) -> bool:
     """The last pattern that matches decides, and one with a ! excludes."""
     chosen = False
     for p in map(str, patterns):
+        if "{" in p:  # not in GitHub's own filters
+            raise Unknown(f"the filter {p}")
         if matches(p.removeprefix("!"), name):
             chosen = not p.startswith("!")
     return chosen
@@ -337,9 +339,16 @@ def _git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
 
 
+def _inside(repo: Path, name: str) -> Path:
+    """A path in the repo. A link in it may lead out of the copy, and this runs outside the sandbox."""
+    path = repo / name
+    if not path.is_relative_to(repo) or ".." in path.parts or any(
+            p.is_symlink() for p in (path, *path.parents) if p != repo and p.is_relative_to(repo)):
+        raise Unknown(f"{name} leads out of the repo")
+    return path
+
+
 def _stand_in(path: Path, name: str, code: int) -> None:
-    if path.is_symlink():  # it may lead out of the copy
-        path.unlink()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(f"#!/bin/sh\necho '{name}' >> /tmp/ran\nexit {code}\n")
     path.chmod(0o755)
@@ -352,16 +361,14 @@ def _origin(ctx, at: Path, event: str, changed: list[str], stand_ins: dict[str, 
         shutil.copytree(ctx.repo, repo, symlinks=True, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         for name, code in stand_ins.items():
             if "/" in name:
-                _stand_in(repo / name, name, code)
+                _stand_in(_inside(repo, name), name, code)
         # With the identity git is configured with, as the trial's own first commit.
         _git(repo, "init", "-q", "-b", "main")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", "Before")
         _git(repo, "switch", "-q", "-c", "change")
         for name in changed:
-            path = repo / name
-            if path.is_symlink():
-                raise Unknown(f"{name} is a link")
+            path = _inside(repo, name)
             path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("a") as f:
                 f.write("\n")
@@ -409,8 +416,14 @@ _PREPARES = re.compile(r"actions/(?:setup-[\w-]+|cache|cache/\w+|upload-artifact
 # The labels of GitHub's own runners. Any other is a machine of the project's.
 _HOSTED = re.compile(r"(?:ubuntu|windows|macos)-")
 
-# gh, as far as asking which files a pull request changes. $NAMES holds them.
+# gh, as far as asking which files a pull request changes. As on a runner, it has
+# no login of its own, and needs a clone to know the repo.
 _GH = r"""#!/bin/sh
+[ -n "$GH_TOKEN$GITHUB_TOKEN" ] || { echo "gh: set the GH_TOKEN environment variable" >&2; exit 4; }
+case "$*" in
+  api*|*--repo*|*" -R "*) ;;
+  *) [ -n "$GH_REPO" ] || git rev-parse --git-dir > /dev/null || exit 1 ;;
+esac
 case "$*" in
   "pr diff"*--name-only*) ;;
   "pr view"*files*.files\[\].path*) ;;
@@ -431,6 +444,7 @@ class _Runner:
         self.tmp.mkdir()
         self.ctx, self.github, self.changed = replace(ctx, repo=self.repo), github, changed
         self.own_machine, self.scripts = own_machine, [name for name in stand_ins if "/" in name]
+        self.forgave = False  # a step that failed, as a check of the setup
         for name, code in stand_ins.items():
             if "/" not in name:
                 _stand_in(self.tmp / "bin" / name, name, code)
@@ -460,10 +474,14 @@ class _Runner:
                "GITHUB_STEP_SUMMARY": "/tmp/summary", "GITHUB_PATH": "/tmp/path", "GITHUB_EVENT_PATH": "/tmp/event.json",
                "RUNNER_TEMP": "/tmp", **{f"GITHUB_{k.upper()}": g[k] for k in (
                    "sha", "ref", "ref_name", "base_ref", "head_ref", "event_name", "repository", "actor", "server_url", "api_url")}}
-        pairs = [f"{k}={v}" for k, v in {**own, **self.env, **env}.items()]
+        pairs = [f"{k}={v}" for k, v in {**own, **env}.items()]
         inside = 'PATH="/tmp/bin:$PATH"; cd "$1" && shift && exec "$@"'
         done = sandbox.run_leftover(["env", *pairs, "sh", "-c", inside, "sh", folder or ".", *how, "/tmp/script"],
                                     self.ctx, tmp=self.tmp, log=self.log, timeout=60)
+        for name in ("script", "output", "env", "ran", "unknown"):  # read and written outside the sandbox
+            path = self.tmp / name
+            if path.is_symlink() or path.exists() and not path.is_file():
+                raise Unknown(f"a step that replaces /tmp/{name}")
         if (self.tmp / "unknown").exists():
             raise Unknown((self.tmp / "unknown").read_text().strip())
         if done.returncode in (127, sandbox.TIMED_OUT):
@@ -479,6 +497,7 @@ class _Runner:
             return False
         if any(name in script for name in self.scripts):
             raise Unknown(f"a step on the project's own runner that fails before its script starts: {script.strip()[:80]}")
+        self.forgave = True
         return True
 
     def checkout(self, given: dict[str, str]) -> bool:
@@ -511,7 +530,7 @@ class _Runner:
     def paths_filter(self, given: dict[str, str]) -> dict[str, str]:
         text = given.get("filters", "")
         if "\n" not in text.strip() and ":" not in text:
-            text = (self.repo / text.strip()).read_text()
+            text = _inside(self.repo, text.strip()).read_text()
 
         def patterns(rule) -> list[str]:
             if isinstance(rule, dict):  # added|modified: PATTERN
@@ -589,7 +608,7 @@ def _run_steps(runner: _Runner, doc: dict, job: dict, contexts: dict) -> tuple[s
             else:
                 script = _fill(step.get("run"), contexts)
                 passed, out = runner.shell(
-                    script, {**env, **own}, str(step.get("shell") or defaults.get("shell") or ""),
+                    script, {**env, **runner.env, **own}, str(step.get("shell") or defaults.get("shell") or ""),
                     _fill(step.get("working-directory") or defaults.get("working-directory"), contexts))
                 passed = passed or runner.lacks_the_setup(script)
             outcome = "success" if passed else "failure"
@@ -629,6 +648,9 @@ def _run_workflow(name: str, doc: dict, github: dict, new_runner) -> list[Job]:
             runner = new_runner(not any(_HOSTED.match(label) for label in found.runs_on))
             found.result, outputs[jid] = _run_steps(runner, doc, job, contexts)
             found.ran = runner.ran
+            named = any(name in str(step.get("run")) for step in job.get("steps") or [] for name in runner.scripts)
+            if runner.forgave and not named:  # it may be behind the step that failed
+                raise Unknown("a job on the project's own runner that fails before a script it doesn't name")
         ended[jid] = found
 
     for jid in jobs:
