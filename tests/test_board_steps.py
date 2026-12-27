@@ -112,7 +112,7 @@ def test_a_scenario_names_one_instruction_of_one_step(tmp_path, monkeypatch):
 
 
 def test_the_report_judges_a_board_instruction_like_any_rule(tmp_path, capsys):
-    rule = "workflows/batches/implement/signal"
+    rule = "workflows/batches/verify-harden/signal"
     trials = [{"scenario": "a", "rule": rule, "surface": "workflows", "agent": "claude:sonnet", "arm": arm,
                "passed": True, "duration_s": 1} for arm in ("guided", "ablated") for _ in range(5)]
     path = tmp_path / "run.json"
