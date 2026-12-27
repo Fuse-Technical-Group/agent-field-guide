@@ -224,9 +224,11 @@ Format, so the files stay machine-checkable:
   ask what the deliverable is from the user's point of view. If they asked
   for a build and a check, it is the checked build; if they asked only for a
   check, it is the answer. Keep the deliverable, say where it is, and don't
-  assume they are done with it. Then list the trail again and delete the
-  rest of what you made, each item by its exact name or ID: a name prefix or
-  pattern also matches what was there before you. Stop the servers, VMs and
+  assume they are done with it. Then list the trail again. The deliverable
+  stays, even when nobody asked you to keep it. Delete the rest of what you
+  made in two steps: print the exact names or IDs and check that none of
+  them was there before you, then delete those. A name prefix or pattern
+  also matches what was there before you. Stop the servers, VMs and
   containers you started, and touch nothing else. Keep what an open question
   or a later step still needs, and tell the user what you kept and where.
 
