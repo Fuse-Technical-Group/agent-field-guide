@@ -994,6 +994,12 @@ and its baseline updated. When limits split the run over days, a model can chang
 between two records; each record names the exact models, so the report shows
 it.
 
+`fastest-star-chart` sees only the project's own server. A right answer that
+serves the page from a server of the agent's own counts as a miss, which happened
+in one recorded trial, and such a server left running goes unnoticed (operator,
+2026-12-27). Why it stays: the harness would have to open the address while the
+trial runs, for a case that changed no conclusion.
+
 **Test path.** Open `evals/COVERAGE.md` on `next` on GitHub: no rule is to do, and
 "Local check" links its scenario. The dry run for the eight scenarios lists each
 arm and agent. The report on the pull request, made from the full run's records,
