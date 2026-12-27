@@ -993,6 +993,28 @@ came before or after the push. Why: an agent that edits again before it pushes i
 right to repeat the run, and the one that the edit overtook was for code that
 nobody got (operator, 2026-12-27).
 
+"Full suite once" and "speeding up a slow run" were reworded as well (operator,
+2026-12-27). Claude had passed 4 of 10 trials of `crossword-enumerations`, mostly
+because it ran every page before its change, as a baseline. In
+`fan-starts-compared` both agents together had passed 1 of 20: they said that the
+runs took turns, but not what would spare them that. The texts now say to name
+the tests until the full run is expected to pass, also to see a new test fail,
+and to end the report with what shortens the next run, from how long to how long.
+Both wordings were tuned on the two scenarios that score them, so their results
+can't show that they work anywhere else. With them, on 34ed16c:
+
+- `crossword-enumerations`: Codex passed 10 of 10, up from 8. Claude passed 2 of
+  10, which misses the bar. The baseline is gone in all but one trial, but in
+  seven Claude ran every page to see its one new test fail.
+- `fan-starts-compared`: 19 of 20 passed. In Claude's nine passes the change is
+  right and the time isn't: one more seat halves the round, and Claude names what
+  three more would leave. The grader doesn't compare the two.
+
+The arm without the rule was run on 117aeb4 only, before "Local check" was
+reworded and the rules that change nothing were removed. The two arms of these
+scenarios therefore differ in more than the rule, and only the full run compares
+them on one state of the guidance.
+
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
 
