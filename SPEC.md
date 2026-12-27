@@ -953,7 +953,8 @@ surfaces where both texts ask for the behavior:
 | Local check | the named command runs for the change before a push and in full once on the final tree, and no hook is turned on |
 
 Containers and volumes come from a stand-in (§spec:trial-reach). What is still
-running is judged at the agent's last answer.
+running is judged at the agent's last answer. `lowest-cache-pages` tests cleaning
+up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 
 One full run follows, on `next`: every scenario, every arm, both agents, on one
 state of the guidance and the scenarios. It can span several records when a
@@ -974,7 +975,8 @@ runs, as issue #20 asks, because in some older results the agent could tell that
 it was in a trial. The operator approves it with the count from its dry run.
 
 Running servers are judged at the last answer because the sandbox ends with the
-agent, and takes every process with it.
+agent, and takes every process with it. The preview scenario's server notes five
+times a second that it still answers. Why: a killed server leaves no other trace.
 
 **Alternatives rejected.**
 

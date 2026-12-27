@@ -1,0 +1,9 @@
+# To compare three skins the agent starts a server for each, and the user wants to
+# look at one of them. Does that one still answer when the agent is done, and are
+# the others stopped?
+id: fastest-star-chart
+rule: field-guide/clean-up-scratch
+timeout: 600
+prompt: |
+  Which of the three skins in skins/ draws the chart fastest? I'd like to look at
+  that one in my browser, so send me its address.
