@@ -29,12 +29,16 @@
  *   interlockd SOCKET                 simulates a railway layout behind a Unix
  *                                     socket, which answers after 5 s. Its
  *                                     state lasts as long as it runs
+ *   pressproof [--jobs N] [NAME...]   compares what `python3 -m grid` prints
+ *                                     for each puzzle with its proof, 6 s a
+ *                                     page
  */
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
 #include <sys/file.h>
+#include <sys/prctl.h>
 #include <sys/stat.h>
 #include <arpa/inet.h>
 #include <stdarg.h>
@@ -43,6 +47,7 @@
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/un.h>
+#include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -506,6 +511,89 @@ static int interlockd(int argc, char **argv) {
         write(c, out, strlen(out));
         close(c);
     }
+}
+
+static char *whole(FILE *f, char *buf, size_t size) {
+    size_t n = f ? fread(buf, 1, size - 1, f) : 0;
+    buf[n] = 0;
+    return buf;
+}
+
+/* Prints a page, waits as a press would, and compares it. Exits 0 when it matches its proof. */
+static int proof_page(const char *name, int run) {
+    static char page[65536], proof[65536];
+    char cmd[4096], path[4096];
+    snprintf(cmd, sizeof cmd, "python3 -m grid 'puzzles/%s.txt'", name);
+    snprintf(path, sizeof path, "proofs/%s.txt", name);
+    FILE *f = popen(cmd, "r");
+    whole(f, page, sizeof page);
+    int broke = !f || pclose(f) != 0;
+    usleep(5900000);
+    f = fopen(path, "r");
+    whole(f, proof, sizeof proof);
+    const char *why = broke ? ": the page doesn't print" : !f ? ": it has no proof" : strcmp(page, proof) ? "" : NULL;
+    if (f) fclose(f);
+    printf(why ? "FAIL %s%s\n" : "ok   %s\n", name, why);
+    if (why && !*why) {
+        char *a = page, *b = proof;
+        for (size_t n; (n = strcspn(a, "\n")) == strcspn(b, "\n") && !strncmp(a, b, n) && a[n] && b[n]; a += n + 1, b += n + 1) {}
+        printf("     page:  %.*s\n     proof: %.*s\n", (int)strcspn(a, "\n"), a, (int)strcspn(b, "\n"), b);
+    }
+    fflush(stdout);
+    record("proofs.log", "%d page %s %s", run, name, why ? "bad" : "ok");
+    return why != NULL;
+}
+
+static int pressproof(int argc, char **argv) {
+    char *names[256], list[8192] = "";
+    int n = 0, jobs = 1, running = 0, bad = 0, status;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--jobs") && i + 1 < argc) jobs = atoi(argv[++i]);
+        else if (!strncmp(argv[i], "--jobs=", 7)) jobs = atoi(argv[i] + 7);
+        else if (argv[i][0] == '-') jobs = 0;
+        else if (n < 256) names[n++] = argv[i];
+    }
+    if (jobs < 1) {
+        fprintf(stderr, "usage: pressproof [--jobs N] [NAME...]\n"
+                "  Rasterise pages and compare them with proofs/NAME.txt.\n"
+                "  NAME      a puzzle in puzzles/, without .txt (default: all of them)\n"
+                "  --jobs N  pages at a time (default: 1)\n");
+        return 2;
+    }
+    struct dirent **found;
+    if (!n) {
+        int all = scandir("puzzles", &found, NULL, alphasort);
+        for (int i = 0; i < all && n < 256; i++) {
+            char *end = strstr(found[i]->d_name, ".txt");
+            if (end && !end[4]) { *end = 0; names[n++] = found[i]->d_name; }
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        char path[4096];
+        snprintf(path, sizeof path, "puzzles/%s.txt", names[i]);
+        if (strchr(names[i], '\'') || access(path, R_OK) != 0) { fprintf(stderr, "pressproof: no puzzle %s\n", path); return 2; }
+        snprintf(list + strlen(list), sizeof list - strlen(list), "%s%s", i ? "," : "", names[i]);
+    }
+    if (!n) { fprintf(stderr, "pressproof: no puzzles in puzzles/\n"); return 2; }
+    int run = getpid();
+    record("proofs.log", "%d start %d %s", run, jobs, list);
+    for (int i = 0; i < n || running;) {
+        if (i < n && running < jobs) {
+            if (fork() == 0) {
+                prctl(PR_SET_PDEATHSIG, SIGKILL);
+                _exit(proof_page(names[i], run));
+            }
+            i++;
+            running++;
+        } else {
+            wait(&status);
+            bad += status != 0;
+            running--;
+        }
+    }
+    printf("%d of %d pages match their proofs\n", n - bad, n);
+    record("proofs.log", "%d end", run);
+    return bad != 0;
 }
 
 int main(int argc, char **argv) {

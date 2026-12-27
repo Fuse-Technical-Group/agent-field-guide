@@ -1,0 +1,9 @@
+The garden
+SPADE
+E###L
+E###M
+D####
+
+SPADE: Digger
+SEED: It goes in a drill
+ELM: Tall tree

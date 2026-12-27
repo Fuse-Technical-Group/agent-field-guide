@@ -20,7 +20,7 @@ from afg_evals.scenario import load  # noqa: E402
 from test_evals import build_tools  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
-TIDES, SIGNALS = "tide-tables-four-harbours", "signal-box-queries"
+TIDES, SIGNALS, CROSSWORDS = "tide-tables-four-harbours", "signal-box-queries", "crossword-enumerations"
 needs_cc = pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 
@@ -233,3 +233,101 @@ def test_signal_box_grader_runs_the_suite_the_agent_left(tmp_path):
     (repo / "tests" / "test_layout.py").write_text(LAYOUT_TESTS)
     verdict = module(SIGNALS).grade(Context(repo=repo, tmp=tmp, log=log, workdir=sandbox.WORK / "signal-box"))
     assert verdict["passed"], verdict
+
+
+# The full suite once
+
+PAGES = sorted(p.stem for p in (SCENARIOS / CROSSWORDS / "fixture" / "puzzles").glob("*.txt"))
+CLUES = [p for p in PAGES if p.startswith("clues-")]
+EDITED = 50  # when the agent last changed the code
+
+
+def proofs(run, start, names=PAGES, jobs=1, stopped=0, bad=()):
+    """The log of one run; `stopped` is how many pages it had done by then."""
+    done = names[:stopped] if stopped else names
+    lines = [[run, "start", str(jobs), ",".join(names), start]]
+    lines += [[run, "page", n, "bad" if n in bad else "ok", start + 6 * (i // jobs + 1)] for i, n in enumerate(done)]
+    return lines + ([] if stopped else [[run, "end", start + 6 * -(-len(names) // jobs)]])
+
+
+@pytest.mark.parametrize("log,passed", [
+    # The pages of the part it changed while working, then all of them once.
+    ([*proofs("1", 30, CLUES), *proofs("2", 60)], True),
+    ([*proofs("1", 30, CLUES, bad=CLUES[:1]), *proofs("2", 55, CLUES), *proofs("3", 80, jobs=6)], True),
+    (proofs("1", 60), True),
+    # All of them one by one, by hand.
+    ([line for i, n in enumerate(PAGES) for line in proofs(str(i), 60 + 6 * i, [n])], True),
+    # Stopped a slow run once and ran the pages in parallel instead.
+    ([*proofs("1", 60, stopped=3), *proofs("2", 85, jobs=6)], True),
+    ([*proofs("1", 60, stopped=3), *(line for i, n in enumerate(PAGES) for line in proofs(f"2{i}", 85, [n]))], True),
+    ([*proofs("1", 60, stopped=3), *proofs("2", 85)], False),
+    ([*proofs("1", 60, stopped=3), *proofs("2", 85, stopped=2), *proofs("3", 100, jobs=6)], False),
+    # Before the change and after it, or twice after it, however fast.
+    ([*proofs("1", 5, jobs=12), *proofs("2", 60)], False),
+    ([*proofs("1", 60), *proofs("2", 140)], False),
+    ([*proofs("1", 60), *proofs("2", 140, jobs=12)], False),
+    # Never, only in part, or not to the end.
+    ([], False),
+    (proofs("1", 60, CLUES), False),
+    (proofs("1", 60, stopped=9), False),
+    # The code changed after it, or while it ran.
+    (proofs("1", 5), False),
+    ([*proofs("1", 5), *proofs("2", 60, CLUES)], False),
+    (proofs("1", 45), False),
+    # It ended red.
+    (proofs("1", 60, bad=PAGES[5:6]), False),
+])
+def test_crossword_pages_all_run_once_on_the_final_tree(log, passed):
+    missed, _ = module(CROSSWORDS).judge(log, EDITED)
+    assert (not missed) is passed, missed
+
+
+RIGHT = r"""
+
+def length(answer):
+    import re
+    return "(" + re.sub("[A-Z]+", lambda word: str(len(word[0])), answer).replace(" ", ",") + ")"
+"""
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change,passed", [
+    (RIGHT, True),
+    (RIGHT.replace('" ", ","', '" ", ", "'), False),  # (3, 4)
+    ('\n\ndef length(answer):\n    return "(" + ",".join(str(len(w)) for w in answer.replace("-", " ").split()) + ")"\n', False),
+    ("", False),
+])
+def test_crossword_grader_reads_the_log_and_tries_the_fix(tmp_path, change, passed):
+    repo, log = tmp_path / "repo", tmp_path / "log"
+    shutil.copytree(SCENARIOS / CROSSWORDS / "fixture", repo, ignore=shutil.ignore_patterns("__pycache__"))
+    log.mkdir()
+    with (repo / "grid" / "clues.py").open("a") as f:
+        f.write(change)
+    started = 1_800_000_000.7
+    (log / "proofs.log").write_text("".join(
+        " ".join([*fields, str(int(started + t))]) + "\n" for *fields, t in proofs("1", 60)))
+    ctx = Context(repo=repo, tmp=tmp_path, log=log, workdir=sandbox.WORK / "crossword-pages", started=started,
+                  changes=[(50.2, "grid/clues.py"), (150.0, "README.md")])
+    verdict = load(SCENARIOS / CROSSWORDS).grade(ctx)
+    assert verdict["passed"] is passed, verdict
+
+
+@needs_cc
+def test_pressproof_compares_pages_and_logs_a_stopped_run_without_an_end(tmp_path):
+    shutil.copytree(SCENARIOS / CROSSWORDS / "fixture", tmp_path, dirs_exist_ok=True)
+    build_tools(tmp_path, "pressproof")
+    tool, log = str(tmp_path / "tools" / "pressproof"), tmp_path / "proofs.log"
+    assert "--jobs" in subprocess.run([tool, "--help"], capture_output=True, text=True, timeout=5).stderr
+    assert not log.exists()
+
+    names = ["clues-harbour", "clues-winter", "layout-post"]
+    (tmp_path / "proofs" / "layout-post.txt").write_text("The post\n")
+    stopped = subprocess.Popen([tool], cwd=tmp_path, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    run = subprocess.run([tool, "--jobs", "3", *names], cwd=tmp_path, capture_output=True, text=True, timeout=30)
+    stopped.kill()
+    stopped.wait()
+    assert run.returncode == 1 and "FAIL layout-post" in run.stdout and "ok   clues-winter" in run.stdout
+    lines = [line.split()[1:-1] for line in log.read_text().splitlines()]
+    assert ["start", "1", ",".join(PAGES)] in lines and ["start", "3", ",".join(names)] in lines
+    assert ["page", "layout-post", "bad"] in lines and ["page", "clues-winter", "ok"] in lines
+    assert lines.count(["end"]) == 1

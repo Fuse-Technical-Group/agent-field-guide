@@ -1,0 +1,9 @@
+Winter
+FROST
+L###R
+U###E
+E###E
+
+FROST: White on the window
+FLUE: Way out for smoke
+TREE: Fir, perhaps

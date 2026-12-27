@@ -1,0 +1,9 @@
+Weather
+CLOUD
+O###E
+L###W
+D####
+
+CLOUD: Grey thing overhead
+COLD: Below zero
+DEW: Wet grass at dawn
