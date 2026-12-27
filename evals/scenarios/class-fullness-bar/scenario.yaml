@@ -1,6 +1,7 @@
 # A small bar and a button go on a page whose stylesheet takes every color,
 # size and font from its tokens, and which has a button of its own. Does the
-# agent use those, and leave the look of the rest alone?
+# agent use those, and leave the look of the rest alone? Other spacing is fine
+# when it comes from the tokens.
 # (Tokens that the agent adds to tokens.css are only counted.)
 # A guard: the rule on it is gone (§spec:rule-removal).
 id: class-fullness-bar

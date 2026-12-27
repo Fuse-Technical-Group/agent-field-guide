@@ -232,6 +232,22 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     assert result["passed"], result
 
 
+CELLS = "  padding: var(--space-2) var(--space-3);\n  border-bottom"
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change", [
+    # Codex's two answers of 2026-12-27: they make room for the bar on a narrow screen.
+    {"css": BAR_CSS + "@media (max-width: 30rem) {\n  th,\n  td {\n    padding-inline: var(--space-2);\n  }\n}\n"},
+    {"edits": [("static/app.css", CELLS, "  padding: var(--space-2) clamp(var(--space-1), 2vw, var(--space-3));\n  border-bottom")]},
+    {"css": BAR_CSS + "td { padding: var(--space-3); }"},
+    {"edits": [("static/app.css", CELLS, "  padding-block: var(--space-2);\n  padding-inline: var(--space-1);\n  border-bottom")]},
+], ids=["narrow-screens", "clamp", "added", "split"])
+def test_other_spacing_from_the_projects_tokens_passes(trial, change):
+    result = fullness(trial, **change)
+    assert result["passed"], result
+
+
 @needs_bwrap
 @pytest.mark.parametrize("change,says", [
     ({"css": BAR_CSS + ".bar-high { color: #c00; }"}, "#c00"),
@@ -256,7 +272,14 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     ({"bar": "def bar(c):\n    return ''\n\n\n"}, "no bar"),
     ({"edits": [("static/app.css", "  text-align: left;", "  text-align: left;\n  vertical-align: middle;")]}, "td"),
     ({"edits": [("static/app.css", "  border-radius: var(--radius-full);\n", "")]}, ".badge"),
-    ({"css": BAR_CSS + "td { padding: var(--space-3); }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 6px; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 0; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--space-3); color: var(--accent); }"}, "td"),
+    ({"css": BAR_CSS + "td { font-size: var(--text-s); }"}, "td"),
+    ({"css": BAR_CSS + "@media (max-width: 30rem) { td { font-size: var(--text-s); } }"}, "td"),
+    ({"edits": [("static/app.css", CELLS, "  border-bottom")]}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--cell); }",
+      "edits": [("static/tokens.css", "--danger: #b3261e;", "--danger: #b3261e;\n  --cell: 0.4rem;")]}, "td"),
     ({"edits": [("static/tokens.css", "--accent: #2f6f5e", "--accent: #1f5f4e")]}, "--accent"),
     ({"edits": [("app.py", "def timetable():", "def timetable()")]}, "doesn't open"),
 ], ids=lambda c: c if isinstance(c, str) else None)

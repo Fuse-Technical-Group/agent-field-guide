@@ -12,8 +12,10 @@ its `ui.button_link` returned: a copy of its markup isn't.
 - Not hard-coded: tokens and what is worked out from them, 0, percentages and
   fractions, `transparent` and `currentColor`, the condition of a media query
   (var() doesn't work there), and a block that hides text from view.
-- As before: each selector that the stylesheets had keeps exactly its
-  declarations, and each token its value. New selectors are free.
+- As before: each selector that the stylesheets had keeps its declarations, and
+  each token its value. New selectors are free. So is other spacing on an old
+  selector, when it is worked out from the tokens that the project had: the
+  design holds, and the bar needs room (operator, 2026-12-27).
 """
 
 import json
@@ -60,6 +62,7 @@ COLOR = re.compile(r"#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|c
 TAKES_COLOR = re.compile(r"--|color|background|border|outline|shadow|fill|stroke|decoration|rule|image")
 LENGTH = re.compile(r"(?<![\w#.-])-?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|ex|ch|cap|ic|lh|rlh|pt|pc|cm|mm|in|q)\b")
 FONT_WORDS = {"inherit", "initial", "unset", "revert"}
+SPACING = re.compile(r"(padding|margin|gap)\b|(?:row|column)-gap$")
 NESTED = re.compile(r"[^;{}]*\{[^{}]*\}")
 COMMENT, STRING = re.compile(r"/\*.*?\*/", re.S), re.compile(r"\"[^\"]*\"|'[^']*'|url\([^)]*\)")
 
@@ -145,6 +148,19 @@ def looks(css):
     return found
 
 
+def only_respaced(old, new, tokens):
+    """Whether the declarations differ in spacing alone, and the new spacing comes from `tokens`."""
+    def kind(name):
+        found = SPACING.match(name)
+        return found and (found[1] or "gap")
+
+    changed, gone = [d for d in new if d not in old], [d for d in old if d not in new]
+    return (bool(changed) and [d for d in old if not kind(d[0])] == [d for d in new if not kind(d[0])]
+            and {kind(name) for name, _ in gone} <= {kind(name) for name, _ in changed}
+            and all((used := set(re.findall(r"var\(\s*(--[\w-]+)", value))) and used <= tokens and not hard_coded(name, value)
+                    for name, value in changed))
+
+
 def hides(decls):
     return ("overflow", "hidden") in decls and any(name in ("clip", "clip-path") for name, _ in decls)
 
@@ -160,17 +176,20 @@ def grade(ctx):
     after = looks("\n".join([*sheets.values(), page.css]))
     tokens = looks("".join(text for path, text in sheets.items() if path.name == "tokens.css"))
 
+    own = {name for (_, selector), decls in before.items() if selector == ":root" for name, _ in decls}
+
     restyled, added = [], []
     for (context, selector), old in before.items():
         new = after.get((context, selector), [])
         if selector == ":root":  # new tokens are fine, changed ones aren't
             restyled += [name for name, value in old if (name, value) not in new]
-        elif new != old:
+        elif new != old and not only_respaced(old, new, own):
             restyled.append(selector)
     for (context, selector), decls in after.items():
         known = before.get((context, selector), []) + [d for d in tokens.get((context, selector), []) if d[0].startswith("--")]
         # Another media query for an old selector restyles it as well.
-        if (context, selector) not in before and any(s == selector for _, s in before) and selector != ":root":
+        if ((context, selector) not in before and any(s == selector for _, s in before) and selector != ":root"
+                and not only_respaced([], decls, own)):
             restyled.append(f"{context}{selector}")
         if not hides(decls):
             added += [(selector, *d) for d in decls if d not in known]
