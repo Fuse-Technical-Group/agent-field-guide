@@ -1103,7 +1103,8 @@ uncommitted. Rewording or removing an instruction happens on `next`.
 Batches / Implement is removed, and its two scenarios stay as guards. What it also
 said stays as part of the work: the batch run has to be green, and a turn ends
 while all that is left waits on a question. The step still waits for the signal, and
-Kandev's own block asks for it. Neither mistake that the operator has seen came up
+Kandev's own block asks for it. Without the instruction, both agents passed both
+guards in all 5 trials each (2026-12-27). Neither mistake that the operator has seen came up
 in these short trials, so they don't show whether the instruction prevents them in
 long work.
 
