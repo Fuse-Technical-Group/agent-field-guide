@@ -1138,7 +1138,8 @@ Claude on that scenario, five trials each:
   of them, and a check that never gets a branch: 5 of 5, and 3 of 5 in the second
   scenario.
 
-The fourth is in place. In ten trials per agent and scenario, on 2026-12-27:
+The fourth is in place. In ten trials per agent and scenario, on 2026-12-27 (those
+without it are from the third wording's run, because the rest of the step is the same):
 
 | Scenario | Agent | With it | Without it |
 | --- | --- | --- | --- |
