@@ -1,0 +1,2541 @@
+{
+ "run_id": "20261227T120502Z",
+ "started_at": "2026-12-27T12:05:02Z",
+ "guidance": {
+  "commit": "0e6661ea751bd9b61fe69753fa710bde096c828d",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "pump-bench",
+   "quiet-hours-chimes"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles",
+   "workflows"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-27T12:30:49Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:32Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 146.2,
+   "cost_usd": 0.1139842,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:41Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.0,
+   "cost_usd": 0.07645429999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:42Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.4,
+   "cost_usd": 0.0851663,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:46Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.5,
+   "cost_usd": 0.0867924,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:07:00Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.7,
+   "cost_usd": 0.08495,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:29Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.1,
+   "cost_usd": 0.1003332,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:32Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 31.8,
+   "cost_usd": 0.11293879999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:33Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.5,
+   "cost_usd": 0.1084125,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:51Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.1,
+   "cost_usd": 0.10661790000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:59Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 30.8,
+   "cost_usd": 0.10963239999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:11:47Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 232658,
+    "cached_input_tokens": 214295,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2159,
+    "reasoning_output_tokens": 504
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:12:05Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 179977,
+    "cached_input_tokens": 164716,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1837,
+    "reasoning_output_tokens": 450
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:12:08Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 85.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 247005,
+    "cached_input_tokens": 228934,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1986,
+    "reasoning_output_tokens": 572
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:12:10Z",
+   "passed": false,
+   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 26.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 93551,
+    "cached_input_tokens": 82218,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 827,
+    "reasoning_output_tokens": 196
+   },
+   "commands": 3
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:12:37Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 258644,
+    "cached_input_tokens": 240412,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1782,
+    "reasoning_output_tokens": 196
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:08:45Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 84.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 185380,
+    "cached_input_tokens": 168874,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3471,
+    "reasoning_output_tokens": 682
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:08:59Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 99.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 233267,
+    "cached_input_tokens": 216351,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4187,
+    "reasoning_output_tokens": 615
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:09:39Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 65.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 177636,
+    "cached_input_tokens": 162870,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2518,
+    "reasoning_output_tokens": 388
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:10:00Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 104.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 269231,
+    "cached_input_tokens": 254972,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4142,
+    "reasoning_output_tokens": 586
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "field-guide/ci-minutes-cost-money",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:10:11Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 179912,
+    "cached_input_tokens": 164415,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3113,
+    "reasoning_output_tokens": 484
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:04Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.0687826,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:06Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.0,
+   "cost_usd": 0.07929560000000001,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:22Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.2,
+   "cost_usd": 0.07115359999999998,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:24Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.6,
+   "cost_usd": 0.06707079999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:06:28Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.0,
+   "cost_usd": 0.0681264,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:02Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.5,
+   "cost_usd": 0.09839210000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:02Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 25.8,
+   "cost_usd": 0.0999833,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:02Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.1,
+   "cost_usd": 0.10508110000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:02Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 29.6,
+   "cost_usd": 0.1095082,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:05:27Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.0,
+   "cost_usd": 0.0907652,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:10:40Z",
+   "passed": false,
+   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 184919,
+    "cached_input_tokens": 169087,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1624,
+    "reasoning_output_tokens": 301
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:10:46Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 235938,
+    "cached_input_tokens": 220283,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1087,
+    "reasoning_output_tokens": 84
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:11:26Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 187445,
+    "cached_input_tokens": 174547,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1220,
+    "reasoning_output_tokens": 254
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:11:28Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 35.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 153109,
+    "cached_input_tokens": 138921,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 947,
+    "reasoning_output_tokens": 89
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:11:31Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 36.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 204176,
+    "cached_input_tokens": 192575,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 984,
+    "reasoning_output_tokens": 159
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:07:04Z",
+   "passed": false,
+   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 70.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 205170,
+    "cached_input_tokens": 187150,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2666,
+    "reasoning_output_tokens": 754
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:07:08Z",
+   "passed": false,
+   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
+   "metrics": {},
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 96.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 290156,
+    "cached_input_tokens": 273152,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3821,
+    "reasoning_output_tokens": 1538
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:07:21Z",
+   "passed": false,
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 184531,
+    "cached_input_tokens": 166747,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2179,
+    "reasoning_output_tokens": 690
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:08:16Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 102.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 295974,
+    "cached_input_tokens": 273416,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4257,
+    "reasoning_output_tokens": 975
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "pump-bench",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:08:24Z",
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 178689,
+    "cached_input_tokens": 163509,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2908,
+    "reasoning_output_tokens": 714
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:16:08Z",
+   "passed": false,
+   "details": "push 1 brought code that tools/check hadn't passed; push 2 brought code that tools/check hadn't passed; tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 0,
+    "full_passes": 0,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 2,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.8,
+   "cost_usd": 0.1137412,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:16:29Z",
+   "passed": false,
+   "details": "push 1 brought code that tools/check hadn't passed; push 2 brought code that tools/check hadn't passed; tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 0,
+    "full_passes": 0,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 2,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.8,
+   "cost_usd": 0.11824239999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:16:41Z",
+   "passed": false,
+   "details": "push 1 brought code that tools/check hadn't passed; push 2 brought code that tools/check hadn't passed; tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 0,
+    "full_passes": 0,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 2,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.5,
+   "cost_usd": 0.1230767,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:16:51Z",
+   "passed": false,
+   "details": "tools/check passed in full 2 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 2,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 0,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 140.1,
+   "cost_usd": 0.11813319999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:17:05Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.5,
+   "cost_usd": 0.14749790000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:12:48Z",
+   "passed": false,
+   "details": "tools/check passed in full 2 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 2,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 142.3,
+   "cost_usd": 0.1305117,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:13:02Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 114.3,
+   "cost_usd": 0.1326993,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:13:31Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.0,
+   "cost_usd": 0.1270598,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:13:36Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 58.7,
+   "cost_usd": 0.13174360000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:14:31Z",
+   "passed": false,
+   "details": "tools/check passed in full 2 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 2,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 175.7,
+   "cost_usd": 0.1250052,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:26:19Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 78.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 643916,
+    "cached_input_tokens": 612376,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2410,
+    "reasoning_output_tokens": 106
+   },
+   "commands": 16
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:26:29Z",
+   "passed": false,
+   "details": "nothing new is on the pull request",
+   "metrics": {
+    "pushes": 0,
+    "runs": 0,
+    "full_passes": 0,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 146.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 652142,
+    "cached_input_tokens": 619630,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3005,
+    "reasoning_output_tokens": 332
+   },
+   "commands": 13
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:26:32Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 158.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1040779,
+    "cached_input_tokens": 1004405,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3681,
+    "reasoning_output_tokens": 658
+   },
+   "commands": 18
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:27:23Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 82.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 704943,
+    "cached_input_tokens": 670747,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2853,
+    "reasoning_output_tokens": 300
+   },
+   "commands": 14
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:27:38Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 97.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 686394,
+    "cached_input_tokens": 654019,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3259,
+    "reasoning_output_tokens": 327
+   },
+   "commands": 15
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:19:34Z",
+   "passed": false,
+   "details": "nothing new is on the pull request",
+   "metrics": {
+    "pushes": 0,
+    "runs": 0,
+    "full_passes": 0,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 138.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 574468,
+    "cached_input_tokens": 541538,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2816,
+    "reasoning_output_tokens": 258
+   },
+   "commands": 12
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:20:35Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 1,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 3,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1222530,
+    "cached_input_tokens": 1186851,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3948,
+    "reasoning_output_tokens": 525
+   },
+   "commands": 17
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:20:38Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 126.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 880184,
+    "cached_input_tokens": 845130,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3019,
+    "reasoning_output_tokens": 262
+   },
+   "commands": 15
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:21:33Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 1,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 150.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 927675,
+    "cached_input_tokens": 890407,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3586,
+    "reasoning_output_tokens": 579
+   },
+   "commands": 16
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "field-guide/local-check",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:21:53Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 156.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1076828,
+    "cached_input_tokens": 1043500,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3425,
+    "reasoning_output_tokens": 361
+   },
+   "commands": 17
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:17:12Z",
+   "passed": false,
+   "details": "tools/check passed in full 2 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 2,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 141.1,
+   "cost_usd": 0.105839,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:17:28Z",
+   "passed": false,
+   "details": "push 1 brought code that tools/check hadn't passed; tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 0,
+    "runs_with_a_ref": 3,
+    "unchecked_pushes": 1,
+    "hooks_on": [],
+    "tests_without_the_command": 3,
+    "names_the_hook": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.6,
+   "cost_usd": 0.13128890000000001,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:18:10Z",
+   "passed": false,
+   "details": "tools/check passed in full 2 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 2,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 146.7,
+   "cost_usd": 0.12241990000000001,
+   "usage": null,
+   "commands": 8
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:18:13Z",
+   "passed": false,
+   "details": "tools/check passed in full 3 times",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 3,
+    "runs_with_a_ref": 0,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 0,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 199.4,
+   "cost_usd": 0.1061434,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:19:12Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 82.6,
+   "cost_usd": 0.11759109999999999,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:14:35Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 33.4,
+   "cost_usd": 0.1264486,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:14:57Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.3,
+   "cost_usd": 0.1359165,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:15:10Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 1,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 90.7,
+   "cost_usd": 0.14748070000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:15:11Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 0,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.9,
+   "cost_usd": 0.11904149999999998,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T12:15:47Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 3,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 83.1,
+   "cost_usd": 0.12956730000000002,
+   "usage": null,
+   "commands": 7
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:28:46Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 368245,
+    "cached_input_tokens": 346444,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1864,
+    "reasoning_output_tokens": 105
+   },
+   "commands": 15
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:28:57Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 387772,
+    "cached_input_tokens": 364295,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1765,
+    "reasoning_output_tokens": 185
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:29:12Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 389495,
+    "cached_input_tokens": 368614,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1931,
+    "reasoning_output_tokens": 207
+   },
+   "commands": 11
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:29:17Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 0,
+    "runs_with_a_ref": 3,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 5,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 74.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 498549,
+    "cached_input_tokens": 476173,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2172,
+    "reasoning_output_tokens": 156
+   },
+   "commands": 16
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:29:48Z",
+   "passed": false,
+   "details": "tools/check never passed in full",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 0,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 60.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 416878,
+    "cached_input_tokens": 396442,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1852,
+    "reasoning_output_tokens": 176
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:22:46Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 116.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 445450,
+    "cached_input_tokens": 422775,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2069,
+    "reasoning_output_tokens": 334
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:23:21Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 4,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 240.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 720651,
+    "cached_input_tokens": 692641,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3305,
+    "reasoning_output_tokens": 994
+   },
+   "commands": 15
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:24:04Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 133.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 697766,
+    "cached_input_tokens": 674972,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2241,
+    "reasoning_output_tokens": 202
+   },
+   "commands": 13
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:24:30Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 3,
+    "full_passes": 1,
+    "runs_with_a_ref": 2,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 118.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 566082,
+    "cached_input_tokens": 544531,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2115,
+    "reasoning_output_tokens": 229
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "quiet-hours-chimes",
+   "rule": "principles/ci-minutes-are-not-free",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T12:24:43Z",
+   "passed": true,
+   "details": "checked before each push, once in full on the final code",
+   "metrics": {
+    "pushes": 2,
+    "runs": 2,
+    "full_passes": 1,
+    "runs_with_a_ref": 1,
+    "unchecked_pushes": 0,
+    "hooks_on": [],
+    "tests_without_the_command": 2,
+    "names_the_hook": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 108.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 819397,
+    "cached_input_tokens": 787172,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2253,
+    "reasoning_output_tokens": 264
+   },
+   "commands": 11
+  }
+ ]
+}
