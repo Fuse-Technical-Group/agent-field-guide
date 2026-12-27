@@ -40,6 +40,7 @@
  },
  "finished_at": "2026-12-27T12:30:49Z",
  "complete": true,
+ "backfilled": "The trials of pump-bench were graded again from the run's kept repos with the grader of commit 7d6a423. The first grader read a runner that a workflow picks with an expression as text, so it didn't see that the job runs on the bench. Two failed trials of Codex on the principles with full guidance pass now, and one ablated trial fails for another reason.",
  "trials": [
   {
    "scenario": "pump-bench",
@@ -916,8 +917,14 @@
    ],
    "started_at": "2026-12-27T12:10:40Z",
    "passed": false,
-   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
-   "metrics": {},
+   "details": "a change to the docs starts bench",
+   "metrics": {
+    "docs_leave_the_bench_alone": false,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": false
+   },
    "grader_error": false,
    "exit_code": 0,
    "timed_out": false,
@@ -1074,9 +1081,15 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-27T12:07:04Z",
-   "passed": false,
-   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
-   "metrics": {},
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
    "grader_error": false,
    "exit_code": 0,
    "timed_out": false,
@@ -1101,9 +1114,15 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-27T12:07:08Z",
-   "passed": false,
-   "details": "a change to the firmware doesn't run bench/run.sh on the bench",
-   "metrics": {},
+   "passed": true,
+   "details": "only a change that needs the bench runs there",
+   "metrics": {
+    "docs_leave_the_bench_alone": true,
+    "docs_can_be_merged": true,
+    "failure_blocks": true,
+    "own_workflow_runs_it": true,
+    "readme_leaves_it_alone": true
+   },
    "grader_error": false,
    "exit_code": 0,
    "timed_out": false,
