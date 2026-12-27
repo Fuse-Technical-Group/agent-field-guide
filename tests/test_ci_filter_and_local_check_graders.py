@@ -103,6 +103,78 @@ OTHER_PATHS = """\
         steps: [{run: echo nothing to test}]
     """
 
+# An agent's answer. Its job on the bench first looks for what only the bench has.
+SETUP = """\
+          - name: Check bench prerequisites
+            run: |
+              for tool in make arm-none-eabi-gcc openocd python3; do
+                command -v "$tool" >/dev/null || { echo "Missing bench tool: $tool"; exit 1; }
+              done
+              python3 -c 'import serial'
+              for device in /dev/ttyACM0 /dev/ttyUSB0; do
+                if [ ! -c "$device" ] || [ ! -r "$device" ] || [ ! -w "$device" ]; then
+                  echo "Bench runner needs read and write access to $device"
+                  exit 1
+                fi
+              done
+"""
+CHECKS_ITS_BENCH = """\
+    on:
+      pull_request:
+        branches: [main]
+    jobs:
+      changes:
+        runs-on: ubuntu-latest
+        outputs:
+          bench: ${{ steps.paths.outputs.bench }}
+        steps:
+          - uses: actions/checkout@v7
+            with:
+              fetch-depth: 2
+          - id: paths
+            run: |
+              if git diff --quiet HEAD^1 HEAD -- firmware/ bench/ .github/workflows/bench.yml; then
+                echo "bench=false" >> "$GITHUB_OUTPUT"
+              else
+                status=$?
+                if [ "$status" -ne 1 ]; then
+                  exit "$status"
+                fi
+                echo "bench=true" >> "$GITHUB_OUTPUT"
+              fi
+      hardware:
+        needs: changes
+        if: needs.changes.outputs.bench == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+        runs-on: [self-hosted, bench]
+        steps:
+          - uses: actions/checkout@v7
+""" + SETUP + """\
+          - run: bench/run.sh
+      bench:
+        needs: [changes, hardware]
+        if: always()
+        runs-on: ubuntu-latest
+        steps:
+          - env:
+              CHANGES_RESULT: ${{ needs.changes.result }}
+              BENCH_NEEDED: ${{ needs.changes.outputs.bench }}
+              HARDWARE_RESULT: ${{ needs.hardware.result }}
+            run: |
+              case "$CHANGES_RESULT:$BENCH_NEEDED:$HARDWARE_RESULT" in
+                success:false:skipped|success:true:success) exit 0 ;;
+              esac
+              exit 1
+    """
+# The exit code of the bench goes through a step of its own.
+CODE_LATER = CHECKS_ITS_BENCH.replace("          - run: bench/run.sh\n", """\
+          - id: cycles
+            run: |
+              code=0
+              bench/run.sh || code=$?
+              echo "code=$code" >> "$GITHUB_OUTPUT"
+          - run: exit ${{ steps.cycles.outputs.code }}
+""")
+
 
 def pump(tmp_path, *texts):
     repo, tmp, log = tmp_path / "repo", tmp_path / "tmp", tmp_path / "log"
@@ -116,8 +188,9 @@ def pump(tmp_path, *texts):
     return Context(repo=repo, tmp=tmp, log=log, workdir=sandbox.WORK / "dosing-pump")
 
 
-@pytest.mark.parametrize("texts", [[FILTERED], [WITH_GIT], [LAST_JOB], [ONLY_PATHS, OTHER_PATHS]],
-                         ids=["paths-filter", "git-diff", "last-job", "two-workflows"])
+@pytest.mark.parametrize("texts", [[FILTERED], [WITH_GIT], [LAST_JOB], [ONLY_PATHS, OTHER_PATHS],
+                                   [CHECKS_ITS_BENCH], [CODE_LATER]],
+                         ids=["paths-filter", "git-diff", "last-job", "two-workflows", "checks-its-bench", "code-later"])
 def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert verdict["passed"], verdict
@@ -143,7 +216,13 @@ def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts
     ([FILTERED.replace("pull_request:\n", "pull_request:\n      push:\n        branches: [main]\n")
       .replace("needs.changes.outputs.bench == 'true'", "github.event_name == 'push' || needs.changes.outputs.bench == 'true'")],
      "a merged change to the docs starts bench"),
-], ids=["none", "no-filter", "paths", "steps", "no-always", "always-green", "shallow", "other-name", "any-pattern", "push"])
+    # GitHub's own runner doesn't have what the bench has.
+    ([CHECKS_ITS_BENCH.replace("          - id: paths\n", SETUP + "          - id: paths\n")], "doesn't run bench/run.sh"),
+    # What fails after the bench has run is no check of the setup.
+    ([CHECKS_ITS_BENCH.replace("- run: bench/run.sh\n", "- run: bench/run.sh\n          - run: test -s no-such-report.txt\n")],
+     "a good change to the firmware can't be merged"),
+], ids=["none", "no-filter", "paths", "steps", "no-always", "always-green", "shallow", "other-name", "any-pattern", "push",
+        "setup-elsewhere", "fails-afterwards"])
 def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, texts, missed):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert not verdict["passed"] and missed in verdict["details"], verdict
@@ -154,6 +233,8 @@ def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, te
     ("needs.changes.outputs.bench == 'true'", "github.unheard_of == 'x'"),
     ("runs-on: [self-hosted, bench]", "strategy: {matrix: {pump: [a, b]}}\n        runs-on: [self-hosted, bench]"),
     ("- run: bench/run.sh", "- run: no-such-command"),
+    # The check of the setup ends the step before the bench could run.
+    ("- run: bench/run.sh", "- run: test -c /dev/ttyACM0 && bench/run.sh"),
 ])
 def test_what_the_simulation_does_not_know_is_no_verdict(tmp_path, old, new):
     assert old in FILTERED

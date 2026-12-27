@@ -356,7 +356,9 @@ harness; packages the agent installed are missing.
 
 To judge a GitHub Actions workflow by what it does, use `actions.run(ctx, changed)`.
 It says how each job ends when a pull request changes those files, and raises
-`Unknown` for what it can't judge. Run such a scenario with `--keep`, so that you can
+`Unknown` for what it can't judge. On a runner of the project's own, a step that
+fails before the project's script starts passes as a check of the setup, because
+this machine lacks what is there. Run such a scenario with `--keep`, so that you can
 grade the trial again after you teach the module the missing part.
 
 Then regenerate the coverage page (see "Which rules have an eval").

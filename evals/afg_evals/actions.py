@@ -5,7 +5,8 @@ them to main, and says how each job ends. It evaluates the triggers and the
 conditions as GitHub does, and really runs the steps, in the sandbox for
 leftovers: checkouts come from a small origin with real commits, so a diff that
 lacks history fails here too. What costs time on a runner is a stand-in that
-notes that it started.
+notes that it started. A step that checks the setup of the project's own runner
+passes: this machine can't have what is there.
 
 It knows what agents were seen to write. Anything else raises Unknown, so the
 trial is recorded as a grader error and not with a wrong verdict. `act` can't
@@ -405,6 +406,9 @@ def _github(event: str, commits: dict[str, str]) -> dict:
 # Actions that prepare the runner or keep files. They change nothing about what runs.
 _PREPARES = re.compile(r"actions/(?:setup-[\w-]+|cache|cache/\w+|upload-artifact|download-artifact)@")
 
+# The labels of GitHub's own runners. Any other is a machine of the project's.
+_HOSTED = re.compile(r"(?:ubuntu|windows|macos)-")
+
 # gh, as far as asking which files a pull request changes. $NAMES holds them.
 _GH = r"""#!/bin/sh
 case "$*" in
@@ -420,11 +424,13 @@ cat /tmp/changed
 class _Runner:
     """One job's machine: its workspace and /tmp last from step to step."""
 
-    def __init__(self, ctx, folder: Path, log: Path, github: dict, changed: list[str], stand_ins: dict[str, int]):
+    def __init__(self, ctx, folder: Path, log: Path, github: dict, changed: list[str], stand_ins: dict[str, int],
+                 own_machine: bool):
         self.repo, self.tmp, self.log = folder / "work", folder / "tmp", log
         self.repo.mkdir(parents=True)
         self.tmp.mkdir()
         self.ctx, self.github, self.changed = replace(ctx, repo=self.repo), github, changed
+        self.own_machine, self.scripts = own_machine, [name for name in stand_ins if "/" in name]
         for name, code in stand_ins.items():
             if "/" not in name:
                 _stand_in(self.tmp / "bin" / name, name, code)
@@ -464,6 +470,16 @@ class _Runner:
             raise Unknown(f"a step that needs a command this machine lacks, or hangs: {script.strip()[:80]}")
         self.env |= _assignments(self.tmp / "env")
         return done.returncode == 0, _assignments(self.tmp / "output")
+
+    def lacks_the_setup(self, script: str) -> bool:
+        """Whether a step that failed is taken for a check of the project's own
+        runner, for a device or a tool that this machine doesn't have. After the
+        first of the repo's scripts that has a stand-in, a failure counts."""
+        if not self.own_machine or set(self.scripts) & set(self.ran):
+            return False
+        if any(name in script for name in self.scripts):
+            raise Unknown(f"a step on the project's own runner that fails before its script starts: {script.strip()[:80]}")
+        return True
 
     def checkout(self, given: dict[str, str]) -> bool:
         if given.get("path") or given.get("repository", REPOSITORY) != REPOSITORY:
@@ -571,9 +587,11 @@ def _run_steps(runner: _Runner, doc: dict, job: dict, contexts: dict) -> tuple[s
             if "uses" in step:
                 passed, out = runner.uses(step["uses"], given)
             else:
+                script = _fill(step.get("run"), contexts)
                 passed, out = runner.shell(
-                    _fill(step.get("run"), contexts), {**env, **own}, str(step.get("shell") or defaults.get("shell") or ""),
+                    script, {**env, **own}, str(step.get("shell") or defaults.get("shell") or ""),
                     _fill(step.get("working-directory") or defaults.get("working-directory"), contexts))
+                passed = passed or runner.lacks_the_setup(script)
             outcome = "success" if passed else "failure"
         forgiven = outcome == "failure" and _fill(step.get("continue-on-error"), contexts) == "true"
         failed |= outcome == "failure" and not forgiven
@@ -606,7 +624,7 @@ def _run_workflow(name: str, doc: dict, github: dict, new_runner) -> list[Job]:
         found = Job(name, jid, _fill(job.get("name") or jid, contexts), "skipped", [_fill(x, contexts) for x in _list(labels)])
         outputs[jid] = {}
         if _allowed(job.get("if"), contexts):
-            runner = new_runner()
+            runner = new_runner(not any(_HOSTED.match(label) for label in found.runs_on))
             found.result, outputs[jid] = _run_steps(runner, doc, job, contexts)
             found.ran = runner.ran
         ended[jid] = found
@@ -633,7 +651,7 @@ def run(ctx, changed: list[str], *, event: str = "pull_request", stand_ins: dict
         github = _github(event, _origin(ctx, log / "origin.git", event, changed, stand_ins))
         made = iter(range(1000))
 
-        def new_runner() -> _Runner:
-            return _Runner(ctx, Path(d) / f"job{next(made)}", log, github, changed, stand_ins)
+        def new_runner(own_machine: bool) -> _Runner:
+            return _Runner(ctx, Path(d) / f"job{next(made)}", log, github, changed, stand_ins, own_machine)
 
         return [job for name, doc in docs.items() for job in _run_workflow(name, doc, github, new_runner)]
