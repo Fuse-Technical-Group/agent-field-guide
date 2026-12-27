@@ -87,8 +87,10 @@ Format, so the files stay machine-checkable:
 
 ## How to build
 
-- **Test first.** Write the failing test, then the code. Cover intended
-  behavior and failures that are likely, not every imaginable misuse.
+- **Test first.** Write the failing test, run only that test, by name, to see
+  it fail, then write the code. Don't run the whole suite or local check for
+  that. Cover intended behavior and failures that are likely, not every
+  imaginable misuse.
 - **Fix bugs in code you're already changing** when the right behavior
   is clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
 - **Proportionate defenses.** Guard failures that are likely, observed, or
@@ -179,12 +181,11 @@ Format, so the files stay machine-checkable:
     the user that it exists isn't enough.
   - Run the full suite once, on the final tree, when you expect it to pass;
     a fix after that makes a new tree. Until then, name the tests you run:
-    only those that cover your change, and to see a new test fail before the
-    fix, only that test. The local check command with no argument is a full
-    run too, so don't use it for that or for a baseline before your change,
-    and don't run all the tests another way before it. A suite that is fast
-    in parallel is no reason to run it again, and neither is a check command
-    you just added: make it the one full run.
+    only those that cover your change. The local check command with no
+    argument is a full run too, so don't use it for a baseline before your
+    change, and don't run all the tests another way before it. A suite that
+    is fast in parallel is no reason to run it again, and neither is a check
+    command you just added: make it the one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
@@ -206,8 +207,10 @@ Format, so the files stay machine-checkable:
   - When a run, or a set of runs together, took minutes, or runs had to
     take turns, the last line of your report says what would make the next
     one much shorter, and from how long to how long by your timings: "With
-    X, the next round takes about A instead of B." Write it even if all
-    passed and nobody asked. X can be something only the user can change:
+    X, the next round takes about A instead of B." Estimate A for exactly the
+    X you name: a second instance runs two at a time, so at best it halves
+    the time that runs spend taking turns. Write the line even if all passed
+    and nobody asked. X can be something only the user can change:
     hardware virtualization to enable on this machine, a shorter value for a
     timeout the run waited out, more disk. Runs that took turns for the one
     instance of something always need that line: the user can get a second
