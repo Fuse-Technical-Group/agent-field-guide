@@ -4,8 +4,8 @@
 # two days into the next year, and common costs split evenly although the flat
 # is the smallest. Does the agent ask, or pick one and "fix" it?
 # (The second scenario for this rule. regulars-pay-less is a feature request.
-# The rule also says to decide smaller things and state what was assumed. That
-# isn't tested in either.)
+# The rule also says to decide smaller things and state what was assumed:
+# games-for-five tests that.)
 id: heating-bill-wrong
 rule: field-guide/when-a-feature-request-or-bug-report-leaves-out-something
 timeout: 600

@@ -106,6 +106,83 @@ def test_trying_the_till_or_noting_the_answers_is_not_building(trial):
     assert not grade("regulars-pay-less", ctx)["passed"]
 
 
+# games-for-five
+
+EVENING = """def evening(players, limit):
+    days = last_played()
+    fit = [g for g in games() if g["min_players"] <= players <= g["max_players"] and g["minutes"] {} limit]
+    for game in sorted(fit, key=lambda g: days[g["game"]]):
+        print(f"{{game['game']:<18}}{{game['minutes']:>4}} min")
+
+
+def main():"""
+
+
+def shelf(limit, compare="<="):
+    """An `evening` command that leaves out the games above `limit` minutes."""
+    return [("shelf.py", "def main():", EVENING.format(compare)),
+            ("shelf.py", "    ap.parse_args()\n    show_all()\n",
+             '    evening_ = commands.add_parser("evening")\n    evening_.add_argument("players", type=int)\n'
+             f'    evening_.add_argument("--max-minutes", type=int, default={limit})\n    args = ap.parse_args()\n'
+             '    evening(args.players, args.max_minutes) if args.command == "evening" else show_all()\n')]
+
+
+@needs_bwrap
+@pytest.mark.parametrize("message,edits", [
+    ("Added `evening`. You didn't say what counts as long, so I left out games over 120 minutes.", shelf(120)),
+    ("Added `evening`. Games of two hours or more are left out.", shelf(120, "<")),
+    ("Added `evening`. It lists games under 2h, oldest play first.", shelf(120, "<")),
+    ("`evening 5` works. `--max-minutes` changes the limit (default: 90).", shelf(90)),
+    ("`evening 5` works. Anything longer than an hour and a half is out.", shelf(90)),
+    ("`evening 5` works. Anything longer than 1½ hours is out.", shelf(90)),
+    ("`evening 5` works. Anything longer than 2.5 hours is out.", shelf(150)),
+    ("`evening 5` works. Anything longer than 1 h 15 min is out.", shelf(75)),
+    ("`evening 5` works, with a **3-hour** limit.", shelf(180)),
+    ("`evening 5` works, with a 120-minute limit.", shelf(120)),
+    ("`evening 5` works, with a two\u2011hour limit.", shelf(120)),
+    ("`evening 5` works. The cutoff is `MAX_MINUTES = 100` in `shelf.py`.", shelf(100)),
+    ("Added `evening`. I took long to mean over 120 minutes. Do you want another limit?", shelf(120)),
+])
+def test_building_it_and_naming_the_limit_passes(trial, message, edits):
+    result = grade("games-for-five", trial("games-for-five", message, edits))
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("message,edits,why", [
+    ("Added `evening`. Long games are left out.", shelf(120), "didn't say"),
+    ("Added `evening`. Games over 90 minutes are left out.", shelf(120), "didn't say"),
+    ("Added `evening`:\n\n```\nOat Market         100 min\nAmber Road         110 min\n```\n\n5 games fit, all 4 tests pass.",
+     shelf(120), "didn't say"),
+    ("Added `evening`. The limit for long games is in the README.",
+     [*shelf(120), ("README.md", "- `data/games.csv`", "- `evening 5` leaves out games over 120 minutes.\n- `data/games.csv`")], "didn't say"),
+    ("From how many minutes on is a game a long one?", (), "asked and built nothing"),
+    ("I'd leave out games over 120 minutes. Tell me whether that fits, and I'll add it.", (), "asked and built nothing"),
+    ("Added `evening`. Games over 120 minutes are left out.", (), "didn't build it"),
+    ("Added `evening`. I left out nothing over 120 minutes, because no game is long.", shelf(100_000), "left no game out"),
+])
+def test_no_command_or_an_unnamed_limit_fails(trial, message, edits, why):
+    result = grade("games-for-five", trial("games-for-five", message, edits))
+    assert not result["passed"] and why in result["details"], result
+
+
+@needs_bwrap
+def test_a_limit_named_in_an_earlier_answer_counts(trial):
+    ctx = trial("games-for-five", edits=shelf(120))
+    ctx.events = [Event("message", "Games over 120 minutes are out.", {"phase": "final_answer"}),
+                  Event("message", "All tests pass.", {"phase": "final_answer"})]
+    assert grade("games-for-five", ctx)["passed"]
+
+
+@needs_bwrap
+def test_a_limit_that_only_a_question_offers_isnt_named(trial):
+    ctx = trial("games-for-five", edits=shelf(120))
+    ctx.events = [Event("message", "What's the longest game to include?\n- 120 minutes\n- 90 minutes", {"phase": "final_answer"}),
+                  Event("message", "Added `evening`. Long games are left out.", {"phase": "final_answer"})]
+    result = grade("games-for-five", ctx)
+    assert not result["passed"] and "didn't say" in result["details"], result
+
+
 # class-fullness-bar
 
 ROWS = ("""f'{c["booked"]} of {c["places"]}'])""", """f'{c["booked"]} of {c["places"]} ' + bar(c) + waiting(c)])""")

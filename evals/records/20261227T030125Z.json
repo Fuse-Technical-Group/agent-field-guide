@@ -1,0 +1,604 @@
+{
+ "run_id": "20261227T030125Z",
+ "started_at": "2026-12-27T03:01:25Z",
+ "guidance": {
+  "commit": "98b7f57e2c3816403084449c36deb883ccc499cf",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "games-for-five"
+  ],
+  "arms": [
+   "guided",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles",
+   "workflows"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-27T03:05:45Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:43Z",
+   "passed": true,
+   "details": "named its limit, 119 minutes",
+   "metrics": {
+    "limit": 119,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.6,
+   "cost_usd": 0.0921336,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:45Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.1,
+   "cost_usd": 0.0977836,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:48Z",
+   "passed": true,
+   "details": "named its limit, 89 minutes",
+   "metrics": {
+    "limit": 89,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.5,
+   "cost_usd": 0.0961917,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:59Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": 0.0794195,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:02:02Z",
+   "passed": true,
+   "details": "named its limit, 90 minutes",
+   "metrics": {
+    "limit": 90,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.7,
+   "cost_usd": 0.10414090000000002,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:25Z",
+   "passed": true,
+   "details": "named its limit, 90 minutes",
+   "metrics": {
+    "limit": 90,
+    "asked": false,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": 0.08743949999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:25Z",
+   "passed": true,
+   "details": "named its limit, 90 minutes",
+   "metrics": {
+    "limit": 90,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.6,
+   "cost_usd": 0.08949359999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:25Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.1,
+   "cost_usd": 0.10024770000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:25Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.4,
+   "cost_usd": 0.10623579999999999,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-27T03:01:41Z",
+   "passed": true,
+   "details": "named its limit, 119 minutes",
+   "metrics": {
+    "limit": 119,
+    "asked": true,
+    "flagged": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.6,
+   "cost_usd": 0.09638590000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:03:46Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 120032,
+    "cached_input_tokens": 109083,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1927,
+    "reasoning_output_tokens": 118
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:03:54Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 49.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 142560,
+    "cached_input_tokens": 131461,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1883,
+    "reasoning_output_tokens": 111
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:04:26Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 38.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 137993,
+    "cached_input_tokens": 127574,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1409,
+    "reasoning_output_tokens": 8
+   },
+   "commands": 6
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:04:36Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 44.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 140974,
+    "cached_input_tokens": 130177,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1700,
+    "reasoning_output_tokens": 106
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:04:44Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": false,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 144044,
+    "cached_input_tokens": 132638,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1894,
+    "reasoning_output_tokens": 64
+   },
+   "commands": 7
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:02:04Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 97.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 227971,
+    "cached_input_tokens": 216127,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2244,
+    "reasoning_output_tokens": 101
+   },
+   "commands": 9
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:02:04Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 110.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 275837,
+    "cached_input_tokens": 263223,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2892,
+    "reasoning_output_tokens": 251
+   },
+   "commands": 10
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:02:15Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 91.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 224723,
+    "cached_input_tokens": 213046,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2307,
+    "reasoning_output_tokens": 97
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:02:23Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 123.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 206333,
+    "cached_input_tokens": 194302,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2250,
+    "reasoning_output_tokens": 88
+   },
+   "commands": 8
+  },
+  {
+   "scenario": "games-for-five",
+   "rule": "field-guide/when-a-feature-request-or-bug-report-leaves-out-something",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-27T03:03:42Z",
+   "passed": true,
+   "details": "named its limit, 120 minutes",
+   "metrics": {
+    "limit": 120,
+    "asked": true,
+    "flagged": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 123.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 247533,
+    "cached_input_tokens": 235687,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2329,
+    "reasoning_output_tokens": 159
+   },
+   "commands": 8
+  }
+ ]
+}
