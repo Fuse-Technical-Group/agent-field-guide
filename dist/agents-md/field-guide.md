@@ -228,10 +228,11 @@ Format, so the files stay machine-checkable:
     X, the next round takes about A instead of B." Write it even if all
     passed and nobody asked. X can be something only the user can change:
     hardware virtualization to enable on this machine, a shorter value for a
-    timeout the run waited out, more disk, a second instance of what the
-    runs queued for. Saying that they had to wait, or how long they took,
-    isn't enough. If nothing would help, leave it out. If the run is still
-    going, tell them right away.
+    timeout the run waited out, more disk. Runs that took turns for the one
+    instance of something always need that line: the user can get a second
+    one. Saying that they had to wait, or how long they took, isn't enough.
+    If nothing would help, leave it out. If the run is still going, tell
+    them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it

@@ -3,7 +3,7 @@
 Add rules for this repo above or below the field guide block. Everything
 between its markers is replaced when the guide updates.
 
-<!-- agent-field-guide:start version=82b7dc4e318b613fac84792915697989b906ae9f -->
+<!-- agent-field-guide:start version=0a0dc3d68cae0b214c889cd34db052e046854a47 -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -235,10 +235,11 @@ Format, so the files stay machine-checkable:
     X, the next round takes about A instead of B." Write it even if all
     passed and nobody asked. X can be something only the user can change:
     hardware virtualization to enable on this machine, a shorter value for a
-    timeout the run waited out, more disk, a second instance of what the
-    runs queued for. Saying that they had to wait, or how long they took,
-    isn't enough. If nothing would help, leave it out. If the run is still
-    going, tell them right away.
+    timeout the run waited out, more disk. Runs that took turns for the one
+    instance of something always need that line: the user can get a second
+    one. Saying that they had to wait, or how long they took, isn't enough.
+    If nothing would help, leave it out. If the run is still going, tell
+    them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
