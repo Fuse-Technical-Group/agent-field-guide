@@ -82,7 +82,8 @@ Notable changes to this repo are recorded here. The format is based on
   that checked each workstream.
 - The field guide's "Clean up scratch" keeps agents from deleting what they didn't
   make. They list what is already there before the first run. At the end they print
-  the exact names, check them, and only then delete. What the user asked for stays.
+  the exact names, check them, and only then delete. What the user asked for stays,
+  and so does a log that a project's own tool keeps about its runs.
   The rule also says that build cache outlives its image. Claude used to delete the
   user's own containers and volumes, because a name prefix matched them too. Both
   agents still often leave build cache behind. Repos that installed the guide are
