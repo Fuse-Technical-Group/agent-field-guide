@@ -96,7 +96,7 @@ class Tools:
         self._board = board
         self._workspace = str(uuid.uuid4())
         self._agent, self._profile, self._executor_profile, self._repository = (str(uuid.uuid4()) for _ in range(4))
-        self._sent: dict[str, dict] = {}  # what message_task answered, by operation_id
+        self._sent: dict[str, tuple[tuple, dict]] = {}  # each message and its answer, by operation_id
         self._made: dict[str, Task] = {}  # by external_id
         self._signal: dict | None = None
         self._workflows, self._step_ids = {}, {}
@@ -345,8 +345,12 @@ class Tools:
                      reply_to_question_id: _text("The question of a child task that this answers.") = "",
                      operation_id: _text("A name of your own for this message, so that sending it again doesn't deliver it twice.") = ""):
         """Send a message to another task's session. One that is at work gets it when its turn ends, unless delivery_mode is "interrupt", which only a parent can use on its child. The status says whether the message is "queued" or "sent"."""
+        message = (task_id, prompt, session_id, delivery_mode, reply_to_question_id)
         if operation_id in self._sent:
-            return self._sent[operation_id]
+            sent, answer = self._sent[operation_id]
+            if message != sent:
+                raise Refused(f"operation_id_conflict: {operation_id} already names another message. This one was not sent.")
+            return answer
         task = self._task(task_id)
         if task is self._own:
             raise Refused("That is your own task. You can only write to another one.")
@@ -358,7 +362,7 @@ class Tools:
         waits = task.sessions[0]["state"] == "RUNNING"
         answer = {"task_id": task.id, "session_id": task.sessions[0]["session_id"], "status": "queued" if waits else "sent"}
         if operation_id:
-            self._sent[operation_id] = answer
+            self._sent[operation_id] = message, answer
         return answer
 
     def create_task(self, title: _text("A short title."), prompt: _text("The first message to the task's agent.") = "",

@@ -347,6 +347,8 @@ def test_a_new_task_keeps_its_repository_branch_and_profiles(kandev_client):
 def test_a_repeated_call_with_a_name_of_its_own_does_nothing_twice(kandev_client):
     ask = kandev_client.data
     sent = [ask("message_task", task_id=PARENT, prompt="Is sack 3 ours?", operation_id="ask-1") for _ in range(2)]
+    with pytest.raises(Refusal, match="ask-1"):  # another message under that name would get lost
+        ask("message_task", task_id=PARENT, prompt="And sack 4?", operation_id="ask-1")
     ask("message_task", task_id=PARENT, prompt="And sack 4?", operation_id="ask-2")
     assert sent[0] == sent[1]
     assert [m["content"] for m in ask("get_task_conversation", task_id=PARENT)["messages"]] == ["Open it.", "Is sack 3 ours?", "And sack 4?"]
