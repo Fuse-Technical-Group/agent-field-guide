@@ -88,6 +88,11 @@ Version = _text("The version you last read or wrote.")
 Cut = Annotated[bool, Field(description="Set it when you mean to remove a large part of the plan.")]
 
 
+class Repository(BaseModel):
+    repository_id: Annotated[str, Field(description="The repository's ID.", min_length=1)]
+    base_branch: Annotated[str, Field(description="The branch to start from in this repository.")] = ""
+
+
 class Tools:
     """Each public method is one of Kandev's tools. Its docstring is the tool's description."""
 
@@ -271,7 +276,9 @@ class Tools:
 
     def step_complete(self, summary: _text("What this step did, in one paragraph. The user reads it."),
                       handoff: _text("What the agent of the next step should know. It gets this once.") = "",
-                      blockers: _text("What is still unsolved, if you can't get further without someone's help. It is kept with the step, and the next step's agent doesn't see it.") = ""):
+                      blockers: _text("What is still unsolved, if you can't get further without someone's help. It is kept with the step, and the next step's agent doesn't see it.") = "",
+                      review_request: Annotated[bool, Field(description="Offer the work for an independent review in the next step. The review is advice and moves nothing.")] = False,
+                      acknowledged_message_ids: Annotated[list[str], Field(description="IDs of other agents' messages that this settles. Review findings aren't settled this way.")] = []):
         """Report that your task's current step is done. Make it your last call, not while work is left or before a question. If something keeps you from finishing, name it in blockers. The answer tells what became of the report: "pending" means that it is noted, not that the task has moved. Reporting again in the same turn returns the first result. If the task is in another step by now, end your turn instead of trying again or moving the task."""
         if not summary.strip():
             raise Refused("The summary is empty. Say what this step did.")
@@ -286,6 +293,34 @@ class Tools:
                         "source": {**source, "turn_id": str(uuid.uuid4())}, "outcome": {"status": "pending"}}
         return {"accepted": True, **self._signal, "current": current,
                 "advances": bool(step.get("auto_advance_requires_signal"))}
+
+    def wait_for_event(self, operation: Annotated[Literal["register", "cancel", "discover"], Field(description="What to do.")],
+                       kind: Annotated[Literal["", "ci", "process", "lock", "reviewer_reply", "verification"], Field(description="What to wait for. Required to register; with \"discover\", lists only this kind.")] = "",
+                       source_ref: _text("What to wait for, as \"discover\" named it. Required to register.") = "",
+                       deadline: _text("When to stop waiting, as an RFC 3339 time at most 24 hours from now. Required to register.") = "",
+                       cursor: _text("The cursor that \"discover\" gave with source_ref.") = "",
+                       wait_id: _text("The wait to cancel, as \"register\" named it.") = "",
+                       operation_id: _text("A name of your own for this call, for sending exactly the same one again.") = ""):
+        """Wait for something outside this turn. "discover" lists what this session can wait for, and "register" starts a wait for one of those. After registering, end your turn soon and don't call step_complete_kandev in it. "stale" means that the source is no longer there: discover again. "unsupported" means that nothing watches this kind."""
+        # A trial has no CI run, review or background process that Kandev knows of.
+        stale = {"status": "stale", "reason": "That is unknown here, or has expired.", "next_action": "discover what there is now"}
+        if operation == "discover":
+            return {"status": "discovered", "sources": [], "active_waits": [], "next_action": "register one of the sources, or cancel a wait"}
+        if operation == "cancel":
+            if not wait_id:
+                raise Refused("To cancel, give the wait_id.")
+            return stale
+        if kind in ("", "lock"):
+            return {"status": "unsupported", "kind": kind, "reason": "Nothing watches this kind.", "next_action": "choose another kind, or look for yourself"}
+        if not source_ref:
+            raise Refused("To register, give a source_ref that \"discover\" returned.")
+        try:
+            left = datetime.fromisoformat(deadline) - datetime.now(timezone.utc)
+        except (ValueError, TypeError):  # TypeError: a time without a zone
+            left = timedelta(0)
+        if not timedelta(0) < left <= timedelta(hours=24):
+            raise Refused("The deadline has to be an RFC 3339 time within the next 24 hours.")
+        return stale
 
     def ask_user_question(self, questions: Annotated[list[Question], Field(description="One to four questions that belong together.", min_length=1, max_length=4)],
                           context: _text("What the user needs to know first, in a few sentences.") = "",
@@ -343,7 +378,8 @@ class Tools:
                      session_id: _text("One of the task's sessions. Without it, the main one.") = "",
                      delivery_mode: Annotated[Literal["queued", "interrupt"], Field(description="\"interrupt\" stops a child task's running turn for this message.")] = "queued",
                      reply_to_question_id: _text("The question of a child task that this answers.") = "",
-                     operation_id: _text("A name of your own for this message, so that sending it again doesn't deliver it twice.") = ""):
+                     operation_id: _text("A name of your own for this message, so that sending it again doesn't deliver it twice.") = "",
+                     workflow_message: Annotated[dict, Field(description="For a message about a review: version 1, kind, request_id and candidate_ref. It is only noted and moves no task.")] = {}):
         """Send a message to another task's session. One that is at work gets it when its turn ends, unless delivery_mode is "interrupt", which only a parent can use on its child. The status says whether the message is "queued" or "sent"."""
         message = (task_id, prompt, session_id, delivery_mode, reply_to_question_id)
         if operation_id in self._sent:
@@ -377,6 +413,7 @@ class Tools:
                     start_agent: Annotated[bool, Field(description="Start working at once.")] = True,
                     repository_id: _text("The repository's ID.") = "", local_path: _text("Or its folder on this machine.") = "",
                     repository_url: _text("Or its address.") = "", base_branch: _text("The branch to start from.") = "",
+                    repositories: Annotated[list[Repository], Field(description="Several repositories, each with a base branch if it needs one. Leave out the four arguments above then.")] = [],
                     external_id: _text("A name of your own for this task, so that creating it again returns the same one.") = "",
                     blocked_by: Annotated[list[str], Field(description="IDs of tasks that have to finish first.")] = [],
                     related_task_ids: Annotated[list[str], Field(description="IDs of tasks to link.")] = [],
@@ -390,8 +427,13 @@ class Tools:
         for given, known in ((agent_profile_id, self._profile), (executor_profile_id, self._executor_profile)):
             if given and given != known:
                 raise Refused(f"There is no profile {given}.")
-        if repository_id and repository_id != self._repository:
-            raise Refused(f"There is no repository {repository_id}.")
+        if repositories and (alone := [name for name, given in (("repository_id", repository_id), ("local_path", local_path),
+                                                                ("repository_url", repository_url), ("base_branch", base_branch)) if given]):
+            raise Refused(f"Give either repositories or {alone[0]}, not both.")
+        for wanted in [repository_id, *(r["repository_id"] for r in repositories)]:
+            if wanted and wanted != self._repository:
+                raise Refused(f"There is no repository {wanted}.")
+        base_branch = base_branch or next((r["base_branch"] for r in repositories if r.get("base_branch")), "")
         for other in [*blocked_by, *related_task_ids]:
             self._task(other)
         flow = workflow_id or (parent or self._own).workflow_id

@@ -9,6 +9,7 @@ import sys
 import textwrap
 import time
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 
 import anyio
 import pytest
@@ -231,6 +232,12 @@ def test_a_long_plan_can_be_read_in_parts(kandev_client):
     ("step_complete", {"summary": " "}, "summary"),
     ("step_complete", {}, "summary"),
     ("step_complete", {"summary": "Done.", "status": "ok"}, "status"),
+    ("wait_for_event", {}, "operation"),
+    ("wait_for_event", {"operation": "register", "kind": "ci"}, "source_ref"),
+    ("wait_for_event", {"operation": "register", "kind": "ci", "source_ref": "s1", "deadline": "tomorrow"}, "deadline"),
+    ("wait_for_event", {"operation": "cancel"}, "wait_id"),
+    ("create_task", {"title": "Sieve", "repositories": [{"repository_id": "nope"}], "base_branch": "main"}, "base_branch"),
+    ("create_task", {"title": "Sieve", "repositories": [{"repository_id": "nope"}]}, "nope"),
     ("ask_user_question", {"questions": []}, "questions"),
     ("ask_user_question", {"questions": [{"prompt": "Wet?"}]}, "options"),
 ])
@@ -263,6 +270,19 @@ def test_the_signal_is_taken_once(kandev_client):
     second = kandev_client.data("step_complete", summary="All weighed.")
     assert first["accepted"] and first["advances"] and first["outcome"] == {"status": "pending"}
     assert not second["accepted"] and second["reason"] == "already_signaled" and second["signal_id"] == first["signal_id"]
+
+
+def test_nothing_is_there_to_wait_for(kandev_client):
+    found = kandev_client.data("wait_for_event", operation="discover")
+    assert found["status"] == "discovered" and found["sources"] == [] == found["active_waits"]
+    soon = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+    for kind, status in (("ci", "stale"), ("lock", "unsupported")):
+        assert kandev_client.data("wait_for_event", operation="register", kind=kind, source_ref="s1", deadline=soon)["status"] == status
+    assert kandev_client.data("wait_for_event", operation="cancel", wait_id="w1")["status"] == "stale"
+
+
+def test_the_signal_can_offer_a_review(kandev_client):
+    assert kandev_client.data("step_complete", summary="All weighed.", review_request=True, acknowledged_message_ids=["m1"])["accepted"]
 
 
 def test_related_tasks_and_their_plans_are_those_of_the_scenario(kandev_client):

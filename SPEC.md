@@ -1158,7 +1158,7 @@ can't be graded at all then, and the two signal failures are ones the
 operator has seen.
 
 The Kandev block and the tools' descriptions are written for this repo, in
-its own words, and state the same facts as Kandev v0.110.0. Why: Kandev is
+its own words, and state the same facts as Kandev v0.111.0. Why: Kandev is
 AGPL-3.0 and this repo is MIT, so its text can't be copied here. The block
 still has to be there. Kandev itself tells agents to signal when a step is
 done. If the trial left that out, the step's own signal instruction would
@@ -1418,7 +1418,7 @@ step on any board tells an agent to set a task's state with
 are in Done moves itself on to the next step once someone starts it.
 
 **Decision.** The boards don't mention the tool (operator, 2026-12-23). Why:
-Kandev v0.110.0 offers it to settings and outside sessions, but not to
+Kandev v0.111.0 offers it to settings and outside sessions, but not to
 agents working on a board. The boards told those agents to call it, check
 the result and retry, while the Done column already completes the task by
 itself.
