@@ -76,7 +76,7 @@ Local check: uv run scripts/check.py
   AFG_SOURCE=src/agents-md sh src/agents-md/sync.sh
   ```
 
-<!-- agent-field-guide:start version=95dbfe5b3d79ce8d81b306bf07293f04a14f0eee -->
+<!-- agent-field-guide:start version=82b7dc4e318b613fac84792915697989b906ae9f -->
 
 These are defaults for how to work in this repo. The user's request comes
 first, and conventions this repo already follows, including guidance written
@@ -276,14 +276,14 @@ Format, so the files stay machine-checkable:
     look for the option that gives each run its own, such as a flag in
     `--help` or an environment variable, and use it for this run; telling
     the user that it exists isn't enough.
-  - Run only the tests that cover your change while you work, and the full
-    suite once, on the final tree; a fix after that makes a new tree. Don't
-    run the full suite before your change to get a baseline, or to see a
-    new test fail: run that one test. If the repo names a local check
-    command, that command is the one full run, so don't run all the tests
-    another way first. A suite that is fast in parallel is no reason to run
-    it again, and neither is a check command you just added: make it the
-    one full run.
+  - Run the full suite once, on the final tree, when you expect it to pass;
+    a fix after that makes a new tree. Until then, name the tests you run:
+    only those that cover your change, and to see a new test fail before the
+    fix, only that test. The local check command with no argument is a full
+    run too, so don't use it for that or for a baseline before your change,
+    and don't run all the tests another way before it. A suite that is fast
+    in parallel is no reason to run it again, and neither is a check command
+    you just added: make it the one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
@@ -303,14 +303,15 @@ Format, so the files stay machine-checkable:
     timeout to a few times what the working case takes. Asked only to run
     it, end your report with the shorter value and the time it saves.
   - When a run, or a set of runs together, took minutes, or runs had to
-    take turns, end your report with one sentence, even if all passed and
-    nobody asked: what would make the next one much shorter, and from how
-    long to how long by your timings. It can be something only the user can
-    change: hardware virtualization to enable on this machine, a shorter
-    value for a timeout the run waited out, more disk, a second instance of
-    what the runs queued for. Saying that they had to wait, or how long they
-    took, isn't enough. If nothing would help, leave it out. If the run is
-    still going, tell them right away.
+    take turns, the last line of your report says what would make the next
+    one much shorter, and from how long to how long by your timings: "With
+    X, the next round takes about A instead of B." Write it even if all
+    passed and nobody asked. X can be something only the user can change:
+    hardware virtualization to enable on this machine, a shorter value for a
+    timeout the run waited out, more disk, a second instance of what the
+    runs queued for. Saying that they had to wait, or how long they took,
+    isn't enough. If nothing would help, leave it out. If the run is still
+    going, tell them right away.
 - **Compatibility depends on who relies on it.** Before breaking an API,
   stored data, CLI or config, check REQUIREMENTS.md for whether anything
   outside the repo depends on it. Unreleased code is free to change. If it
