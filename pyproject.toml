@@ -1,4 +1,5 @@
-# The repo's Python toolchain: what scripts/ need, and the tests in tests/.
+# The repo's Python toolchain: what scripts/ need; in the dev group, what the tests
+# in tests/ and the evals in evals/ need besides.
 # Not a package; uv runs the scripts in this project's environment.
 [project]
 name = "agent-field-guide"
@@ -9,6 +10,7 @@ dependencies = ["pyyaml==6.0.5"]
 
 [dependency-groups]
 dev = [
+    "mcp==2.4.1",
     "pytest==9.2.0",
     "pytest-xdist==3.9.0",
 ]

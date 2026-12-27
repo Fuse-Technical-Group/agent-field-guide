@@ -53,10 +53,11 @@ Local check: uv run scripts/check.py
   request. Don't edit `dist/` by hand.
 - A published path or workflow name may disappear only with an entry in
   `src/retired.txt`.
-- When a change edits the field guide or the principles, run the behavior
-  evals for the rules it changes before opening the pull request, commit
-  the run's record, and post the report as a comment on the pull request.
-  Add a scenario for a new rule. See
+- When a change edits the field guide, the principles or a step of a Kandev
+  board, run the behavior evals for the rules and instructions it changes
+  before opening the pull request, commit the run's record, and post the
+  report as a comment on the pull request. Add a scenario for a new rule,
+  and for a board instruction you change that has none. See
   `evals/README.md`. They call real models, so CI doesn't run them.
 
 ## The field guide in this file

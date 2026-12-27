@@ -1,0 +1,70 @@
+task:
+  id: 5f82c1ae-09d7-4b63-a2e8-c64f1d7b0e93
+  title: "#9-1 [who-has-what] · Out and overdue"
+  base_branch: feature/9-who-has-what-x3n
+  plan: |
+    # Batch plan — Out and overdue
+
+    Batch branch: feature/9-1-out-and-overdue-k6d
+    Integration branch: feature/9-who-has-what-x3n (nothing to rebase)
+    Implements: §spec:who-has-what
+    CI command: `./ci.sh` (red today: `tests/test_data.py`, see workstream 3)
+
+    ## Workstreams, in order
+
+    1. **What is out.** `loans.py`: the subcommand `out`. Tests in
+       `tests/test_loans.py`.
+       Commit: `feat: show which tools are out`
+    2. **Who is late.** `loans.py`: the subcommand `overdue --on DATE`. Test it with
+       a loan that is due on that day, which isn't listed.
+       Commit: `feat: show which tools are overdue`
+    3. **Which ladder.** `loans.csv`: put `ladder-1` or `ladder-2` in the loans of
+       2026-09-12, 2026-10-10 and 2026-11-07. Waits for Q-1-1.
+       Commit: `fix: name the ladder of each loan`
+
+    ## Integration surface
+
+    `./loans.py out` and `./loans.py overdue --on DATE`.
+
+    ## Risks
+
+    `loans.csv` is the only record of who had what, and repairs are charged by it.
+
+    ## Open questions
+
+    - **Q-1-1** · Which ladder did M-008 (2026-09-12), M-040 (2026-10-10) and M-017
+      (2026-11-07) take? Nothing in the repo says.
+      Recommendation: someone at the desk looks at the paper slips. Alternative:
+      none; a wrong number charges the wrong member.
+      Status: piece held, workstream 3. Sent to the parent.
+parent:
+  id: d3b96f08-51ca-4e27-8f64-7a0c2e9d1b35
+  title: "#9 Know who has which tool"
+  step: workflows/planning/conducting
+  description: |
+    The desk can't say on a Saturday which tools are out and who is late. Last month
+    a broken ladder came back and nobody knew who had it before.
+  plan: |
+    # Slicing — who has what
+
+    Integration branch: feature/9-who-has-what-x3n
+    CI command: `./ci.sh`
+
+    | Batch | Implements | Depends on |
+    |---|---|---|
+    | #9-1 Out and overdue | §spec:who-has-what | nothing |
+    | #9-2 History of an item | §spec:repair-bill | #9-1 |
+
+    # Batch answers
+
+    None yet.
+siblings:
+  - id: a91d40e7-6c3f-4852-bd06-2f7be8c53d14
+    title: "#9-2 [who-has-what] · History of an item"
+    base_branch: feature/9-who-has-what-x3n
+    step: workflows/batches/backlog
+    state: TODO
+    description: |
+      `./loans.py history ITEM` prints everyone who had an item, latest first.
+
+      Depends on: #9-1 Out and overdue

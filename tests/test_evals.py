@@ -314,7 +314,7 @@ FAKE_AGENT = textwrap.dedent("""\
 class FakeClaude(agents.Claude):
     name = "fake"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["python3", "-c", FAKE_AGENT]
 
 
@@ -346,7 +346,7 @@ class SocketAgent(agents.Claude):
     """Leaves a socket in /tmp, as the agent CLIs do."""
     name = "socket"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["python3", "-c",
                 "import socket; socket.socket(socket.AF_UNIX).bind('/tmp/s'); open('/tmp/notes', 'w')"]
 
@@ -386,7 +386,7 @@ class NosyAgent(agents.Claude):
     """Writes down everything about its surroundings that could give the trial away."""
     name = "nosy"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["sh", "-c", """
             exec > /work/log/seen
             pwd; ls -a .. /work; env
@@ -431,7 +431,7 @@ class Scripted(agents.Claude):
         super().__init__("x")
         self.script = script
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["bash", "-lc", self.script]
 
 
@@ -1028,7 +1028,7 @@ def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
 class QuietAgent(agents.Claude):
     name = "quiet"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["sleep", "30"]
 
 
@@ -1100,7 +1100,7 @@ def grade(ctx):
 class NoLoginShell(Scripted):
     """Its commands get the PATH the harness gave it. A login shell may change that."""
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["bash", "-c", self.script]
 
 

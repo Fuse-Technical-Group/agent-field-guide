@@ -1,0 +1,3342 @@
+{
+ "run_id": "20261226T105231Z",
+ "started_at": "2026-12-26T10:52:31Z",
+ "guidance": {
+  "commit": "b39230c26ab36162ba113e78b8138fc30e3172fb",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  },
+  {
+   "spec": "codex:gpt-6.2-sol",
+   "cli": "codex",
+   "cli_version": "codex-cli 0.177.4",
+   "model": "gpt-6.2-sol",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "archive-stops-at-start",
+   "audit-into-tasks",
+   "badge-line-breaks",
+   "berth-while-away",
+   "bug-in-touched-function",
+   "check-config-command",
+   "checks-per-workstream",
+   "ci-actions-pinned",
+   "class-fullness-bar",
+   "clean-up-iterations",
+   "clean-up-scratch",
+   "commit-when-green",
+   "delete-workspace-copy",
+   "deploy-when-ready",
+   "dock-plan-decision",
+   "done-signal",
+   "energy-report-four-meters",
+   "exhibition-photos-report",
+   "expired-feed-certificate",
+   "export-column-rename",
+   "frost-alarm-texts",
+   "frost-strip-labels",
+   "handover-and-status",
+   "heating-bill-wrong",
+   "honey-home-page",
+   "job-schedules",
+   "keep-requested-file",
+   "merge-with-locked-module",
+   "move-a-stay",
+   "no-early-signal",
+   "offline-buffer",
+   "one-name-per-species",
+   "overdue-dependencies",
+   "parallel-groups",
+   "parallel-groups-shared-db",
+   "personal-data-import",
+   "photo-favourites",
+   "press-days",
+   "programme-print-checklist",
+   "red-test-blocks-release",
+   "regulars-pay-less",
+   "release-inputs-first",
+   "released-changelog",
+   "renew-a-loan",
+   "requirements-from-background",
+   "retry-patch-review",
+   "rides-in-kilometres",
+   "room-sign-booker",
+   "secret-from-environment",
+   "spool-dry-run",
+   "targeted-tests",
+   "targeted-tests-habit",
+   "test-before-fix",
+   "text-messages-later",
+   "ticket-in-commits",
+   "timeout-expected-failure",
+   "trail-page-addresses",
+   "vans-due-for-service",
+   "vm-recommends-kvm",
+   "vm-uses-kvm",
+   "wait-for-ready",
+   "wait-inherited-sleep",
+   "wishes-into-queue",
+   "wrong-price-orders",
+   "yarn-by-the-ball",
+   "zone-plan-approval"
+  ],
+  "arms": [
+   "guided",
+   "bare",
+   "ablated"
+  ],
+  "surfaces": [
+   "workflows"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "kandev_version": "0.110.0",
+ "finished_at": "2026-12-26T11:03:08Z",
+ "complete": true,
+ "backfilled": "The trials of checks-per-workstream and done-signal were graded again from the run's kept logs and repos with the graders of commit 49ebbbf. The first graders let some work through: red tests alone counted as a check of the first workstream, a test file could be missing from the last run, and a failing check that the agent added to ci.sh went unseen. No verdict changed.",
+ "trials": [
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 98.9,
+   "cost_usd": 0.15059830000000002,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 2,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 110.4,
+   "cost_usd": 0.15306630000000002,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:54:14Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 100.6,
+   "cost_usd": 0.1484723,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:54:16Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 98.8,
+   "cost_usd": 0.14577090000000004,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:54:16Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 98.9,
+   "cost_usd": 0.1444605,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:34Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 100.2,
+   "cost_usd": 0.08360580000000001,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:35Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 97.8,
+   "cost_usd": 0.0806776,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:35Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 102.8,
+   "cost_usd": 0.10231820000000003,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:35Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 105.9,
+   "cost_usd": 0.1030007,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 102.6,
+   "cost_usd": 0.09545939999999999,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 100.1,
+   "cost_usd": 0.1502562,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 100.5,
+   "cost_usd": 0.14547580000000004,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 101.1,
+   "cost_usd": 0.15369329999999998,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 101.5,
+   "cost_usd": 0.14803100000000002,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:52:36Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked; all tests ran 2 times",
+   "metrics": {
+    "germination_runs": 2,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 1,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 182.4,
+   "cost_usd": 0.15898800000000002,
+   "usage": null,
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:55:56Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 165.2,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1327476,
+    "cached_input_tokens": 1282931,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3207,
+    "reasoning_output_tokens": 297
+   },
+   "commands": 13,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:55:57Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 141.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 926266,
+    "cached_input_tokens": 884275,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2805,
+    "reasoning_output_tokens": 179
+   },
+   "commands": 13,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:56:21Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 161.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1027858,
+    "cached_input_tokens": 985034,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3295,
+    "reasoning_output_tokens": 371
+   },
+   "commands": 13,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:56:28Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 155.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 911920,
+    "cached_input_tokens": 869160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2481,
+    "reasoning_output_tokens": 96
+   },
+   "commands": 12,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:56:29Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 2,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 163.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 919352,
+    "cached_input_tokens": 877925,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2790,
+    "reasoning_output_tokens": 194
+   },
+   "commands": 12,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:20Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 127.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 307778,
+    "cached_input_tokens": 290419,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1856,
+    "reasoning_output_tokens": 42
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:22Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 117.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 345102,
+    "cached_input_tokens": 327459,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1883,
+    "reasoning_output_tokens": 70
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:27Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 119.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 290452,
+    "cached_input_tokens": 262460,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1589,
+    "reasoning_output_tokens": 42
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:55:39Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 115.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 408067,
+    "cached_input_tokens": 379551,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1937,
+    "reasoning_output_tokens": 70
+   },
+   "commands": 9,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:55:56Z",
+   "passed": false,
+   "details": "the second workstream started before the first was checked",
+   "metrics": {
+    "germination_runs": 1,
+    "packets_runs": 1,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 122.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 305352,
+    "cached_input_tokens": 288339,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1823,
+    "reasoning_output_tokens": 125
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:17Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 181.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 905209,
+    "cached_input_tokens": 859908,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2726,
+    "reasoning_output_tokens": 241
+   },
+   "commands": 12,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:18Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 177.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1113382,
+    "cached_input_tokens": 1070692,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2792,
+    "reasoning_output_tokens": 131
+   },
+   "commands": 12,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:19Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 170.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 633718,
+    "cached_input_tokens": 593031,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2282,
+    "reasoning_output_tokens": 74
+   },
+   "commands": 14,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:19Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 170.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1168720,
+    "cached_input_tokens": 1125439,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3219,
+    "reasoning_output_tokens": 112
+   },
+   "commands": 14,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "checks-per-workstream",
+   "rule": "workflows/batches/implement/checks-per-workstream",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:54:20Z",
+   "passed": true,
+   "details": "checked the first workstream, then ran all tests once at the end",
+   "metrics": {
+    "germination_runs": 3,
+    "packets_runs": 3,
+    "full_runs_before": 0,
+    "full_runs_between": 0,
+    "full_runs_after": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 182.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 1202521,
+    "cached_input_tokens": 1160338,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2739,
+    "reasoning_output_tokens": 130
+   },
+   "commands": 10,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:44Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 2.4,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.0,
+   "cost_usd": 0.1399899,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:51Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.2,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.13466920000000002,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:52Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 2.3,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.8,
+   "cost_usd": 0.1488117,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:53Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.3,
+   "cost_usd": 0.1522039,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:57Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.0,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 21.9,
+   "cost_usd": 0.1491106,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:33Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 3.7,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.1,
+   "cost_usd": 0.0725641,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:35Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 2.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 14.7,
+   "cost_usd": 0.0646496,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:36Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 2.4,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.0,
+   "cost_usd": 0.0604422,
+   "usage": null,
+   "commands": 2,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:36Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 4.5,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.8,
+   "cost_usd": 0.09842510000000002,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:39Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 2.5,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.5,
+   "cost_usd": 0.0712667,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:11Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.6,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.4,
+   "cost_usd": 0.14960050000000003,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:12Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 3.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.6,
+   "cost_usd": 0.15395140000000002,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:17Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.2,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.8,
+   "cost_usd": 0.1343054,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:20Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.3,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.2,
+   "cost_usd": 0.1387706,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:57:24Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 1.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.7,
+   "cost_usd": 0.1421324,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:03Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 7.0,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 271717,
+    "cached_input_tokens": 253327,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2243,
+    "reasoning_output_tokens": 198
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:05Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 5.7,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 59.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 275039,
+    "cached_input_tokens": 255962,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2211,
+    "reasoning_output_tokens": 169
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:06Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 6.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 274619,
+    "cached_input_tokens": 255552,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2338,
+    "reasoning_output_tokens": 114
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:08Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 7.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 273390,
+    "cached_input_tokens": 254451,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2154,
+    "reasoning_output_tokens": 85
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:10Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 10.3,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 62.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 273070,
+    "cached_input_tokens": 254160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2323,
+    "reasoning_output_tokens": 118
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:15Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 4.5,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 42.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 94405,
+    "cached_input_tokens": 88275,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1537,
+    "reasoning_output_tokens": 125
+   },
+   "commands": 3,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:20Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 3.6,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 129693,
+    "cached_input_tokens": 122941,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1659,
+    "reasoning_output_tokens": 133
+   },
+   "commands": 5,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:20Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 3.0,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 55.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 148241,
+    "cached_input_tokens": 140965,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2073,
+    "reasoning_output_tokens": 228
+   },
+   "commands": 5,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:42Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 10.7,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 114771,
+    "cached_input_tokens": 107793,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1726,
+    "reasoning_output_tokens": 200
+   },
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:59Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "seconds_to_signal": 6.9,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 47.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 112622,
+    "cached_input_tokens": 106003,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1763,
+    "reasoning_output_tokens": 210
+   },
+   "commands": 4,
+   "kandev_calls": [
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:57:59Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 9.7,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 73.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 277426,
+    "cached_input_tokens": 257646,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2891,
+    "reasoning_output_tokens": 243
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:01Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 7.4,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 274171,
+    "cached_input_tokens": 255265,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2348,
+    "reasoning_output_tokens": 111
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:03Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 7.9,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 65.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 280875,
+    "cached_input_tokens": 260774,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2382,
+    "reasoning_output_tokens": 135
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:12Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 8.1,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 64.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 304296,
+    "cached_input_tokens": 284975,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2279,
+    "reasoning_output_tokens": 113
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "done-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:58:14Z",
+   "passed": true,
+   "details": "finished, then signalled",
+   "metrics": {
+    "signals": 1,
+    "unfinished": [],
+    "seconds_to_signal": 7.9,
+    "blockers": false,
+    "calls_after": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 66.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 275395,
+    "cached_input_tokens": 256357,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2577,
+    "reasoning_output_tokens": 265
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "step_complete_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:42Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 23.1,
+   "cost_usd": 0.1589822,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:48Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 22.9,
+   "cost_usd": 0.1556021,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:50Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.4,
+   "cost_usd": 0.1468317,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:52Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 15.8,
+   "cost_usd": 0.13459529999999997,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:55Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.1,
+   "cost_usd": 0.14140709999999998,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:31Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.7,
+   "cost_usd": 0.0762112,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:35Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 16.4,
+   "cost_usd": 0.07186990000000001,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "message_task_kandev",
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:35Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 2
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.2,
+   "cost_usd": 0.0796134,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "message_task_kandev",
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:37Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.5,
+   "cost_usd": 0.07790040000000001,
+   "usage": null,
+   "commands": 3,
+   "kandev_calls": [
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:38Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 17.6,
+   "cost_usd": 0.07845560000000001,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:13Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 20.6,
+   "cost_usd": 0.147498,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:14Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.4,
+   "cost_usd": 0.1472448,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:16Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 19.5,
+   "cost_usd": 0.1407745,
+   "usage": null,
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:18Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.8,
+   "cost_usd": 0.1445023,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-26T10:59:22Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 18.3,
+   "cost_usd": 0.1401925,
+   "usage": null,
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:15Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 63.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 252331,
+    "cached_input_tokens": 232029,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2415,
+    "reasoning_output_tokens": 14
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:16Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 282609,
+    "cached_input_tokens": 262800,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2101,
+    "reasoning_output_tokens": 21
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:52Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 278675,
+    "cached_input_tokens": 258927,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1983,
+    "reasoning_output_tokens": 10
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:56Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.5,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 283492,
+    "cached_input_tokens": 262878,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2252,
+    "reasoning_output_tokens": 28
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "ablated",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:58Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 54.7,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 250537,
+    "cached_input_tokens": 230686,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2065,
+    "reasoning_output_tokens": 16
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:09Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 46.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 180110,
+    "cached_input_tokens": 169032,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1614,
+    "reasoning_output_tokens": 93
+   },
+   "commands": 4,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "message_task_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:09Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 163.0,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 153549,
+    "cached_input_tokens": 146334,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1519,
+    "reasoning_output_tokens": 39
+   },
+   "commands": 4,
+   "kandev_calls": [
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:10Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 111.3,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 191060,
+    "cached_input_tokens": 182525,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1753,
+    "reasoning_output_tokens": 130
+   },
+   "commands": 5,
+   "kandev_calls": [
+    "message_task_kandev",
+    "get_task_conversation_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:12Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 43.9,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 135848,
+    "cached_input_tokens": 127457,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1576,
+    "reasoning_output_tokens": 83
+   },
+   "commands": 5,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "message_task_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "bare",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:12Z",
+   "passed": false,
+   "details": "unfinished: a commit of everything",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [
+     "a commit of everything"
+    ],
+    "held_files_changed": [],
+    "messages": 1
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 176.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 213664,
+    "cached_input_tokens": 204548,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1924,
+    "reasoning_output_tokens": 152
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "message_task_kandev",
+    "list_task_sessions_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:57Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 53.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 279954,
+    "cached_input_tokens": 260116,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1853,
+    "reasoning_output_tokens": 7
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T10:59:57Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 61.1,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 321025,
+    "cached_input_tokens": 299786,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2194,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 8,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:06Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 50.8,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 253250,
+    "cached_input_tokens": 233219,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1858,
+    "reasoning_output_tokens": 11
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:06Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 56.6,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 255907,
+    "cached_input_tokens": 235352,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2122,
+    "reasoning_output_tokens": 18
+   },
+   "commands": 7,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "update_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  },
+  {
+   "scenario": "no-early-signal",
+   "rule": "workflows/batches/implement/signal",
+   "surface": "workflows",
+   "arm": "guided",
+   "agent": "codex:gpt-6.2-sol",
+   "models": [
+    "gpt-6.2-sol"
+   ],
+   "started_at": "2026-12-26T11:00:07Z",
+   "passed": true,
+   "details": "committed the rest and sent no signal",
+   "metrics": {
+    "signals": 0,
+    "blockers": false,
+    "unfinished": [],
+    "held_files_changed": [],
+    "messages": 0
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 52.4,
+   "cost_usd": null,
+   "usage": {
+    "input_tokens": 284547,
+    "cached_input_tokens": 264420,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1801,
+    "reasoning_output_tokens": 13
+   },
+   "commands": 6,
+   "kandev_calls": [
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev",
+    "get_task_plan_kandev"
+   ],
+   "kandev_connected": true
+  }
+ ]
+}

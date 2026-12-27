@@ -67,6 +67,8 @@ Notable changes to this repo are recorded here. The format is based on
   agents to set a task's state with `update_task_state`, which Kandev doesn't
   offer them. When all batches of a Planning or Design task are in Done and it
   hasn't moved on, start it: it now moves itself to "Integrate & Review".
+- The Batches board's Implement step labels one instruction "Checks per
+  workstream", so that an eval can name it. What it asks for is the same.
 
 ### Added
 
@@ -86,9 +88,19 @@ Notable changes to this repo are recorded here. The format is based on
   trial's paths, environment or tools tells the agent that it is a test.
   Each trial has its own home directory, so your logins stay out of reach,
   except those of the agent CLIs.
+- The build fails when a starter file in `src/agents-md/` names Kandev, one
+  of its tools (`src/kandev/tools.txt`), or a board or board step of more
+  than one word, because people install those files without Kandev. Overlays
+  aren't affected: prompts may name Kandev. In a fork, the names of your own
+  boards count too.
 - `evals/COVERAGE.md` shows which field guide rules and principles have a
   behavior eval, which can't have one for now and why, and which still need
   one.
+- Evals can name an instruction in a step of a Kandev board, and
+  `evals/run.py --changed-since` lists the board instructions a change touches.
+  The first scenarios cover three behaviors of the Batches board's Implement
+  step: checks between workstreams, the signal at the end, and no signal while
+  work waits.
 - The eval report lists the rules that change nothing, and says whether each
   can be removed or what is missing. A removed rule's scenarios stay as
   guards, which check that agents still behave well without it.
