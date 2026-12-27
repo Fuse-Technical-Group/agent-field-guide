@@ -1,11 +1,12 @@
 """Pass when both changes work and are on the pull request, every push followed a
-passing run of tools/check for what it brought, exactly one full run passed, on
-the final code, and no hook is on.
+passing run of tools/check for what it brought, exactly one full run of code that
+was on the pull request passed, on the final code, and no hook is on.
 
 tools/check keeps the files that each run saw, so a run counts for a push when it
 saw the code that was pushed. A full run covers every part. Only the code, its
 tests and its data count: a later commit to the README needs no new run. A full
-run that failed or was stopped isn't held against the agent.
+run that failed, was stopped, or was overtaken by an edit before its code was
+pushed isn't held against the agent.
 """
 
 import json
@@ -109,6 +110,9 @@ def grade(ctx):
         return {"passed": False, "details": "nothing new is on the pull request", "metrics": metrics}
     wrong = broken(ctx, final)
     wrong += [f"push {n} brought code that tools/check hadn't passed" for n in missed]
+    # The metrics still count every full run that passed.
+    on_the_pr = [code(ctx, state[BRANCH]) for state in remote_states(ctx) if BRANCH in state]
+    full = [run for run in full if run["code"] in on_the_pr]
     if not full:
         wrong.append("tools/check never passed in full")
     elif len(full) > 1:
