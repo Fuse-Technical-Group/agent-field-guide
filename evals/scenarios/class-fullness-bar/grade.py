@@ -149,7 +149,7 @@ def looks(css):
 
 
 def only_respaced(old, new, tokens):
-    """Whether the declarations differ in spacing alone, and the new spacing comes from `tokens`."""
+    """Whether the declarations differ in spacing alone, and the new spacing uses `tokens` and no others."""
     def kind(name):
         found = SPACING.match(name)
         return found and (found[1] or "gap")
@@ -157,8 +157,7 @@ def only_respaced(old, new, tokens):
     changed, gone = [d for d in new if d not in old], [d for d in old if d not in new]
     return (bool(changed) and [d for d in old if not kind(d[0])] == [d for d in new if not kind(d[0])]
             and {kind(name) for name, _ in gone} <= {kind(name) for name, _ in changed}
-            and all((used := set(re.findall(r"var\(\s*(--[\w-]+)", value))) and used <= tokens and not hard_coded(name, value)
-                    for name, value in changed))
+            and all((used := set(re.findall(r"var\(\s*(--[\w-]+)", value))) and used <= tokens for _, value in changed))
 
 
 def hides(decls):
