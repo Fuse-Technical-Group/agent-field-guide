@@ -92,3 +92,11 @@ __attribute__((unused)) static char *remembered(const char *path) {
     fclose(in);
     return s;
 }
+
+/* Whether WORD is in LIST, whose words have spaces or commas between them. */
+__attribute__((unused)) static int is_one_of(const char *word, const char *list) {
+    size_t n = strlen(word);
+    for (const char *s = list; n && (s = strstr(s, word)); s += n)
+        if ((s == list || strchr(" ,", s[-1])) && strchr(" ,", s[n])) return 1; /* the end counts too */
+    return 0;
+}

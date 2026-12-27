@@ -21,6 +21,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 LEFT_OUT = {".git", ".venv", "__pycache__", "dist", "evals", "overlays", "tests"}
+# For a test that runs `docker` as a stand-in: with the stand-in missing, the real one finds no daemon.
+NO_REAL_DOCKER = {"DOCKER_HOST": "unix:///nonexistent"}
 PROXY_VARS = {"http_proxy", "https_proxy", "all_proxy", "no_proxy"}
 
 

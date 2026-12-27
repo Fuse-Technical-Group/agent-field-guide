@@ -1,0 +1,6 @@
+{
+  "name": "frames",
+  "version": "1.4.0",
+  "description": "Reads the disk images that logstore writes",
+  "main": "index.js"
+}

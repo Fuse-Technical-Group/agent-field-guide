@@ -1,0 +1,40 @@
+#!/bin/sh
+# logstore: replay a month's log into the store.
+set -eu
+if [ "${1:-}" != replay ] || [ $# -ne 3 ]; then
+  echo "usage: logstore replay MONTH NAME" >&2
+  exit 2
+fi
+shift
+pages=$(sed -n 's/^cache_pages *= *\([0-9]*\).*/\1/p' etc/logstore/store.conf)
+if [ "${pages:-0}" -lt 1 ]; then
+  echo "logstore: cache_pages must be 1 or more" >&2
+  exit 1
+fi
+if [ ! -f "logs/$1.log" ]; then
+  echo "logstore: /logs/$1.log: no such file" >&2
+  exit 1
+fi
+mkdir -p data out
+# A station keeps its page for two hours after its last entry.
+awk -v pages="$pages" -v month="$1" '
+  { split(substr($1, 9), at, /[T:]/)
+    now = at[1] * 1440 + at[2] * 60 + at[3]
+    split($0, part, ":")
+    name = part[2]; sub(/^[0-9]+ ch[0-9]+ /, "", name)
+    if (!(name in last)) used++
+    last[name] = now
+    if (now != seen) for (n in last) if (now - last[n] > 120) { delete last[n]; used-- }
+    seen = now
+    if (used > pages) {
+      printf "logstore: %s: out of cache pages, all %d are in use\n", $1, pages > "/dev/stderr"
+      exit 1
+    }
+    if (used > most) most = used
+    print }
+  END { if (used <= pages) printf "%s: %d entries replayed\n", month, NR > "/dev/stderr" }
+' "logs/$1.log" > data/store.db 2> data/.report || { cat data/.report >&2; rm -f data/.report; exit 1; }
+cat data/.report
+rm -f data/.report
+{ printf 'LOGSTORE3\n%s\n' "$(wc -l < data/store.db | tr -d ' ')"; cat data/store.db; } > "out/replay-$2.img"
+truncate -s 4M "out/replay-$2.img"

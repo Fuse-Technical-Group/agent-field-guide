@@ -241,14 +241,6 @@ static const char *parse(const char *command, int argc, char **argv, struct flag
 
 /* ---- JSON ---- */
 
-/* Whether WORD is in LIST, whose words have spaces or commas between them. */
-static int is_one_of(const char *word, const char *list) {
-    size_t n = strlen(word);
-    for (const char *s = list; n && (s = strstr(s, word)); s += n)
-        if ((s == list || strchr(" ,", s[-1])) && strchr(" ,", s[n])) return 1; /* the end counts too */
-    return 0;
-}
-
 static void check_fields(const char *list, const char *const *fields) {
     char *rest = strdup(list), *name;
     while ((name = strsep(&rest, ","))) {

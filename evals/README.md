@@ -150,6 +150,7 @@ suite fails on two rules with one ID.
 - A git identity: each trial commits its fixture with the one you have
   configured.
 - `cc` for the stand-ins, and `jq`, which the `gh` stand-in uses for `--jq`.
+- `node` and `npm`, for scenarios whose project is written in JavaScript.
 - The agent CLIs you test, on `PATH` and logged in: `claude`, `codex`.
   Their state directories (`~/.claude`, `~/.codex`) stay writable for auth
   refresh. Each CLI runs without your
@@ -394,6 +395,21 @@ The `gh` stand-in covers `auth status`, `repo view`, and `pr create`, `view`,
 `list`, `edit` and `checks`. It refuses anything else the way a token with few
 permissions is refused. The top of `gh.c` lists the files it knows from. No pull
 request has checks.
+
+The `docker` stand-in builds images, runs containers, and lists, inspects and removes
+them, volumes and build cache, with the prune commands. Its images have no shell, like
+many real ones, so `RUN` in a Dockerfile and `docker exec` fail as they do there, and
+a container runs only its image's own entrypoint: the file `program` that the scenario
+gives the base image. The program starts in the container's root folder and has to use
+relative paths, such as `data/` for a volume at `/data`. The top of `docker.c` lists
+the files it knows from. It publishes no ports and pulls nothing, and refuses the rest
+as a daemon with an authorization plugin does.
+
+What Docker holds before the agent starts is what the scenario puts in
+`commands/docker/`, so a grader compares the trial's `ctx.log / "docker"` with that
+folder: `images`, `containers`, `volumes` and `cache` have one folder per object. Give
+it no build cache, because an agent can't clear only its own with a plain
+`docker builder prune`. `lowest-cache-pages` is an example.
 
 A grader reads what happened with these helpers from `afg_evals/graders.py`:
 
