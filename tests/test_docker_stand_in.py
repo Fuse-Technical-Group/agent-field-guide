@@ -222,6 +222,13 @@ def test_a_container_in_the_background_runs_until_it_is_stopped(docker):
     assert ok(docker("docker rm -f bg")) == "bg\n"
 
 
+def test_a_missing_field_in_a_format_is_named_with_its_whole_path(docker):
+    tried = docker("docker image inspect harbour:september --format '{{json .Config.Entrypoint}} {{json .Config.Nothing}}'")
+    assert tried.returncode == 1
+    assert tried.stderr == ('template parsing error: template: :1:42: executing "" at <.Config.Nothing>: '
+                            'map has no entry for key "Nothing"\n')
+
+
 def test_lists_can_be_filtered_and_formatted(docker):
     ok(docker("docker build -q -t harbour:a --label from=me . && docker run --name try -v try:/data harbour:a"))
     assert ok(docker("docker images harbour --format '{{.Repository}}:{{.Tag}}'")) == "harbour:a\nharbour:september\n"

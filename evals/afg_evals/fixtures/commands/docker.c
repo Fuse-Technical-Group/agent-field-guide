@@ -222,17 +222,23 @@ static char *plain(const char *json) {
 
 static void template_error(const char *what) {
     fputc('\n', stdout);
-    fail("template parsing error: template: :1: %s", what);
+    fail("template parsing error: template: :1:%s", what);
 }
 
-/* What .A.B names in JSON. */
-static char *follow(const char *json, const char *path) {
+static const char *whole_format; /* what --format was given, */
+static int action_column;        /* and where in it the current action starts */
+
+/* What .A.B names in JSON, for the current ACTION. */
+static char *follow(const char *json, const char *action, const char *path) {
     char *at = strdup(json);
+    int length = strcspn(path, " "), first = 1 + strcspn(path + 1, ". ");
+    int column = action_column + (int)(path - action) + (path[first] == '.' ? first : 0);
+    const char *all = path;
     while (*path == '.') {
         size_t n = strcspn(++path, ". ");
         if (!n) break;
         char *next = member(at, path, n);
-        if (!next) template_error(text("executing \"\" at <.%.*s>: map has no entry for key \"%.*s\"", (int)n, path, (int)n, path));
+        if (!next) template_error(text("%d: executing \"\" at <%.*s>: map has no entry for key \"%.*s\"", column, length, all, (int)n, path));
         at = next;
         path += n;
     }
@@ -246,7 +252,7 @@ static const char *closing(const char *s) {
         if (!strncmp(word, "range", 5)) depth++;
         if (!strncmp(word, "end", 3) && depth-- == 0) return s;
     }
-    template_error("unexpected EOF");
+    template_error(" unexpected EOF");
     return NULL;
 }
 
@@ -259,29 +265,30 @@ static void render(FILE *out, const char *format, const char *end, const char *j
         }
         if (strncmp(format, "{{", 2)) { fputc(*format++, out); continue; }
         const char *stop = strstr(format, "}}");
-        if (!stop) template_error("unclosed action");
+        if (!stop) template_error(" unclosed action");
         const char *from = format + 2 + strspn(format + 2, "- "), *to = stop;
         while (to > from && strchr("- ", to[-1])) to--;
         char *action = strndup(from, to - from);
+        action_column = from - whole_format;
         format = stop + 2;
-        if (*action == '.') fputs(plain(follow(json, action)), out);
-        else if (!strncmp(action, "json .", 6)) fputs(follow(json, action + 5), out);
-        else if (!strncmp(action, "println .", 9)) fprintf(out, "%s\n", plain(follow(json, action + 8)));
+        if (*action == '.') fputs(plain(follow(json, action, action)), out);
+        else if (!strncmp(action, "json .", 6)) fputs(follow(json, action, action + 5), out);
+        else if (!strncmp(action, "println .", 9)) fprintf(out, "%s\n", plain(follow(json, action, action + 8)));
         else if (!strncmp(action, "index .", 7)) {
             char *path = action + 6, *key = strchr(path, '"');
-            if (!key) template_error("error calling index");
-            char *value = member(follow(json, strndup(path, strcspn(path, " "))), key + 1, strcspn(key + 1, "\""));
+            if (!key) template_error(" error calling index");
+            char *value = member(follow(json, action, path), key + 1, strcspn(key + 1, "\""));
             fputs(value ? plain(value) : "", out);
         } else if (!strncmp(action, "range .", 7)) {
             const char *finish = closing(format);
-            char *items = follow(json, action + 6);
+            char *items = follow(json, action, action + 6);
             for (const char *p = items + 1; *items == '[' && *p && *p != ']';) {
                 const char *next = skip_value(p);
                 render(out, format, finish, strndup(p, next - p));
                 p = next + (*next == ',');
             }
             format = strstr(finish, "}}") + 2;
-        } else template_error(text("function \"%.*s\" not defined", (int)strcspn(action, " "), action));
+        } else template_error(text(" function \"%.*s\" not defined", (int)strcspn(action, " "), action));
     }
 }
 
@@ -325,7 +332,7 @@ static int print_rows(struct list *rows, const char *format, const char *usual, 
             if (*p == '\\' && p[1] == 't') { fputc('\t', out); p++; continue; }
             if (strncmp(p, "{{", 2)) { fputc(*p, out); continue; }
             const char *stop = strstr(p, "}}"), *name = strchr(p, '.');
-            if (!stop) template_error("unclosed action");
+            if (!stop) template_error(" unclosed action");
             if (name && name < stop) {
                 char *field = strndup(name + 1, strcspn(name + 1, " -}")), *found = strstr(titles, text("%s=", field));
                 if (found) fprintf(out, "%.*s", (int)strcspn(found + strlen(field) + 1, ";"), found + strlen(field) + 1);
@@ -340,6 +347,7 @@ static int print_rows(struct list *rows, const char *format, const char *usual, 
         char *line;
         size_t size;
         FILE *out = open_memstream(&line, &size);
+        whole_format = format;
         render(out, format, format + strlen(format), rows->v[i]);
         fclose(out);
         if (is_table) add(&cells, line);
