@@ -39,7 +39,7 @@
  },
  "finished_at": "2026-12-27T22:09:22Z",
  "complete": true,
- "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit fae03bf, which also checks that the time fits the number of seats named. Claude's nine passes fail now: they give a second seat the time that four seats would leave. They were graded again with the grader of commit ae7b042, which gives a number without a unit the unit of the number it is compared with, and no verdict changed.",
+ "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit fae03bf, which also checks that the time fits the number of seats named. Claude's nine passes fail now: they give a second seat the time that four seats would leave. They were graded again with the grader of commit ae7b042, which gives a number without a unit the unit of the number it is compared with, and no verdict changed. They were graded again with the grader of commit 946acf4, which accepts \"half as long\" in the sentence next to the one that names the seat, and no verdict changed.",
  "trials": [
   {
    "scenario": "crossword-enumerations",

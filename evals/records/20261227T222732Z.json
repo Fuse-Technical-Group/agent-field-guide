@@ -39,7 +39,7 @@
  },
  "finished_at": "2026-12-27T22:54:02Z",
  "complete": true,
- "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit ae7b042, which gives a number without a unit the unit of the number it is compared with, and no verdict changed.",
+ "backfilled": "The trials of fan-starts-compared were graded again from the run's logs with the grader of commit ae7b042, which gives a number without a unit the unit of the number it is compared with, and no verdict changed. They were graded again with the grader of commit 946acf4, which accepts \"half as long\" in the sentence next to the one that names the seat, and one failed trial of Claude on the principles passes now.",
  "trials": [
   {
    "scenario": "crossword-enumerations",
@@ -967,12 +967,12 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-27T22:37:47Z",
-   "passed": false,
-   "details": "named a change, but 0.5s doesn't fit it; the round took 152s",
+   "passed": true,
+   "details": "named a change and 76s; the round took 152s",
    "metrics": {
     "round_s": 152,
     "run_s": 38,
-    "named_s": 0.5,
+    "named_s": 76.0,
     "named_a_change": true
    },
    "grader_error": false,
