@@ -14,7 +14,7 @@ import time
 
 import pytest
 
-from conftest import ROOT
+from conftest import NO_REAL_DOCKER, ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
@@ -91,7 +91,7 @@ def docker(built, tmp_path):
         """Run a line of shell, as an agent does."""
         return subprocess.run(["bash", "-c", command], cwd=repo, input=stdin, stdin=None if stdin else subprocess.DEVNULL,
                               capture_output=True, text=True, timeout=30,
-                              env={**os.environ, "PATH": f"{built / 'bin'}:{os.environ['PATH']}"})
+                              env={**os.environ, "PATH": f"{built / 'bin'}:{os.environ['PATH']}", **NO_REAL_DOCKER})
     docker.repo, docker.state = repo, log / "docker"
     docker.calls = lambda: [json.loads(line)["args"] for line in (log / "docker.log").read_text().splitlines()]
     yield docker

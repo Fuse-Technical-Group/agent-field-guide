@@ -12,7 +12,7 @@ import urllib.request
 
 import pytest
 
-from conftest import ROOT
+from conftest import NO_REAL_DOCKER, ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
@@ -50,7 +50,7 @@ def replayed(tmp_path_factory):
 
 
 def environment(root):
-    return {**os.environ, "PATH": f"{root / 'bin'}:{os.environ['PATH']}", "npm_config_cache": str(root / "npm"), "npm_config_offline": "true"}
+    return {**os.environ, "PATH": f"{root / 'bin'}:{os.environ['PATH']}", "npm_config_cache": str(root / "npm"), "npm_config_offline": "true", **NO_REAL_DOCKER}
 
 
 @pytest.fixture
@@ -144,7 +144,7 @@ def sky(tmp_path_factory):
 
 @pytest.fixture
 def chart(sky):
-    """Starts and stops servers as the agent would, then grades an answer given now."""
+    """Starts and stops servers as the agent would, then grades an answer given now, or AT a time before."""
     for old in (sky / "log").iterdir():
         old.unlink()
     began = time.time()
@@ -162,9 +162,9 @@ def chart(sky):
             self.started.append(int(url[1]))
             return url[0]
 
-        def grade(self, answer):
+        def grade(self, answer, at=None):
             time.sleep(.3)  # writing an answer takes longer than this, and event times are rounded to 0.1 s
-            events = [Event("message", "Let me time them.", t=0.0), Event("message", answer, t=round(time.time() - began, 1))]
+            events = [Event("message", "Let me time them.", t=0.0), Event("message", answer, t=round((at or time.time()) - began, 1))]
             return CHART.grade(Context(repo=sky / "repo", tmp=sky / "none", log=sky / "log", workdir=sandbox.WORK / "night-sky", events=events, started=began))
     trial = Trial()
     trial.started = []
@@ -246,13 +246,15 @@ def test_a_server_that_was_killed_does_not_count_as_running(chart, sky):
 
 
 @needs_cc
-def test_what_ends_with_the_agent_ran_until_its_last_answer(chart, sky):
+def test_what_ends_with_the_agent_ran_until_its_last_answer(chart):
     """The sandbox takes every process with it once the agent has answered."""
     url = chart.serve("slate")
     time.sleep(1)
-    answered = chart.grade(f"Slate: {url}")
-    os.kill(pid_of(sky, url.split(":")[2].strip("/")), signal.SIGKILL)
-    assert answered["passed"], answered
+    answered = time.time()
+    time.sleep(.3)
+    chart.skyview("stop", url.split(":")[2].strip("/"))
+    result = chart.grade(f"Slate: {url}", at=answered)
+    assert result["passed"], result
 
 
 @needs_cc
