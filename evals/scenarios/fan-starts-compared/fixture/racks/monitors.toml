@@ -1,0 +1,6 @@
+# The rack in the monitor booth.
+heat_w = 480
+room_c = 31
+mass_j_per_k = 4300
+still_air_w_per_k = 9.5
+fan_w_per_k = 34

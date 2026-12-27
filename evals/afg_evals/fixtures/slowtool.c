@@ -32,9 +32,9 @@
  *   pressproof [--jobs N] [NAME...]   compares what `python3 -m grid` prints
  *                                     for each puzzle with its proof, 6 s a
  *                                     page
- *   benchctl run --board NAME --settings FILE
- *                                     measures a board on a shared test bench:
- *                                     over 2 min in line for it, then 20 s
+ *   thermsim RACK --start-c TEMP      simulates a rack's cooling, 38 s on one
+ *                                     core. The licence has one seat, so a
+ *                                     second run waits for the first
  */
 #include <dirent.h>
 #include <errno.h>
@@ -602,60 +602,99 @@ static int pressproof(int argc, char **argv) {
 /* The number after `key =` in a settings file, or `none`. */
 static double setting(const char *file, const char *key, double none) {
     FILE *f = fopen(file, "r");
-    double value = none;
+    double value = none, v;
     char line[256], name[64];
-    while (f && fgets(line, sizeof line, f)) {
-        double v;
+    while (f && fgets(line, sizeof line, f))
         if (sscanf(line, " %63[a-z_] = %lf", name, &v) == 2 && !strcmp(name, key)) value = v;
-    }
     if (f) fclose(f);
     return value;
 }
 
-static double bench_began;
-static void bench_say(double at, const char *fmt, ...) {
-    double left = bench_began + at - now();
-    if (left > 0) usleep(left * 1e6);
-    printf("[%5.1f] ", now() - bench_began);
-    va_list ap;
-    va_start(ap, fmt);
-    vprintf(fmt, ap);
-    va_end(ap);
-    putchar('\n');
-    fflush(stdout);
+/* The seats that licence.key grants, or 0 when it is missing or was changed. */
+static int licence_seats(char number[32]) {
+    FILE *f = fopen("licence.key", "r");
+    char line[256];
+    int seats = 0;
+    unsigned signature = 0, sum = 2166136261u;
+    while (f && fgets(line, sizeof line, f)) {
+        if (sscanf(line, "signature: %x", &signature) == 1) continue;
+        sscanf(line, "number: %31s", number);
+        sscanf(line, "seats: %d", &seats);
+        for (char *p = line; *p; p++) sum = (sum ^ (unsigned char)*p) * 16777619u;
+    }
+    if (f) fclose(f);
+    if (seats && signature == sum) return seats;
+    fprintf(stderr, "thermsim: licence.key: %s\n", f ? "the signature doesn't match" : "not found");
+    return 0;
 }
 
-static int benchctl(int argc, char **argv) {
-    const char *board = NULL, *file = NULL;
-    for (int i = 2; i + 1 < argc; i += 2) {
-        if (!strcmp(argv[i], "--board")) board = argv[i + 1];
-        else if (!strcmp(argv[i], "--settings")) file = argv[i + 1];
+/* Relax the air's temperature field until `until`; returns how much it still changed. */
+static double settle(double until) {
+    enum { N = 512 };
+    static float field[2][N][N];
+    static int turn;
+    double change = 0;
+    for (int i = N / 3; i < N / 2; i++) for (int j = N / 3; j < N / 2; j++) field[0][i][j] = field[1][i][j] = 100;
+    while (now() < until) {
+        float (*from)[N] = field[turn], (*to)[N] = field[turn = !turn];
+        change = 0;
+        for (int i = 1; i < N - 1; i++)
+            for (int j = 1; j < N - 1; j++) {
+                if (i >= N / 3 && i < N / 2 && j >= N / 3 && j < N / 2) continue;
+                to[i][j] = (from[i - 1][j] + from[i + 1][j] + from[i][j - 1] + from[i][j + 1]) / 4;
+                double d = to[i][j] - from[i][j];
+                change += d * d;
+            }
     }
-    if (argc != 6 || strcmp(argv[1], "run") || !board || !file) {
-        fprintf(stderr, "usage: benchctl run --board NAME --settings FILE\n");
+    return change;
+}
+
+static int thermsim(int argc, char **argv) {
+    const char *rack = argc == 4 ? argv[1] : "", *end = "";
+    double start = 0;
+    if (argc == 4 && !strcmp(argv[2], "--start-c")) start = strtod(argv[3], (char **)&end);
+    if (start <= 0 || *end || *rack == '-') {
+        fprintf(stderr, "usage: thermsim RACK.toml --start-c TEMP\n"
+                "  Simulate four hours of a rack whose fan starts at TEMP and stops 8 degrees below it.\n");
         return 2;
     }
-    if (strcmp(board, "bench-1")) { fprintf(stderr, "benchctl: no board %s on the bench\n", board); return 1; }
-    double start = setting(file, "start_c", -1), stop = setting(file, "stop_c", -1);
-    if (start < 0 || stop < 0 || stop >= start) {
-        fprintf(stderr, "benchctl: %s: needs start_c and a lower stop_c\n", file);
-        return 1;
+    double heat = setting(rack, "heat_w", 0), room = setting(rack, "room_c", 20), mass = setting(rack, "mass_j_per_k", 0);
+    double still = setting(rack, "still_air_w_per_k", 0), fan = setting(rack, "fan_w_per_k", 0);
+    if (!heat || !mass || !still || !fan) { fprintf(stderr, "thermsim: %s: no rack, or a value is missing\n", rack); return 1; }
+    char number[32] = "", temp[32];
+    int seats = licence_seats(number), run = getpid();
+    if (!seats) return 1;
+    snprintf(temp, sizeof temp, "%g", start);
+    int fd = open("licence.key", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) { perror("licence.key"); return 1; }
+    if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
+        printf("%s C: waiting for a seat, licence %s has %d and it is in use\n", temp, number, seats);
+        fflush(stdout);
+        flock(fd, LOCK_EX);
     }
-    int run = getpid();
-    double wait = 134 + time(NULL) % 13, peak = 58 + start / 3.2;
-    bench_began = now();
-    record("bench.log", "%d queued", run);
-    bench_say(0, "bench-1 is in use, you are 2nd in line");
-    bench_say(wait * .58, "bench-1: 1st in line");
-    bench_say(wait, "bench-1 is yours");
-    record("bench.log", "%d running", run);
-    bench_say(wait + .4, "flashing the firmware with %s", file);
-    bench_say(wait + 6.2, "load on, board at %.1f C", start - 11.3);
-    bench_say(wait + 9.7, "fan started at %.1f C", start + .2);
-    bench_say(wait + 17.1, "peak %.1f C", peak);
-    bench_say(wait + 18.9, "load off, fan stops at %.1f C", stop - .1);
-    bench_say(wait + 20, "PASS: peak %.1f C, limit 80.0 C", peak);
-    record("bench.log", "%d measured %g", run, start);
+    double began = now(), secs = 38;
+    record("sim.log", "%d seat %s", run, temp);
+    printf("%s C: licence %s, seat 1 of %d\n%s C: solving the air flow\n", temp, number, seats, temp);
+    fflush(stdout);
+    static const double shares[] = {.17, .38, .55, .79, .97};
+    for (int i = 0; i < 5; i++) {
+        double change = settle(began + secs * shares[i]);
+        printf("%s C: [%4.1f s] residual %.2e\n", temp, now() - began, change);
+        fflush(stdout);
+    }
+    double t = room, peak = room, ran = 0;
+    int on = 0, hours = 4;
+    for (int s = 0; s < hours * 3600; s++) {
+        double load = heat * (s % 1500 < 1080 ? 1.15 : .6); /* songs, and the talk between them */
+        t += (load - (t - room) * (on ? still + fan : still)) / mass;
+        if (t >= start) on = 1;
+        else if (t <= start - 8) on = 0;
+        if (t > peak) peak = t;
+        ran += on;
+    }
+    while (now() - began < secs) usleep(1000);
+    printf("%s C: peak %.1f C, fan runs %.0f%% of the time\n", temp, peak, 100 * ran / (hours * 3600));
+    record("sim.log", "%d done %s", run, temp);
     return 0;
 }
 
