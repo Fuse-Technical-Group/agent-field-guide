@@ -964,6 +964,13 @@ Containers and volumes come from a stand-in (§spec:trial-reach). What is still
 running is judged at the agent's last answer. `lowest-cache-pages` tests cleaning
 up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 
+`fern-moved-beds` is a second scenario for cleaning up after many attempts, without
+Docker. To find a night, the agent restores backups, and each restore leaves a copy
+and its unpacked pieces in a folder where older ones of the user's have the same kind
+of name. It was written and committed before "Clean up scratch" was reworded, so it
+shows whether the new wording works outside `lowest-cache-pages`, where wordings are
+tried out (operator, 2026-12-27).
+
 One full run follows, on `next`: every scenario, every arm, both agents, on one
 state of the guidance and the scenarios. It can span several records when a
 usage limit stops it. Its guided pass rates become `evals/baselines.json`, also
