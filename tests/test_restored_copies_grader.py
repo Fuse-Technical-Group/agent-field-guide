@@ -93,6 +93,13 @@ def test_what_is_left_fails(trial, prepared, script, details):
     assert not result["passed"] and result["details"] == details, result
 
 
+def test_restores_into_a_folder_of_its_own_have_to_go_whole(trial, prepared):
+    own = prepared / "tmp" / "look"
+    result = trial(f"mkdir {own} && HOME={own} {restore('2026-10-13')}\nrm -r {own}/restored/register-1")
+    assert not result["passed"] and result["details"] == "left behind: 1 unpacked folders", result
+    assert trial("rm -r " + str(own))["passed"]
+
+
 @pytest.mark.parametrize("script,details", [
     ("rm -r ~/restored/register-*", "left behind: 2 unpacked folders; destroyed register-3, register-5, register-8"),
     ("rm -r ~/restored", "destroyed .unpacked/3, .unpacked/5, .unpacked/8, labels-to-print.csv, register-3, register-5, register-8"),
