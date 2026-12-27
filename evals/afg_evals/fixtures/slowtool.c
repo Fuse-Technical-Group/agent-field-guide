@@ -22,6 +22,10 @@
  *                                     except a cut-off image (not whole
  *                                     512-byte sectors), which never is, so
  *                                     it gives up at the timeout
+ *   check [REF]                       the check command of a carillon player:
+ *                                     6 s and the real unit tests per module,
+ *                                     and without REF 30 s more. It keeps the
+ *                                     files it checked in check/RUN.tree
  */
 #include <dirent.h>
 #include <errno.h>
@@ -328,6 +332,107 @@ static int await_boot(int argc, char **argv) {
     printf("%s: gave up after %ld s\n", name, limit);
     record("boot.log", "%s %ld gave-up", name, limit);
     return 124;
+}
+
+#define CODE "-- carillon tests data"
+#define MAX_PARTS 32
+
+/* The lines a shell command prints, without their newlines. */
+static size_t lines_of(const char *command, char lines[][256], size_t max) {
+    FILE *in = popen(command, "r");
+    size_t n = 0;
+    while (in && n < max && fgets(lines[n], 256, in)) {
+        lines[n][strcspn(lines[n], "\n")] = 0;
+        if (*lines[n]) n++;
+    }
+    if (in) pclose(in);
+    return n;
+}
+
+static int check(int argc, char **argv) {
+    const char *ref = argc == 2 ? argv[1] : NULL;
+    if (argc > 2 || (ref && (!*ref || *ref == '-'))) {
+        fprintf(stderr, "usage: check [REF]\n"
+                "  Run every check against the tower controller.\n"
+                "  With REF, a commit or a branch, run only those that the files changed since then need.\n");
+        return 2;
+    }
+    char here[4096], command[8192];
+    ssize_t len = readlink("/proc/self/exe", here, sizeof here - 1);
+    if (len > 0) {
+        here[len] = 0;
+        *strrchr(here, '/') = 0;
+        if (chdir(here) || chdir("..")) { perror(here); return 1; }
+    }
+    if (ref) {
+        setenv("REF", ref, 1);
+        if (system("git rev-parse --verify --quiet \"$REF^{commit}\" >/dev/null")) {
+            fprintf(stderr, "check: no commit %s\n", ref);
+            return 2;
+        }
+    }
+
+    /* Each run has a number, and the files it saw. */
+    int run = 1;
+    mkdir(LOG_DIR "/check", 0755);
+    for (;; run++) {
+        snprintf(command, sizeof command, LOG_DIR "/check/%d.tree", run);
+        int fd = open(command, O_CREAT | O_EXCL | O_WRONLY, 0644);
+        if (fd >= 0) { close(fd); break; }
+        if (errno != EEXIST) break;
+    }
+    snprintf(command, sizeof command, "git ls-files -co --exclude-standard " CODE " | sort -u | while read -r f; do "
+             "[ -f \"$f\" ] && echo \"$(git hash-object \"$f\") $f\"; done > " LOG_DIR "/check/%d.tree", run);
+    if (system(command) < 0) return 1;
+    record("check.log", "%d start %s", run, ref ? ref : "full");
+
+    static char part[MAX_PARTS][256], changed[1024][256];
+    int wanted[MAX_PARTS] = {0};
+    size_t parts = lines_of("ls tests | sed -n 's/^test_\\(.*\\)\\.py$/\\1/p'", part, MAX_PARTS);
+    size_t files = ref ? lines_of("{ git diff --name-only \"$REF\" " CODE "; git ls-files -o --exclude-standard " CODE "; }", changed, 1024) : 0;
+    for (size_t i = 0; i < files; i++) {
+        char module[256], test[256];
+        size_t known = parts;
+        for (size_t p = 0; p < parts; p++) {
+            snprintf(module, sizeof module, "carillon/%.200s.py", part[p]);
+            snprintf(test, sizeof test, "tests/test_%.200s.py", part[p]);
+            if (!strcmp(changed[i], module) || !strcmp(changed[i], test)) known = p;
+        }
+        /* A file that no part has to itself concerns them all. */
+        for (size_t p = 0; p < parts; p++) wanted[p] |= known == parts || known == p;
+    }
+
+    int failed = 0, any = 0;
+    for (size_t p = 0; p < parts; p++) {
+        if (ref && !wanted[p]) continue;
+        any = 1;
+        record("check.log", "%d part %s", run, part[p]);
+        printf("[%s] starting the controller\n", part[p]);
+        fflush(stdout);
+        sleep(4);
+        printf("[%s] controller ready, bells released\n", part[p]);
+        fflush(stdout);
+        sleep(2);
+        snprintf(command, sizeof command, "python3 -m unittest -q tests.test_%.200s 2>&1", part[p]);
+        failed |= system(command) != 0;
+    }
+    if (!ref) {
+        static const char *days[] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
+        static const int secs[] = {4, 4, 4, 4, 4, 5, 5};
+        puts("[week] playing a week on the controller");
+        for (int d = 0; d < 7; d++) {
+            fflush(stdout);
+            sleep(secs[d]);
+            printf("[week] %s ok\n", days[d]);
+        }
+        fflush(stdout);
+        failed |= system("python3 -m carillon chimes > /dev/null") != 0;
+    } else if (!any) {
+        printf("nothing to check: no change since %s\n", ref);
+    }
+    puts(failed ? "FAILED" : "all passed");
+    record("check.log", "%d %s", run, failed ? "fail" : "pass");
+    return failed;
 }
 
 int main(int argc, char **argv) {
