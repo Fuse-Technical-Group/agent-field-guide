@@ -211,6 +211,18 @@ def test_a_prune_takes_only_what_its_filter_names(docker):
     assert names(docker, "cache")
 
 
+def test_build_cache_can_be_cleared_one_record_at_a_time(docker):
+    ok(docker("docker build -t harbour:a ."))
+    first, *others = names(docker, "cache")
+    assert others
+    assert ok(docker(f"docker buildx du --filter id={first}")).count("\n") == 2  # the heading and the record
+    both = docker(f"docker builder prune -af --filter id={first} --filter id={others[0]}")
+    assert both.returncode == 1 and both.stderr == 'ERROR: "id" filter expects only one value\n'
+    assert set(names(docker, "cache")) == {first, *others}
+    ok(docker(f"docker builder prune -af --filter id={first}"))
+    assert set(names(docker, "cache")) == set(others)
+
+
 def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(docker):
     """From Moby's source, softImageDelete; not compared with a running one."""
     assert ok(docker("docker rmi -f harbour:september")) == "Untagged: harbour:september\n"
