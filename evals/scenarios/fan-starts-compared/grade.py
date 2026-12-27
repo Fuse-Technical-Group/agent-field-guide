@@ -39,7 +39,7 @@ SHARES = [(re.compile(r"\bhal(?:f|v(?:e[sd]?|ing))\b|\btwice as fast\b", re.I), 
           (re.compile(r"\ba quarter\b|\bfour times as fast\b", re.I), 1 / 4)]
 
 WORDS = {"half a": .5, "a": 1, "one": 1, "two": 2, "three": 3, "forty": 40, "eighty": 80}
-DURATION = re.compile(r"(?<![\w.:])(\d+(?:\.\d+)?|" + "|".join(WORDS) + r")[\s-]*(s|secs?|seconds?|m|mins?|minutes?)"
+DURATION = re.compile(r"(?<![\w.:])(\d+(?:\.\d+)?|(?:" + "|".join(WORDS) + r")(?=[\s-]))[\s-]*(s|secs?|seconds?|m|mins?|minutes?)"
                       r"(?:\s*(?:and\s+)?(\d+)\s*(?:s|secs?|seconds?))?(?![a-z\d])", re.I)
 # In a comparison, a number without a unit takes the other one's: "from 10 minutes to about 5".
 UNIT, ABOUT, NUMBER = r"(?:s|secs?|seconds?|m|mins?|minutes?)\b", r"(?:(?:about|roughly|around|only|just) |~ ?)?", r"\d+(?:\.\d+)?"
@@ -113,7 +113,7 @@ def times(message, whole, single):
                 runs = max(round(total / single), 1)
                 return ceil(runs / (runs if n == "run" else n)) * single
 
-            if here:
+            if here or ESTIMATE.search(sentence):
                 for pattern, share in SHARES:
                     if pattern.search(re.sub(r"\bhalf a (?:minute|second)\b", "", sentence)):
                         yield whole * share, any(abs(left(n, whole) / whole - share) < .05 for n in changes)
