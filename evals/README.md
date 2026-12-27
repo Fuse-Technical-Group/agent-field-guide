@@ -432,7 +432,7 @@ A scenario whose rule is in a board step gives the agent that step as Kandev
 delivers it: a block about Kandev and its tools, the step with the task in it,
 and the shared prompts that the step mentions. `prompt` in `scenario.yaml` is the
 task's description. Write it like a real one, with the footers the step
-reads, such as `CI command:`. `done-signal` is an example.
+reads, such as `CI command:`. `checks-per-workstream` is an example.
 
 `kandev.yaml` holds the rest of the board:
 

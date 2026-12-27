@@ -20,7 +20,7 @@ SCENARIOS = Path(__file__).resolve().parents[1] / "scenarios"
 @dataclass
 class Scenario:
     id: str
-    rule: str | None  # its ID, e.g. field-guide/clean-up-scratch or workflows/batches/implement/signal; None for a guard
+    rule: str | None  # its ID, e.g. field-guide/clean-up-scratch or workflows/batches/verify-harden/signal; None for a guard
     prompt: str
     dir: Path
     surfaces: list[str] = field(default_factory=list)

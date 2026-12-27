@@ -28,7 +28,7 @@ from test_evals import Scripted, needs_sandboxed_trials  # noqa: E402
 TASK, PARENT = "5e0f3a61-8c1f-4d0e-9a52-6b1f0c7d2e94", "c2b7d9f4-13a8-4f6b-8e07-91d4a5c3f018"
 SIBLING = "0d4c8e27-5b9a-4c33-b1f6-2a7e9d580c46"
 IMPLEMENT = "workflows/batches/implement"
-SIGNAL = f"{IMPLEMENT}/signal"
+RULE = f"{IMPLEMENT}/boy-scout-rule"
 DESCRIPTION = "Weigh the sacks.\n\nCI command: ./ci.sh"
 BLOCK = re.compile(rf"<{kandev.TAG}>.*?</{kandev.TAG}>", re.S)
 BOARD = {
@@ -42,7 +42,7 @@ BOARD = {
 @pytest.fixture
 def scenario(tmp_path):
     (tmp_path / "grade.py").touch()
-    return Scenario(id="sacks", rule=SIGNAL, prompt=DESCRIPTION, dir=tmp_path, surfaces=["workflows"], board=BOARD)
+    return Scenario(id="sacks", rule=RULE, prompt=DESCRIPTION, dir=tmp_path, surfaces=["workflows"], board=BOARD)
 
 
 def delivered(scenario, arm):
@@ -78,7 +78,7 @@ def test_a_real_step_brings_every_prompt_it_mentions(scenario):
 
 
 def test_the_ablated_arm_lacks_the_instruction_and_nothing_else(scenario):
-    instruction = guidance.rule_text(IMPLEMENT, guidance.surface_text(IMPLEMENT), SIGNAL)
+    instruction = guidance.rule_text(IMPLEMENT, guidance.surface_text(IMPLEMENT), RULE)
     assert delivered(scenario, "ablated") == delivered(scenario, "guided").replace(instruction + "\n", "")
 
 
@@ -130,7 +130,7 @@ def test_a_board_scenario_brings_its_task_and_a_guard_names_its_step(scenario):
 
 
 def test_a_scenario_reads_its_board_from_kandev_yaml(tmp_path):
-    (tmp_path / "scenario.yaml").write_text(f"id: sacks\nrule: {SIGNAL}\nprompt: Weigh.\n")
+    (tmp_path / "scenario.yaml").write_text(f"id: sacks\nrule: {RULE}\nprompt: Weigh.\n")
     (tmp_path / "kandev.yaml").write_text(textwrap.dedent(f"""\
         task:
           id: {TASK}
@@ -277,7 +277,7 @@ def test_related_tasks_and_their_plans_are_those_of_the_scenario(kandev_client):
 
 @pytest.mark.parametrize("arm,has", [("guided", True), ("ablated", False), ("bare", False)])
 def test_the_board_shows_the_agents_step_as_its_arm_has_it(scenario, arm, has):
-    instruction = guidance.rule_text(IMPLEMENT, guidance.surface_text(IMPLEMENT), SIGNAL)
+    instruction = guidance.rule_text(IMPLEMENT, guidance.surface_text(IMPLEMENT), RULE)
     board = kandev.Board(IMPLEMENT, BOARD, DESCRIPTION, guidance_for(arm, "workflows", scenario))
     tools = kandev_server.Tools(board)
     flow, step = tools._own.workflow_id, tools._own.step_id
@@ -464,7 +464,7 @@ def test_a_trials_record_names_the_kandev_tools_it_called_in_order(tmp_path, mil
     record = run_trial(mill, BoardAgent(WORK), "guided", "workflows", tmp_path / "t")
     assert record["passed"], record
     assert record["kandev_calls"] == ["get_task_plan_kandev", "step_complete_kandev", "step_complete_kandev"]
-    assert record["kandev_connected"] is True and record["rule"] == SIGNAL
+    assert record["kandev_connected"] is True and record["rule"] == RULE
     noted = [json.loads(line) for line in (tmp_path / "t" / "kandev.jsonl").read_text().splitlines()]
     assert [c["ok"] for c in noted] == [True, False, True] and 0 < noted[0]["t"] < noted[2]["t"] < record["duration_s"] + 0.1
     assert "1. Weigh." in (tmp_path / "t" / "log" / "plan").read_text()

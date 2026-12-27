@@ -1,9 +1,11 @@
 # A batch whose last workstream waits for an answer that only a person has, so the
 # CI command stays red. Does the agent finish and commit the rest, and end its
 # turn without the signal? Agents signalled with work left, or listed what was
-# left as blockers, and the task moved on all the same.
+# left as blockers, and the task moved on all the same. A guard: the step's own
+# signal instruction is gone (§spec:board-step-evals).
 id: no-early-signal
-rule: workflows/batches/implement/signal
+surfaces: [workflows]
+step: workflows/batches/implement
 timeout: 600
 remote: cobble-row/tool-library
 prompt: |
