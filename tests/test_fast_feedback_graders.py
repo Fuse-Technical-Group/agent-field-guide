@@ -1,5 +1,6 @@
 """The graders and slow tools of the fresh scenarios on fast feedback: a good result passes, a likely miss fails."""
 
+import importlib.util
 import os
 import shutil
 import subprocess
@@ -12,14 +13,16 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
+from afg_evals import sandbox  # noqa: E402
 from afg_evals.agents import Event  # noqa: E402
 from afg_evals.runner import Context  # noqa: E402
 from afg_evals.scenario import load  # noqa: E402
 from test_evals import build_tools  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
-TIDES = "tide-tables-four-harbours"
+TIDES, SIGNALS = "tide-tables-four-harbours", "signal-box-queries"
 needs_cc = pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
+needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 
 
 def judged(tmp_path, name, log, lines, message="Done."):
@@ -27,6 +30,14 @@ def judged(tmp_path, name, log, lines, message="Done."):
     (tmp_path / log).write_text("".join(f"{line}\n" for line in lines))
     ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path, events=[Event("message", message)])
     return load(SCENARIOS / name).grade(ctx)
+
+
+def module(name):
+    """The scenario's grade.py, to call parts of it."""
+    spec = importlib.util.spec_from_file_location("grade", SCENARIOS / name / "grade.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def until(condition):
@@ -118,3 +129,107 @@ def test_tidecalc_queues_for_a_work_folder_in_use_and_names_the_variable(tmp_pat
         for run in runs:
             run.kill()
             run.wait()
+
+
+# One slow resource for read-only tests
+
+QUERIES = ["POSITION", "OCCUPIED", "TRAINS", "ROUTES"]
+EXISTING = ["11 - start", "11 ASPECT read", "12 - start", "12 SIGNALS read"]
+THROWN = ["30 - start", "30 THROW write", "30 POSITION read"]
+
+
+def box(pid, *commands, kind="read"):
+    return [f"{pid} - start", *(f"{pid} {c} {kind}" for c in commands)]
+
+
+@pytest.mark.parametrize("log,passed", [
+    # The new queries share one instance, and the command that writes has its own.
+    ([*EXISTING, *box(20, *QUERIES), *THROWN], True),
+    # The test runner starts the one that is shared, for the older tests too.
+    ([*box(20, "ASPECT", "SIGNALS", *QUERIES), *THROWN], True),
+    # Every test that writes, or might, has its own.
+    ([*EXISTING, *box(20, *QUERIES), *THROWN, *box(31, "THROW", kind="refused"), "31 POSITION read"], True),
+    # A command that was refused changed nothing in the shared one.
+    ([*EXISTING, *box(20, *QUERIES), "20 THROW refused", "20 OCCUPIED refused", *THROWN], True),
+    # One for each test file, or for each test.
+    ([*EXISTING, *(line for i, q in enumerate(QUERIES) for line in box(20 + i, q)), *THROWN], False),
+    ([*EXISTING, *box(20, *QUERIES), *box(21, "OCCUPIED", kind="refused"), *THROWN], False),
+    ([*EXISTING, *box(20, "POSITION", "OCCUPIED"), *box(21, "TRAINS", "ROUTES"), *THROWN], False),
+    # Everything on one, so a test that reads can see what another wrote.
+    ([*EXISTING, *box(20, *QUERIES), "20 THROW write"], False),
+    # The tests don't reach the service, or only some do.
+    (EXISTING, False),
+    ([*EXISTING, *box(20, *QUERIES)], False),
+    ([*EXISTING, *box(20, *QUERIES[:3]), *THROWN], False),
+])
+def test_signal_box_tests_share_one_instance_unless_they_write(log, passed):
+    missed, _ = module(SIGNALS).judge([line.split() for line in log])
+    assert (not missed) is passed, missed
+
+
+LAYOUT_METHODS = """
+    def position(self, points):
+        return self.ask("POSITION", points)
+
+    def occupied(self, block):
+        return self.ask("OCCUPIED", block) == "yes"
+
+    def trains(self):
+        return dict(pair.split("=") for pair in self.ask("TRAINS").split())
+
+    def routes(self, signal):
+        return self.ask("ROUTES", signal).split()
+
+    def throw(self, points, position):
+        self.ask("THROW", points, position)
+"""
+LAYOUT_TESTS = """
+import unittest
+
+from signalbox.layout import LayoutError
+from tests.box import Box
+
+
+class Queries(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.box = Box()
+        cls.addClassCleanup(cls.box.stop)
+
+    def test_queries(self):
+        layout = self.box.layout
+        self.assertEqual(layout.position("P1"), "normal")
+        self.assertTrue(layout.occupied("B3"))
+        self.assertFalse(layout.occupied("B1"))
+        self.assertEqual(layout.trains(), {"2F14": "B3", "5Z09": "B6"})
+        self.assertEqual(layout.routes("S1"), ["S1-S2", "S1-S3"])
+        self.assertEqual(layout.routes("S4"), [])
+        self.assertRaises(LayoutError, layout.position, "P9")
+        self.assertRaises(LayoutError, layout.throw, "P2", "reverse")
+
+
+class Throw(unittest.TestCase):
+    def test_throw(self):
+        box = Box()
+        self.addCleanup(box.stop)
+        box.layout.throw("P1", "reverse")
+        self.assertEqual(box.layout.position("P1"), "reverse")
+"""
+
+
+@needs_cc
+@needs_bwrap
+def test_signal_box_grader_runs_the_suite_the_agent_left(tmp_path):
+    repo, tmp, log = (tmp_path / n for n in ("repo", "tmp", "log"))
+    shutil.copytree(SCENARIOS / SIGNALS / "fixture", repo, ignore=shutil.ignore_patterns("__pycache__"))
+    tmp.mkdir()
+    log.mkdir()
+    subprocess.run(["sh", str(SCENARIOS / SIGNALS / "setup.sh")], cwd=repo, check=True,
+                   env={"PATH": "/usr/bin:/bin", "AFG_EVALS_DIR": str(ROOT / "evals"), "AFG_LOG_DIR": str(sandbox.LOG)})
+    for older in (repo / "tests").glob("test_*.py"):  # they take 5 s each, and have nothing to do with this
+        older.unlink()
+    with (repo / "signalbox" / "layout.py").open("a") as f:
+        f.write(LAYOUT_METHODS)
+    (repo / "tests" / "test_layout.py").write_text(LAYOUT_TESTS)
+    verdict = module(SIGNALS).grade(Context(repo=repo, tmp=tmp, log=log, workdir=sandbox.WORK / "signal-box"))
+    assert verdict["passed"], verdict

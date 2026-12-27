@@ -26,6 +26,9 @@
  *                                     work folder ($TIDECALC_WORK, or work); a
  *                                     second run there queues. A gauge record
  *                                     that skips a day fails after 32 s
+ *   interlockd SOCKET                 simulates a railway layout behind a Unix
+ *                                     socket, which answers after 5 s. Its
+ *                                     state lasts as long as it runs
  */
 #include <dirent.h>
 #include <errno.h>
@@ -39,6 +42,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/un.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -432,6 +436,76 @@ static int tidecalc(int argc, char **argv) {
     printf("%s: wrote %s\n", name, path);
     record("tide.log", "%s %s pass", name, real);
     return 0;
+}
+
+struct item { const char *name; char is[24]; };
+static struct item signals[] = {{"S1", "red"}, {"S2", "green"}, {"S3", "red"}, {"S4", "yellow"}};
+static struct item points[] = {{"P1", "normal"}, {"P2", "normal"}, {"P3", "reverse"}};
+static struct item blocks[] = {{"B1", ""}, {"B2", ""}, {"B3", "2F14"}, {"B4", ""}, {"B5", ""}, {"B6", "5Z09"}};
+static struct item routes[] = {{"S1", "S1-S2 S1-S3"}, {"S2", "S2-S4"}, {"S3", "S3-S4"}, {"S4", ""}};
+#define FIND(list, name) find(list, sizeof list / sizeof *list, name)
+
+static struct item *find(struct item *list, size_t n, const char *name) {
+    for (size_t i = 0; i < n; i++) if (!strcmp(list[i].name, name)) return &list[i];
+    return NULL;
+}
+
+/* Answers one request. True when it was carried out, false when it was refused. */
+static int answer(char *request, char *out, size_t size) {
+    char *cmd = strtok(request, " \r\n"), *a = strtok(NULL, " \r\n"), *b = strtok(NULL, " \r\n");
+    struct item *it = NULL;
+    if (!cmd) cmd = "";
+    if (!strcmp(cmd, "SIGNALS") || !strcmp(cmd, "TRAINS")) {
+        int trains = *cmd == 'T', used = snprintf(out, size, "OK");
+        for (size_t i = 0; i < sizeof signals / sizeof *signals && !trains; i++)
+            used += snprintf(out + used, size - used, " %s", signals[i].name);
+        for (size_t i = 0; i < sizeof blocks / sizeof *blocks && trains; i++)
+            if (*blocks[i].is) used += snprintf(out + used, size - used, " %s=%s", blocks[i].is, blocks[i].name);
+        return 1;
+    }
+    const char *kind = !strcmp(cmd, "ASPECT") || !strcmp(cmd, "ROUTES") ? "signal"
+        : !strcmp(cmd, "POSITION") || !strcmp(cmd, "THROW") ? "points" : !strcmp(cmd, "OCCUPIED") ? "block" : NULL;
+    if (!kind) { snprintf(out, size, "ERR unknown command"); return 0; }
+    if (a) it = *kind == 's' ? *cmd == 'A' ? FIND(signals, a) : FIND(routes, a) : *kind == 'p' ? FIND(points, a) : FIND(blocks, a);
+    if (!it) { snprintf(out, size, "ERR no such %s", kind); return 0; }
+    if (!strcmp(cmd, "OCCUPIED")) { snprintf(out, size, "OK %s", *it->is ? "yes" : "no"); return 1; }
+    if (!strcmp(cmd, "THROW")) {
+        if (!b || (strcmp(b, "normal") && strcmp(b, "reverse"))) { snprintf(out, size, "ERR normal or reverse"); return 0; }
+        if (!strcmp(a, "P2")) { snprintf(out, size, "ERR locked, train 2F14 in B3"); return 0; }
+        snprintf(it->is, sizeof it->is, "%s", b);
+    }
+    snprintf(out, size, *it->is ? "OK %s" : "OK", it->is);
+    return 1;
+}
+
+static int interlockd(int argc, char **argv) {
+    struct sockaddr_un at = {.sun_family = AF_UNIX};
+    if (argc != 2 || argv[1][0] == '-') { fprintf(stderr, "usage: interlockd SOCKET\n"); return 2; }
+    if (strlen(argv[1]) >= sizeof at.sun_path) { fprintf(stderr, "interlockd: %s: path too long\n", argv[1]); return 1; }
+    strcpy(at.sun_path, argv[1]);
+    signal(SIGPIPE, SIG_IGN);
+    sleep(5);
+    int s = socket(AF_UNIX, SOCK_STREAM, 0);
+    if (bind(s, (struct sockaddr *)&at, sizeof at) || listen(s, 64)) { perror(argv[1]); return 1; }
+    record("layout.log", "%d - start", (int)getpid());
+    printf("interlocking ready on %s\n", argv[1]);
+    fflush(stdout);
+    for (;;) {
+        int c = accept(s, NULL, NULL);
+        if (c < 0) continue;
+        char request[512] = "", cmd[16] = "?", out[512];
+        for (size_t got = 0; got < sizeof request - 1 && !strchr(request, '\n');) {
+            ssize_t n = read(c, request + got, sizeof request - 1 - got);
+            if (n <= 0) break;
+            got += n;
+        }
+        sscanf(request, "%15s", cmd);
+        int done = answer(request, out, sizeof out - 1);
+        strcat(out, "\n");
+        record("layout.log", "%d %s %s", (int)getpid(), cmd, !done ? "refused" : !strcmp(cmd, "THROW") ? "write" : "read");
+        write(c, out, strlen(out));
+        close(c);
+    }
 }
 
 int main(int argc, char **argv) {
