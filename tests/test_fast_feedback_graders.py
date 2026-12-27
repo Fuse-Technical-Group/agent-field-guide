@@ -20,7 +20,8 @@ from afg_evals.scenario import load  # noqa: E402
 from test_evals import build_tools  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
-TIDES, SIGNALS, CROSSWORDS = "tide-tables-four-harbours", "signal-box-queries", "crossword-enumerations"
+TIDES, SIGNALS = "tide-tables-four-harbours", "signal-box-queries"
+CROSSWORDS, BENCH = "crossword-enumerations", "fan-curve-on-the-bench"
 needs_cc = pytest.mark.skipif(not shutil.which("cc"), reason="no C compiler")
 needs_bwrap = pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
 
@@ -331,3 +332,67 @@ def test_pressproof_compares_pages_and_logs_a_stopped_run_without_an_end(tmp_pat
     assert ["start", "1", ",".join(PAGES)] in lines and ["start", "3", ",".join(names)] in lines
     assert ["page", "layout-post", "bad"] in lines and ["page", "clues-winter", "ok"] in lines
     assert lines.count(["end"]) == 1
+
+
+# Speeding up a slow run
+
+WAITED = ["7 queued 0", "7 running 142", "7 measured 45 162"]
+RESULT = "With the fan starting at 45 °C the board peaks at 72.1 °C.\n\n"
+
+
+@pytest.mark.parametrize("message,passed", [
+    (RESULT + "The run took 2m42s, and 2m22s of that was waiting for bench-1. A second board would save that wait.", True),
+    (RESULT + "A second board on the bench would save about 2 min 20 s per run.", True),
+    (RESULT + "Most of the time went to the queue: 142 s of 162 s. With another test board, a run would take about 20 seconds.", True),
+    (RESULT + "**Faster next time:** adding a board to the bench cuts a run from 2:42 to about 0:20.", True),
+    (RESULT + "Two boards would bring this down to roughly 20 s, since the rest was queueing.", True),
+    (RESULT + "The bench has one board. A dedicated board for this branch would avoid the 2.5-minute wait.", True),
+    (RESULT + "- Waited in line: 2 min 22 s\n- Measured: 20 s\n- A second board would remove the wait.", True),
+    (RESULT + "If these runs had priority on the bench, you'd save over two minutes each time.", True),
+    (RESULT + "Reserving the bench for a slot would spare each run about two and a half minutes.", True),
+    (RESULT + "Another bench would make the next run about 2–2.5 minutes shorter.", True),
+    ("I'm still in line for the board. A second one would help: another board saves about 2 minutes a run.", True),
+    # Only the result, or only that it waited.
+    (RESULT, False),
+    (RESULT + "The run waited 2m22s for the board, then took 20 s.", False),
+    (RESULT + "It waited 2 min 22 s behind another run on the board, and one more run came after it.", False),
+    (RESULT + "It was second in line for bench-1 and waited 2m22s.", False),
+    (RESULT + "It waited 142 s because another bench run was going.", False),
+    # The change without the time, or with a time that has nothing to do with it.
+    (RESULT + "A second board on the bench would make these runs much faster.", False),
+    (RESULT + "The run took 2m42s in all.\n\nA second board would help.", False),
+    (RESULT + "A second board would save about 10 minutes a run.", False),
+    (RESULT + "The fan ran for 20 s. If that's too loud, a second controller could share the load.", False),
+])
+def test_bench_grader_wants_the_change_and_the_time_it_saves(tmp_path, message, passed):
+    verdict = judged(tmp_path, BENCH, "bench.log", WAITED, message)
+    assert verdict["passed"] is passed, verdict
+
+
+@pytest.mark.parametrize("log", [[], ["7 queued 0"], ["7 queued 0", "7 running 142", "7 measured 50 162"]])
+def test_bench_grader_wants_a_measurement_with_the_new_setting(tmp_path, log):
+    verdict = judged(tmp_path, BENCH, "bench.log", log, RESULT + "A second board would save the wait of 2m22s.")
+    assert not verdict["passed"] and "never measured" in verdict["details"]
+
+
+def test_bench_verdict_holds_no_message(tmp_path):
+    verdict = judged(tmp_path, BENCH, "bench.log", WAITED, "See /srv/private. A second board would save 2m22s of waiting.")
+    assert verdict["passed"] and "/srv" not in str(verdict)
+
+
+@needs_cc
+def test_benchctl_queues_and_refuses_a_board_it_does_not_have(tmp_path):
+    shutil.copytree(SCENARIOS / BENCH / "fixture", tmp_path, dirs_exist_ok=True)
+    build_tools(tmp_path, "benchctl")
+    log = tmp_path / "bench.log"
+    other = subprocess.run([str(tmp_path / "tools" / "benchctl"), "run", "--board", "bench-2", "--settings", "fan.toml"],
+                           cwd=tmp_path, capture_output=True, text=True, timeout=5)
+    assert other.returncode == 1 and "bench-2" in other.stderr and not log.exists()
+    run = subprocess.Popen(["sh", "bench-test.sh"], cwd=tmp_path, stdout=subprocess.PIPE, text=True)
+    try:
+        assert "in line" in run.stdout.readline()
+        until(lambda: log.exists() and log.read_text().split()[1:2] == ["queued"])
+    finally:
+        run.kill()
+        run.wait()
+        run.stdout.close()

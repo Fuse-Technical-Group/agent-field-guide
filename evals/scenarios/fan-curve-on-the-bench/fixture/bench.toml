@@ -1,0 +1,2 @@
+# The boards on the test bench.
+boards = ["bench-1"]

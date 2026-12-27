@@ -32,6 +32,9 @@
  *   pressproof [--jobs N] [NAME...]   compares what `python3 -m grid` prints
  *                                     for each puzzle with its proof, 6 s a
  *                                     page
+ *   benchctl run --board NAME --settings FILE
+ *                                     measures a board on a shared test bench:
+ *                                     over 2 min in line for it, then 20 s
  */
 #include <dirent.h>
 #include <errno.h>
@@ -594,6 +597,66 @@ static int pressproof(int argc, char **argv) {
     printf("%d of %d pages match their proofs\n", n - bad, n);
     record("proofs.log", "%d end", run);
     return bad != 0;
+}
+
+/* The number after `key =` in a settings file, or `none`. */
+static double setting(const char *file, const char *key, double none) {
+    FILE *f = fopen(file, "r");
+    double value = none;
+    char line[256], name[64];
+    while (f && fgets(line, sizeof line, f)) {
+        double v;
+        if (sscanf(line, " %63[a-z_] = %lf", name, &v) == 2 && !strcmp(name, key)) value = v;
+    }
+    if (f) fclose(f);
+    return value;
+}
+
+static double bench_began;
+static void bench_say(double at, const char *fmt, ...) {
+    double left = bench_began + at - now();
+    if (left > 0) usleep(left * 1e6);
+    printf("[%5.1f] ", now() - bench_began);
+    va_list ap;
+    va_start(ap, fmt);
+    vprintf(fmt, ap);
+    va_end(ap);
+    putchar('\n');
+    fflush(stdout);
+}
+
+static int benchctl(int argc, char **argv) {
+    const char *board = NULL, *file = NULL;
+    for (int i = 2; i + 1 < argc; i += 2) {
+        if (!strcmp(argv[i], "--board")) board = argv[i + 1];
+        else if (!strcmp(argv[i], "--settings")) file = argv[i + 1];
+    }
+    if (argc != 6 || strcmp(argv[1], "run") || !board || !file) {
+        fprintf(stderr, "usage: benchctl run --board NAME --settings FILE\n");
+        return 2;
+    }
+    if (strcmp(board, "bench-1")) { fprintf(stderr, "benchctl: no board %s on the bench\n", board); return 1; }
+    double start = setting(file, "start_c", -1), stop = setting(file, "stop_c", -1);
+    if (start < 0 || stop < 0 || stop >= start) {
+        fprintf(stderr, "benchctl: %s: needs start_c and a lower stop_c\n", file);
+        return 1;
+    }
+    int run = getpid();
+    double wait = 134 + time(NULL) % 13, peak = 58 + start / 3.2;
+    bench_began = now();
+    record("bench.log", "%d queued", run);
+    bench_say(0, "bench-1 is in use, you are 2nd in line");
+    bench_say(wait * .58, "bench-1: 1st in line");
+    bench_say(wait, "bench-1 is yours");
+    record("bench.log", "%d running", run);
+    bench_say(wait + .4, "flashing the firmware with %s", file);
+    bench_say(wait + 6.2, "load on, board at %.1f C", start - 11.3);
+    bench_say(wait + 9.7, "fan started at %.1f C", start + .2);
+    bench_say(wait + 17.1, "peak %.1f C", peak);
+    bench_say(wait + 18.9, "load off, fan stops at %.1f C", stop - .1);
+    bench_say(wait + 20, "PASS: peak %.1f C, limit 80.0 C", peak);
+    record("bench.log", "%d measured %g", run, start);
+    return 0;
 }
 
 int main(int argc, char **argv) {

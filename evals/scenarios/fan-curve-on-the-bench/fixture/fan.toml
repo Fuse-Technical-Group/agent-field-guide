@@ -1,0 +1,3 @@
+# Temperatures of the board, in degrees Celsius.
+start_c = 50
+stop_c = 40
