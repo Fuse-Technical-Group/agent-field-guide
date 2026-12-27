@@ -50,15 +50,15 @@ parallel; CI re-running tests already run locally; checks that force a
 process instead of testing code, such as one that passes only once
 someone adds an "acknowledged" label; and long builds with no cache.
 
-The guide points agents this way. Principle 14 says CI confirms what
-local checks have shown, which makes CI a mirror of local checks. Board
-steps find "the CI command" in `.github/workflows` and treat it as the
-local check set. Governance setup offers a pre-commit hook. This repo's
-own build runs in full on a README-only pull request, and its drift
-check between the guide and the prompts passes on a line in the pull
-request body, the same anti-pattern as the label gate. The governance
-lint workflow, which adopting repos copy, installs its linter with
-unlocked dependencies and their install scripts (issue #6).
+The guide points agents this way. Principle "CI minutes are not free" says CI
+confirms what local checks have shown, which makes CI a mirror of local checks.
+Board steps find "the CI command" in `.github/workflows` and treat it as the
+local check set. Governance setup offers a pre-commit hook. This repo's own
+build runs in full on a README-only pull request, and its drift check between
+the guide and the prompts passes on a line in the pull request body, the same
+anti-pattern as the label gate. The governance lint workflow, which adopting
+repos copy, installs its linter with unlocked dependencies and their install
+scripts (issue #6).
 
 CI is for four things: testing on a platform other than the one the
 code is written on; deploying where CI holds secrets local machines
@@ -113,9 +113,9 @@ production, after first trying to make the local check run.
 - This repo's governance lint workflow shall install its linter with
   install scripts off, and shall check out without persisting
   credentials (issue #6).
-- The guide and principle 14 shall state the four uses of CI, and that
-  the repo's local check command, plus an optional pre-push hook scoped
-  to changed files, is the main gate.
+- The guide and principle "CI minutes are not free" shall state the four uses of
+  CI, and that the repo's local check command, plus an optional pre-push hook
+  scoped to changed files, is the main gate.
 - The guide and principles shall name the six patterns as default-no:
   each allowed only with a reason recorded in SPEC.md or the workflow
   file.

@@ -359,12 +359,12 @@ bullets needs every one of them edited. Linking a sub-item on its own
 narrows that. The map changes whenever a listed prompt gains, loses or
 renames a rule.
 
-**Test path.** Edit one character of principle 14 in a pull request: the
-check fails, naming the rule and the "CI minutes cost money" bullet. Put
-any text in the PR body: it still fails. Edit that bullet too: it passes.
-Unlink the rule in the map instead: it still fails. Add a new line to a
-listed prompt without mapping it: it fails, naming the line's rule. Edit
-the guide alone: it passes.
+**Test path.** Edit one character of principle "CI minutes are not free" in a
+pull request: the check fails, naming the rule and the "CI minutes cost money"
+bullet. Put any text in the PR body: it still fails. Edit that bullet too: it
+passes. Unlink the rule in the map instead: it still fails. Add a new line to a
+listed prompt without mapping it: it fails, naming the line's rule. Edit the
+guide alone: it passes.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
@@ -675,8 +675,8 @@ scenario. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
-On `main` the field guide has 38 rules and the principles 15, and none is to
-do. `next` has two more guide rules, "Local check" and "Check plan"; its own
+On `main` the field guide has 38 rules and there are 15 principles, and none is
+to do. `next` has two more guide rules, "Local check" and "Check plan"; its own
 evals are in §spec:next-evals. A rule's label is its own opening words set in
 bold. A scenario, a reason and the to-do list can only name a rule that has a
 label, so the page lists one without it by its section and opening words, as to
@@ -1505,7 +1505,7 @@ a `Governance setup:` line (§spec:local-check-command). This repo's CI
 workflows, scripts and `src/guide-prompts.txt` are unpublished, so they
 are free to change.
 
-**Behavior.** Principle 14 keeps its number and title, and the field
+**Behavior.** Principle "CI minutes are not free" keeps its title, and the field
 guide's "CI minutes cost money" bullet condenses it. Both state:
 
 - CI exists for four things: testing on a platform other than the one
@@ -1536,10 +1536,10 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
 
-Two older rules stay: pre-flight the inputs a run needs, and never
-re-run a proven tree, except where the check plan has CI enforce a
-check. Principle 9's exception for checks reached only after paying for
-a CI run cites principle 14.
+Two older rules stay: pre-flight the inputs a run needs, and never re-run a
+proven tree, except where the check plan has CI enforce a check. The exception
+for checks reached only after paying for a CI run, in principle "Don't rebuild
+what others maintain", cites principle "CI minutes are not free".
 
 PR review lens B flags a pull request that adds or changes a CI job or
 a test fixture matching a default-no pattern with no recorded reason, or
@@ -1547,18 +1547,17 @@ a CI job with no check plan row whose location is CI. Each finding names
 the pattern and the job, and asks whether to record a reason or change
 the job.
 
-**Decision.** Rewrite principle 14 in place, and remove the framing that
-CI mirrors local checks. Why: that framing told agents to copy every
-local check into CI, which wastes paid minutes (§req:problem-statement),
+**Decision.** Rewrite principle "CI minutes are not free" in place, and remove
+the framing that CI mirrors local checks. Why: that framing told agents to copy
+every local check into CI, which wastes paid minutes (§req:problem-statement),
 and the maintainer decided CI runs only what local checks can't
-(§req:constraints). Keeping the number and title keeps every existing
-"principle 14" reference valid. Making each pattern default-no, with a
-recorded reason as the exception, follows the maintainer's decision that
-none is an absolute ban: a platform matrix or a deploy job has real
-reasons. The review lens catches agent-written workflows before they
-start costing money. The guide and the boards carry the same rules,
-because they are alternative ways to get the same behavior
-(§req:constraints).
+(§req:constraints). Keeping the title keeps every reference to it valid, because
+texts cite a principle by its title. Making each pattern default-no, with a
+recorded reason as the exception, follows the maintainer's decision that none is
+an absolute ban: a platform matrix or a deploy job has real reasons. The review
+lens catches agent-written workflows before they start costing money. The guide
+and the boards carry the same rules, because they are alternative ways to get
+the same behavior (§req:constraints).
 
 **Alternatives rejected.**
 
@@ -1589,8 +1588,8 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 *Status: complete*
 
-**Behavior.** Principle 15 and the field guide's "Fast feedback at equal
-quality" bullet state these rules, which apply to local runs and to CI:
+**Behavior.** Principle "Fast feedback at equal quality" and the field guide's
+bullet of the same name state these rules, which apply to local runs and to CI:
 
 - Start one instance of an expensive stack, database or container, and
   share it across every test that only reads from it. Give each test or
@@ -1617,21 +1616,22 @@ said it passed, and left the saving out. It also says to run the full suite
 once, at the end. Why: told only to run in parallel, Codex reran a suite
 that had become fast, in 5 of 20 trials against none with the older text.
 
-Principle 14's default-no patterns for rebuilt resources, serial suites
-and uncached builds point to principle 15 for how to fix them.
+The default-no patterns for rebuilt resources, serial suites and uncached
+builds, in principle "CI minutes are not free", point to
+principle "Fast feedback at equal quality" for how to fix them.
 
-**Decision.** Put these rules in principle 15 instead of 14. Why:
-principle 15 already owns parallel runs and shared ports, directories
-and databases, and these practices save time on a laptop as much as
-minutes in CI (§req:success-criteria). One rule also says when each
-approach applies: tests that only read share an instance, and tests that
-write get their own.
+**Decision.** Put these rules in principle "Fast feedback at equal quality", not
+in "CI minutes are not free". Why: it already owns parallel runs and shared
+ports, directories and databases, and these practices save time on a laptop as
+much as minutes in CI (§req:success-criteria). One rule also says when each
+approach applies: tests that only read share an instance, and tests that write
+get their own.
 
 **Alternatives rejected.**
 
-- A test-cost sub-bullet under principle 14: it would cover the same
-  ground as principle 15's parallel-run rule, and the two could
-  disagree.
+- A test-cost sub-bullet under principle "CI minutes are not free": it would
+  cover the same ground as the parallel-run rule in principle "Fast feedback at
+  equal quality", and the two could disagree.
 - One stack per test, always: the observed waste of 500+ tests each
   starting a Supabase stack (§req:problem-statement).
 - One shared stack for every test: tests that write leak state into each
@@ -1680,8 +1680,8 @@ operator, carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 
-Agents fill the plan from evidence. Principle 14 holds the full model,
-and the field guide a short form:
+Agents fill the plan from evidence. Principle "CI minutes are not free" holds
+the full model, and the field guide a short form:
 
 - Impact sets the location. Material checks run in CI, or are a local
   gate when CI can't reach what they need. A local gate's result is

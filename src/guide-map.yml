@@ -69,7 +69,7 @@ ui-rules:
   TASTE BOUNDARY > A screen is done only when: not condensed
   TASTE BOUNDARY > Mocks and fixtures: not condensed
   TASTE BOUNDARY > Small tweaks inside the kit: not condensed
-  TASTE BOUNDARY > UI copy follows principle 10: not condensed
+  TASTE BOUNDARY > UI copy follows principle: not condensed
   SCREENSHOT CHANGES:
     - A failing screenshot test is evidence too
   SCREENSHOT CHANGES > KNOCK-ON: not condensed
