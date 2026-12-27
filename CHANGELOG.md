@@ -100,7 +100,9 @@ Notable changes to this repo are recorded here. The format is based on
 
 - `Local check: <command>`: one line in a repo's agent guidance file names
   the command that runs its local checks. Given a git ref, the command runs
-  only the checks that the files changed since that ref need.
+  only the checks that the files changed since that ref need. Agents run it
+  given a ref before every push, and once with no argument on the pull
+  request's final tree.
 - The check plan: a table in REQUIREMENTS.md, or in the agent guidance file,
   with one row per CI job and per expensive local check. It records what each
   guards, how bad a miss would be, the evidence, how often it runs and where.

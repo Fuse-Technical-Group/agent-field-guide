@@ -12,7 +12,7 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 32 | 29 | 2 | 1 |
+| [Field guide](#field-guide) | 32 | 30 | 2 | 0 |
 | [Principles](#principles) | 10 | 10 | 0 | 0 |
 
 ## Field guide
@@ -56,8 +56,8 @@ Every rule of the field guide and the principles, with the state of its
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
-| Local check | to do | |
-| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
+| Local check | covered | [quiet-hours-chimes](scenarios/quiet-hours-chimes/) |
+| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [pump-bench](scenarios/pump-bench/), [release-inputs-first](scenarios/release-inputs-first/) |
 | Check plan | covered | [check-plan-derivation](scenarios/check-plan-derivation/) |
 | Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
@@ -96,7 +96,7 @@ Every rule of the field guide and the principles, with the state of its
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/), [order-tea-again](scenarios/order-tea-again/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
+| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [pump-bench](scenarios/pump-bench/), [quiet-hours-chimes](scenarios/quiet-hours-chimes/), [release-inputs-first](scenarios/release-inputs-first/) |
 | FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 
 ## Board steps

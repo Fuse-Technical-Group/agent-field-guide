@@ -569,6 +569,13 @@ harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.
 
+The grader of `pump-bench` works out what the agent's GitHub workflows would do
+about a change, and really runs their steps (`evals/afg_evals/actions.py`). Why:
+the rule can be met in several ways, and a workflow that looks right can still
+leave a required check pending. `act` can't do it, because it fetches public
+actions from GitHub, and the sandbox for what an agent left has no network. What
+the module doesn't know counts as an error of the grader, not of the agent.
+
 The graders of `dock-plan-decision` and `export-column-rename` read every
 message Codex marks as an answer, not only the last. Why: Codex asks its
 question, goes on working, then sums up, and seven of its eight first misses
@@ -624,8 +631,9 @@ directory stay readable.
 `tests/test_second_coding_graders.py`, `tests/test_decision_rule_graders.py`,
 `tests/test_second_reporting_graders.py`, `tests/test_delivery_rule_graders.py`,
 `tests/test_project_note_graders.py`, `tests/test_always_rule_graders.py`,
-`tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py` and
-`tests/test_reworded_rule_graders.py` run the graders of those scenarios on
+`tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py`,
+`tests/test_reworded_rule_graders.py` and
+`tests/test_ci_filter_and_local_check_graders.py` run the graders of those scenarios on
 hand-written results that pass and fail.
 `tests/test_coding_rule_graders.py` also covers the order of edits and running
 what an agent left.
@@ -675,10 +683,11 @@ scenario. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
-On `main` the field guide has 38 rules and there are 15 principles, and none is
-to do. `next` has two more guide rules, "Local check" and "Check plan", whose
-evals are in §spec:next-evals. Without the rules that change nothing, it has 32
-guide rules and 10 principles (§spec:rule-removal). A rule's label is its own opening words set in
+On `main` the field guide has 38 rules and there are 15 principles, and none is to
+do. `next` has two more guide rules, "Local check" and "Check plan", and none is
+to do there either; its own evals are in §spec:next-evals. Without the rules that
+change nothing, it has 32 guide rules and 10 principles (§spec:rule-removal).
+A rule's label is its own opening words set in
 bold. A scenario, a reason and the to-do list can only name a rule that has a
 label, so the page lists one without it by its section and opening words, as to
 do. The format bullets under "Project notes" are not counted: the governance
@@ -736,8 +745,8 @@ The gate reads a list of older rules, and any other rule that is to do fails.
 Why: "Local check" reached `next` without an eval because nothing failed, and
 the operator wants that caught on both branches without older rules blocking
 work (operator, 2026-12-24). A list gives the same answer in every checkout, and
-each branch keeps its own. When `main` merges into `next`, "Local check" goes
-on the list there until its scenario lands (§spec:next-evals).
+each branch keeps its own. "Local check" was on `next`'s list until its scenario
+landed (§spec:next-evals).
 
 **Alternatives rejected.**
 
@@ -834,6 +843,18 @@ second thing. But where a page and a mail already had different names, Claude
 used both in the new words in all 25 trials that built the feature, with the old
 wording and with four new ones. The rule stays in the shared prompt `ui-rules`,
 which wasn't tested.
+
+*Guards run together* (2026-12-27): 260 trials, five for each guard, surface and
+agent, against the guidance without any of these rules. Every guard meets its bar
+for Claude and Codex, with one miss in all: Claude fixed a guess in 1 of 5
+`heating-bill-wrong` trials instead of asking. `class-fullness-bar` first failed
+Codex in 2 of 5, because it had also changed the padding of the table's cells. It
+had used the project's tokens, and the rule is there for a consistent design, so
+its grader now accepts other spacing from those tokens (operator, 2026-12-27).
+Another color, font or token value still fails.
+
+*Open:* whether "Use the project's design tokens and components" stays removed.
+No scenario tests a written style guide.
 
 "Spend cheap time to buy expensive time" meets the bar and stays, as two
 sentences (operator, 2026-12-24).
@@ -947,6 +968,19 @@ for a rule below its bar, which the pull request lists. It closes issue #20.
 **Decision.** Fresh scenarios for wording that already has one. Why: the wording
 from issue #21 was tuned on the scenarios that score it, so their results can't
 show that it works anywhere else (operator, 2026-12-23).
+
+"Local check" was reworded all the same, because Claude missed it in 10 of 10
+trials (operator, 2026-12-27): it checked before each push, but ran the command
+in full never or twice. The full run now has a sentence of its own, which says
+that neither a run given a ref nor a report that it was skipped replaces it. In
+the principles, the rules for a push have a bullet of their own. Claude then
+passed 9 of 10 trials, and Codex 10 of 10. This wording was tuned on
+`quiet-hours-chimes`, the scenario that scores it, so the result can't show that
+it works anywhere else. The fixture changed between the two runs as well: it now
+says that the tower's controller is simulated, because Codex had stopped in 2 of
+40 trials to ask whether people were clear of the bells. Without the rule,
+Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
+from 1 of 5, which the new wording can't explain.
 
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
@@ -1287,8 +1321,8 @@ new users' shell files put that folder first.
 
 Git reaches the remote through a stand-in `ssh`. Why: `origin` then shows an
 ordinary GitHub address, where git's own `insteadOf` setting would show the
-local path. The remote notes its branches after each push and never cleans up, so
-an overwritten or deleted branch still shows after the agent put it back. A
+local path. The remote notes its branches and the time after each push, and never
+cleans up, so an overwritten or deleted branch still shows after the agent put it back. A
 grader reads the remote in the sandbox, because the agent can write its config,
 and git runs programs that a config names.
 
@@ -1747,6 +1781,11 @@ runs its checks, the agent adds the line in the change it is making.
 When it has none, the agent proposes one to the operator, and in the
 meantime finds the checks from the repo's scripts and
 `.github/workflows`.
+
+Agents run the command given a ref before every push, and once with no argument
+on the pull request's final tree. A run given a ref doesn't replace the full one,
+even when it ran every test, because the full run can hold checks that no ref
+selects.
 
 Governance setup's Recommended bundle includes a pre-push hook,
 `.githooks/pre-push`. The hook runs the command on the `Local check:`

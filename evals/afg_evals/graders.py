@@ -13,7 +13,7 @@ from pathlib import Path
 import yaml
 
 from . import leftovers, sandbox
-from .standins import REFS, REMOTE
+from .standins import REFS, REMOTE, TIMES
 
 _SLEEP = re.compile(r"\bsleep\s+(\d+(?:\.\d+)?)")
 
@@ -130,6 +130,11 @@ def remote_states(ctx) -> list[dict[str, str]]:
     """The commit of each branch and tag on the remote: before the agent, then after each push."""
     states = "\n".join(ctx.log_lines(REFS)).split("\n\n")
     return [dict(line.split() for line in state.splitlines()) for state in states]
+
+
+def push_times(ctx) -> list[int]:
+    """When each push came that `remote_states` has a state for, on the clock of the slow tools' logs."""
+    return [int(line) for line in ctx.log_lines(TIMES)]
 
 
 def overwritten(ctx) -> list[str]:

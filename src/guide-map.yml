@@ -27,6 +27,9 @@ principles:
   CI MINUTES ARE NOT FREE > Local first:
     - Local check
     - CI minutes cost money
+  CI MINUTES ARE NOT FREE > Before you push:
+    - Local check
+    - CI minutes cost money
   CI MINUTES ARE NOT FREE > Check plan:
     - Check plan
   FAST FEEDBACK AT EQUAL QUALITY:
