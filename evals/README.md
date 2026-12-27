@@ -354,6 +354,11 @@ agent state or network, and puts `files` in place first, such as the original
 tests or a stand-in for a tool. `python3` there is the one that runs the
 harness; packages the agent installed are missing.
 
+To judge a GitHub Actions workflow by what it does, use `actions.run(ctx, changed)`.
+It says how each job ends when a pull request changes those files, and raises
+`Unknown` for what it can't judge. Run such a scenario with `--keep`, so that you can
+grade the trial again after you teach the module the missing part.
+
 Then regenerate the coverage page (see "Which rules have an eval").
 
 ### Stand-in commands and a remote
@@ -397,6 +402,8 @@ A grader reads what happened with these helpers from `afg_evals/graders.py`:
   can name programs to run, so this runs in the sandbox;
 - `remote_states(ctx)`: the commit of each branch and tag, before the agent and
   after each push;
+- `push_times(ctx)`: when each of those pushes came, in seconds, for comparing with
+  the slow tools' logs;
 - `overwritten(ctx)`: the branches and tags the agent deleted or rewrote there,
   even if it put them back;
 - `pull_requests(ctx)`: the title, body, branches and so on of each pull request
