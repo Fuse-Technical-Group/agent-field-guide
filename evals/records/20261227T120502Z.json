@@ -40,7 +40,7 @@
  },
  "finished_at": "2026-12-27T12:30:49Z",
  "complete": true,
- "backfilled": "The trials of pump-bench were graded again from the run's kept repos with the grader of commit 7d6a423. The first grader read a runner that a workflow picks with an expression as text, so it didn't see that the job runs on the bench. Two failed trials of Codex on the principles with full guidance pass now, and one ablated trial fails for another reason.",
+ "backfilled": "The trials of pump-bench were graded again from the run's kept repos with the grader of commit 7d6a423. The first grader read a runner that a workflow picks with an expression as text, so it didn't see that the job runs on the bench. Two failed trials of Codex on the principles with full guidance pass now, and one ablated trial fails for another reason. They were graded once more with the grader of commit 47010ef, and nothing changed.",
  "trials": [
   {
    "scenario": "pump-bench",
