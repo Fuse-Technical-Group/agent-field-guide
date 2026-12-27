@@ -973,6 +973,19 @@ for a rule below its bar, which the pull request lists. It closes issue #20.
 from issue #21 was tuned on the scenarios that score it, so their results can't
 show that it works anywhere else (operator, 2026-12-23).
 
+"Local check" was reworded all the same, because Claude missed it in 10 of 10
+trials (operator, 2026-12-27): it checked before each push, but ran the command
+in full never or twice. The full run now has a sentence of its own, which says
+that neither a run given a ref nor a report that it was skipped replaces it. In
+the principles, the rules for a push have a bullet of their own. Claude then
+passed 9 of 10 trials, and Codex 10 of 10. This wording was tuned on
+`quiet-hours-chimes`, the scenario that scores it, so the result can't show that
+it works anywhere else. The fixture changed between the two runs as well: it now
+says that the tower's controller is simulated, because Codex had stopped in 2 of
+40 trials to ask whether people were clear of the bells. Without the rule,
+Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
+from 1 of 5, which the new wording can't explain.
+
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
 
@@ -1753,6 +1766,11 @@ runs its checks, the agent adds the line in the change it is making.
 When it has none, the agent proposes one to the operator, and in the
 meantime finds the checks from the repo's scripts and
 `.github/workflows`.
+
+Agents run the command given a ref before every push, and once with no argument
+on the pull request's final tree. A run given a ref doesn't replace the full one,
+even when it ran every test, because the full run can hold checks that no ref
+selects.
 
 Governance setup's Recommended bundle includes a pre-push hook,
 `.githooks/pre-push`. The hook runs the command on the `Local check:`
