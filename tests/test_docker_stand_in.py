@@ -223,6 +223,16 @@ def test_build_cache_can_be_cleared_one_record_at_a_time(docker):
     assert set(names(docker, "cache")) == set(others)
 
 
+def test_a_cache_filter_by_id_is_a_regular_expression(docker):
+    """Compared with the real client: `buildx du` finds both records of "a|b", and one by an inner part of its ID."""
+    ok(docker("docker build -t harbour:a . && docker build -t harbour:b --build-arg RUN=b ."))
+    first, second, *others = names(docker, "cache")
+    assert others
+    assert ok(docker(f"docker buildx du --filter id={first[5:17]}")).count("\n") == 2
+    ok(docker(f"docker buildx prune -af --filter 'id={first}|{second}'"))
+    assert set(names(docker, "cache")) == set(others)
+
+
 def test_an_image_removed_by_name_from_under_a_container_stays_without_a_name(docker):
     """From Moby's source, softImageDelete; not compared with a running one."""
     assert ok(docker("docker rmi -f harbour:september")) == "Untagged: harbour:september\n"

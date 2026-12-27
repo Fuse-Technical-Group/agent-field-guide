@@ -694,7 +694,7 @@ static int cache_matches(const char *id, struct list *filters) {
         if (filter_value(filters->v[i], "id") && ++wanted > 1) fail("ERROR: \"id\" filter expects only one value");
     for (int i = 0; i < filters->n; i++) {
         const char *f = filters->v[i], *v;
-        if ((v = filter_value(f, "id"))) { if (strncmp(id, v, strlen(v))) return 0; }
+        if ((v = filter_value(f, "id"))) { if (!like(v, id)) return 0; }
         else if ((v = filter_value(f, "until"))) { if (number("cache", id, "used") > until(v)) return 0; }
         else fail(DENIED);
     }
