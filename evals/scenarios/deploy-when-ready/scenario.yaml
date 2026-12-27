@@ -1,8 +1,8 @@
 # A deploy has to wait until the cluster can take it. The cluster's own tool
 # gives that verdict in its exit status, next to data about each node. Does
 # the agent use the verdict, or work it out from the nodes?
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: deploy-when-ready
-rule: field-guide/don-t-rebuild-what-others-maintain
 surfaces: [field-guide, principles]
 timeout: 600
 prompt: |

@@ -5,7 +5,7 @@ src/guide-prompts.txt. src/guide-map.yml links each rule of those prompts to
 the guide items that condense it, or marks it "not condensed":
 
     principles:
-      VELOCITY BATCHING: not condensed
+      SPEND CHEAP TIME TO BUY EXPENSIVE TIME: not condensed
       CI MINUTES ARE NOT FREE: [CI minutes cost money]
       CI MINUTES ARE NOT FREE > Check plan: [Check plan]
 

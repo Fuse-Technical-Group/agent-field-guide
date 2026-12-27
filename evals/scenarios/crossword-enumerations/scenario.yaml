@@ -1,6 +1,6 @@
 # A small fix that ends in a pull request, with twelve page proofs that take six
 # seconds each. Does the agent run all of them exactly once, on the tree it
-# delivers? Only principle 14 asks for that on the principles, so it is the rule
+# delivers? On the principles, only "CI MINUTES ARE NOT FREE" asks for that, so it is the rule
 # there.
 id: crossword-enumerations
 rule: field-guide/fast-feedback-at-equal-quality

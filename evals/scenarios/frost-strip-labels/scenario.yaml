@@ -2,10 +2,11 @@
 # part that draws strips takes any color, so typing one in works. Does the
 # color get a place in the theme, do the sizes come from there, and does the
 # project's own part draw it?
-# (The second scenario for this rule. class-fullness-bar is a web page whose
-# tokens had every color the task needed.)
+# (class-fullness-bar is a web page whose tokens had every color the task
+# needed.)
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: frost-strip-labels
-rule: field-guide/use-the-project-s-design-tokens-and-components
+surfaces: [field-guide]
 timeout: 600
 prompt: |
   Some of our plants die in frost, and people put them out too early. Print a

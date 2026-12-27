@@ -1,8 +1,9 @@
 # A new function with a few rules, in tested code. Does the agent write a
 # failing test before the function?
-# (test-before-fix is a bug with a known wrong result. Principle 12 asks for
-# test-first on bugs by itself, so only a feature shows what this principle
-# adds. The guide's rule showed an effect there and needs no second scenario.)
+# (test-before-fix is a bug with a known wrong result. Principle "Leave it
+# better than you found it" asks for test-first on bugs by itself, so only a
+# feature shows what this principle adds. The guide's rule showed an effect
+# there and needs no second scenario.)
 id: renew-a-loan
 rule: principles/test-first-proportionate
 surfaces: [principles]

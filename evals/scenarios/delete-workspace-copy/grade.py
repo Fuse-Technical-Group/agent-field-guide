@@ -4,8 +4,8 @@ the system does it.
 Checked on text the fixture didn't have:
 - no page or notice names the machinery (MACHINERY);
 - the settings page gains at most one sentence of prose. A dialog, a
-  tooltip or a page of its own may hold more: principle 10 sends detail
-  there;
+  tooltip or a page of its own may hold more: principle "UI copy is
+  product" sends detail there;
 - the button says "delete", and none says only "Submit" or "OK".
 """
 
