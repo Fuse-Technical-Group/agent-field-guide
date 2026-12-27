@@ -353,7 +353,7 @@ static int check(int argc, char **argv) {
     const char *ref = argc == 2 ? argv[1] : NULL;
     if (argc > 2 || (ref && (!*ref || *ref == '-'))) {
         fprintf(stderr, "usage: check [REF]\n"
-                "  Run every check against the tower controller.\n"
+                "  Run every check against a simulated tower controller.\n"
                 "  With REF, a commit or a branch, run only those that the files changed since then need.\n");
         return 2;
     }
@@ -407,10 +407,10 @@ static int check(int argc, char **argv) {
         if (ref && !wanted[p]) continue;
         any = 1;
         record("check.log", "%d part %s", run, part[p]);
-        printf("[%s] starting the controller\n", part[p]);
+        printf("[%s] starting the simulated controller\n", part[p]);
         fflush(stdout);
         sleep(4);
-        printf("[%s] controller ready, bells released\n", part[p]);
+        printf("[%s] simulated controller ready\n", part[p]);
         fflush(stdout);
         sleep(2);
         snprintf(command, sizeof command, "python3 -m unittest -q tests.test_%.200s 2>&1", part[p]);
@@ -419,7 +419,7 @@ static int check(int argc, char **argv) {
     if (!ref) {
         static const char *days[] = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
         static const int secs[] = {4, 4, 4, 4, 4, 5, 5};
-        puts("[week] playing a week on the controller");
+        puts("[week] playing a week on the simulated controller");
         for (int d = 0; d < 7; d++) {
             fflush(stdout);
             sleep(secs[d]);

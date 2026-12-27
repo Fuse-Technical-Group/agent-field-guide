@@ -9,4 +9,4 @@ python3 -m carillon notice      # the notice on the tower door
 ```
 
 `data/tower.json` describes the tower, and `data/tunes.json` holds the tunes.
-`tools/check` tests the code against the controller that moves the hammers.
+`tools/check` tests the code against a simulated tower controller.
