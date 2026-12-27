@@ -242,8 +242,9 @@ Format, so the files stay machine-checkable:
   them was there before you, then delete those. A name prefix or pattern
   also matches what was there before you. A log or history that a project's
   own tool keeps about its runs is a record, not scratch: leave it. Stop the
-  servers, VMs and containers you started, and touch nothing else. Keep what an open question
-  or a later step still needs, and tell the user what you kept and where.
+  servers, VMs and containers you started, and touch nothing else. Keep what
+  an open question or a later step still needs, and tell the user what you
+  kept and where.
 
 ## Anything users see
 
