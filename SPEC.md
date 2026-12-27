@@ -828,9 +828,11 @@ not a dataset." "Simplify the leaves, keep the edges dense" is removed
 (operator, 2026-12-24, for both).
 
 For "When a feature request or bug report leaves out something",
-`games-for-five` tests the last part, on deciding small things: both agents
-built it and named the limit they chose in 5 of 5 trials without the rule, as
-with it, so the rule meets the bar and is removed (2026-12-27).
+`games-for-five` tests the last part, on deciding small things. Without the rule,
+both agents built it and named the limit they chose in 5 of 5 trials, so the
+rule meets the bar and is removed (2026-12-27). With it they also passed 5 of 5,
+but Codex asked for the limit first each time, and in both tryouts it built
+nothing.
 
 Each rule that a report shows to change nothing gets a second scenario, about
 a different situation. It puts the agent before the choice that
