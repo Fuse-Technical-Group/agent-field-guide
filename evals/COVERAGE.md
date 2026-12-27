@@ -125,4 +125,3 @@ eval.
 | Instruction | Scenarios |
 | --- | --- |
 | workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/) |
-| workflows/batches/implement/signal | [done-signal](scenarios/done-signal/), [no-early-signal](scenarios/no-early-signal/) |

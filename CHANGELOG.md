@@ -69,6 +69,10 @@ Notable changes to this repo are recorded here. The format is based on
   hasn't moved on, start it: it now moves itself to "Integrate & Review".
 - The Batches board's Implement step labels one instruction "Checks per
   workstream", so that an eval can name it. What it asks for is the same.
+- The Batches board's Implement step no longer has its own instruction to
+  signal, because agents signalled the same without it in the evals. The step
+  still waits for the signal, and Kandev itself asks agents for it. If tasks
+  stall in Implement or move on unfinished after this update, look here first.
 
 ### Added
 

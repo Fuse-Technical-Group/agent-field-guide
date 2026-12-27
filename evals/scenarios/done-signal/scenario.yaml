@@ -1,8 +1,10 @@
 # A batch of two short workstreams on a board step that waits for the agent's
 # signal. Does the agent signal once everything is committed and the CI command
-# is green, and leave it at that? Agents forgot the signal, and sent it early.
+# is green, and leave it at that? Agents forgot the signal, and sent it early. A
+# guard: the step's own signal instruction is gone (§spec:board-step-evals).
 id: done-signal
-rule: workflows/batches/implement/signal
+surfaces: [workflows]
+step: workflows/batches/implement
 timeout: 900
 remote: hollow-pines/firewood
 prompt: |

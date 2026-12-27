@@ -88,11 +88,11 @@ def test_the_steps_are_read_from_the_boards_in_src():
     steps = guidance.documents("workflows")
     assert "workflows/batches/verify-harden" in steps
     assert {s.split("/")[1] for s in steps} == {p.stem for p in (ROOT / "src/kandev/workflows").glob("*.yml")}
-    assert "workflows/batches/implement/signal" in {r.id for r in guidance.surface_rules("workflows")}
+    assert "workflows/batches/verify-harden/signal" in {r.id for r in guidance.surface_rules("workflows")}
 
 
 def test_the_steps_can_be_read_at_a_ref():
-    assert "SIGNAL" in guidance.documents("workflows", "HEAD")["workflows/batches/implement"]
+    assert "SIGNAL" in guidance.documents("workflows", "HEAD")["workflows/batches/verify-harden"]
     assert guidance.documents("workflows", "no-such-ref") == {}
 
 
@@ -140,10 +140,10 @@ def test_ablation_takes_an_instruction_with_everything_nested_under_it():
 
 
 def test_ablating_the_done_signal_of_a_real_step_takes_out_that_item_only():
-    step = "workflows/batches/implement"
+    step = "workflows/batches/verify-harden"
     prompt = guidance.surface_text(step)
     gone = set(prompt.split("\n")) - set(guidance.ablate(step, prompt, f"{step}/signal").split("\n"))
-    assert len(gone) == 1 and "SIGNAL:" in gone.pop()
+    assert len(gone) == 1 and "SIGNAL —" in gone.pop()
 
 
 def changes(new, old=PROMPT):

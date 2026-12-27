@@ -1009,7 +1009,7 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 --dry-run` lists its trials.
 
 *Naming an instruction.* An ID has the board, the step and the
-instruction's label, such as `workflows/batches/implement/signal`. The board
+instruction's label, such as `workflows/batches/verify-harden/signal`. The board
 is the name of its file in `src/kandev/workflows/`, and the step is its name in
 lowercase with hyphens. A label is the phrase an instruction opens with, before
 its first colon or dash. A phrase of more than eight words is a sentence, not a
