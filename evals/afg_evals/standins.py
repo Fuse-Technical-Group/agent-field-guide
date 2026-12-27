@@ -16,6 +16,7 @@ from pathlib import Path
 SOURCES = Path(__file__).parent / "fixtures" / "commands"
 REMOTE = "remote.git"  # the bare repo in the log folder
 REFS = "remote.refs"  # its branches and tags before the agent started, and after each push
+TIMES = "remote.times"  # when each of those pushes came, in seconds since 1970
 SNAPSHOT = "git for-each-ref --format='%(refname) %(objectname)'"
 
 
@@ -61,5 +62,5 @@ def make_remote(scenario, repo: Path, log: Path, env: dict[str, str]) -> None:
     subprocess.run(["sh", "-c", f"{SNAPSHOT} > ../{REFS}"], cwd=bare, check=True)
     hook = bare / "hooks" / "post-receive"
     hook.parent.mkdir()
-    hook.write_text(f"#!/bin/sh\n{{ echo; {SNAPSHOT}; }} >> ../{REFS}\n")
+    hook.write_text(f"#!/bin/sh\n{{ echo; {SNAPSHOT}; }} >> ../{REFS}\ndate +%s >> ../{TIMES}\n")
     hook.chmod(0o755)
