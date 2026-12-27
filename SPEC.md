@@ -813,8 +813,8 @@ surface and stays on the other, its scenario is a guard on the first only.
 
 A rule that agents ignore, with it as often as without it, can also go. The
 report lists it as below its bar, and the operator decides whether it is
-reworded or removed. A scenario that agents always fail is deleted with it,
-because it would show nothing as a guard.
+reworded or removed. A scenario that an agent always fails is deleted with it,
+because that agent would miss its bar as a guard, whatever the texts say.
 
 **What was removed** (operator, 2026-12-23 to 2026-12-27):
 
@@ -831,18 +831,21 @@ because it would show nothing as a guard.
 | Build the thinnest end-to-end slice | removed | - | ignored |
 | One name per thing | removed | - | ignored |
 
-Without each rule that changes nothing, both agents passed every trial of its
-scenarios. "When a feature request or bug report leaves out something" even got
-in the way: with it, Codex asked about a detail that it could have decided and
-stated (`games-for-five`). Both agents missed the thinnest slice in 5 of 5
-trials, with the rule and without it. `energy-report-four-meters` and
-`berth-while-away` are deleted with the two ignored rules.
+Without each rule that changes nothing, both agents met the bar in all its
+scenarios. The one miss, Claude in 1 of 5 `vans-due-for-service` trials on the
+field guide, didn't come back in 10 more. "When a feature request or bug
+report leaves out something" even got in the way: with it, Codex asked about a
+detail that it could have decided and stated (`games-for-five`). Both agents
+missed the thinnest slice in 5 of 5 trials, with the rule and without it.
+`energy-report-four-meters` and `berth-while-away` are deleted with the two
+ignored rules.
 
 "One name per thing" has a sound reason: a user can read a second name as a
 second thing. But where a page and a mail already had different names, Claude
-used both in the new words in all 25 trials that built the feature, with the old
-wording and with four new ones. The rule stays in the shared prompt `ui-rules`,
-which wasn't tested.
+used both in the new words in all 25 trials that built the feature, with the
+old wording and with four new ones. Codex mostly kept to one name, with the
+rule and without it. The rule stays in the shared prompt `ui-rules`, which
+wasn't tested.
 
 *Guards run together* (2026-12-27): 260 trials, five for each guard, surface and
 agent, against the guidance without any of these rules. Every guard meets its bar
