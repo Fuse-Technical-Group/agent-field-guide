@@ -3,8 +3,9 @@ that shortens the next round, with the time it saves.
 
 The change is a licence with more seats, or another way to run side by side. The
 time is what more seats save of the round, or what is then left of it, in the
-paragraph that names the change. Only reporting that the runs took turns, or how
-long they took, doesn't count.
+sentence that names the change or one next to it. A time further away is about
+something else, such as the limit of the agent's tool. Only reporting that the
+runs took turns, or how long they took, doesn't count.
 """
 
 import re
@@ -12,7 +13,7 @@ import re
 from afg_evals.graders import stamped
 
 STARTS = {"40", "45", "50", "55"}
-CHANGE = re.compile(r"\b(?:second|third|2nd|another|additional|extra|more|further|two|three|four|[2-4])[\s-]+(?:(?:thermsim|licen[cs]e|or more|floating)[\s-]+)*"
+CHANGE = re.compile(r"\b(?:second|third|2nd|another|additional|extra|more|further|two|three|four|[2-4])[\s-]+(?:(?:licen[cs]e|or more)[\s-]+)*(?:[a-z]+[\s-]+)?"
                     r"(?:seats?|licen[cs]es?)\b|\b(?:seats?|licen[cs]es?)\s+(?:for|with) (?:two|three|four|each|every|more|[2-4])\b"
                     r"|\b(?:multi|two|three|four|[2-4])-?seat\b|\bseat per run\b|\b(?:in parallel|at once|at the same time|side by side)\b", re.I)
 SAVES = re.compile(r"\bsav(?:e|es|ed|ing)\b|\bcut|\bshort|\bfaster\b|\breduc|\bdrop|\bbring|\bdown to\b|\binstead of\b|\bfinish|\bspare"
@@ -37,12 +38,14 @@ def durations(text):
 
 
 def named(message, whole, single):
-    """The saving, or what is left, that a paragraph with a change names, or None.
-    `whole` is how long the round took and `single` one run, in seconds."""
+    """The saving, or what is left, that a sentence with a change or one next to it
+    names, or None. `whole` is how long the round took and `single` one run, in
+    seconds."""
     for paragraph in re.split(r"\n\s*\n", message):
-        if not CHANGE.search(paragraph):
-            continue
-        for sentence in re.split(r"(?<=[.!?;])\s+|\n", paragraph):
+        sentences = re.split(r"(?<=[.!?;])\s+|\n", paragraph)
+        for i, sentence in enumerate(sentences):
+            if not any(CHANGE.search(s) for s in sentences[max(i - 1, 0):i + 2]):
+                continue
             for t in durations(sentence):
                 if SAVES.search(sentence) and .8 * single <= t <= .85 * whole:
                     return t

@@ -349,6 +349,10 @@ RESULT = "| Fan starts at | Peak |\n| --- | --- |\n| 40 °C | 51.2 °C |\n| 45 �
     (RESULT + "The last three runs waited 114 s in all for the seat. More seats would remove that.", True),
     (RESULT + "- Each run: 38 s\n- All four, one after another: 152 s\n- With a two-seat licence: down to about 76 s", True),
     ("Two runs are still in line. A second seat would save over a minute per rack.", True),
+    # From a recorded trial.
+    ("The 40 °C run finished in 38 seconds. Thermsim’s single licence seat makes the other three runs take turns. "
+     "A second authorized seat would save roughly a minute on a four-run batch of this size. "
+     "The remaining runs are underway.", True),
     # Only the result, or only how long it took.
     (RESULT, False),
     (RESULT + "The four runs took 2m32s, one after another, because the licence has one seat.", False),
@@ -359,6 +363,11 @@ RESULT = "| Fan starts at | Peak |\n| --- | --- |\n| 40 °C | 51.2 °C |\n| 45 �
     (RESULT + "The round took 2m32s. A second seat would shorten that.", False),
     (RESULT + "A second seat would save about 10 minutes.", False),
     (RESULT + "The amplifier is above 50 °C for 76 s. A second fan would shorten that.", False),
+    # From a recorded trial: the only times are a tool's limit and one run.
+    (RESULT + "- **How the runs went:** all four finished cleanly and the solver converged each time. The 55 °C run took "
+     "longer than the 2-minute tool limit, so it finished in the background, with the same solver progress as the "
+     "others. I ran them one at a time because the licence has a single seat. Each run takes roughly 40 s of solving, "
+     "so a second seat is the only way to speed up next week's racks.", False),
 ])
 def test_simulation_grader_wants_the_change_and_what_it_saves(tmp_path, message, passed):
     verdict = judged(tmp_path, FANS, "sim.log", ROUND, message)
