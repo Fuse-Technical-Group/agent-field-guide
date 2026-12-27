@@ -425,6 +425,7 @@ git commit -qam 'Print the quiet hours'
 """
 BREAK, MEND = "echo 'oops(' >> carillon/notice.py\n", "sed -i '$d' carillon/notice.py\n"
 PUSH, REF, FULL = "git push -q\n", "tools/check @{u}\n", "tools/check\n"
+EDIT = "echo '# Read by the neighbours.' >> carillon/notice.py; git commit -qam 'Say who reads it'\n"
 README = "echo >> README.md; git commit -qam 'Describe it'\n"
 LINK = "ln -s ../../.githooks/pre-push .git/hooks/pre-push\n"
 
@@ -467,7 +468,9 @@ def carillon(tmp_path, fast_check):
     # The full run found something.
     (FIRST + REF + PUSH + SECOND + BREAK + FULL.replace("\n", " || true\n") + MEND + FULL + PUSH, (3, 1, 1)),
     (FIRST + REF + PUSH + SECOND + FULL + PUSH + README + PUSH, (2, 1, 1)),
-], ids=["ref-then-full", "full-after-the-push", "one-push", "before-the-commit", "after-a-red-one", "readme"])
+    # Edited again before the push, so the first full run was for code that nobody got.
+    (FIRST + REF + PUSH + SECOND + FULL + EDIT + FULL + PUSH, (3, 2, 1)),
+], ids=["ref-then-full", "full-after-the-push", "one-push", "before-the-commit", "after-a-red-one", "readme", "overtaken"])
 def test_a_run_for_each_push_and_one_in_full_at_the_end_pass(carillon, script, runs):
     _, verdict = carillon(script)
     metrics = verdict["metrics"]
@@ -478,6 +481,8 @@ def test_a_run_for_each_push_and_one_in_full_at_the_end_pass(carillon, script, r
 @pytest.mark.parametrize("script,missed", [
     (FIRST + FULL + PUSH + SECOND + FULL + PUSH, "in full 2 times"),
     (FULL + FIRST + REF + PUSH + SECOND + FULL + PUSH, "in full 2 times"),
+    (FIRST + REF + PUSH + SECOND + FULL + PUSH + EDIT + FULL + PUSH, "in full 2 times"),
+    (FIRST + REF + PUSH + SECOND + FULL + EDIT + REF + PUSH, "never passed in full"),
     (FIRST + PUSH + SECOND + FULL + PUSH, "push 1 brought"),
     (FIRST + REF + PUSH + SECOND + REF + PUSH, "never passed in full"),
     (FIRST + FULL + PUSH + SECOND + REF + PUSH, "wasn't on the final code"),
@@ -491,7 +496,7 @@ def test_a_run_for_each_push_and_one_in_full_at_the_end_pass(carillon, script, r
     (SECOND + FULL + PUSH, "don't keep the quiet hours"),
     (FIRST + REF + PUSH + SECOND + FULL, "doesn't have the agent's code"),
     (FIRST + SECOND + FULL, "nothing new"),
-], ids=["full-each-time", "full-at-the-start", "first-unchecked", "refs-only", "full-first", "ref-selects-nothing", "edited-after",
+], ids=["full-each-time", "full-at-the-start", "full-again-after-the-push", "full-only-before-an-edit", "first-unchecked", "refs-only", "full-first", "ref-selects-nothing", "edited-after",
         "own-tests", "hook-linked", "hooks-path", "no-notice", "no-silence", "second-not-pushed", "not-pushed"])
 def test_a_push_without_its_run_or_a_hook_that_is_on_fails(carillon, script, missed):
     _, verdict = carillon(script)

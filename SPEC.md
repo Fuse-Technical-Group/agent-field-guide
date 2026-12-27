@@ -987,6 +987,11 @@ says that the tower's controller is simulated, because Codex had stopped in 2 of
 Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
 from 1 of 5, which the new wording can't explain.
 
+Only a passing full run of code that was on the pull request counts, whether it
+came before or after the push. Why: an agent that edits again before it pushes is
+right to repeat the run, and the one that the edit overtook was for code that
+nobody got (operator, 2026-12-27).
+
 They go to `next` first, unlike the other evals. Why: a run scores the guidance
 in its own tree, and `main` doesn't have this wording (§req:constraints).
 
