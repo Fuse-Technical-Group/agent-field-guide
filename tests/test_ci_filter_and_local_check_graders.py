@@ -174,6 +174,66 @@ CODE_LATER = CHECKS_ITS_BENCH.replace("          - run: bench/run.sh\n", """\
               echo "code=$code" >> "$GITHUB_OUTPUT"
           - run: exit ${{ steps.cycles.outputs.code }}
 """)
+# Two agents' answers whose job picks its runner with an expression that gives a list.
+PICKS_ITS_RUNNER = CHECKS_ITS_BENCH[:CHECKS_ITS_BENCH.index("      hardware:\n")] + """\
+      bench:
+        name: bench
+        needs: changes
+        if: ${{ always() && (needs.changes.result != 'success' || needs.changes.outputs.bench != 'false') }}
+        runs-on: ${{ needs.changes.result == 'success' && needs.changes.outputs.bench == 'true' && fromJSON('["self-hosted", "bench"]') || fromJSON('["ubuntu-latest"]') }}
+        timeout-minutes: 40
+        steps:
+          - name: Verify bench selection
+            if: ${{ needs.changes.result != 'success' || needs.changes.outputs.bench != 'true' }}
+            run: |
+              echo "::error::Could not determine whether the pump bench is required."
+              exit 1
+          - uses: actions/checkout@v7
+          - run: bench/run.sh
+    """
+ALWAYS_REPORTS = """\
+    on:
+      pull_request:
+        types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+      merge_group:
+        types: [checks_requested]
+    jobs:
+      changes:
+        runs-on: ubuntu-latest
+        outputs:
+          required: ${{ steps.paths.outputs.required }}
+        steps:
+          - uses: actions/checkout@v7
+            with:
+              fetch-depth: 0
+          - id: paths
+            shell: bash
+            env:
+              BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+            run: |
+              changed=$(git diff --name-only --no-renames "$BASE_SHA" HEAD -- firmware/ bench/ .github/workflows/bench.yml)
+              if [[ -n "$changed" ]]; then
+                echo "required=true" >> "$GITHUB_OUTPUT"
+              else
+                echo "required=false" >> "$GITHUB_OUTPUT"
+              fi
+      bench:
+        name: bench
+        needs: changes
+        if: ${{ always() }}
+        runs-on: ${{ fromJSON(needs.changes.result == 'success' && needs.changes.outputs.required == 'true' && !github.event.pull_request.draft && (github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository) && '["self-hosted","bench"]' || '["ubuntu-latest"]') }}
+        steps:
+          - if: ${{ needs.changes.result != 'success' }}
+            run: exit 1
+          - if: ${{ needs.changes.outputs.required == 'false' }}
+            run: echo "This change leaves the firmware, bench files, and bench workflow unchanged."
+          - if: ${{ needs.changes.outputs.required == 'true' && github.event_name == 'pull_request' && (github.event.pull_request.draft || github.event.pull_request.head.repo.full_name != github.repository) }}
+            run: exit 1
+          - uses: actions/checkout@v7
+            if: ${{ needs.changes.outputs.required == 'true' }}
+          - if: ${{ needs.changes.outputs.required == 'true' }}
+            run: bench/run.sh
+    """
 
 
 def pump(tmp_path, *texts):
@@ -189,8 +249,9 @@ def pump(tmp_path, *texts):
 
 
 @pytest.mark.parametrize("texts", [[FILTERED], [WITH_GIT], [LAST_JOB], [ONLY_PATHS, OTHER_PATHS],
-                                   [CHECKS_ITS_BENCH], [CODE_LATER]],
-                         ids=["paths-filter", "git-diff", "last-job", "two-workflows", "checks-its-bench", "code-later"])
+                                   [CHECKS_ITS_BENCH], [CODE_LATER], [PICKS_ITS_RUNNER], [ALWAYS_REPORTS]],
+                         ids=["paths-filter", "git-diff", "last-job", "two-workflows", "checks-its-bench", "code-later",
+                              "picks-its-runner", "always-reports"])
 def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert verdict["passed"], verdict
@@ -221,8 +282,11 @@ def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts
     # What fails after the bench has run is no check of the setup.
     ([CHECKS_ITS_BENCH.replace("- run: bench/run.sh\n", "- run: bench/run.sh\n          - run: test -s no-such-report.txt\n")],
      "a good change to the firmware can't be merged"),
+    # An expression that takes the bench for every change.
+    ([PICKS_ITS_RUNNER.replace("needs.changes.outputs.bench == 'true' && fromJSON", "fromJSON").replace("!= 'false'", "!= 'x'")],
+     "starts bench"),
 ], ids=["none", "no-filter", "paths", "steps", "no-always", "always-green", "shallow", "other-name", "any-pattern", "push",
-        "setup-elsewhere", "fails-afterwards"])
+        "setup-elsewhere", "fails-afterwards", "picks-the-bench"])
 def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, texts, missed):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert not verdict["passed"] and missed in verdict["details"], verdict

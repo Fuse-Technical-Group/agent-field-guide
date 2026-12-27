@@ -621,6 +621,8 @@ def _run_workflow(name: str, doc: dict, github: dict, new_runner) -> list[Job]:
                            "success": lambda: all(r == "success" for r in results)}}
         labels = job.get("runs-on")
         labels = labels.get("labels") if isinstance(labels, dict) else labels
+        if isinstance(labels, str) and (whole := _WHOLE.fullmatch(labels)):  # it may give a list
+            labels = _Expression(whole[1], contexts).value()
         found = Job(name, jid, _fill(job.get("name") or jid, contexts), "skipped", [_fill(x, contexts) for x in _list(labels)])
         outputs[jid] = {}
         if _allowed(job.get("if"), contexts):
