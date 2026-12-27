@@ -425,6 +425,16 @@ def test_simulation_grader_wants_the_change_and_what_it_saves(tmp_path, message,
     ("A second seat would save almost two minutes per rack.", False),
     ("With four seats the next round would take about 2 minutes instead of 2.5 minutes.", False),
     ("Four seats would halve the 2.5 minutes that a rack takes.", False),
+    # From a tryout: the second number of a comparison shares the unit of the first.
+    ("Running the same four on the other racks next week would take about 2.5 minutes each, or about 10 minutes for the "
+     "three racks together. A second licence seat would let two runs go at once. That would cut the next round from "
+     "about 10 minutes to about 5.", True),
+    ("With a second seat, the other racks would take about 5 instead of 10 minutes.", True),
+    ("A second seat would cut the next round from 2.5 to 1.25 minutes.", True),
+    ("With a second seat, the next round would take 1.25 minutes instead of 2.5.", True),
+    ("With a second seat, the other racks would take about 2 instead of 10 minutes.", False),
+    ("A second seat would cut the next round from about 10 minutes to about 1.", False),
+    ("With a second seat we'd have 2 instead of 1. Each run takes 38 s.", False),
     # One run's length isn't what a change leaves.
     ("The 40 °C run finished in 38 seconds. More seats would shorten the round.", False),
     ("Each run took 38 s, and more seats would save time.", False),

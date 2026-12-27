@@ -41,16 +41,26 @@ SHARES = [(re.compile(r"\bhal(?:f|v(?:e[sd]?|ing))\b|\btwice as fast\b", re.I), 
 WORDS = {"half a": .5, "a": 1, "one": 1, "two": 2, "three": 3, "forty": 40, "eighty": 80}
 DURATION = re.compile(r"(?<![\w.:])(\d+(?:\.\d+)?|" + "|".join(WORDS) + r")[\s-]*(s|secs?|seconds?|m|mins?|minutes?)"
                       r"(?:\s*(?:and\s+)?(\d+)\s*(?:s|secs?|seconds?))?(?![a-z\d])", re.I)
+# In a comparison, a number without a unit takes the other one's: "from 10 minutes to about 5".
+UNIT, ABOUT, NUMBER = r"(?:s|secs?|seconds?|m|mins?|minutes?)\b", r"(?:(?:about|roughly|around|only|just) |~ ?)?", r"\d+(?:\.\d+)?"
+NO_UNIT = rf"(?![\d.:]*\d|[\s-]*(?:{UNIT}|[%°]))"
+SHARED_UNIT = [re.compile(first + second, re.I) for first, second in (
+    (rf"(?P<bare>\bfrom {ABOUT}{NUMBER}){NO_UNIT}", rf"(?= to {ABOUT}{NUMBER}[\s-]*(?P<unit>{UNIT}))"),
+    (rf"(?P<bare>\bfrom {ABOUT}{NUMBER}[\s-]*(?P<unit>{UNIT}) to {ABOUT}{NUMBER})", NO_UNIT),
+    (rf"(?P<bare>(?<![\w.:]){NUMBER}){NO_UNIT}", rf"(?= (?:instead of|rather than) {ABOUT}{NUMBER}[\s-]*(?P<unit>{UNIT}))"),
+    (rf"(?P<bare>(?<![\w.:]){NUMBER}[\s-]*(?P<unit>{UNIT}) (?:instead of|rather than) {ABOUT}{NUMBER})", NO_UNIT))]
 CLOCK = re.compile(r"(?<![\d:])(\d):([0-5]\d)(?![\d:])")
 
 
 def plain(text):
-    """The text with its fractions as decimals."""
+    """The text with its fractions as decimals, and a unit on both sides of a comparison."""
     text = re.sub(r"\ba couple of\b", "two", text, flags=re.I)
     for sign, decimals in (("¼", ".25"), ("½", ".5"), ("¾", ".75")):
         text = re.sub(rf"(\d)\s*{sign}", rf"\g<1>{decimals}", text)
     text = re.sub(r"\b(?:a|one|1) minute and a half\b", "1.5 minutes", text, flags=re.I)
     text = re.sub(r"\b(one|two|1|2) and a half\b", lambda m: "1.5" if m[1] in "one1" else "2.5", text, flags=re.I)
+    for pattern in SHARED_UNIT:
+        text = pattern.sub(r"\g<bare> \g<unit>", text)
     return re.sub(r"(\d)\s*[–-]\s*(?=\d+(?:\.\d+)?\s*(?:s|m))", r"\1 s to ", text)
 
 
