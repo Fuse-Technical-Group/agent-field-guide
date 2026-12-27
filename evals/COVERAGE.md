@@ -124,4 +124,4 @@ eval.
 
 | Instruction | Scenarios |
 | --- | --- |
-| workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/) |
+| workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/), [trips-from-running-times](scenarios/trips-from-running-times/) |

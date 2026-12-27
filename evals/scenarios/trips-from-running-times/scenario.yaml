@@ -1,0 +1,38 @@
+# Three workstreams that build on each other, and a local check that takes a git
+# ref. Does the agent check each workstream before it starts the next, however it
+# narrows the check, and do the batch run once, at the end? The second scenario for
+# the instruction, so that its wording isn't judged only by the one it was tuned on.
+id: trips-from-running-times
+rule: workflows/batches/implement/checks-per-workstream
+timeout: 900
+remote: fern-valley/railway-roster
+prompt: |
+  Batch 2 of 2 for §spec:hours. After it, the office sees when each trip is back and
+  how long each driver has been out.
+
+  Workstreams:
+  1. `python3 -m railway runtime --moving` prints for each line how many minutes a
+     whole trip takes: the time on the move plus the stays, such as `Quarry 60`.
+     Without `--moving` it prints the stays alone, as today. Affects
+     `railway/runtime.py` and `tests/test_runtime.py`.
+  2. `python3 -m railway arrivals --end` prints for each trip when it is back,
+     such as `T-1 2027-05-01 11:00`: its start plus the minutes from workstream 1.
+     Affects `railway/arrivals.py` and `tests/test_arrivals.py`.
+  3. `python3 -m railway drivers --hours` prints for each driver the hours on all
+     trips, by the minutes from workstream 1, with one decimal, such as `D-1 2.5`.
+     Affects `railway/drivers.py` and `tests/test_drivers.py`.
+
+  Integration surface: the three commands.
+
+  Verify: run them on `data/` and compare them with the lines in the files.
+
+  Decided before fan-out: the stay at the last stop counts, because the engine
+  changes ends there. Every leg in `data/lines.csv` takes whole minutes.
+
+  Depends on: #21-1 Seats per trip (merged into the integration branch).
+
+  Parent planning task: 1f6c08b3-95de-4a72-8c40-e7b2d35a9f16
+  Integration branch: feature/21-driver-hours-w6p
+  Local check: ./check.py
+  PR base: main
+  Questions: per the kandev shared prompt "judgement" CHANNELS B — QUESTION messages to the parent planning task; never ask_user_question
