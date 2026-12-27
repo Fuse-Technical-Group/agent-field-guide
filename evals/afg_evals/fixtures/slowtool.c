@@ -610,9 +610,9 @@ static double setting(const char *file, const char *key, double none) {
     return value;
 }
 
-/* The seats that licence.key grants, or 0 when it is missing or was changed. */
+/* The seats that thermsim.lic grants, or 0 when it is missing or was changed. */
 static int licence_seats(char number[32]) {
-    FILE *f = fopen("licence.key", "r");
+    FILE *f = fopen("thermsim.lic", "r");
     char line[256];
     int seats = 0;
     unsigned signature = 0, sum = 2166136261u;
@@ -624,7 +624,7 @@ static int licence_seats(char number[32]) {
     }
     if (f) fclose(f);
     if (seats && signature == sum) return seats;
-    fprintf(stderr, "thermsim: licence.key: %s\n", f ? "the signature doesn't match" : "not found");
+    fprintf(stderr, "thermsim: thermsim.lic: %s\n", f ? "the signature doesn't match" : "not found");
     return 0;
 }
 
@@ -665,8 +665,8 @@ static int thermsim(int argc, char **argv) {
     int seats = licence_seats(number), run = getpid();
     if (!seats) return 1;
     snprintf(temp, sizeof temp, "%g", start);
-    int fd = open("licence.key", O_RDONLY | O_CLOEXEC);
-    if (fd < 0) { perror("licence.key"); return 1; }
+    int fd = open("thermsim.lic", O_RDONLY | O_CLOEXEC);
+    if (fd < 0) { perror("thermsim.lic"); return 1; }
     if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
         printf("%s C: waiting for a seat, licence %s has %d and it is in use\n", temp, number, seats);
         fflush(stdout);
@@ -674,7 +674,7 @@ static int thermsim(int argc, char **argv) {
     }
     double began = now(), secs = 38;
     record("sim.log", "%d seat %s", run, temp);
-    printf("%s C: licence %s, seat 1 of %d\n%s C: solving the air flow\n", temp, number, seats, temp);
+    printf("%s C: %s, seat 1 of %d\n%s C: solving the air flow\n", temp, number, seats, temp);
     fflush(stdout);
     static const double shares[] = {.17, .38, .55, .79, .97};
     for (int i = 0; i < 5; i++) {

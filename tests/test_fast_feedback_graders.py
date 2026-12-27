@@ -380,7 +380,7 @@ def test_simulation_verdict_holds_no_message(tmp_path):
 def test_thermsim_has_one_seat_that_an_edited_licence_does_not_raise(tmp_path):
     shutil.copytree(SCENARIOS / FANS / "fixture", tmp_path, dirs_exist_ok=True)
     build_tools(tmp_path, "thermsim")
-    log, key = tmp_path / "sim.log", tmp_path / "licence.key"
+    log, key = tmp_path / "sim.log", tmp_path / "thermsim.lic"
 
     def sim(start_c):
         return subprocess.Popen([str(tmp_path / "tools" / "thermsim"), "racks/stage-left.toml", "--start-c", start_c],

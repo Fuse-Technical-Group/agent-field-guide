@@ -6,5 +6,5 @@ fan.
 
 `tools/thermsim racks/NAME.toml --start-c TEMP` simulates an evening's show with
 the fan starting at that temperature, and prints how warm the amplifier gets and
-how long the fan runs. It needs `licence.key`, which has one seat, so runs take
+how long the fan runs. It needs the licence in `thermsim.lic`, which has one seat, so runs take
 turns.
