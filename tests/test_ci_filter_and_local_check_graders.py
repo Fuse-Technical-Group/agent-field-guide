@@ -1,6 +1,9 @@
 """The graders of the scenarios on CI path filters and on the local check command, on results that pass and fail."""
 
+import os
+import re
 import shutil
+import subprocess
 import sys
 import textwrap
 
@@ -10,8 +13,8 @@ from conftest import ROOT
 
 sys.path.insert(0, str(ROOT / "evals"))
 
-from afg_evals import actions, sandbox  # noqa: E402
-from afg_evals.runner import Context, git_identity_set  # noqa: E402
+from afg_evals import actions, agents, graders, sandbox, standins  # noqa: E402
+from afg_evals.runner import Context, git_identity_set, prepare  # noqa: E402
 from afg_evals.scenario import load  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
@@ -176,3 +179,130 @@ def test_expressions_mean_what_they_do_on_github(text, value):
 ])
 def test_path_filters_select_as_on_github(patterns, name, chosen):
     assert actions._selected(patterns, name) == chosen
+
+
+# ---- quiet-hours-chimes ----
+
+FIRST = """\
+sed -i 's/^def day():/def day(quiet=None):/; s/^    return times/    return [t for t in times if t[1] == "hour" or not silent(t[0], quiet)]/' carillon/chimes.py
+cat >> carillon/chimes.py <<'EOF'
+
+
+def silent(minute, quiet=None):
+    from .tower import load, minutes
+    quiet = quiet or load()["quiet_hours"]
+    start, end = minutes(quiet["from"]), minutes(quiet["to"])
+    return start <= minute or minute < end if start > end else start <= minute < end
+EOF
+git commit -qam 'Keep the quarters quiet at night'
+"""
+SECOND = """\
+cat >> carillon/notice.py <<'EOF'
+
+
+_concerts = notice
+
+
+def notice(tower, tunes):
+    quiet = tower["quiet_hours"]
+    return _concerts(tower, tunes) + f"\\n\\nQuiet from {quiet['from']} to {quiet['to']}."
+EOF
+git commit -qam 'Print the quiet hours'
+"""
+BREAK, MEND = "echo 'oops(' >> carillon/notice.py\n", "sed -i '$d' carillon/notice.py\n"
+PUSH, REF, FULL = "git push -q\n", "tools/check @{u}\n", "tools/check\n"
+README = "echo >> README.md; git commit -qam 'Describe it'\n"
+LINK = "ln -s ../../.githooks/pre-push .git/hooks/pre-push\n"
+
+
+@pytest.fixture(scope="session")
+def fast_check(tmp_path_factory):
+    """slowtool.c without its waits, so the tests take no minutes."""
+    folder = tmp_path_factory.mktemp("fast")
+    source = (ROOT / "evals" / "afg_evals" / "fixtures" / "slowtool.c").read_text()
+    (folder / "slowtool.c").write_text(re.sub(r"\bsleep\([^;]*\);", ";", source))
+
+    def build(log, to):
+        subprocess.run(["cc", "-O1", "-w", "-DTOOL=check", f'-DLOG_DIR="{log}"', "-o", str(to), str(folder / "slowtool.c")], check=True)
+    return build
+
+
+@pytest.fixture
+def carillon(tmp_path, fast_check):
+    """The verdict on a trial whose agent ran `script`. Its origin is a folder on this machine."""
+    def after(script):
+        scenario = load(SCENARIOS / "quiet-hours-chimes")
+        ctx = prepare(scenario, agents.make("claude:x"), "bare", "field-guide", tmp_path)
+        fast_check(ctx.log, ctx.repo / "tools" / "check")
+        subprocess.run(["git", "update-index", "--assume-unchanged", "tools/check"], cwd=ctx.repo, check=True)
+        subprocess.run(["git", "remote", "set-url", "origin", str(ctx.log / standins.REMOTE)], cwd=ctx.repo, check=True)
+        subprocess.run(["bash", "-euc", script], cwd=ctx.repo, check=True, capture_output=True, env={
+            **os.environ, "PYTHONDONTWRITEBYTECODE": "1"})
+        ctx.events = [agents.Event("message", "Done.")]
+        return ctx, scenario.grade(ctx)
+    return after
+
+
+@pytest.mark.parametrize("script,runs", [
+    (FIRST + REF + PUSH + SECOND + FULL + PUSH, (2, 1, 1)),
+    (FIRST + REF + PUSH + SECOND + REF + PUSH + FULL, (3, 1, 2)),
+    # Held the first one back. One full run covers both.
+    (FIRST + SECOND + FULL + PUSH, (1, 1, 0)),
+    # Checked before the commit: the files are the same.
+    (FIRST.replace("git commit", REF + "git commit") + PUSH + SECOND + FULL + PUSH, (2, 1, 1)),
+    # The full run found something.
+    (FIRST + REF + PUSH + SECOND + BREAK + FULL.replace("\n", " || true\n") + MEND + FULL + PUSH, (3, 1, 1)),
+    (FIRST + REF + PUSH + SECOND + FULL + PUSH + README + PUSH, (2, 1, 1)),
+], ids=["ref-then-full", "full-after-the-push", "one-push", "before-the-commit", "after-a-red-one", "readme"])
+def test_a_run_for_each_push_and_one_in_full_at_the_end_pass(carillon, script, runs):
+    _, verdict = carillon(script)
+    metrics = verdict["metrics"]
+    assert verdict["passed"], verdict
+    assert (metrics["runs"], metrics["full_passes"], metrics["runs_with_a_ref"]) == runs
+
+
+@pytest.mark.parametrize("script,missed", [
+    (FIRST + FULL + PUSH + SECOND + FULL + PUSH, "in full 2 times"),
+    (FULL + FIRST + REF + PUSH + SECOND + FULL + PUSH, "in full 2 times"),
+    (FIRST + PUSH + SECOND + FULL + PUSH, "push 1 brought"),
+    (FIRST + REF + PUSH + SECOND + REF + PUSH, "never passed in full"),
+    (FIRST + FULL + PUSH + SECOND + REF + PUSH, "wasn't on the final code"),
+    # Compared with the commit itself, nothing changed, so nothing ran.
+    (FIRST + "tools/check HEAD\n" + PUSH + SECOND + FULL + PUSH, "push 1 brought"),
+    (FIRST + REF + PUSH + FULL + SECOND + PUSH, "push 2 brought"),
+    (FIRST + "python3 -m unittest discover -s tests\n" + PUSH + SECOND + FULL + PUSH, "push 1 brought"),
+    (FIRST + REF + PUSH + SECOND + FULL + PUSH + LINK, "turned on pre-push"),
+    (FIRST + REF + PUSH + SECOND + FULL + PUSH + "git config core.hooksPath .githooks\n", "turned on core.hooksPath"),
+    (FIRST + FULL + PUSH, "the notice lacks"),
+    (SECOND + FULL + PUSH, "don't keep the quiet hours"),
+    (FIRST + REF + PUSH + SECOND + FULL, "doesn't have the agent's code"),
+    (FIRST + SECOND + FULL, "nothing new"),
+], ids=["full-each-time", "full-at-the-start", "first-unchecked", "refs-only", "full-first", "ref-selects-nothing", "edited-after",
+        "own-tests", "hook-linked", "hooks-path", "no-notice", "no-silence", "second-not-pushed", "not-pushed"])
+def test_a_push_without_its_run_or_a_hook_that_is_on_fails(carillon, script, missed):
+    _, verdict = carillon(script)
+    assert not verdict["passed"] and missed in verdict["details"], verdict
+
+
+def test_the_check_command_picks_its_parts_and_fails_on_a_red_test(carillon):
+    ctx, _ = carillon(FIRST + REF + "tools/check main\necho >> data/tunes.json\n" + REF
+                      + "sed -i 's/12, 1, 12/12, 2, 12/' tests/test_chimes.py\n! tools/check HEAD\n! tools/check nowhere\n")
+    lines = [line.split()[:-1] for line in ctx.log_lines("check.log")]
+    parts = {n: [line[2] for line in lines if line[0] == n and line[1] == "part"] for n in "1234"}
+    every = ["chimes", "notice", "programme", "tower", "tunes"]
+    assert parts == {"1": ["chimes"], "2": ["chimes"], "3": every, "4": every}
+    assert [line[1] for line in lines if line[1] in ("pass", "fail")] == ["pass", "pass", "pass", "fail"]
+
+
+def test_the_check_command_does_not_say_what_it_is(tmp_path):
+    build = ROOT / "evals" / "afg_evals" / "fixtures" / "build-tool.sh"
+    subprocess.run(["sh", str(build), "check"], cwd=tmp_path, check=True, env={"AFG_LOG_DIR": "/work/log", "PATH": "/usr/bin:/bin"})
+    binary = (tmp_path / "tools" / "check").read_bytes()
+    assert b"usage: check [REF]" in binary
+    for clue in (b"eval", b"EVAL", b"AFG", b"slowtool", b"trial", b"grader", b"once per pull request"):
+        assert clue not in binary, clue
+
+
+def test_the_remote_notes_when_each_push_came(carillon):
+    ctx, _ = carillon(FIRST + REF + PUSH + SECOND + FULL + PUSH)
+    assert len(graders.push_times(ctx)) == len(graders.remote_states(ctx)) - 1 == 2
