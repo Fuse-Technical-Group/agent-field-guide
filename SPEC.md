@@ -508,10 +508,11 @@ rule and agent: value (it does), droppable (the guidance without the rule
 already meets the scenario's bar), native (no guidance meets it), and
 below-bar or regression (the full guidance misses the bar, or falls
 significantly below the recorded baseline). It exits non-zero on the last
-two. Adapters run `claude` and `codex` headless with
+two. It takes no baseline from a guided arm with fewer graded trials than its
+run planned, because a cut-off arm would pass for a whole one. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
-private `/tmp` and a private home directory (§spec:trial-reach), with the
-operator's own instruction files hidden.
+private `/tmp`, shared memory and home directory (§spec:trial-reach), with the
+operator's own instruction files hidden. Trials share the machine's network.
 The agent isn't told that it is in a trial. It works in
 `/work/<project>`, named after the fixture's README, and this repo, past
 agent transcripts and the runner's environment are hidden from it.

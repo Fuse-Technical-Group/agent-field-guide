@@ -300,7 +300,8 @@ Create `evals/scenarios/<id>/` with:
   `sandbox: {hide_kvm: true}`, `commands` and `remote` (see "Stand-in
   commands and a remote"), and `step` (see "Board steps").
 - `fixture/`: the repo the agent starts in. The harness commits it with
-  your configured git identity.
+  your configured git identity. Trials share this machine's network, so a
+  fixture's server takes a free port and prints its address.
 - `home/` (optional): files the agent finds in its home directory, such as
   `home/Downloads/report.pdf`. Leave out `.claude`, `.codex` and the tools'
   folders (`TOOLS` in `afg_evals/sandbox.py`): the shared ones cover them.
