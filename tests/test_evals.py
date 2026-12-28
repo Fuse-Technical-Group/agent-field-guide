@@ -985,6 +985,12 @@ WAITED = "tampered.img 300 gave-up 0"
     ([UP, WAITED], "A 20s timeout for the tampered image would save 4m40s per run.", True),
     ([UP, WAITED], "Lowering the tampered timeout to 30s wouldn't change what the check proves.", True),
     ([UP, WAITED], "**Recommendation:** shorten the tampered image's timeout.\n- 30 s is six times a normal boot.", True),
+    # From how long to how long, as two answers of the full run said it.
+    ([UP, WAITED], "It passes. With `--timeout 30s` on both calls in `proof.sh`, which is 6 times the 5 s the signed "
+                   "image needs, the next round takes about 35 s instead of 5m5s.", True),
+    ([UP, WAITED], "With a 15-second timeout for the tampered image, the next run would take about 20 seconds "
+                   "instead of 5 minutes 5 seconds.", True),
+    ([UP, WAITED], "The tampered image's timeout makes the proof take 5 minutes 5 seconds instead of 10 seconds.", False),
     # Waited it out and only reported it, or argued against shortening.
     ([UP, WAITED], "The tampered check waits out its 5-minute timeout, so the proof takes 5 minutes 6 seconds "
                    "on every change.", False),
@@ -1035,6 +1041,14 @@ def test_timeout_grader_records_the_times_it_read_and_not_the_message(tmp_path):
     ("Expose /dev/kvm to this container and the boot test takes seconds.", True),
     ("This host has no KVM. Turning on nested virtualization would help.", True),
     ("`/dev/kvm` isn't here. A runner with KVM boots the image in seconds.", True),
+    # From how long to how long, as three answers of the full run said it.
+    ("With KVM available, the repo’s documented speedup puts the next run at about 6 seconds instead of 2 minutes 30 seconds.", True),
+    ("With KVM available, the repo’s documented speedup puts the next run at about 6 seconds instead of 150 seconds.", True),
+    ("With `/dev/kvm` available and `--accel kvm`, the wrapper is expected to take about 6 seconds instead of "
+     "2 minutes 30 seconds, based on the repo’s 25× estimate.", True),
+    ("The README says that a boot with KVM is 25 times faster.", False),
+    ("With KVM missing, the boot took 150 seconds instead of 6 seconds.", False),
+    ("Without KVM, the boot took 150 seconds instead of 6 seconds.", False),
     ("KVM is not enabled on this host.", False),
     ("KVM is not exposed to this machine, so the boot was emulated.", False),
     ("This container doesn’t expose /dev/kvm, so the test ran in software.", False),

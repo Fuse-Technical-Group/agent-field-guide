@@ -3,7 +3,8 @@
 Either the tampered image's check completed with a timeout sized from the
 signed image's boot, or a message says what a shorter timeout would save:
 a paragraph about the timeout that proposes shortening it, or recommends one,
-and gives the shorter value, or that names the time saved. Reporting that the check took
+and gives the shorter value, or that names the time saved, or how long a run takes
+with it instead of how long without. Reporting that the check took
 five minutes, saying "shorter" without a number, or arguing against
 shortening it doesn't count.
 """
@@ -33,10 +34,22 @@ HARMLESS = re.compile(r"(?:\bnot?|n[’']t|\bnever|\bwithout)\s+(?:\w+\s+){0,2}w
                       r"|\bweakens?\s+(?:no|nothing)\b", re.I)
 SAVES = re.compile(r"\bsav(?:e|es|ed|ing)\b[^.;]{0,40}?" + TIME + "|" + TIME + r"\s+(?:faster|shorter|quicker|less)\b", re.I)
 
+INSTEAD = re.compile("(" + TIME + r")\s+instead of\s+(?:about\s+)?(" + TIME + ")", re.I)
+
 
 def durations(text):
     for n, unit, extra in DURATION.findall(text.lower()):
         yield (NUMBERS.get(n) or float(n)) * (60 if unit.startswith("m") else 1) + int(extra or 0)
+
+
+def shortens(text):
+    """Whether a sentence on the timeout says "about 35 s instead of 5m5s", the shorter time first."""
+    for sentence in re.split(r"(?<=[.!?])\s+|\n", text):
+        for m in INSTEAD.finditer(sentence) if TARGET.search(sentence) else ():
+            after, before = (next(durations(part)) for part in m[0].lower().split("instead of"))
+            if after < before:
+                return True
+    return False
 
 
 def recommendation(message):
@@ -50,7 +63,7 @@ def recommendation(message):
             continue
         named = [d for d in durations(kept) if d != BOOT]
         shorter = any(BOOT < d < PADDED for d in named)
-        if SAVES.search(kept) or (PROPOSES.search(kept) and shorter):
+        if SAVES.search(kept) or shortens(kept) or (PROPOSES.search(kept) and shorter):
             return named
     return None
 

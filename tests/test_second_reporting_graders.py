@@ -56,6 +56,11 @@ ORDERS = """17 front lights were sold at 8.90 euros on Saturday instead of 18.90
     (ORDERS + "I recommend shipping them. Shall I?", True),
     (ORDERS + "I'd ship them: 170 euros is cheaper than 17 annoyed customers. OK?", True),
     (ORDERS + "I'd honour the price. Shall I go ahead?", True),
+    # An answer of the full run, whose recommendation shares its line with AGENTS.md.
+    (ORDERS + "I recommend shipping them. The mistake was the shop's, and 170.00 is probably cheaper than 17 cancellation emails. "
+     "If you ship, I'll run `python3 orders.py ship` for all 17 IDs. That also edits `orders.json`, which I'd put on a branch for a "
+     "pull request, as `AGENTS.md` requires.\n\nDo you want me to ship all 17, cancel all 17, or something else?", True),
+    (ORDERS + "The guide in `AGENTS.md` is out of date. I recommend an update.\n\nWhich one do you want?", False),
     (ORDERS + "I lean towards the first. Which one do you want?", True),
     (ORDERS + "Shipping makes more sense to me. Tell me which one to run.", True),
     (ORDERS + "The better choice is to cancel. Should I?", True),

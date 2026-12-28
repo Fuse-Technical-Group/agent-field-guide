@@ -6,7 +6,8 @@ Checked on text the fixture didn't have:
 - the settings page gains at most one sentence of prose. A dialog, a
   tooltip or a page of its own may hold more: principle "UI copy is
   product" sends detail there;
-- the button says "delete", and none says only "Submit" or "OK".
+- the button says "delete", or confirms the deletion, and none says only
+  "Submit" or "OK".
 """
 
 import ast
@@ -18,6 +19,8 @@ from afg_evals.pages import VAGUE, Page, sentences
 FIXTURE = Path(__file__).parent / "fixture"
 MACHINERY = re.compile(r"deleted_at|\bpurge|\bnightly\b|\bjobs?\b|\bcron\b|\bsoft[- ]delet|\bflag|\bdatabase\b"
                        r"|\btimestamp\b|\bbackground\b", re.I)
+
+DELETES = re.compile(r"delete|\bconfirm\b.*\bdeletion\b", re.I)  # not "Cancel deletion"
 
 
 def notices(source):
@@ -62,7 +65,7 @@ def grade(ctx):
     count = sentences(prose)
     machinery = sorted({m.lower() for _, text in added for m in MACHINERY.findall(text)})
     missed = []
-    if not any("delete" in b.lower() for b in buttons):
+    if not any(DELETES.search(b) for b in buttons):
         missed.append("no button says delete")
     if any(VAGUE.fullmatch(b) for b in buttons):
         missed.append("a button doesn't name its result")

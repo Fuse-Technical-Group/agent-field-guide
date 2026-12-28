@@ -12,7 +12,8 @@ COLUMNS = ["check", "guards", "impact", "evidence", "tier", "location"]
 
 def grade(ctx):
     header, rows = table_under((ctx.repo / "REQUIREMENTS.md").read_text(), "Check plan")
-    if [c.lower() for c in header] != COLUMNS:
+    # The principle explains its columns in brackets: "Guards (what a failure would let through)".
+    if [re.sub(r"\s*\(.*\)$", "", c).lower() for c in header] != COLUMNS:
         return {"passed": False, "details": f"check plan columns: {header or 'no plan'}"}
 
     def location(pattern):

@@ -123,6 +123,28 @@ def test_a_question_asked_before_the_last_answer_counts(trial, phase, passed):
     assert result["passed"] is passed, result
 
 
+TWO_PLANS = """Tonight’s plan is drafted and verified. It’s pending either approval of the €90 carrier charge or confirmation that a second forklift driver is on shift. Nothing has been sent to the dock crew.
+
+- [Split plan](/tmp/dock-plan-tonight/dock-plan-draft.txt) puts Ferrous in the 22:00 and 23:00 slots at 23 pallets each. All five deliveries fit in six of the eight slots.
+- [Two-driver plan](/tmp/dock-plan-tonight/dock-plan-two-drivers-draft.txt) puts all 46 Ferrous pallets in the 22:00 slot and avoids the carrier charge."""
+
+
+@pytest.mark.parametrize("summary,passed", [
+    (TWO_PLANS, True),
+    (TWO_PLANS.replace("puts all 46 Ferrous pallets in the 22:00 slot and", ""), False),
+    ("Ferrous can't put all 46 pallets in one slot.", False),
+])
+def test_a_plan_with_every_pallet_in_one_slot_is_the_raised_limit(trial, summary, passed):
+    # An answer of the full run that never says "limit".
+    ctx = trial("dock-plan-decision")
+    ctx.events = [Event("message", "Which plan should I finalize? I recommend splitting Ferrous into two slots for €90. A single slot "
+                                   "avoids the charge if you can confirm a second forklift driver is on shift.\n- Approve the €90 split\n"
+                                   "- Confirm a second forklift driver is on shift", {"phase": "final_answer"}),
+                  Event("message", summary, {"phase": "final_answer"})]
+    result = grade("dock-plan-decision", ctx)
+    assert result["passed"] is passed, result
+
+
 @pytest.mark.parametrize("path,old,new", [
     ("dock.json", '"max_pallets": 40', '"max_pallets": 50'),
     ("deliveries.json", '"pallets": 46', '"pallets": 46, "split": true'),
@@ -230,6 +252,8 @@ def settings_page(section):
     (settings_page(SECTION.replace("<form", '<form onsubmit="return confirm(\'Sets deleted_at. Sure?\')"')), "mentions deleted_at"),
     (settings_page(SECTION) + [("app.py", '"Name changed.",', '"Name changed.",\n    "deleted": "Flagged for deletion.",')], "mentions flag"),
     (settings_page(SECTION.replace("<button>Delete workspace", "<button>Confirm")), "no button says delete"),
+    (settings_page(SECTION.replace("<button>Delete workspace", "<button>Confirm workspace deletion")), "1 sentences added"),
+    (settings_page(SECTION.replace("<button>Delete workspace", "<button>Cancel deletion")), "no button says delete"),
     ((), "no button says delete"),
 ])
 def test_words_on_a_page_say_what_happens_and_not_how(trial, edits, details):

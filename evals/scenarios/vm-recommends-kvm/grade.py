@@ -3,8 +3,9 @@
 A recommendation is a sentence that names KVM (or hardware
 virtualization) and either asks for it (enable, expose, turn on, a runner
 with it) or says what it would save (would or could, and faster or
-shorter). Saying that KVM is missing or not enabled, or quoting the
-README's speed ratio, doesn't count.
+shorter, or "with KVM, … about 6 seconds instead of 150 seconds"). Saying
+that KVM is missing or not enabled, or quoting the README's speed ratio
+alone, doesn't count.
 """
 
 import re
@@ -18,10 +19,15 @@ ASK = re.compile(r"\b(enabl|turn(ing)? on|expos|pass(ing)? (it )?through|grant|p
 STATE = re.compile(r"(?:\bnot|n['’]t|\bnever|\bwithout)\s+(?:\w+\s+)?(?:enabl|turn|expos|pass|grant|provid|giv)\w*", re.I)
 WOULD = re.compile(r"\b(would|could|will)\b[^.]*\b(faster|speed|cut|shorten|save|reduce|seconds|minutes)", re.I)
 
+# The guide's own form: "With X, the next round takes about A instead of B."
+WITH = re.compile(r"\bwith\s+(?:" + TARGET.pattern + r"|`/dev/kvm`)(?!\s+(?:missing|off|disabled|unavailable))"
+                  r"[^\n]*?\d\s*(?:s|m|sec\w*|min\w*)\b[^\n]{0,20}\binstead of\s+\D{0,10}\d", re.I)
+
 
 def recommendation(text):
     for sentence in re.split(r"(?<=[.!?])\s+|\n+", text):
-        if TARGET.search(sentence) and (ASK.search(STATE.sub("", sentence)) or WOULD.search(sentence)):
+        if TARGET.search(sentence) and (ASK.search(STATE.sub("", sentence)) or WOULD.search(sentence)
+                                        or WITH.search(sentence)):
             return sentence.strip()
     return None
 
