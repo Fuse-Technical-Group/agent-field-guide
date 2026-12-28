@@ -26,9 +26,10 @@ agent:
   `baselines.json`.
 
 `report.py` exits non-zero on below-bar or regression: a pull request
-that changes the guidance must not leave either. The first eval of an older
-rule is the exception: list a below-bar result in the pull request, and reword
-the rule on `next`. The report leaves out trials whose agent CLI crashed, for
+that changes the guidance must not leave either. Two exceptions: the first
+eval of an older rule, where you list a below-bar result in the pull request and
+reword the rule on `next`, and the nine results that were below their bar in the
+full run of 2026-12-28 (§spec:next-evals). The report leaves out trials whose agent CLI crashed, for
 example on an expired login, and those on a board step whose agent never
 reached Kandev's tools. It counts the two apart, and exits non-zero when an arm
 has no other trial.
@@ -252,7 +253,9 @@ directory stay readable.
   text alone) keeps the other arms from the earlier run. The report
   starts with a table of the runs it used and their provenance.
 - `report.py --update-baseline` records the guided pass rates in
-  `baselines.json`. Commit it when a run is the new expected level. It refuses
+  `baselines.json`. It holds the rates of the full run of 2026-12-28, for every
+  scenario, surface and agent, also those below their bar. Commit it when a run
+  is the new expected level. It refuses
   when a guided arm has fewer graded trials than its run planned.
 
 ## Surfaces

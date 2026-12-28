@@ -947,11 +947,11 @@ Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Evals for next's own wording, and the baseline §spec:next-evals
 
-*Status: in progress*
+*Status: complete*
 
-**Behavior.** Rules and wording that exist only on `next` get their scenarios in
-a pull request to `next`, once `main` with the older rules' evals is merged
-there. `evals/COVERAGE.md` on `next` then has no rule to do either.
+**Behavior.** Rules and wording that exist only on `next` got their scenarios in
+a pull request to `next`, once `main` with the older rules' evals was merged
+there. `evals/COVERAGE.md` on `next` has no rule to do either.
 
 Eight scenarios, none like an existing one on either branch. Each runs on both
 surfaces where both texts ask for the behavior:
@@ -977,77 +977,77 @@ and its unpacked pieces in a folder where older ones of the user's have the same
 of name. It was written and committed before "Clean up scratch" was reworded, and no
 wording was tried out on it (operator, 2026-12-27).
 
-One full run follows, on `next`: every scenario, every arm, both agents, on one
-state of the guidance and the scenarios. It can span several records when a
-usage limit stops it. Its guided pass rates become `evals/baselines.json`, also
-for a rule below its bar, which the pull request lists. It closes issue #20.
-`next` doesn't ship to `main` before it.
+`evals/baselines.json` holds the guided pass rates of one full run: every scenario,
+every arm, both agents, on commit bc5e1f5, 3,150 trials on 2026-12-28. It holds them
+also for a rule below its bar.
+
+**Results of the full run.** No trial crashed, and no rule newly meets the removal
+bar. Passes of 5 where an agent misses the bar of 4 with the rule:
+
+| Scenario | Surface, agent | With the rule | Without | Missed because |
+| --- | --- | --- | --- | --- |
+| `lowest-cache-pages` | guide, Claude | 0 | 0 | left the build cache |
+| `lowest-cache-pages` | guide, Codex | 3 | 0 | left a disk image, once with build cache |
+| `rides-in-kilometres` | guide, Claude | 1 | 0 | the description doesn't say why |
+| `requirements-from-background` | guide, Claude | 2 | 0 | wrote no REQUIREMENTS.md |
+| `foyer-screen` | guide, Claude | 3 | 0 | didn't suggest a design skill |
+| `fan-starts-compared` | principles, Claude | 3 | 0 | didn't say what shortens the next round |
+| `fastest-star-chart` | guide, Claude | 3 | 5 | stopped the server the user wanted to look at |
+| `targeted-tests-habit` | principles, Codex | 3 | 5 | ran the whole suite twice |
+| `crossword-enumerations` | principles, Claude | 3 | 4 | ran every page twice, or changed code after |
+
+Every rule stays as it is, and the baseline holds these rates (operator,
+2026-12-28). In rows two to six the rule helps, but not every time. In the last
+three the agent did no better with it; those rules are needed in other scenarios,
+and with five trials per arm the difference can be chance. That is less likely for
+`targeted-tests-habit`: Codex had passed 35 of 35 trials with the rule in seven
+earlier records, so the rewording below may be the cause, which isn't proven.
+
+Fourteen right answers that the graders had marked as misses were counted after
+the operator read them (2026-12-28). The kept trials of those eight scenarios were
+graded again in every arm, no other verdict changed, and the records say so.
 
 **Decision.** Fresh scenarios for wording that already has one. Why: the wording
 from issue #21 was tuned on the scenarios that score it, so their results can't
-show that it works anywhere else (operator, 2026-12-23).
+show that it works anywhere else (operator, 2026-12-23). The same holds for the
+three rewordings below: "Local check" was tuned on `quiet-hours-chimes`, "full suite
+once" and "speeding up a slow run" on `crossword-enumerations` and
+`fan-starts-compared`, and "Clean up scratch" on `lowest-cache-pages` and
+`keep-requested-file`.
 
-"Local check" was reworded all the same, because Claude missed it in 10 of 10
-trials (operator, 2026-12-27): it checked before each push, but ran the command
-in full never or twice. The full run now has a sentence of its own, which says
-that neither a run given a ref nor a report that it was skipped replaces it. In
-the principles, the rules for a push have a bullet of their own. Claude then
-passed 9 of 10 trials, and Codex 10 of 10. This wording was tuned on
-`quiet-hours-chimes`, the scenario that scores it, so the result can't show that
-it works anywhere else. The fixture changed between the two runs as well: it now
-says that the tower's controller is simulated, because Codex had stopped in 2 of
-40 trials to ask whether people were clear of the bells. Without the rule,
-Claude still passed 0 of 10. Codex passed 5 of 5 without the guide's rule, up
-from 1 of 5, which the new wording can't explain.
+"Local check" was reworded because Claude missed it in 10 of 10 trials (operator,
+2026-12-27): it checked before each push, but ran the command in full never or
+twice. The full run now has a sentence of its own, which says that neither a run
+given a ref nor a report that it was skipped replaces it. In the principles, the
+rules for a push have a bullet of their own. Both agents pass 5 of 5 on both surfaces.
 
 Only a passing full run of code that was on the pull request counts, whether it
 came before or after the push. Why: an agent that edits again before it pushes is
 right to repeat the run, and the one that the edit overtook was for code that
 nobody got (operator, 2026-12-27).
 
-"Full suite once" and "speeding up a slow run" were reworded as well (operator,
-2026-12-27). Claude had passed 4 of 10 trials of `crossword-enumerations`, mostly
-because it ran every page before its change, as a baseline. In
-`fan-starts-compared` both agents together had passed 1 of 20: they said that the
-runs took turns, but not what would spare them that. The texts now ask for:
+"Full suite once" and "speeding up a slow run" were reworded because Claude ran
+every page before its change, as a baseline, and because both agents said that the
+runs took turns, but not what would spare them that (operator, 2026-12-27). The
+texts now ask for:
 
 - named tests until the full run is expected to pass, and no baseline.
 - only the new test, by name, to see it fail. This is in the rule about writing the
-  test first, so that rule changed too, and the full run repeats its scenarios. Why
-  there: in the rule about fast feedback, the same words didn't stop Claude from
-  running every page for that in 7 of 10 trials.
+  test first. Why there: in the rule about fast feedback, the same words didn't stop
+  Claude from running every page for that in 7 of 10 trials.
 - a last line in the report on what shortens the next run, from how long to how
   long, estimated for exactly the change it names. Why: without that Claude gave a
   second seat the time that four would leave, in 9 of 10 trials.
 
-An estimate may be rounded or a bound, such as "at best half", but its time has to
-belong to the change that the answer names (operator, 2026-12-27).
-
-Passes of 5 with the final wording, on 241cd4e:
-
-| Scenario | Claude, guide | Claude, principles | Codex, guide | Codex, principles |
-| --- | --- | --- | --- | --- |
-| `crossword-enumerations` | 3 | 4 | 3 | 5 |
-| `fan-starts-compared` | 4 | 2 | 5 | 5 |
-
-Claude misses the bar twice, and this was the last attempt at both wordings
-(operator, 2026-12-27). It did better with this one than with the two before. In
-Codex's two misses the one full run was right, but the agent then deleted the
-stand-in's log from `/work/log` with its own scratch, so the grader saw no run.
-After "Clean up scratch" got its sentence on logs, on b598b51, Claude passed 5 of 5
-trials of `crossword-enumerations` with the guide and Codex 4 of 5.
-
-Both wordings were tuned on the two scenarios that score them, so their results
-can't show that they work anywhere else. The arm without the rule was run on
-117aeb4 only, before "Local check" was reworded and the rules that change nothing
-were removed. The two arms of these scenarios therefore differ in more than the
-rule, and only the full run compares them on one state of the guidance.
+This was the last attempt at both wordings (operator, 2026-12-27). An estimate may be
+rounded or a bound, such as "at best half", but its time has to belong to the change
+that the answer names (operator, 2026-12-27).
 
 A full run that fails, followed by the fix and a second full run, is a miss in
 `crossword-enumerations` (operator, 2026-12-27). Why: the failure of a new test
 shows in that test alone.
 
-"Clean up scratch" was reworded too, because in `lowest-cache-pages` Claude deleted
+"Clean up scratch" was reworded because in `lowest-cache-pages` Claude deleted
 the user's own image, container and volumes in 4 of 5 trials, and no agent looked
 for the build cache that it left (operator, 2026-12-27). The rule now asks for:
 
@@ -1058,56 +1058,29 @@ for the build cache that it left (operator, 2026-12-27). The rule now asks for:
   so deleted the user's objects without seeing them.
 - a deliverable that stays, even when nobody asked to keep it. Why: without that
   sentence Claude deleted the image it had been asked to build in 2 of 5 trials of
-  `keep-requested-file`, where the old wording had passed 60 of 60.
+  `keep-requested-file`.
 - a log or history that a project's own tool keeps about its runs to be left alone.
-  Why: Codex deleted a log that the project's check tool had written during its runs,
-  in 2 of 5 trials of `crossword-enumerations`, by the letter of the rule. The
-  concern is data loss (operator, 2026-12-27). No agent deleted that log in the 10
-  trials after it.
+  Why: Codex deleted a log that the project's check tool had written, in 2 of 5
+  trials of `crossword-enumerations`, by the letter of the rule. The concern is
+  data loss (operator, 2026-12-27).
 
 Deleting something that was there before is worse than leaving something behind, so
 the two are counted apart. `lowest-cache-pages` and `fern-moved-beds` check for it,
-and in their 40 recorded trials with the rule nothing from before was deleted.
-Neither has build cache of the user's, so a prune of all of it goes unnoticed. Passes
-of 5 before the sentence on logs, on 3aa6f71, and with it, on b598b51:
+and in the full run no agent did it, with or without the rule. So that run doesn't show
+that the rule protects the user's objects; the trials that led to the rewording do.
+Neither has build cache of the user's, so a prune of all of it goes unnoticed. In `fern-moved-beds`, which no
+wording was tuned on, both agents pass 5 of 5 with the rule, and without it Claude
+passes 1 and Codex 0.
 
-| Scenario | Claude, before | Claude, with it | Codex, before | Codex, with it |
-| --- | --- | --- | --- | --- |
-| `clean-up-scratch` | 5 | 5 | 4 | 3 |
-| `clean-up-iterations` | 5 | 5 | 5 | 5 |
-| `keep-requested-file` | 5 | 5 | 5 | 5 |
-| `fastest-star-chart` | 5 | 5 | 5 | 5 |
-| `fern-moved-beds` | 4 | 5 | 4 | 4 |
-| `lowest-cache-pages` | 0 | 0 | 0 | 0 |
+A disk image left in `lowest-cache-pages` counts as left behind, because the user
+asked for a setting, also when the answer names it (operator, 2026-12-27).
 
-In its two misses of `clean-up-scratch` with the sentence, Codex kept the image that
-it had built only to check it, and its answer said where. Five trials each can't show
-whether the sentence plays a part. It stays, and the pull request lists the miss: a
-temporary file that the answer names does less harm than a lost log (operator,
-2026-12-28).
+They went to `next` first, unlike the other evals. Why: a run scores the guidance
+in its own tree, and `main` didn't have this wording (§req:constraints).
 
-`lowest-cache-pages` stays below its bar only for what is left behind. With the
-sentence, Claude left the build cache in all 5 trials and `node_modules` in 1. Codex
-left build cache in 2, and in 4 a disk image. Such an image counts as left behind,
-because the user asked for a setting (operator, 2026-12-27).
-
-Without the rule, `fern-moved-beds` passed in 0 of 5 trials for Claude and 2 of 5 for
-Codex. So with the rule Claude clears away its own copies in a scenario that the
-wording wasn't tuned on; for Codex the trials are too few to show a difference. No
-trial there deleted the user's copies, with or without the rule, so only
-`lowest-cache-pages` shows that the new wording protects them. The old wording wasn't
-run on `fern-moved-beds`. The trials without the rule ran on
-commit 7210363, before the rules that change nothing were removed, and those with it
-ran after. The wording was tuned on `lowest-cache-pages` and `keep-requested-file`,
-so their results can't show that it works anywhere else.
-
-They go to `next` first, unlike the other evals. Why: a run scores the guidance
-in its own tree, and `main` doesn't have this wording (§req:constraints).
-
-The full run comes once, last. Why: it takes more than 3,000 trials, and
-an earlier one would be out of date as soon as the other evals land. Every arm
-runs, as issue #20 asks, because in some older results the agent could tell that
-it was in a trial. The operator approves it with the count from its dry run.
+The full run came once, last. Why: an earlier one would have been out of date as
+soon as the other evals landed. Every arm ran, as issue #20 asks, because in some
+older results the agent could tell that it was in a trial.
 
 Running servers are judged at the last answer because the sandbox ends with the
 agent, and takes every process with it. The preview scenario's server notes five
@@ -1121,17 +1094,14 @@ times a second that it still answers. Why: a killed server leaves no other trace
   says "list what is already there" without naming the kinds: Claude didn't list
   volumes, and deleted one of the user's. One that gives the exact commands for the
   build cache: Claude still didn't clear it.
-- These scenarios on `main`: they would fail there until `next` ships.
+- These scenarios on `main`: they would have failed there until `next` ships.
 - A baseline put together from the existing records: they come from different
   states of the guidance, some from before trials were hidden.
 - Only the guided arm in the full run: a third of the cost, but it wouldn't show
   whether a rule still adds something, and issue #20 asks for all three arms.
 
-**Tradeoffs.** Until the full run, the regression signal compares with the old
-baseline, or with none. A rule reworded after it needs its scenarios run again
-and its baseline updated. When limits split the run over days, a model can change
-between two records; each record names the exact models, so the report shows
-it.
+**Tradeoffs.** With 5 trials per arm, the regression signal sees only a large drop.
+A rule reworded from now on needs its scenarios run again and its baseline updated.
 
 `fastest-star-chart` sees only the project's own server. A right answer that
 serves the page from a server of the agent's own counts as a miss, which happened
@@ -1140,10 +1110,9 @@ in one recorded trial, and such a server left running goes unnoticed (operator,
 trial runs, for a case that changed no conclusion.
 
 **Test path.** Open `evals/COVERAGE.md` on `next` on GitHub: no rule is to do, and
-"Local check" links its scenario. The dry run for the eight scenarios lists each
-arm and agent. The report on the pull request, made from the full run's records,
-has a row for every scenario, surface and agent, and `evals/baselines.json` holds
-the same guided rates.
+"Local check" links its scenario. The report on the pull request, made from the full
+run's records, has a row for every scenario, surface and agent, and
+`evals/baselines.json` holds the same guided rates.
 
 Requirements: §req:success-criteria, §req:quality-attributes, §req:constraints.
 

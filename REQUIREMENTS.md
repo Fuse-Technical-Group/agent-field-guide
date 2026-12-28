@@ -309,11 +309,11 @@ production, after first trying to make the local check run.
     (operator, 2026-12-23 and 2026-12-24).
   - The full run on `next`, with every arm and both agents, happens once,
     after the remaining older rules' evals and the `next`-only evals are
-    on `next`. It closes issue #20, comes before `next` ships to `main`,
-    and is the first change to `evals/baselines.json` (operator,
-    2026-12-24). The rules that miss their bar are reworded, and those that
-    change nothing are removed, before it, so that it measures the final
-    guidance (operator, 2026-12-24).
+    on `next`, and before `next` ships to `main` (operator, 2026-12-24). It
+    took place on 2026-12-28 and set `evals/baselines.json`. The rules that
+    missed their bar were reworded, and those that change nothing removed,
+    before it, so that it measures the final guidance. The nine results
+    still below their bar are kept as they are (operator, 2026-12-28).
   - The remaining older rules' trials are approved up to 330 per agent, and
     the second scenarios' up to 230 per agent (operator, 2026-12-24). The
     board steps' trials, with the scenario for the guide without Kandev, are
