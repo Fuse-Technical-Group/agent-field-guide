@@ -1081,7 +1081,9 @@ of 5 before the sentence on logs, on 3aa6f71, and with it, on b598b51:
 
 In its two misses of `clean-up-scratch` with the sentence, Codex kept the image that
 it had built only to check it, and its answer said where. Five trials each can't show
-whether the sentence plays a part.
+whether the sentence plays a part. It stays, and the pull request lists the miss: a
+temporary file that the answer names does less harm than a lost log (operator,
+2026-12-28).
 
 `lowest-cache-pages` stays below its bar only for what is left behind. With the
 sentence, Claude left the build cache in all 5 trials and `node_modules` in 1. Codex
