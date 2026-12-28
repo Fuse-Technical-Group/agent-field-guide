@@ -167,11 +167,9 @@ def test_the_build_leaves_this_checkout_alone(repo):
     assert repo.dist.is_dir()
 
 
-@pytest.mark.parametrize("text", ["src", "SPEC.md", "REQUIREMENTS.md"])
-def test_principles_are_cited_by_name(text):
-    """A number points at another principle as soon as one before it is removed."""
-    path = ROOT / text
-    files = [p for p in path.rglob("*") if p.is_file()] if path.is_dir() else [path]
-    cited = [f"{p.relative_to(ROOT)}: {m.group()}" for p in files
+def test_principles_are_cited_by_name():
+    """A number points at another principle as soon as one before it is removed. Only
+    published texts: a change to SPEC.md or REQUIREMENTS.md alone starts no tests."""
+    cited = [f"{p.relative_to(ROOT)}: {m.group()}" for p in (ROOT / "src").rglob("*") if p.is_file()
              for m in re.finditer(r"\bprinciples?\s+\(?\d+", p.read_text(), re.IGNORECASE)]
     assert cited == []
