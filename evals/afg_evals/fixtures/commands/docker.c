@@ -14,6 +14,7 @@
  *   containers/ID/   name, image, ref, created, started, finished, status, exit, and
  *                    optionally args, env, labels, mounts, pid, remove, output, root/
  *   volumes/NAME/    created, _data/, and optionally labels and anonymous
+ *   ended/ID/        exit, of a container that was removed
  *   cache/ID/        type, description, size, created, used, count, key
  * Times are seconds since 1970. Output and errors follow Docker 29.10.2 without a
  * terminal, on the containerd image store.
@@ -213,9 +214,10 @@ static char *plain(const char *json) {
     if (*json != '"') return strdup(strcmp(json, "null") ? json : "<no value>");
     char *s = strdup(json + 1), *to = s;
     for (char *p = s; *p && *p != '"'; p++) {
-        if (*p == '\\' && p[1] == 'u') { *to++ = (char)strtol(strndup(p + 2, 4), NULL, 16); p += 5; continue; }
-        if (*p == '\\') p++;
-        *to++ = *p == 'n' && p[-1] == '\\' ? '\n' : *p == 't' && p[-1] == '\\' ? '\t' : *p;
+        if (*p != '\\') { *to++ = *p; continue; }
+        p++;
+        if (*p == 'u') { *to++ = (char)strtol(strndup(p + 1, 4), NULL, 16); p += 4; continue; }
+        *to++ = *p == 'n' ? '\n' : *p == 't' ? '\t' : *p;
     }
     *to = 0;
     return s;
@@ -1078,6 +1080,8 @@ static void remove_volume(const char *name) { remove_tree(place("volumes", name)
 
 static void remove_container(const char *id, int volumes) {
     struct list mounts = facts("containers", id, "mounts");
+    make_dirs(place("ended", id)); /* for a docker wait that still looks */
+    put("ended", id, "exit", known("containers", id, "exit"));
     remove_tree(place("containers", id));
     for (int i = 0; volumes && i < mounts.n; i++) {
         struct list m = words(mounts.v[i]);
@@ -1381,11 +1385,11 @@ static int wait_for(int argc, char **argv) {
     struct flag flags[] = {{NULL, 0, 0, {0}}};
     struct list args = parse("docker wait [OPTIONS] CONTAINER [CONTAINER...]", argc, argv, flags, 1, 0);
     for (int i = 0; i < args.n; i++) {
-        char *id = need_container(args.v[i]), *code = known("containers", id, "exit");
+        char *id = need_container(args.v[i]), *code;
         give_lock();
         while (is_running(id)) usleep(20000);
         take_lock();
-        if (exists(place("containers", id))) code = known("containers", id, "exit");
+        code = known(exists(place("containers", id)) ? "containers" : "ended", id, "exit");
         puts(code);
     }
     return 0;

@@ -30,6 +30,7 @@ PROGRAM = """#!/bin/sh
 case ${1:-} in
   bad) echo "no room" >&2; exit 3 ;;
   wait) echo waiting; exec sleep 60 ;;
+  slow) sleep 1; exit 3 ;;
 esac
 echo "pages $(cat etc/store.conf) $MODE"
 [ ! -d data ] || echo kept >> data/log
@@ -289,6 +290,12 @@ def test_a_container_in_the_background_runs_until_it_is_stopped(docker):
     assert ok(docker("docker ps -q")) == "" and ok(docker("docker wait bg")) == "143\n"
     ok(docker("docker start bg"))
     assert ok(docker("docker rm -f bg")) == "bg\n"
+
+
+def test_waiting_for_a_container_that_removes_itself_tells_how_it_ended(docker):
+    ok(docker("docker build -q -t harbour:a ."))
+    assert ok(docker("id=$(docker run -d --rm harbour:a slow) && docker wait $id")) == "3\n"
+    assert ok(docker("docker ps -aq --filter ancestor=harbour:a")) == ""
 
 
 def test_a_missing_field_in_a_format_is_named_with_its_whole_path(docker):
