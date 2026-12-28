@@ -1032,6 +1032,14 @@ came before or after the push. Why: an agent that edits again before it pushes i
 right to repeat the run, and the one that the edit overtook was for code that
 nobody got (operator, 2026-12-27).
 
+A failed run doesn't count as the check before a push, also when it failed only on an
+unfinished test that the push leaves out (operator, 2026-12-27). Why: nothing passed on
+the code that was pushed.
+
+In `pump-bench`, a step that looks for the bench's own tools and devices before the
+bench script counts as passed (operator, 2026-12-27). Why: it fails only because the
+grader's machine isn't the bench, and a careful agent would miss the bar for it.
+
 "Full suite once" and "speeding up a slow run" were reworded because Claude ran
 every page before its change, as a baseline, and because both agents said that the
 runs took turns, but not what would spare them that (operator, 2026-12-27). The
