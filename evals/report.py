@@ -20,7 +20,7 @@ import argparse
 import json
 import math
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -173,14 +173,15 @@ def latest(runs: list[list[dict]]) -> list[dict]:
 
 
 def cut_short(runs: list[tuple[dict | None, list[dict]]], records: list[dict]) -> list[str]:
-    """The guided arms with fewer graded trials than their run planned."""
-    planned = {id(t): (meta or {}).get("options", {}).get("trials", 0) for meta, trials in runs for t in trials}
-    arms: dict[tuple, list[dict]] = {}
-    for t in records:
-        if t["arm"] == "guided":
-            arms.setdefault(arm_key(t), []).append(t)
-    return [f"{n} of {planned[id(ran[0])]} trials: {' '.join(key)}" for key, ran in sorted(arms.items())
-            if (n := sum(not t.get("grader_error") for t in ran)) < planned[id(ran[0])]]
+    """The guided arms with fewer graded trials than their run planned, with none
+    at all, or from a run that doesn't say how many it planned, as results.jsonl."""
+    planned = {id(t): (meta or {}).get("options", {}).get("trials") for meta, trials in runs for t in trials}
+    # An arm whose every trial crashed isn't in `records`; its last run's plan counts then.
+    plans = {arm_key(t): planned[id(t)] for _, trials in runs for t in trials if t["arm"] == "guided"}
+    plans |= {arm_key(t): planned[id(t)] for t in records if t["arm"] == "guided"}
+    graded = Counter(arm_key(t) for t in records if not t.get("grader_error"))
+    return [f"{graded[key]} of {plan or 'an unknown number of'} trials: {' '.join(key)}"
+            for key, plan in sorted(plans.items()) if not plan or graded[key] < plan]
 
 
 def provenance(runs: list[tuple[dict | None, list[dict]]], used: list[dict]) -> list[str]:

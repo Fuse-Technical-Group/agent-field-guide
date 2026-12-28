@@ -296,6 +296,27 @@ def test_a_baseline_never_comes_from_an_arm_that_was_cut_short(tmp_path, monkeyp
     assert json.loads((tmp_path / "baselines.json").read_text())["clean-up-scratch|field-guide|claude:sonnet"] == {"k": 5, "n": 5}
 
 
+def test_a_baseline_stays_when_a_guided_arm_has_no_known_plan_or_no_result(tmp_path, monkeypatch, capsys):
+    import report
+    kept = {"clean-up-scratch|field-guide|claude:sonnet": {"k": 5, "n": 5}}
+    monkeypatch.setattr(report, "BASELINES", tmp_path / "baselines.json")
+    report.BASELINES.write_text(json.dumps(kept))
+    # The log of a run that was stopped doesn't say how many trials it planned.
+    log = tmp_path / "results.jsonl"
+    log.write_text("".join(json.dumps(t) + "\n" for t in trials("guided", 3, 3)))
+    assert report.main([str(log), "--update-baseline"]) == 2
+    assert "3 of an unknown number of trials" in capsys.readouterr().err
+    assert report.main([str(log)]) == 0  # still good for a report
+
+    # Every trial of one arm crashed, and another arm is fine.
+    other = [{**t, "agent": "codex:gpt-6.2-sol"} for t in trials("guided", 5, 5)]
+    record = tmp_path / "run.json"
+    record.write_text(json.dumps({"run_id": "r", "started_at": "", "options": {"trials": 5}, "trials": other + crashed(trials("guided", 0, 5))}))
+    assert report.main([str(record), "--update-baseline"]) == 2
+    assert "0 of 5 trials: clean-up-scratch field-guide claude:sonnet guided" in capsys.readouterr().err
+    assert json.loads(report.BASELINES.read_text()) == kept
+
+
 def test_a_record_holds_no_path_of_your_home(tmp_path):
     from run import write_record
     home = str(Path.home())
