@@ -668,7 +668,8 @@ static int tidecalc(int argc, char **argv) {
     fprintf(out, "date,high_1,cm_1,high_2,cm_2\n");
     /* High water comes 50 minutes later each day, and springs and neaps repeat with the moon. */
     for (long day = day_number(year, 1, 1); day < day_number(year + 1, 1, 1); day++) {
-        int at = (minute[0] + (day - first) * 5047 / 100) % 745, next = at + 745, i = (day - first) % n;
+        long since = day - first;  /* below 0 before the gauge record starts */
+        int at = ((minute[0] + since * 5047 / 100) % 745 + 745) % 745, next = at + 745, i = (since % n + n) % n;
         fprintf(out, "%s,%02d:%02d,%d,", day_text(day, date), at / 60, at % 60, height[i]);
         if (next < 1440) fprintf(out, "%02d:%02d,%d\n", next / 60, next % 60, height[(i + 1) % n]);
         else fprintf(out, ",\n");
