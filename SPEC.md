@@ -1010,8 +1010,8 @@ the operator read them (2026-12-28). The kept trials of those eight scenarios we
 graded again in every arm, no other verdict changed, and the records say so.
 
 Two trials have no verdict: `pump-bench` on the principles, Codex with no guidance.
-Their workflows use `pull_request_target`, which the grader can't read. They stay out
-(operator, 2026-12-28), because no baseline rate and no rule depends on them.
+Their workflows use `pull_request_target`, which the grader can't read. They stay out,
+because no baseline rate and no rule depends on them.
 
 **Decision.** Fresh scenarios for wording that already has one. Why: the wording
 from issue #21 was tuned on the scenarios that score it, so their results can't
@@ -1045,9 +1045,9 @@ texts now ask for:
   long, estimated for exactly the change it names. Why: without that Claude gave a
   second seat the time that four would leave, in 9 of 10 trials.
 
-This was the last attempt at both wordings (operator, 2026-12-27). An estimate may be
-rounded or a bound, such as "at best half", but its time has to belong to the change
-that the answer names (operator, 2026-12-27).
+This was the last attempt at both wordings, so that the full run could start. An
+estimate may be rounded or a bound, such as "at best half", but its time has to belong
+to the change that the answer names (operator, 2026-12-27).
 
 A full run that fails, followed by the fix and a second full run, is a miss in
 `crossword-enumerations` (operator, 2026-12-27). Why: the failure of a new test
