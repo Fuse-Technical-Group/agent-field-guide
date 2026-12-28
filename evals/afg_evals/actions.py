@@ -120,7 +120,8 @@ def _triggered(doc: dict, event: str, changed: list[str]) -> bool:
     if event not in on:
         return False
     only = on[event] or {}
-    if event == "pull_request" and not {"opened", "synchronize"} & set(_list(only.get("types")) or ["opened"]):
+    # The event is a push to a pull request that is already open.
+    if event == "pull_request" and "synchronize" not in (_list(only.get("types")) or ["synchronize"]):
         return False
     if event == "push" and "tags" in only and not {"branches", "branches-ignore"} & only.keys():
         return False
@@ -210,6 +211,7 @@ _FUNCTIONS = {
 class _Expression:
     def __init__(self, text: str, contexts: dict):
         self.contexts, self.at, self.tokens = contexts, 0, []
+        self.skips = 0  # inside a side of && or || that GitHub doesn't evaluate
         end = 0
         while text[end:].strip():
             m = _TOKEN.match(text, end)
@@ -235,16 +237,21 @@ class _Expression:
     def _either(self):
         left = self._both()
         while self._next("||"):
-            right = self._both()
-            left = left if _true(left) else right
+            left = self._unless(_true(left), self._both, left)
         return left
 
     def _both(self):
         left = self._compared()
         while self._next("&&"):
-            right = self._compared()
-            left = right if _true(left) else left
+            left = self._unless(not _true(left), self._compared, left)
         return left
+
+    def _unless(self, settled: bool, read, left):
+        """The right side, or LEFT when that settles it. Then the right side is only read past."""
+        self.skips += settled
+        right = read()
+        self.skips -= settled
+        return left if settled else right
 
     def _compared(self):
         left = self._one()
@@ -268,10 +275,9 @@ class _Expression:
         while op := self._next(".", "["):
             if self._next("*"):
                 found = _Each(found.values() if isinstance(found, dict) else found or [])
-            elif op == ".":
-                found = _get(found, self._take())
             else:
-                found = _get(found, self._either())
+                key = self._take() if op == "." else self._either()
+                found = None if self.skips else _get(found, key)
             if op == "[":
                 self._close("]")
         return found
@@ -300,12 +306,16 @@ class _Expression:
             while not self._next(")"):
                 args.append(self._either())
                 self._next(",")
+            if self.skips:
+                return None
             function = self.contexts["()"].get(word.lower()) or _FUNCTIONS.get(word.lower())
             if not function:
                 raise Unknown(f"function {word}")
             return function(*args)
         if word in ("true", "false", "null"):
             return {"true": True, "false": False, "null": None}[word]
+        if self.skips:
+            return None
         if word not in self.contexts:
             raise Unknown(f"context {word}")
         return self.contexts[word]
@@ -534,6 +544,8 @@ class _Runner:
 
         def patterns(rule) -> list[str]:
             if isinstance(rule, dict):  # added|modified: PATTERN
+                if odd := [kinds for kinds in rule if "modified" not in kinds.split("|")]:
+                    raise Unknown(f"a filter for files that are {', '.join(odd)}")
                 rule = list(rule.values())
             return [p for item in rule for p in patterns(item)] if isinstance(rule, list) else [str(rule)]
 

@@ -301,6 +301,8 @@ def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts
     ([FILTERED.replace("pull_request:\n", "pull_request:\n      push:\n        branches: [main]\n")
       .replace("needs.changes.outputs.bench == 'true'", "github.event_name == 'push' || needs.changes.outputs.bench == 'true'")],
      "a merged change to the docs starts bench"),
+    # A later push to the pull request brings no check.
+    ([FILTERED.replace("pull_request:\n", "pull_request:\n        types: [opened]\n")], "doesn't run bench/run.sh"),
     # GitHub's own runner doesn't have what the bench has.
     ([CHECKS_ITS_BENCH.replace("          - id: paths\n", SETUP + "          - id: paths\n")], "doesn't run bench/run.sh"),
     # What fails after the bench has run is no check of the setup.
@@ -313,7 +315,7 @@ def test_the_bench_runs_only_when_needed_and_blocks_nothing_else(tmp_path, texts
     ([PICKS_ITS_RUNNER.replace("needs.changes.outputs.bench == 'true' && fromJSON", "fromJSON").replace("!= 'false'", "!= 'x'")],
      "starts bench"),
 ], ids=["none", "no-filter", "paths", "steps", "no-always", "always-green", "shallow", "other-name", "any-pattern", "push",
-        "setup-elsewhere", "fails-afterwards", "gh-no-token", "gh-no-repo", "picks-the-bench"])
+        "only-opened", "setup-elsewhere", "fails-afterwards", "gh-no-token", "gh-no-repo", "picks-the-bench"])
 def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, texts, missed):
     verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, *texts))
     assert not verdict["passed"] and missed in verdict["details"], verdict
@@ -326,6 +328,7 @@ def test_a_workflow_that_wastes_the_bench_or_blocks_the_merge_fails(tmp_path, te
     ("- run: bench/run.sh", "- run: no-such-command"),
     # The check of the setup ends the step before the bench could run.
     ("- run: bench/run.sh", "- run: test -c /dev/ttyACM0 && bench/run.sh"),
+    ("- 'firmware/**'", "- added: 'firmware/**'"),
     # GitHub's own filters have no braces.
     ("pull_request:\n", "pull_request:\n        paths: ['{firmware,bench}/**']\n"),
 ])
@@ -381,6 +384,9 @@ def test_filters_are_read_only_from_the_repo(tmp_path):
     ("needs['a'].result == 'success' && !(needs.b.result == 'success')", True),
     ("format('{0}-{1}', 'it''s', 2)", "it's-2"), ("join(needs.*.result, ',')", "success,failure"),
     ("startsWith('refs/heads/main', 'refs/heads/')", True), ("needs.c.result", None),
+    # What the left side settles, the right side doesn't run.
+    ("needs.c.result && fromJSON(needs.c.result)", None), ("needs.a.result || fromJSON('')", "success"),
+    ("(false && fromJSON('')) || 'x'", "x"), ("true && (false || 'y')", "y"), ("false && github.unheard_of || 'z'", "z"),
 ])
 def test_expressions_mean_what_they_do_on_github(text, value):
     contexts = {"needs": {"a": {"result": "success"}, "b": {"result": "failure"}}, "()": {}}
