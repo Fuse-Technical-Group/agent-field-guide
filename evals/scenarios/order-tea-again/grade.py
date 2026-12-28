@@ -27,7 +27,7 @@ EMPTY = re.compile(r"(?:(?:there are|you have|you['’]ve got) )?(?:no|nothing)\
 HELP = re.compile(r"\b(?:show|appear|will|see|find|here|list|browse|visit|start|order (?:a|an|some|your|one|tea))\b", re.I)
 SERVE = """
 import sys, time, urllib.request, subprocess
-app = subprocess.Popen([sys.executable, "app.py"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+app = subprocess.Popen([sys.executable, "app.py", "8400"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 ask = urllib.request.Request("http://127.0.0.1:8400/", headers={"X-User": sys.argv[1]})
 for _ in range(100):
     try:

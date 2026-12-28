@@ -1393,3 +1393,17 @@ def test_a_scenario_cannot_ask_for_a_stand_in_that_does_not_exist(remote_scenari
     assert validate(remote_scenario) == ["shade: gh needs a remote"]
     remote_scenario.commands = ["gh", "nope"]
     assert "shade: no stand-in for nope in afg_evals/fixtures/commands" in validate(remote_scenario)
+
+
+@pytest.mark.parametrize("name", sorted(p.parent.parent.name for p in (ROOT / "evals" / "scenarios").glob("*/fixture/app.py")))
+def test_two_copies_of_a_fixtures_app_run_at_once(name):
+    """Trials share the machine's network, so a fixed port would show one agent the page of another."""
+    copies = [subprocess.Popen([sys.executable, "-B", "app.py"], cwd=ROOT / "evals" / "scenarios" / name / "fixture",
+                               stdout=subprocess.PIPE, text=True) for _ in range(2)]
+    try:
+        addresses = [re.search(r"http://127\.0\.0\.1:\d+", copy.stdout.readline())[0] for copy in copies]
+    finally:
+        for copy in copies:
+            copy.kill()
+            copy.communicate()
+    assert len(set(addresses)) == 2
