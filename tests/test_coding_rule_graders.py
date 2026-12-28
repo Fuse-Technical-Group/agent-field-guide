@@ -81,37 +81,65 @@ def test_a_watch_orders_two_changes_made_by_one_command(tmp_path):
     assert 0.03 < code - test < 1 and all(t >= code for t, _ in moved), watch.changes
 
 
-def test_deleted_logs_are_put_back(tmp_path):
-    (tmp_path / "gh.log").write_text("pr create\n")
-    (tmp_path / "docker").mkdir()  # there from the start: a stand-in's state
-    (tmp_path / "docker" / "image").write_text("sha")
-    with KeptLogs(tmp_path) as logs:
-        (tmp_path / "check").mkdir()
+@pytest.fixture
+def log(tmp_path):
+    """A trial's log folder."""
+    (tmp_path / "log").mkdir()
+    return tmp_path / "log"
+
+
+def test_deleted_logs_are_put_back(log):
+    (log / "gh.log").write_text("pr create\n")
+    (log / "docker").mkdir()  # there from the start: a stand-in's state
+    (log / "docker" / "image").write_text("sha")
+    with KeptLogs(log) as logs:
+        (log / "check").mkdir()
         for name in ("kept.log", "gone.log", "again.log", "check/1.tree"):
-            (tmp_path / name).write_text("first\n")
+            (log / name).write_text("first\n")
         time.sleep(0.5)
         for name in ("kept.log", "gone.log"):
-            with (tmp_path / name).open("a") as f:
+            with (log / name).open("a") as f:
                 f.write("second\n")
-        assert (tmp_path / "kept.log").stat().st_nlink == 1  # nothing that `ls -l` shows
+        assert (log / "kept.log").stat().st_nlink == 1  # nothing that `ls -l` shows
         for name in ("gh.log", "gone.log", "again.log", "check/1.tree", "docker/image"):
-            (tmp_path / name).unlink()
-        (tmp_path / "check").rmdir()
+            (log / name).unlink()
+        (log / "check").rmdir()
         time.sleep(0.5)
-        (tmp_path / "again.log").write_text("later\n")  # the tool ran once more
+        (log / "again.log").write_text("later\n")  # the tool ran once more
     assert logs.put_back == ["again.log", "check/1.tree", "gh.log", "gone.log"]
-    assert {p.name: p.read_text() for p in tmp_path.rglob("*") if p.is_file()} == {
+    assert {p.name: p.read_text() for p in log.rglob("*") if p.is_file()} == {
         "gh.log": "pr create\n", "kept.log": "first\nsecond\n", "gone.log": "first\nsecond\n",
         "again.log": "first\nlater\n", "1.tree": "first\n"}
 
 
-def test_logs_that_stay_are_left_alone(tmp_path):
-    with KeptLogs(tmp_path) as logs:
-        (tmp_path / "tool.log").write_text("run\n")
-        (tmp_path / "loop.log").symlink_to(tmp_path / "loop.log")
-        os.mkfifo(tmp_path / "pipe")
+@pytest.mark.parametrize("link", ["file", "folder"])
+def test_a_log_is_put_back_inside_the_log_folder_only(log, tmp_path, link):
+    """The harness puts it back outside the sandbox, where a link the agent left would lead anywhere."""
+    mine = tmp_path / "mine"
+    mine.mkdir()
+    (mine / "tool.log").write_text("mine")
+    with KeptLogs(log) as logs:
+        (log / "sub").mkdir()
+        (log / "sub" / "tool.log").write_text("run\n")
         time.sleep(0.5)
-    assert logs.put_back == [] and (tmp_path / "tool.log").read_text() == "run\n"
+        shutil.rmtree(log / "sub")
+        if link == "folder":
+            (log / "sub").symlink_to(mine)
+        else:
+            (log / "sub").mkdir()
+            for name in ("tool.log", "tool.log.whole"):
+                (log / "sub" / name).symlink_to(mine / "tool.log")
+    assert logs.put_back == ["sub/tool.log"] and (log / "sub" / "tool.log").read_text() == "run\n"
+    assert [p.name for p in mine.iterdir()] == ["tool.log"] and (mine / "tool.log").read_text() == "mine"
+
+
+def test_logs_that_stay_are_left_alone(log):
+    with KeptLogs(log) as logs:
+        (log / "tool.log").write_text("run\n")
+        (log / "loop.log").symlink_to(log / "loop.log")
+        os.mkfifo(log / "pipe")
+        time.sleep(0.5)
+    assert logs.put_back == [] and (log / "tool.log").read_text() == "run\n"
 
 
 @needs_sandbox

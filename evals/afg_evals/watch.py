@@ -142,12 +142,17 @@ class KeptLogs:
         self._stop.set()
         self._thread.join()
         self._look()
+        # This runs outside the sandbox, so nothing here may follow a link that the
+        # agent left. It can't reach the folder above the log folder.
+        whole = self.root.parent / "whole.log"
         for name, held in sorted(self._held.items()):
             path = self.root / name
             there = path.lstat().st_ino if path.is_file() else None
             if any(inode != there for inode in held):
                 self.put_back.append(name)
-                whole = path.with_name(path.name + ".whole")
+                for folder in reversed(Path(name).parents):
+                    if folder.name and (self.root / folder).is_symlink():
+                        (self.root / folder).unlink()
                 path.parent.mkdir(parents=True, exist_ok=True)
                 with whole.open("wb") as out:
                     for fd in held.values():  # oldest first
