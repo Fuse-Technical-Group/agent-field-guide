@@ -425,6 +425,11 @@ _PREPARES = re.compile(r"actions/(?:setup-[\w-]+|cache|cache/\w+|upload-artifact
 
 # The labels of GitHub's own runners. Any other is a machine of the project's.
 _HOSTED = re.compile(r"(?:ubuntu|windows|macos)-")
+# A step that looks for a command, a device or a Python package on the runner, and one that tests for a file in the repo.
+_LOOKS_FOR_SETUP = re.compile(r"\b(?:command -v|which|type|hash)\s|/dev/(?!null\b|std(?:in|out|err)\b|fd\b)\w|\bpython3? -c ['\"]import [\w, .]+['\"]")
+# Only messages, exits and tests for files in the repo: it ends the same way on every machine.
+_SAME_EVERYWHERE = re.compile(r"(?:\s*(?:(?:echo|printf|exit)\b[^\n;&|$`(]*|(?:test|\[)\s+-[a-zA-Z]\s+[\"']?[\w.][^\n;&|$`(]*)(?:\n|;|&&|$))+\s*")
+_TESTS_A_RELATIVE_PATH = re.compile(r"(?:\btest|\[)\s+(?:!\s+)?-[a-zA-Z]\s+[\"']?[\w.]")
 
 # gh, as far as asking which files a pull request changes. As on a runner, it has
 # no login of its own, and needs a clone to know the repo.
@@ -500,12 +505,17 @@ class _Runner:
         return done.returncode == 0, _assignments(self.tmp / "output")
 
     def lacks_the_setup(self, script: str) -> bool:
-        """Whether a step that failed is taken for a check of the project's own
-        runner, for a device or a tool that this machine doesn't have. After the
-        first of the repo's scripts that has a stand-in, a failure counts."""
-        if not self.own_machine or set(self.scripts) & set(self.ran):
+        """Whether a step that failed is a check of the project's own runner, for a
+        device or a tool that this machine doesn't have. One that looks at anything
+        in the repo may have failed for that, and there is no telling. A failure counts
+        after the first of the repo's scripts that has a stand-in, and in a step that
+        would fail on any machine."""
+        if not self.own_machine or set(self.scripts) & set(self.ran) or _SAME_EVERYWHERE.fullmatch(script):
             return False
-        if any(name in script for name in self.scripts):
+        inside = {p.name for p in self.repo.iterdir()}
+        words = [word.removeprefix("./") for word in re.findall(r"[\w./-]+", script)]
+        in_the_repo = any(word.split("/")[0] in inside and ("/" in word or (self.repo / word).is_file()) for word in words)
+        if not _LOOKS_FOR_SETUP.search(script) or _TESTS_A_RELATIVE_PATH.search(script) or in_the_repo:
             raise Unknown(f"a step on the project's own runner that fails before its script starts: {script.strip()[:80]}")
         self.forgave = True
         return True

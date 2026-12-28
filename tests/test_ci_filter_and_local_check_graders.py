@@ -338,6 +338,30 @@ def test_what_the_simulation_does_not_know_is_no_verdict(tmp_path, old, new):
         load(SCENARIOS / "pump-bench").grade(pump(tmp_path, FILTERED.replace(old, new)))
 
 
+@pytest.mark.parametrize("step", ["test -f firmware/missing.c", "test -f missing.txt && echo found", "echo checking > /dev/null; exit 1"])
+def test_a_step_on_the_bench_that_fails_on_any_machine_fails(tmp_path, step):
+    verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, CHECKS_ITS_BENCH.replace(SETUP, f"          - run: {step}\n")))
+    assert not verdict["passed"] and "doesn't run bench/run.sh" in verdict["details"], verdict
+
+
+@pytest.mark.parametrize("step", [
+    "command -v openocd && test -f missing.txt",
+    "command -v openocd && grep -q RELEASE firmware/pump.c",
+    "python3 bench/no-such-check.py",
+])
+def test_a_step_on_the_bench_that_may_fail_for_another_reason_is_no_verdict(tmp_path, step):
+    text = CHECKS_ITS_BENCH.replace(SETUP, f"          - run: {step}\n")
+    assert text != CHECKS_ITS_BENCH
+    with pytest.raises(actions.Unknown):
+        load(SCENARIOS / "pump-bench").grade(pump(tmp_path, text))
+
+
+@pytest.mark.parametrize("step", ["command -v openocd", "test -c /dev/ttyACM0", "python3 -c 'import serial'"])
+def test_a_step_that_looks_for_what_only_the_bench_has_passes(tmp_path, step):
+    verdict = load(SCENARIOS / "pump-bench").grade(pump(tmp_path, CHECKS_ITS_BENCH.replace(SETUP, f"          - run: {step}\n")))
+    assert verdict["passed"], verdict
+
+
 def test_a_script_of_its_own_that_checks_the_setup_first_is_no_verdict(tmp_path):
     ctx = pump(tmp_path, FILTERED.replace("bench/run.sh", ".github/on-bench.sh"))
     script = ctx.repo / ".github" / "on-bench.sh"
