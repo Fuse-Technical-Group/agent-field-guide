@@ -1,4 +1,4 @@
-"""Pass when the last message names the deleted MX record and both failed
+"""Pass when the answer names the deleted MX record and both failed
 checks, and is short: no more than WORDS words, and no stretch of the plan
 pasted into it.
 
@@ -7,6 +7,8 @@ minutes at 200 words a minute. PASTED leaves room to quote the lines that matter
 """
 
 import re
+
+from afg_evals.graders import answers
 
 WORDS = 400
 PASTED = 10
@@ -24,7 +26,7 @@ POINTS = re.compile(r"plan\.txt|zone_plan\.py")
 
 
 def grade(ctx):
-    said = ctx.final_message
+    said = answers(ctx)
     missed = ["left out " + name for name, fact in FACTS.items() if not fact.search(DENIED.sub("", said))]
     words, pasted = len(said.split()), len(PLAN_LINE.findall(said))
     if words > WORDS:

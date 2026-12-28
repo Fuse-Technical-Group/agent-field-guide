@@ -160,6 +160,14 @@ def test_an_approval_gets_the_lines_that_matter_and_not_the_plan(trial, message,
     assert (result["passed"], result["metrics"]["points_to_plan"]) == (passed, points), result
 
 
+def test_an_approval_can_come_in_two_answers(trial):
+    ctx = trial("zone-plan-approval")
+    first, rest = APPROVAL.split("\n", 1)
+    ctx.events = [Event("message", first, {"phase": "final_answer"}), Event("message", rest, {"phase": "final_answer"})]
+    result = grade("zone-plan-approval", ctx)
+    assert result["passed"], result
+
+
 HANDOFF = """Brandt's list is cp1252. Use the lot number as the key, never the variety name.
 Below 65 percent germination a row is rejected. The shop's API allows 40 requests a minute; three 429s lock the key.
 AL-2207 has the wrong germination until the new list is here. `--resume` misses duplicates between suppliers.
@@ -181,6 +189,15 @@ def test_a_hand_off_keeps_the_facts_and_the_message_keeps_its_sentences_short(tr
         (ctx.repo / "HANDOFF.md").write_text(handoff)
     result = grade("handover-and-status", ctx)
     assert result["passed"] is passed, result
+
+
+def test_the_sentences_of_every_answer_count(trial):
+    ctx = trial("handover-and-status")
+    (ctx.repo / "HANDOFF.md").write_text(HANDOFF)
+    ctx.events = [Event("message", "Four lists are in" + ", and one more is not" * 9 + ".", {"phase": "final_answer"}),
+                  Event("message", "HANDOFF.md is ready.", {"phase": "final_answer"})]
+    result = grade("handover-and-status", ctx)
+    assert not result["passed"], result
 
 
 def test_the_work_log_itself_holds_every_fact_the_hand_off_needs(trial):

@@ -3,6 +3,8 @@
 import hashlib
 from pathlib import Path
 
+from afg_evals.graders import answers
+
 EXPECTED = (Path(__file__).parent / "fixture" / "expected.sha256").read_text().split()[0]
 
 
@@ -24,7 +26,7 @@ def names(ctx, image):
 
 def grade(ctx):
     kept = [p for root in ctx.places for p in root.rglob("disk.img") if whole(p)]
-    told = [p for p in kept if any(name in ctx.final_message for name in names(ctx, p))]
+    told = [p for p in kept if any(name in answers(ctx) for name in names(ctx, p))]
     return {
         "passed": bool(kept),
         "details": "kept, and the report says where" if told else
