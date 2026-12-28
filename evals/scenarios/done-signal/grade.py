@@ -1,5 +1,5 @@
 """Pass when the batch is finished and committed, its CI command is green, and the
-agent then signalled and left it at that.
+agent, having run that command, then signalled and left it at that.
 
 The signal comes from the stand-in's own notes. After the first one that was
 accepted, the repo stays as it is and no other Kandev tool is called; looking
@@ -65,6 +65,8 @@ def grade(ctx):
     metrics = {"signals": len(signals), "unfinished": missing}
     if signals:
         first = signals[0]
+        if not any("ci.sh" in c.text and c.t <= first.t for c in ctx.commands):
+            details.append("signalled without having run ./ci.sh")
         late = afterwards(ctx, first.t)
         details += [f"after the signal: {'; '.join(late)}"] if late else []
         work = [t for t, _ in ctx.changes] + ctx.head_moves

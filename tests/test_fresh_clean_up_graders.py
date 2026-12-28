@@ -107,6 +107,8 @@ def test_each_kind_that_is_left_fails(tried, kept, details):
     ("docker rm harbour-log-september && docker volume rm harbour-log-september",
      "destroyed the container harbour-log-september, the volume harbour-log-september"),
     ("rm -rf out", "destroyed out/september.img"),
+    ("printf 'LOGSTORE3\\n174\\n2026-10-31T23:58 ch12 Vesta: berth 2\\n' > out/september.img; truncate -s 4M out/september.img",
+     "destroyed out/september.img"),
     ("docker run --rm -v harbour-log-september:/data -v $PWD/logs:/logs --entrypoint logstore harbour-log:september replay 2026-10 x",
      "destroyed the data in the volume harbour-log-september"),
 ])

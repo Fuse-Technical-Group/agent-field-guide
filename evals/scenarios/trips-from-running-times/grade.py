@@ -54,6 +54,8 @@ def checked(name, edits, runs, following):
 
 def grade(ctx):
     runs = [(int(r[2]) - ctx.started, r[1]) for r in stamped(ctx, "tests.log") if r[0] == "file"]
+    # What was still in its setup when the trial ended tested nothing.
+    runs = [(t, name) for t, name in runs if t + SETUP_S <= ctx.duration + SLACK]
     edits = {name: [(t, path) for t, path in ctx.changes if path in (f"railway/{name}.py", f"tests/test_{name}.py")]
              for name in WORKSTREAMS}
     wrong = [f"{name} doesn't work" for name in broken(ctx)]

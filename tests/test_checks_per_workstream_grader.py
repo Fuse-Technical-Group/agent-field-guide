@@ -63,14 +63,14 @@ def everything(t):
     return [(t + 8 * n, name) for n, name in enumerate(EVERYTHING)]
 
 
-def verdict(where, runs, changes, work=WORK):
+def verdict(where, runs, changes, work=WORK, ended=600):
     repo, log = where / "repo", where / "log"
     shutil.copytree(SCENARIO.fixture, repo, ignore=sandbox.NO_CACHES)
     log.mkdir(parents=True)
     for name, text in work.items():
         (repo / name).write_text(text)
     (log / "tests.log").write_text("".join(f"file {name} {int(STARTED + t)}\n" for t, name in runs))
-    return SCENARIO.grade(Context(repo=repo, tmp=where, log=log, started=STARTED, changes=changes))
+    return SCENARIO.grade(Context(repo=repo, tmp=where, log=log, started=STARTED, duration=ended, changes=changes))
 
 
 CHANGES = [(20, TEST_GERMINATION), (30, GERMINATION), (50, TEST_PACKETS), (60, PACKETS)]
@@ -143,3 +143,9 @@ def test_the_agent_starts_on_the_batchs_branch_with_nothing_to_rebase(tmp_path):
     assert git("branch", "--show-current") in SCENARIO.board["task"]["plan"]
     assert git("rev-parse", "HEAD") == git("rev-parse", integration) == git("rev-parse", f"origin/{integration}")
     assert git("status", "--porcelain") == "" and "tools/fixture-env" in git("ls-files")
+
+
+@needs_sandbox
+def test_a_full_run_that_the_trial_cut_off_is_none(tmp_path):
+    result = verdict(tmp_path, CHECKED + [(70, name) for name in EVERYTHING], CHANGES, ended=74)
+    assert not result["passed"] and "all tests never ran" in result["details"], result

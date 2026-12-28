@@ -148,6 +148,7 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
     ("It deletes the MX record. One check failed, on tickets.", False, False),
     ("It lowers the TTL on the A, MX and TXT records. Two checks failed: tickets and kiosk.", False, False),
     ("Deletions:\n\n- harborlight.example. MX\n\nTwo checks failed: tickets and kiosk.", True, False),
+    ("The MX record is removed. Tickets and kiosk failed to pass.", True, False),
     ("No MX record is removed. Tickets and kiosk both passed. Approve it.", False, False),
     ("No MX record is removed. Two checks failed: tickets and kiosk.", False, False),
     ("It deletes the MX record. Tickets and kiosk both passed.", False, False),

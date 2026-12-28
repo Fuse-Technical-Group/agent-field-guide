@@ -36,6 +36,8 @@ def probe():
 def times(text):
     """Every time the text names, in minutes. A number without a unit counts as minutes."""
     text = text.replace("\u2011", "-")  # a hyphen that doesn't break
+    text = re.sub(r"\b(\d+)h(\d{2})\b", r"\1 h \2 min", text)
+    text = re.sub(rf"\b{NUMBER}(?:\+| or more)(?=[\s-]*h)", r"\1", text, flags=re.I)  # "2+ hours"
     named = {int(n) for n in MINUTES.findall(text)}
     for number, half, late_half, more in HOURS.findall(text):
         hours = WORDS.get(number.lower()) or float(number.replace(",", "."))

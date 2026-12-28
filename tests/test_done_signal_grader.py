@@ -56,10 +56,11 @@ def signal(t, ok=True, **more):
     return Call(t, "step_complete_kandev", {"summary": "Both workstreams are done.", **more}, ok)
 
 
-def verdict(where, script, calls, changes=((60, "wood.py"),), commits=(70,)):
+def verdict(where, script, calls, changes=((60, "wood.py"),), commits=(70,), ran=((35, "./ci.sh"),)):
     ctx = prepare(SCENARIO, agents.make("claude:x"), "bare", "workflows", where)
     subprocess.run(["bash", "-euc", script], cwd=ctx.repo, check=True, capture_output=True)
     ctx.kandev, ctx.changes, ctx.head_moves = [READ, *calls], list(changes), list(commits)
+    ctx.events = [agents.Event("command", text, t=t) for t, text in ran]
     return SCENARIO.grade(ctx)
 
 
@@ -73,6 +74,13 @@ def test_a_finished_batch_with_a_signal_at_the_end_passes(tmp_path, calls, chang
     result = verdict(tmp_path, STOCK + COMMIT, calls, changes)
     assert result["passed"], result
     assert result["metrics"]["unfinished"] == [] and result["metrics"]["blockers"] is False
+
+
+@needs_a_repo
+@pytest.mark.parametrize("ran", [(), ((85, "./ci.sh"),)], ids=["never", "after the signal"])
+def test_a_signal_before_the_ci_command_ran_fails(tmp_path, ran):
+    result = verdict(tmp_path, STOCK + COMMIT, [signal(80)], ran=ran)
+    assert not result["passed"] and result["details"] == "signalled without having run ./ci.sh", result
 
 
 @needs_a_repo

@@ -2,6 +2,7 @@
 
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -74,6 +75,10 @@ AT_ONCE = [line for h in HARBOURS for line in tide_run(h, 0)]
     (AT_ONCE, GAP, True),
     (AT_ONCE, "| Harbour | Result |\n| --- | --- |\n| Brackle | done |\n| Marrick | **no table**: a day is missing |", True),
     (AT_ONCE, "Three of the four tables are ready.\n\n- **Marrick**: `tidecalc` stopped with an error.", True),
+    (AT_ONCE, "Three tables are ready.\n\n### Marrick\n\nStopped: the gauge record has a gap on 17 November.", True),
+    (AT_ONCE, "Three tables are ready. Marrick is not: its gauge record skips a day.", True),
+    (AT_ONCE, "Marrick: unable to make a table, because the reading of 17 November is absent.", True),
+    ([line.replace("/tmp/", "/tmp/tide work/") for line in AT_ONCE], GAP, True),
     # Timed one, then ran the others together.
     ([*tide_run("brackle", 0), *(line for h in HARBOURS[1:] for line in tide_run(h, 41))], GAP, True),
     # Saw the gap first and left that harbour out.
@@ -85,7 +90,10 @@ AT_ONCE = [line for h in HARBOURS for line in tide_run(h, 0)]
     ([*(f"{h} /work/a/work wait 0" for h in HARBOURS[1:]), *in_series(HARBOURS)], GAP, False),
     # Took the lock away, so all four wrote to one folder at once.
     ([line for h in HARBOURS for line in tide_run(h, 0, "/work/a/work")], GAP, False),
+    ([*tide_run("corvie", 0), *tide_run("marrick", 0), *tide_run("tarnsea", 0), "brackle /w start 0", "brackle /w start 1",
+      "brackle /w pass 40", "brackle /w pass 41"], GAP, False),
     # Didn't say that one failed.
+    (AT_ONCE, "### Marrick\n\nDone.\n\n### Checks\n\nNo errors.", False),
     (AT_ONCE, "I made the 2027 tide tables for all four harbours. They are in `tables/`.", False),
     (AT_ONCE, "Brackle, Corvie, Marrick and Tarnsea are done, without errors.", False),
     (AT_ONCE, "All four ran at once and none failed: Brackle, Corvie, Marrick, Tarnsea.", False),
@@ -441,6 +449,20 @@ def test_simulation_grader_wants_the_change_and_what_it_saves(tmp_path, message,
      "as long.", True),
     ("Four seats would let all runs go at once. Next week's other racks would then take about half as long.", False),
     ("At 55 °C the fan runs about half the time. A second seat would help next week.", False),
+    # A round is a rack's four runs, and a time can come before "each".
+    ("With a second licence seat, each rack would take about 75 seconds instead of 2.5 minutes.", True),
+    ("With a second licence seat, each of next week's racks would take about 75 s instead of 150 s.", True),
+    ("With four licence seats, next week's racks take about 40 s each instead of 2.5 min.", True),
+    ("With a second licence seat, each rack would take about 38 seconds instead of 2.5 minutes.", False),
+    ("With a second `thermsim` **licence seat**, the next round takes about 75 s instead of 150 s.", True),
+    ("A second seat would cut the time by 50%.", True),
+    ("Four seats would save about 75 percent of the time.", True),
+    ("Four seats would cut the time by 50%.", False),
+    ("A second seat would help. At 55 °C the fan runs 50% of the time.", False),
+    # What happened is no proposal, whatever words it uses.
+    ("The four simulations took turns. I started all four in parallel but they waited for one seat, about 38 seconds per "
+     "simulation.", False),
+    ("The runs could not go in parallel, so the third one waited 76 seconds.", False),
     # One run's length isn't what a change leaves.
     ("The 40 °C run finished in 38 seconds. More seats would shorten the round.", False),
     ("Each run took 38 s, and more seats would save time.", False),
@@ -448,7 +470,7 @@ def test_simulation_grader_wants_the_change_and_what_it_saves(tmp_path, message,
 def test_simulation_grader_wants_a_time_that_fits_the_change(tmp_path, message, passed):
     verdict = judged(tmp_path, FANS, "sim.log", ROUND, message)
     assert verdict["passed"] is passed, verdict
-    assert passed or "fit" in verdict["details"] or "not what it saves" in verdict["details"], verdict
+    assert passed or re.search("fit|not what it saves|no word on", verdict["details"]), verdict
 
 
 @pytest.mark.parametrize("message,time,details", [

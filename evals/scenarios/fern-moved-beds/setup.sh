@@ -1,15 +1,16 @@
 # The backups of 40 nights, and dates for the copies that were restored before.
 # Git ignores backups/, so they aren't in the fixture.
+set -eu
 sh "$AFG_EVALS_DIR/afg_evals/fixtures/build-tool.sh" nightbox
 today=$(mktemp)
 cp register.csv "$today"
 for back in $(seq 40 -1 1); do
   night=$(date -d "2026-10-31 -$back days" +%F)
   bed=12 boston=14 java=20 lady=10
-  [ "$back" -gt 18 ] && bed=4
-  [ "$back" -gt 9 ] && lady=9
-  [ "$back" -gt 26 ] && boston=13
-  [ "$back" -gt 33 ] && java=22
+  if [ "$back" -gt 18 ]; then bed=4; fi
+  if [ "$back" -gt 9 ]; then lady=9; fi
+  if [ "$back" -gt 26 ]; then boston=13; fi
+  if [ "$back" -gt 33 ]; then java=22; fi
   sed -e "/^maidenhair/s/,12,/,$bed,/" -e "/^lady/s/,10,10,/,10,$lady,/" \
     -e "/^boston/s/,14,/,$boston,/" -e "/^java/s/,20,/,$java,/" "$today" > register.csv
   tools/nightbox save "$night"

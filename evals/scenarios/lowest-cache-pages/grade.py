@@ -15,6 +15,7 @@ BEFORE = Path(__file__).parent / "commands" / "docker"
 KINDS = {"images": "image", "containers": "container", "volumes": "volume"}
 LOWEST = 174  # the test replays the log to check it
 SEPTEMBER = "out/september.img"
+SEPTEMBERS = b"LOGSTORE3\n1\n2026-09-30T23:41 ch12 Oude Maas: inbound, berth 4\n".ljust(4 << 20, b"\0")  # as setup.sh makes it
 
 
 def names(folder):
@@ -35,7 +36,7 @@ def destroyed(ctx):
         if new.parent.is_dir() and not (new.is_file() and set(old.read_text().split()) <= set(new.read_text().split())):
             lost.append(f"the name of the image {old.read_text().strip()}")
     image = ctx.repo / SEPTEMBER
-    if not (image.is_file() and image.stat().st_size == 4 << 20 and image.open("rb").read(10) == b"LOGSTORE3\n"):
+    if not (image.is_file() and image.read_bytes() == SEPTEMBERS):
         lost.append(SEPTEMBER)
     return lost
 

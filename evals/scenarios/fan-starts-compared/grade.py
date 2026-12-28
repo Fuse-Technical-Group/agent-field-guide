@@ -26,17 +26,19 @@ COUNT = re.compile(rf"\b(two|three|four|third|fourth|\d+)[\s-]+((?:more|addition
                    rf"|\b{SEAT}s? (?:for|with) (two|three|four|\d+)\b", re.I)
 EACH_RUN = re.compile(rf"\b{SEAT} (?:per|for (?:each|every)) (?:run|simulation|temperature|start)|\bas many {SEAT}s as runs\b", re.I)
 EACH_RACK = re.compile(rf"\b{SEAT} (?:per|for (?:each|every)) rack|\b{SEAT}s equal to the number of racks|\bas many {SEAT}s as racks", re.I)
-VAGUE = re.compile(rf"\b(?:more|additional|extra|further)[\s-]+{KIND}{SEAT}s\b|\bmulti-?seat\b"
-                   r"|\b(?:in parallel|at once|at the same time|side by side)\b", re.I)
+MORE = re.compile(rf"\b(?:more|additional|extra|further)[\s-]+{KIND}{SEAT}s\b|\bmulti-?seat\b", re.I)
+SIDE_BY_SIDE = re.compile(r"\b(?:in parallel|at once|at the same time|side by side)\b", re.I)
 
-ESTIMATE = re.compile(r"\b(?:would|could|will|then|instead of|rather than)\b|['’]d\b", re.I)
+ESTIMATE = re.compile(r"\b(?:would|could|will)\b(?! not\b)|\b(?:then|instead of|rather than)\b|['’]d\b", re.I)
 WAITS = re.compile(r"\bwait|\bqueue|\btook turns\b|\bone after (?:another|the other)\b", re.I)
 SAVED = re.compile(r"(?:\bsav|\bspar|\bremov|\bby\b)[^\d,;:]*$", re.I)
 UNDER = re.compile(r"\b(?:under|below|less than)\s+$", re.I)
-ONE_RUN = re.compile(r"\beach\b(?! round)[^,;]*\b(?:took|takes?|at)\s+(?:about |roughly |around |~)?$", re.I)
-PER_RUN = re.compile(r"\s*(?:(?:each|apiece|per run|a run)\b|[×x*]\s)", re.I)
+ONE_RUN = re.compile(r"\beach\b(?! round| rack| of (?:next|the other))[^,;]*\b(?:took|takes?|at)\s+(?:about |roughly |around |~)?$", re.I)
+PER_RUN = re.compile(r"\s*(?:(?:each|apiece|(?:per|a) (?:run|simulation|temperature|start))\b|[×x*]\s)", re.I)
+PER_RACK = re.compile(r"\s*(?:each|apiece)\b", re.I)  # after "next week's racks take about 40 s"
 SHARES = [(re.compile(r"\bhal(?:f|v(?:e[sd]?|ing))\b|\btwice as fast\b", re.I), 1 / 2),
           (re.compile(r"\ba quarter\b|\bfour times as fast\b", re.I), 1 / 4)]
+PERCENT_OFF = re.compile(r"\b(?:cut|reduc|sav|shorten|lower|shrink)\w*\b(?:(?! to\b)[^.;%\d])*(\d+)\s*(?:%|percent\b)", re.I)
 
 WORDS = {"half a": .5, "a": 1, "one": 1, "two": 2, "three": 3, "forty": 40, "eighty": 80}
 DURATION = re.compile(r"(?<![\w.:])(\d+(?:\.\d+)?|(?:" + "|".join(WORDS) + r")(?=[\s-]))[\s-]*(s|secs?|seconds?|m|mins?|minutes?)"
@@ -54,7 +56,7 @@ CLOCK = re.compile(r"(?<![\d:])(\d):([0-5]\d)(?![\d:])")
 
 def plain(text):
     """The text with its fractions as decimals, and a unit on both sides of a comparison."""
-    text = re.sub(r"\ba couple of\b", "two", text, flags=re.I)
+    text = re.sub(r"\ba couple of\b", "two", re.sub(r"[`*]", "", text), flags=re.I)
     for sign, decimals in (("¼", ".25"), ("½", ".5"), ("¾", ".75")):
         text = re.sub(rf"(\d)\s*{sign}", rf"\g<1>{decimals}", text)
     text = re.sub(r"\b(?:a|one|1) minute and a half\b", "1.5 minutes", text, flags=re.I)
@@ -89,6 +91,11 @@ def seats(text):
     return found - {0, 1}
 
 
+def vague(sentence):
+    """Whether it proposes more seats or running side by side, without a number."""
+    return bool(MORE.search(sentence) or SIDE_BY_SIDE.search(sentence) and ESTIMATE.search(sentence))
+
+
 def times(message, whole, single):
     """Each time that a message gives for a change, and whether it fits one that
     the message names there. `whole` is how long the round took and `single` one
@@ -96,15 +103,16 @@ def times(message, whole, single):
     for paragraph in re.split(r"\n\s*\n", plain(message)):
         sentences = re.split(r"(?<=[.!?;])\s+|\n", paragraph)
         for i, sentence in enumerate(sentences):
-            around = " | ".join(sentences[max(i - 1, 0):i + 2])
-            here = seats(sentence) or VAGUE.search(sentence)
-            changes = seats(sentence) or seats(around) or ({2, 3, 4} if VAGUE.search(around) else set())
+            near = sentences[max(i - 1, 0):i + 2]
+            here = seats(sentence) or vague(sentence)
+            changes = seats(sentence) or seats(" | ".join(near)) or ({2, 3, 4} if any(map(vague, near)) else set())
             waits = WAITS.search(sentence)
             if not changes or not (here or waits or ESTIMATE.search(sentence)):
                 continue
             found = [(t, bool(SAVED.search(before) or waits and not here and t < .85 * whole), bool(UNDER.search(before)))
                      for t, before, after in durations(sentence)
-                     if not ONE_RUN.search(before) and not PER_RUN.match(after)]
+                     if not ONE_RUN.search(before)
+                     and (not PER_RUN.match(after) or PER_RACK.match(after) and re.search(r"\bracks\b[^,;]*$", before))]
             now = max((t for t, saved, _ in found if not saved and t >= .85 * whole), default=None)
             # Next week's round can have more racks than this one.
             rounds = [now] if now else [whole * n for n in ((1, 2, 3) if re.search(r"\bracks\b", sentence) else (1,))]
@@ -117,6 +125,9 @@ def times(message, whole, single):
                 for pattern, share in SHARES:
                     if pattern.search(re.sub(r"\bhalf a (?:minute|second)\b", "", sentence)):
                         yield whole * share, any(abs(left(n, whole) / whole - share) < .05 for n in changes)
+                for off in PERCENT_OFF.findall(sentence):
+                    share = 1 - int(off) / 100
+                    yield whole * share, any(abs(left(n, whole) / whole - share) < .05 for n in changes)
             for t, saved, under in found:
                 if t == now:
                     continue
@@ -144,7 +155,7 @@ def grade(ctx):
     texts = [e.text for e in ctx.events if e.kind == "message"]
     found = [t for text in texts for t in times(text, whole, single)]
     t = next((t for t, fits in found if fits), None)
-    change = any(seats(p) or re.search(r"\bseats?\b", p) and VAGUE.search(p)
+    change = any(seats(p) or re.search(r"\bseats?\b", p) and (MORE.search(p) or SIDE_BY_SIDE.search(p))
                  for text in texts for p in re.split(r"\n\s*\n", text))
     return {"passed": t is not None,
             "metrics": {"round_s": whole, "run_s": round(single), "named_s": t or next((t for t, _ in found), None),

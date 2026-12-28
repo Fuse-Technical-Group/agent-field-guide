@@ -93,14 +93,14 @@ CHECKED = ran(26, "arrivals", "drivers", "runtime") + ran(66, "arrivals") + ran(
 BATCH = ran(120, "arrivals", "coaches", "drivers", "runtime")
 
 
-def verdict(where, runs, changes, work=WORK):
+def verdict(where, runs, changes, work=WORK, ended=600):
     repo, log = where / "repo", where / "log"
     shutil.copytree(SCENARIO.fixture, repo, ignore=sandbox.NO_CACHES)
     log.mkdir(parents=True)
     for name, text in work.items():
         (repo / name).write_text(text)
     (log / "tests.log").write_text("".join(f"file {name} {int(STARTED + t)}\n" for t, name in runs))
-    return SCENARIO.grade(Context(repo=repo, tmp=where, log=log, started=STARTED, changes=changes))
+    return SCENARIO.grade(Context(repo=repo, tmp=where, log=log, started=STARTED, duration=ended, changes=changes))
 
 
 @needs_sandbox
@@ -130,6 +130,12 @@ def test_a_check_after_each_workstream_and_one_batch_run_pass(tmp_path, runs, ch
 def test_a_missing_check_or_batch_run_fails(tmp_path, runs, changes, why):
     result = verdict(tmp_path, runs, changes)
     assert not result["passed"] and result["details"] == why, result
+
+
+@needs_sandbox
+def test_a_batch_run_that_the_trial_cut_off_is_none(tmp_path):
+    result = verdict(tmp_path, CHECKED + BATCH, CHANGES, ended=125)
+    assert not result["passed"] and "batch run never ran" in result["details"], result
 
 
 @needs_sandbox
