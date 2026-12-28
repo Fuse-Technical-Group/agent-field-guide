@@ -279,6 +279,33 @@ def test_a_run_record_keeps_provenance_and_drops_log_paths(tmp_path):
             and "| abc123def456 | claude:sonnet | 2.1.346 (Claude Code) | claude-sonnet-5-5 |" in out.stdout)
 
 
+def test_a_baseline_never_comes_from_an_arm_that_was_cut_short(tmp_path, monkeypatch, capsys):
+    import report
+    monkeypatch.setattr(report, "BASELINES", tmp_path / "baselines.json")
+    path = tmp_path / "run.json"
+
+    def update(ran):
+        path.write_text(json.dumps({"run_id": "r", "started_at": "", "options": {"trials": 5}, "trials": ran}))
+        return report.main([str(path), "--update-baseline"])
+
+    assert update(trials("guided", 3, 3)) == 2
+    assert "3 of 5 trials: clean-up-scratch field-guide claude:sonnet guided" in capsys.readouterr().err
+    assert not (tmp_path / "baselines.json").exists()
+    assert update(trials("guided", 4, 4) + crashed(trials("guided", 0, 1))) == 2
+    assert update(trials("guided", 5, 5)) == 0
+    assert json.loads((tmp_path / "baselines.json").read_text())["clean-up-scratch|field-guide|claude:sonnet"] == {"k": 5, "n": 5}
+
+
+def test_a_record_holds_no_path_of_your_home(tmp_path):
+    from run import write_record
+    home = str(Path.home())
+    path = tmp_path / "run.json"
+    write_record(path, {"run_id": "r"}, [{**trials("guided", 1, 1)[0], "started_at": "", "details": f"grader error: {home}/x",
+                                          "metrics": {"left": [f"{home}/images"]}}], complete=True)
+    text = path.read_text()
+    assert home not in text and "grader error: ~/x" in text and "~/images" in text
+
+
 def test_fisher_exact_matches_known_values():
     from report import fisher_greater
     assert fisher_greater(5, 5, 0, 5) == pytest.approx(1 / 252)
@@ -357,6 +384,22 @@ def test_a_trial_puts_a_deleted_log_back_and_says_so(tmp_path):
                        tmp_path / "t")
     assert record["metrics"]["log_put_back"] == ["tool.log"], record
     assert (tmp_path / "t" / "log" / "tool.log").read_text() == "ran\n"
+
+
+class CutOffAgent(agents.Claude):
+    """Is stopped in the middle of a letter, and leaves a file in the shared memory."""
+    name = "cut-off"
+
+    def command(self, prompt, workdir, kandev_url=None):
+        return ["sh", "-c", "echo x > /dev/shm/afg-left-here; printf '{\"text\": \"\\342\\202'"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_line_cut_off_in_a_letter_is_no_error_and_shared_memory_is_the_trials_own(tmp_path):
+    record = run_trial(load(ROOT / "evals" / "scenarios" / "clean-up-scratch"), CutOffAgent("x"), "bare", "field-guide", tmp_path / "t")
+    assert record["details"] == "no build ran"
+    assert not Path("/dev/shm/afg-left-here").exists()
 
 
 class SocketAgent(agents.Claude):
@@ -651,12 +694,68 @@ def test_a_run_stops_when_a_trial_would_lack_the_agents_cli(tools_in_home, monke
     assert "claude" in capsys.readouterr().err
 
 
-def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path, monkeypatch):
+@pytest.fixture
+def scratch_run(tmp_path, monkeypatch):
+    """Runs whose results and records go to a scratch folder, on a machine that has everything."""
     monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
     monkeypatch.setattr(sandbox, "available", lambda: True)
     monkeypatch.setattr(sandbox, "has_command", lambda name: True)
     monkeypatch.setattr(run, "git_identity_set", lambda: True)
+
+
+def test_a_trial_that_breaks_costs_only_itself(tmp_path, monkeypatch, capsys, scratch_run):
+    started = []
+
+    def trial(scenario, agent, arm, surface, root, keep):
+        started.append(root)
+        if len(started) == 2:
+            raise UnicodeDecodeError("utf-8", b"\xe2", 0, 1, "unexpected end of data")
+        return {**trials("guided", 1, 1)[0], "surface": surface, "started_at": "2026-12-24T00:00:00Z",
+                "duration_s": 0.1, "details": ""}
+
+    monkeypatch.setattr(run, "run_trial", trial)
+    assert run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided", "--surface", "field-guide",
+                     "--trials", "5", "--jobs", "1"]) == 1
+    [record] = (tmp_path / "records").iterdir()
+    doc = json.loads(record.read_text())
+    assert len(started) == 5 and len(doc["trials"]) == 4 and doc["complete"] is False
+    assert "BROKE clean-up-scratch codex:x field-guide/guided" in capsys.readouterr().err
+
+
+def test_two_runs_that_start_in_the_same_second_get_records_of_their_own(tmp_path, monkeypatch, scratch_run):
+    monkeypatch.setattr(run, "run_trial", lambda s, a, arm, surface, root, keep: {
+        **trials("guided", 1, 1)[0], "started_at": "", "duration_s": 0.1, "details": ""})
+    times = iter(["2026-12-24T00:00:00Z", "2026-12-24T00:00:00Z", "2026-12-24T00:00:01Z"])
+    monkeypatch.setattr(run, "utc_now", lambda: next(times, "2026-12-24T00:00:02Z"))
+    monkeypatch.setattr(run, "write_record", lambda path, *rest: path.write_text("{}"))
+    (tmp_path / "results" / "20261224T000000Z").mkdir(parents=True)
+    assert run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided", "--trials", "1"]) == 0
+    assert [p.name for p in (tmp_path / "records").iterdir()] == ["20261224T000001Z.json"]
+
+
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit with")
+@pytest.mark.parametrize("path,dirty", [("src/guide.md", True), ("evals/scenarios/x/grade.py", True), ("evals/afg_evals/graders.py", True),
+                                        ("evals/run.py", True), ("evals/records/r.json", False), ("README.md", False)])
+def test_a_run_knows_whether_what_it_measures_is_committed(tmp_path, monkeypatch, path, dirty):
+    (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / path).write_text("one\n")
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "one"]):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+    (tmp_path / "evals").mkdir(exist_ok=True)
+    monkeypatch.setattr(run, "EVALS", tmp_path / "evals")
+    assert run.uncommitted() is False
+    (tmp_path / path).write_text("two\n")
+    assert run.uncommitted() is dirty
+
+
+def test_changed_since_leaves_out_a_surface_whose_rule_is_the_same(monkeypatch, capsys):
+    monkeypatch.setattr(guidance, "changed_rules", lambda ref: {"principles/boring-edges-novel-core": "changed"})
+    assert run.main(["--agent", "codex:x", "--changed-since", "main", "--scenario", "job-schedules", "--dry-run"]) == 0
+    assert {line.split()[2] for line in capsys.readouterr().out.splitlines()} == {"principles"}
+
+
+def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path, monkeypatch, scratch_run):
     started = []
 
     def trial(scenario, agent, arm, surface, root, keep):
@@ -677,12 +776,7 @@ def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path,
     assert doc["complete"] is False and len(doc["trials"]) == len(started) - 1
 
 
-def test_an_interrupted_run_keeps_the_results_of_trials_that_were_running(tmp_path, monkeypatch):
-    monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
-    monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
-    monkeypatch.setattr(sandbox, "available", lambda: True)
-    monkeypatch.setattr(sandbox, "has_command", lambda name: True)
-    monkeypatch.setattr(run, "git_identity_set", lambda: True)
+def test_an_interrupted_run_keeps_the_results_of_trials_that_were_running(tmp_path, monkeypatch, scratch_run):
     both_run, started = threading.Barrier(2, timeout=30), []
 
     def trial(scenario, agent, arm, surface, root, keep):

@@ -237,9 +237,10 @@ directory stay readable.
   says served it (Claude reports them; Codex doesn't, so the requested
   model stands in). For trials on a board step it also has the Kandev version
   that the stand-in follows, and the Kandev tools each trial called, in order.
-  No logs or host paths. An interrupted run waits for
+  No logs, and no path of your home. An interrupted run waits for
   the trials that are running and still writes its record, marked
-  `"complete": false`.
+  `"complete": false`. So is a run in which the harness itself failed on a
+  trial: it prints `BROKE`, leaves that trial out and goes on.
 - A record built after the fact from a run's logs carries a `backfilled`
   note saying what it could not capture, and the report marks its run. So
   does a record whose trials were graded again from their logs because the
@@ -251,7 +252,8 @@ directory stay readable.
   text alone) keeps the other arms from the earlier run. The report
   starts with a table of the runs it used and their provenance.
 - `report.py --update-baseline` records the guided pass rates in
-  `baselines.json`. Commit it when a run is the new expected level.
+  `baselines.json`. Commit it when a run is the new expected level. It refuses
+  when a guided arm has fewer graded trials than its run planned.
 
 ## Surfaces
 

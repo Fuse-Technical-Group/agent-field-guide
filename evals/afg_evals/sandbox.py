@@ -226,7 +226,8 @@ def options(workdir: Path, *, repo: Path, tmp: Path, log: Path, home: Path | Non
             continue
         args += ["--symlink", os.readlink(p), str(p)] if p.is_symlink() else ["--ro-bind", str(p), str(p)]
     args += ["--proc", "/proc"]
-    args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev"]
+    # The host's shared memory is one folder for all trials, so each gets its own.
+    args += ["--dev", "/dev"] if hide_kvm else ["--dev-bind", "/dev", "/dev", "--tmpfs", "/dev/shm"]
     args += ["--bind", str(tmp), "/tmp"]
     args += _home_mounts(home, empty) if home else ["--unshare-net", "--tmpfs", str(HOME)]
     if home is None and PYTHON.is_relative_to(HOME):

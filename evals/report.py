@@ -172,6 +172,17 @@ def latest(runs: list[list[dict]]) -> list[dict]:
     return [r for _, rs in by_key.values() for r in rs]
 
 
+def cut_short(runs: list[tuple[dict | None, list[dict]]], records: list[dict]) -> list[str]:
+    """The guided arms with fewer graded trials than their run planned."""
+    planned = {id(t): (meta or {}).get("options", {}).get("trials", 0) for meta, trials in runs for t in trials}
+    arms: dict[tuple, list[dict]] = {}
+    for t in records:
+        if t["arm"] == "guided":
+            arms.setdefault(arm_key(t), []).append(t)
+    return [f"{n} of {planned[id(ran[0])]} trials: {' '.join(key)}" for key, ran in sorted(arms.items())
+            if (n := sum(not t.get("grader_error") for t in ran)) < planned[id(ran[0])]]
+
+
 def provenance(runs: list[tuple[dict | None, list[dict]]], used: list[dict]) -> list[str]:
     """One line per run and agent: when it ran, on what guidance, and the
     exact CLI and models."""
@@ -254,6 +265,9 @@ def main(argv=None) -> int:
               + (f"; {len(cut_off)} more left out because the agent never reached Kandev" if cut_off else ""))
 
     if args.update_baseline:
+        if short := cut_short(runs, records):
+            print("\n".join(["baselines.json stays as it is. Run these arms again:", *short]), file=sys.stderr)
+            return 2
         for r in rows:
             if "guided" in r["arms"]:
                 g = r["arms"]["guided"]

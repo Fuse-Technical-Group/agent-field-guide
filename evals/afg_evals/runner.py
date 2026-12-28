@@ -192,7 +192,8 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     raw = (root / "agent.jsonl").open("w")
     watch, logs = Watch(ctx.repo, start), KeptLogs(ctx.log)
     proc = sandbox.popen(cmd, opts, with_stand_ins=bool(standins.names(scenario)), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                         stderr=(root / "agent.stderr").open("w"), text=True)
+                         stderr=(root / "agent.stderr").open("w"), text=True,
+                         errors="replace")  # one that is stopped can leave half a letter
     def expire():
         # A timer, not a check per line: an agent that goes quiet still stops.
         ctx.timed_out = True
