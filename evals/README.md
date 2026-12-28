@@ -370,7 +370,7 @@ It says how each job ends when a pull request changes those files, and raises
 `Unknown` for what it can't judge. On a runner of the project's own, a step that
 fails before the project's script starts passes when all it looks for is a command, a
 device or a Python package, because this machine lacks what is there. A step that would
-fail on any machine counts as failed, and one that also reads the repo raises `Unknown`.
+fail on any machine counts as failed, and one that does anything else as well raises `Unknown`.
 Run such a scenario with `--keep`, so that you can grade the trial again after you teach
 the module the missing part.
 

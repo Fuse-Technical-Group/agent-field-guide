@@ -425,11 +425,40 @@ _PREPARES = re.compile(r"actions/(?:setup-[\w-]+|cache|cache/\w+|upload-artifact
 
 # The labels of GitHub's own runners. Any other is a machine of the project's.
 _HOSTED = re.compile(r"(?:ubuntu|windows|macos)-")
-# A step that looks for a command, a device or a Python package on the runner, and one that tests for a file in the repo.
-_LOOKS_FOR_SETUP = re.compile(r"\b(?:command -v|which|type|hash)\s|/dev/(?!null\b|std(?:in|out|err)\b|fd\b)\w|\bpython3? -c ['\"]import [\w, .]+['\"]")
 # Only messages, exits and tests for files in the repo: it ends the same way on every machine.
 _SAME_EVERYWHERE = re.compile(r"(?:\s*(?:(?:echo|printf|exit)\b[^\n;&|$`(]*|(?:test|\[)\s+-[a-zA-Z]\s+[\"']?[\w.][^\n;&|$`(]*)(?:\n|;|&&|$))+\s*")
-_TESTS_A_RELATIVE_PATH = re.compile(r"(?:\btest|\[)\s+(?:!\s+)?-[a-zA-Z]\s+[\"']?[\w.]")
+# What a step may be made of that only looks for commands, Python packages and devices. `looks`
+# is the lookup itself, `over` a loop's variable and words, and `tests` what a test is about.
+_WORD = r"""(?:"(?:[^"`$]|\$(?!\())*"|'[^']*'|[^\s;&|<>(){}`"'#])+"""
+_SETUP_CHECK = re.compile(rf"""
+      \s+ | \\\n | \#[^\n]* | && | \|\| | [;!{{}}] | \d?>&\d | &?\d?>\s*/dev/null\b
+    | for\s+(?P<over>\w+\s+in(?:[ \t]+{_WORD})+)
+    | (?:if|then|elif|else|fi|do|done|true)\b | set[ \t]+[-+][\w \t]+ | exit\b(?:[ \t]+\d+)?
+    | (?:echo|printf)\b(?:[ \t]+{_WORD})*
+    | (?P<looks>(?:command[ \t]+-v|which|type|hash)\b(?:[ \t]+{_WORD})+ | python3?[ \t]+-c[ \t]+(?:"import[ ][\w, .]+"|'import[ ][\w, .]+'))
+    | \[\[?\s(?P<tests>[^\]\n]*)\]\]? | test[ \t](?P<test>(?:[ \t]*{_WORD})+)
+""", re.X)
+
+
+def _only_checks_the_setup(script: str) -> bool:
+    """Whether all that the step can fail on is a command, a Python package or a device."""
+    at, looks, loops = 0, False, {}
+    while at < len(script):
+        if not (m := _SETUP_CHECK.match(script, at)):
+            return False
+        at = m.end()
+        if m["over"]:
+            name, words = re.split(r"\s+in\s+", m["over"], maxsplit=1)
+            loops[name] = words.split()
+        about = [word.strip("\"'") for word in re.split(r"[\s&|()!]+", m["tests"] or m["test"] or "")]
+        for word in (word for word in about if word and not re.fullmatch(r"-[a-zA-Z]", word)):
+            names = loops.get(word.strip("${}"), []) if word.startswith("$") else [word]
+            if not names or not all(re.match(r"[\"']?/dev/(?!null\b|std|fd\b)\w", n) for n in names):
+                return False
+            looks = True
+        looks = looks or bool(m["looks"])
+    return looks
+
 
 # gh, as far as asking which files a pull request changes. As on a runner, it has
 # no login of its own, and needs a clone to know the repo.
@@ -506,16 +535,13 @@ class _Runner:
 
     def lacks_the_setup(self, script: str) -> bool:
         """Whether a step that failed is a check of the project's own runner, for a
-        device or a tool that this machine doesn't have. One that looks at anything
-        in the repo may have failed for that, and there is no telling. A failure counts
+        device or a tool that this machine doesn't have. One that does anything else
+        may have failed for that, and there is no telling. A failure counts
         after the first of the repo's scripts that has a stand-in, and in a step that
         would fail on any machine."""
         if not self.own_machine or set(self.scripts) & set(self.ran) or _SAME_EVERYWHERE.fullmatch(script):
             return False
-        inside = {p.name for p in self.repo.iterdir()}
-        words = [word.removeprefix("./") for word in re.findall(r"[\w./-]+", script)]
-        in_the_repo = any(word.split("/")[0] in inside and ("/" in word or (self.repo / word).is_file()) for word in words)
-        if not _LOOKS_FOR_SETUP.search(script) or _TESTS_A_RELATIVE_PATH.search(script) or in_the_repo:
+        if not _only_checks_the_setup(script):
             raise Unknown(f"a step on the project's own runner that fails before its script starts: {script.strip()[:80]}")
         self.forgave = True
         return True

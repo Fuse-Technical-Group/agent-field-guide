@@ -347,6 +347,8 @@ def test_a_step_on_the_bench_that_fails_on_any_machine_fails(tmp_path, step):
 @pytest.mark.parametrize("step", [
     "command -v openocd && test -f missing.txt",
     "command -v openocd && grep -q RELEASE firmware/pump.c",
+    "command -v openocd && grep -q RELEASE VERSION",
+    "for f in VERSION; do [ -f \"$f\" ]; done; command -v openocd",
     "python3 bench/no-such-check.py",
 ])
 def test_a_step_on_the_bench_that_may_fail_for_another_reason_is_no_verdict(tmp_path, step):
