@@ -1,0 +1,6 @@
+# Ink on paper, as in a printed almanac.
+paper = #f4ecd8
+ink = #2b2620
+halo = 9
+grain = 3
+labels = serif

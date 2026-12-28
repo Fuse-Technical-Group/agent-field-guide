@@ -1,0 +1,11 @@
+Trains
+TRACK
+I###I
+C###O
+K###S
+E###K
+T####
+
+TRACK: Two rails
+TICKET: It gets you through the gate
+KIOSK: Newspapers are sold here

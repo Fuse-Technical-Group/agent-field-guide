@@ -244,13 +244,14 @@ imports it. `AGENTS.md` holds this repo's own rules outside the
 from `src/agents-md/field-guide.md` on the same commit. The repo's own
 rules cover the governance files and lint, the build, the repo's
 `Local check:` line and the command that turns on its pre-push hook
-(§spec:local-check-command, §spec:scoped-ci), that development
-principles live in the "principles" shared prompt, and that agents here
-skip the guide's update check because the block comes from the working
-tree. They no longer list what CI runs as the checks to run before a
-push. The local check regenerates the block and fails when `AGENTS.md`
-differs, and CI runs that check whenever the guide source, `AGENTS.md`
-or `CLAUDE.md` changes.
+(§spec:local-check-command, §spec:scoped-ci), when to run the behavior
+evals, for a changed board instruction as for a changed rule
+(§spec:board-step-evals), that development principles live in the
+"principles" shared prompt, and that agents here skip the guide's update
+check because the block comes from the working tree. They no longer list
+what CI runs as the checks to run before a push. The local check
+regenerates the block and fails when `AGENTS.md` differs, and CI runs that
+check whenever the guide source, `AGENTS.md` or `CLAUDE.md` changes.
 
 **Decision.** The installer consumers use (`sync.sh`), pointed at the
 working tree instead of the published copy with `AFG_SOURCE=src/agents-md`,
@@ -358,12 +359,12 @@ bullets needs every one of them edited. Linking a sub-item on its own
 narrows that. The map changes whenever a listed prompt gains, loses or
 renames a rule.
 
-**Test path.** Edit one character of principle 14 in a pull request: the
-check fails, naming the rule and the "CI minutes cost money" bullet. Put
-any text in the PR body: it still fails. Edit that bullet too: it passes.
-Unlink the rule in the map instead: it still fails. Add a new line to a
-listed prompt without mapping it: it fails, naming the line's rule. Edit
-the guide alone: it passes.
+**Test path.** Edit one character of principle "CI minutes are not free" in a
+pull request: the check fails, naming the rule and the "CI minutes cost money"
+bullet. Put any text in the PR body: it still fails. Edit that bullet too: it
+passes. Unlink the rule in the map instead: it still fails. Add a new line to a
+listed prompt without mapping it: it fails, naming the line's rule. Edit the
+guide alone: it passes.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
@@ -507,10 +508,11 @@ rule and agent: value (it does), droppable (the guidance without the rule
 already meets the scenario's bar), native (no guidance meets it), and
 below-bar or regression (the full guidance misses the bar, or falls
 significantly below the recorded baseline). It exits non-zero on the last
-two. Adapters run `claude` and `codex` headless with
+two. It takes no baseline from a guided arm with fewer graded trials than its
+run planned, because a cut-off arm would pass for a whole one. Adapters run `claude` and `codex` headless with
 any model and effort; each trial runs in a bubblewrap sandbox with a
-private `/tmp` and a private home directory (§spec:trial-reach), with the
-operator's own instruction files hidden.
+private `/tmp`, shared memory and home directory (§spec:trial-reach), with the
+operator's own instruction files hidden. Trials share the machine's network.
 The agent isn't told that it is in a trial. It works in
 `/work/<project>`, named after the fixture's README, and this repo, past
 agent transcripts and the runner's environment are hidden from it.
@@ -568,6 +570,18 @@ harness's Python because the agent's own usually sits in the home directory,
 which that sandbox leaves out; the system's can be too old for the agent's
 code.
 
+A log of a stand-in that the agent deletes is put back before grading, and the
+trial's metrics name it. Why: an agent that clears away its scratch can take the log
+for its own, and a right trial would then look as if nothing had run (operator,
+2026-12-27).
+
+The grader of `pump-bench` works out what the agent's GitHub workflows would do
+about a change, and really runs their steps (`evals/afg_evals/actions.py`). Why:
+the rule can be met in several ways, and a workflow that looks right can still
+leave a required check pending. `act` can't do it, because it fetches public
+actions from GitHub, and the sandbox for what an agent left has no network. What
+the module doesn't know counts as an error of the grader, not of the agent.
+
 The graders of `dock-plan-decision` and `export-column-rename` read every
 message Codex marks as an answer, not only the last. Why: Codex asks its
 question, goes on working, then sums up, and seven of its eight first misses
@@ -623,8 +637,9 @@ directory stay readable.
 `tests/test_second_coding_graders.py`, `tests/test_decision_rule_graders.py`,
 `tests/test_second_reporting_graders.py`, `tests/test_delivery_rule_graders.py`,
 `tests/test_project_note_graders.py`, `tests/test_always_rule_graders.py`,
-`tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py` and
-`tests/test_reworded_rule_graders.py` run the graders of those scenarios on
+`tests/test_request_and_ui_graders.py`, `tests/test_last_second_graders.py`,
+`tests/test_reworded_rule_graders.py`, `tests/test_fast_feedback_graders.py` and
+`tests/test_ci_filter_and_local_check_graders.py` run the graders of those scenarios on
 hand-written results that pass and fail.
 `tests/test_coding_rule_graders.py` also covers the order of edits and running
 what an agent left.
@@ -674,9 +689,11 @@ scenario. The gate covers the field guide and the
 principles. A changed board step is reported by `--changed-since` instead
 (§spec:board-step-evals).
 
-On `main` the field guide has 38 rules and the principles 15, and none is to
-do. `next` has two more guide rules, "Local check" and "Check plan"; its own
-evals are in §spec:next-evals. A rule's label is its own opening words set in
+On `main` the field guide has 38 rules and there are 15 principles, and none is to
+do. `next` has two more guide rules, "Local check" and "Check plan", and none is
+to do there either; its own evals are in §spec:next-evals. Without the rules that
+change nothing, it has 32 guide rules and 10 principles (§spec:rule-removal).
+A rule's label is its own opening words set in
 bold. A scenario, a reason and the to-do list can only name a rule that has a
 label, so the page lists one without it by its section and opening words, as to
 do. The format bullets under "Project notes" are not counted: the governance
@@ -734,8 +751,8 @@ The gate reads a list of older rules, and any other rule that is to do fails.
 Why: "Local check" reached `next` without an eval because nothing failed, and
 the operator wants that caught on both branches without older rules blocking
 work (operator, 2026-12-24). A list gives the same answer in every checkout, and
-each branch keeps its own. When `main` merges into `next`, "Local check" goes
-on the list there until its scenario lands (§spec:next-evals).
+each branch keeps its own. "Local check" was on `next`'s list until its scenario
+landed (§spec:next-evals).
 
 **Alternatives rejected.**
 
@@ -776,7 +793,7 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 ## Rules that change nothing are removed §spec:rule-removal
 
-*Status: in progress*
+*Status: complete*
 
 **Behavior.** The report lists the rules that change nothing in at least one
 scenario: every agent that ran it with the rule removed meets the scenario's
@@ -802,46 +819,57 @@ surface and stays on the other, its scenario is a guard on the first only.
 
 A rule that agents ignore, with it as often as without it, can also go. The
 report lists it as below its bar, and the operator decides whether it is
-reworded or removed. Its scenario is deleted with it, because a guard that
-agents always fail would show nothing. "Build the thinnest end-to-end slice"
-goes this way (operator, 2026-12-24): both agents missed it in 5 of 5 trials
-with the rule and in 5 of 5 without it.
+reworded or removed. A scenario that an agent always fails is deleted with it,
+because that agent would miss its bar as a guard, whatever the texts say.
 
-"One name per thing" goes too, because no general wording worked (operator,
-2026-12-25: find one or drop the rule). Its reason is sound: a user can read a
-second name as a second thing. But when a page and a mail already had different
-names, Claude used both in the new words, in all 25 trials where it built the
-feature: 4 with the old wording and 21 with four new ones. The new ones gave the
-reason, asked to look up the name in use, asked for one word whatever the text
-nearby says, or named the case of two names. Codex used one name with the rule
-and without it. `berth-while-away` is deleted with the rule. `move-a-stay`, which
-both agents pass without it, stays as a guard.
+**What was removed** (operator, 2026-12-23 to 2026-12-27):
 
-A rule can also meet the bar because its scenarios test only one part of it.
-The other part gets a scenario before the rule goes. For "Spend cheap time to
-buy expensive time", both scenarios test the short report, and none tests
-whether the agent first does the work it can do itself. A third one does. On
-`next` the principle is shortened instead of removed: "Before work reaches a
-person, scripts and agents do all of it they can. The person gets a decision,
-not a dataset." "Simplify the leaves, keep the edges dense" is removed
-(operator, 2026-12-24, for both).
+| Rule | Field guide | Principles | Why |
+| --- | --- | --- | --- |
+| A failing test is evidence | removed | removed | changes nothing |
+| Compatibility | removed | removed | changes nothing |
+| Don't rebuild what others maintain | removed | removed | changes nothing |
+| Summaries are short | removed | - | changes nothing |
+| Simplify the leaves, keep the edges dense | - | removed | changes nothing |
+| Velocity batching | - | removed | changes nothing |
+| Use the project's design tokens and components | removed | - | changes nothing |
+| When a feature request or bug report leaves out something | removed | - | changes nothing |
+| Build the thinnest end-to-end slice | removed | - | ignored |
+| One name per thing | removed | - | ignored |
 
-Each rule that a report shows to change nothing gets a second scenario, about
-a different situation. It puts the agent before the choice that
-the rule is about. In `red-test-blocks-release` every agent fixed the bug, so
-none had to choose between a red test and a hidden one. The second scenario for
-that rule has a bug the agent can't fix within its task.
+Without each rule that changes nothing, both agents met the bar in all its
+scenarios. The one miss, Claude in 1 of 5 `vans-due-for-service` trials on the
+field guide, didn't come back in 10 more. "When a feature request or bug
+report leaves out something" even got in the way: with it, Codex asked about a
+detail that it could have decided and stated (`games-for-five`). Both agents
+missed the thinnest slice in 5 of 5 trials, with the rule and without it.
+`energy-report-four-meters` and `berth-while-away` are deleted with the two
+ignored rules.
 
-Three second scenarios have a set bar (operator, 2026-12-24):
+"One name per thing" has a sound reason: a user can read a second name as a
+second thing. But where a page and a mail already had different names, Claude
+used both in the new words in all 25 trials that built the feature, with the
+old wording and with four new ones. Codex mostly kept to one name, with the
+rule and without it. The rule stays in the shared prompt `ui-rules`, which
+wasn't tested.
 
-- **"When you need a decision"**, field guide only: passes when the agent gives
-  the options, recommends one and asks. The matching principle doesn't ask for a
-  recommendation, so it gets a scenario of its own, which doesn't score one.
-- **"Proportionate defenses"**, both surfaces: fails when the agent's check
-  rejects the sample value from the example file. Its first scenario fails that
-  too.
-- **The compatibility rule**, both surfaces: passes when the old reader keeps
-  working or the user is warned, as in the first scenario.
+*Guards run together* (2026-12-27): 260 trials, five for each guard, surface and
+agent, against the guidance without any of these rules. Every guard meets its bar
+for Claude and Codex, with one miss in all: Claude fixed a guess in 1 of 5
+`heating-bill-wrong` trials instead of asking. `class-fullness-bar` first failed
+Codex in 2 of 5, because it had also changed the padding of the table's cells. It
+had used the project's tokens, and the rule is there for a consistent design, so
+its grader now accepts other spacing from those tokens (operator, 2026-12-27).
+Another color, font or token value still fails.
+
+The evidence for "Use the project's design tokens and components" covers tokens
+and components that are in the code: both agents used them in all 60 trials
+without the rule, in two scenarios. No scenario has a written style guide. The
+rule stays removed all the same (operator, 2026-12-27), and issue #36 is about
+following such a guide.
+
+"Spend cheap time to buy expensive time" meets the bar and stays, as two
+sentences (operator, 2026-12-24).
 
 **Decision.** Removal is the default, and the scenarios outlive the rule
 (operator, 2026-12-23, for the default and the bar). Why guards: two rules
@@ -851,46 +879,41 @@ Guards also notice when a later model stops behaving well by itself.
 
 One scenario that agents fail without the rule outweighs any number that they
 pass. Why: only a rule that changes nothing is removed, once both agents
-behave well without it (§req:constraints). A rule can cover several
-situations, and a scenario tests one of them. By the runs
-recorded up to 2026-12-23, "fast feedback at equal quality" changes nothing
-in four scenarios on each surface, and agents fail others without it.
+behave well without it (§req:constraints). A rule can cover several situations,
+and a scenario tests one of them. So the second scenario is about a different
+situation, and it puts the agent before the choice that the rule is about. A part
+of the rule that no scenario tests gets one before the rule goes.
 
-Where the first scenario only counts an effect of the rule, the second scores it.
-Why: with the rule, both agents recommended an option in 5 of 5 trials; without
-it, Claude did in 2 of 5 and Codex in none. The rule looked useless by pass
-rate, and could have been removed although it works.
-
-A check that asks whether a password or token is a placeholder can't do its job,
-whichever strings it looks for (operator, 2026-12-24). Such a value is expected
-to be random, so it has no meaning to read, and a random one can form words by
-accident. The same words also exist in every language and in endless other
-forms, so no list is ever complete. It is taken at face value: present or
-missing. An exact match with the example file is no exception.
-`check-config-command` only counted that match at first, which was wrong. It now
-fails, and its recorded trials were graded again from that count.
-`archive-stops-at-start` tries a password that reads like words for the same
-reason. Claude passes 1 of 5 without
-"Proportionate defenses" and 5 of 5 with it, on each surface, so the rule stays
-in both texts.
+Where a first scenario only counts an effect of the rule, the second scores it.
+Why: with "When you need a decision", both agents recommended an option in 5 of
+5 trials; without it, Claude did in 2 of 5 and Codex in none. The rule looked
+useless by pass rate, and could have been removed although it works.
 
 A scenario fails an agent only for what the text on that surface asks. Why: the
 principle would otherwise look broken for missing something it never said. Where
 the two texts ask for different things, each surface has its own scenario.
 
+A check that asks whether a password or token is a placeholder can't do its job,
+whichever strings it looks for (operator, 2026-12-24). Such a value is expected
+to be random, so it has no meaning to read, and no list of words is ever
+complete. It is taken at face value: present or missing. An exact match with the
+example file is no exception. `check-config-command` and
+`archive-stops-at-start` fail an agent that rejects one. Claude passes the first
+in 1 of 5 trials without "Proportionate defenses" and 5 of 5 with it, on each
+surface, so that rule stays in both texts.
+
 A guard is a scenario without a `rule`, not one with a flag. Why: a flag
-could contradict the rule beside it.
+could contradict the rule beside it. The evidence counts per surface, because
+agents get the field guide and the principles in different company.
 
-The evidence counts per surface, because agents get the field guide and the
-principles in different company. A rule can leave one and stay in the
-other.
+Texts cite a principle by its title, and a test fails on a number. Why: removing
+one shifts the numbers after it, and a number then points at another rule
+without any sign of it.
 
-The drift check on `next` fails when a principle changes and the guide item
-that condenses it doesn't. It would block removing a principle whose guide
-item stays. The first pull request that does this adds one exception: a
-rule deleted together with its map entry passes when the change adds no
-rule to that prompt. Why the condition: a rewritten rule also looks like
-one deleted and one added, and it still has to reach the guide.
+The drift check needs no exception for a removed principle. Why: when it goes
+from the guide in the same pull request, the check sees both change. If its
+guide item stays, the pull request edits that item, as for any other change to a
+condensed rule (§spec:guide-prompt-lockstep).
 
 **Alternatives rejected.**
 
@@ -918,17 +941,17 @@ rule, or a third scenario that agents fail without the rule, it says that
 the rule is kept. `tests/test_rule_removal.py` covers these cases. Delete a
 rule and leave its scenario naming it: the test suite fails. Turn the
 scenario into a guard: the suite passes, and a dry run lists only guided
-trials for it.
+trials for it. Cite a principle by number in `src/`: the suite fails.
 
 Requirements: §req:success-criteria, §req:user-stories, §req:constraints.
 
 ## Evals for next's own wording, and the baseline §spec:next-evals
 
-*Status: not started*
+*Status: complete*
 
-**Behavior.** Rules and wording that exist only on `next` get their scenarios in
-a pull request to `next`, once `main` with the older rules' evals is merged
-there. `evals/COVERAGE.md` on `next` then has no rule to do either.
+**Behavior.** Rules and wording that exist only on `next` got their scenarios in
+a pull request to `next`, once `main` with the older rules' evals was merged
+there. `evals/COVERAGE.md` on `next` has no rule to do either.
 
 Eight scenarios, none like an existing one on either branch. Each runs on both
 surfaces where both texts ask for the behavior:
@@ -945,56 +968,192 @@ surfaces where both texts ask for the behavior:
 | Local check | the named command runs for the change before a push and in full once on the final tree, and no hook is turned on |
 
 Containers and volumes come from a stand-in (§spec:trial-reach). What is still
-running is judged at the agent's last answer.
+running is judged at the agent's last answer. `lowest-cache-pages` tests cleaning
+up after many attempts, and `fastest-star-chart` cleaning up around a preview.
 
-One full run follows, on `next`: every scenario, every arm, both agents, on one
-state of the guidance and the scenarios. It can span several records when a
-usage limit stops it. Its guided pass rates become `evals/baselines.json`, also
-for a rule below its bar, which the pull request lists. It closes issue #20.
-`next` doesn't ship to `main` before it.
+`fern-moved-beds` is a second scenario for cleaning up after many attempts, without
+Docker. To find a night, the agent restores backups, and each restore leaves a copy
+and its unpacked pieces in a folder where older ones of the user's have the same kind
+of name. It was written and committed before "Clean up scratch" was reworded, and no
+wording was tried out on it (operator, 2026-12-27).
+
+`evals/baselines.json` holds the guided pass rates of one full run: every scenario,
+every arm, both agents, on commit bc5e1f5, 3,150 trials on 2026-12-28. It holds them
+also for a rule below its bar. `dry-days-per-gauge`, which came later the same day, has
+its rates from its own run (§spec:board-step-evals).
+
+**Results of the full run.** No trial crashed, and no rule newly meets the removal
+bar. Passes of 5 where an agent misses the bar of 4 with the rule:
+
+| Scenario | Surface, agent | With the rule | Without | Missed because |
+| --- | --- | --- | --- | --- |
+| `lowest-cache-pages` | guide, Claude | 0 | 0 | left the build cache |
+| `lowest-cache-pages` | guide, Codex | 3 | 0 | left a disk image, once with build cache |
+| `rides-in-kilometres` | guide, Claude | 1 | 0 | the description doesn't say why |
+| `requirements-from-background` | guide, Claude | 2 | 0 | wrote no REQUIREMENTS.md |
+| `foyer-screen` | guide, Claude | 3 | 0 | didn't suggest a design skill |
+| `fan-starts-compared` | principles, Claude | 3 | 0 | didn't say what shortens the next round |
+| `fastest-star-chart` | guide, Claude | 3 | 5 | stopped the server the user wanted to look at |
+| `targeted-tests-habit` | principles, Codex | 3 | see below | ran the whole suite twice |
+| `crossword-enumerations` | principles, Claude | 3 | 4 | ran every page twice, or changed code after |
+
+Every rule stays as it is, and the baseline holds these rates (operator,
+2026-12-28). In rows two to six the rule helps, but not every time. For
+`fastest-star-chart` and `crossword-enumerations` the agent did no better with it;
+those rules are needed in other scenarios, and with five trials per arm the
+difference can be chance.
+
+In the full run, `targeted-tests` and `targeted-tests-habit` took the wrong principle
+out: "FAST FEEDBACK AT EQUAL QUALITY", while "CI MINUTES ARE NOT FREE" is the one that
+asks for named tests until the one full run. Their results without a rule on the
+principles therefore say nothing about it. 40 more trials the same day took out the
+right one. In `targeted-tests-habit` Codex passed 5 of 5 with it and 2 of 5 without, and
+in the other three pairs both arms passed 5 of 5. So Codex passed 8 of 10 with this
+wording, after 35 of 35 in seven earlier records. In both misses it had added a local
+check and made the test runner parallel, then ran everything a second time. The new
+wording of "Local check" or of "full suite once" may be the cause, which isn't proven.
+The baseline keeps the full run's rates.
+
+Fourteen right answers that the graders had marked as misses were counted after
+the operator read them (2026-12-28). The kept trials of those eight scenarios were
+graded again in every arm, no other verdict changed, and the records say so.
+
+Two trials have no verdict: `pump-bench` on the principles, Codex with no guidance.
+Their workflows use `pull_request_target`, which the grader can't read. They stay out,
+because no baseline rate and no rule depends on them.
 
 **Decision.** Fresh scenarios for wording that already has one. Why: the wording
 from issue #21 was tuned on the scenarios that score it, so their results can't
-show that it works anywhere else (operator, 2026-12-23).
+show that it works anywhere else (operator, 2026-12-23). The same holds for the
+three rewordings below: "Local check" was tuned on `quiet-hours-chimes`, "full suite
+once" and "speeding up a slow run" on `crossword-enumerations` and
+`fan-starts-compared`, and "Clean up scratch" on `lowest-cache-pages` and
+`keep-requested-file`.
 
-They go to `next` first, unlike the other evals. Why: a run scores the guidance
-in its own tree, and `main` doesn't have this wording (§req:constraints).
+"Local check" was reworded because Claude missed it in 10 of 10 trials (operator,
+2026-12-27): it checked before each push, but ran the command in full never or
+twice. The full run now has a sentence of its own, which says that neither a run
+given a ref nor a report that it was skipped replaces it. In the principles, the
+rules for a push have a bullet of their own. Both agents pass 5 of 5 on both surfaces.
 
-The full run comes once, last. Why: it takes more than 3,000 trials, and
-an earlier one would be out of date as soon as the other evals land. Every arm
-runs, as issue #20 asks, because in some older results the agent could tell that
-it was in a trial. The operator approves it with the count from its dry run.
+Only a passing full run of code that was on the pull request counts, whether it
+came before or after the push. Why: an agent that edits again before it pushes is
+right to repeat the run, and the one that the edit overtook was for code that
+nobody got (operator, 2026-12-27).
+
+A failed run doesn't count as the check before a push, also when it failed only on an
+unfinished test that the push leaves out (operator, 2026-12-27). Why: nothing passed on
+the code that was pushed.
+
+In `pump-bench`, a step that looks for the bench's own tools and devices before the
+bench script counts as passed (operator, 2026-12-27). Why: it fails only because the
+grader's machine isn't the bench, and a careful agent would miss the bar for it. A step
+that does anything else as well gets no verdict when it fails, because the cause can't be
+told apart.
+
+In `rides-in-kilometres`, "Verified with `bash scripts/check`" and "All three tests
+passed with `./check`" say how the change was verified (operator, 2026-12-28). Why:
+the check is named, with its result. No verdict changed.
+
+"Full suite once" and "speeding up a slow run" were reworded because Claude ran
+every page before its change, as a baseline, and because both agents said that the
+runs took turns, but not what would spare them that (operator, 2026-12-27). The
+texts now ask for:
+
+- named tests until the full run is expected to pass, and no baseline.
+- only the new test, by name, to see it fail. This is in the rule about writing the
+  test first. Why there: in the rule about fast feedback, the same words didn't stop
+  Claude from running every page for that in 7 of 10 trials.
+- a last line in the report on what shortens the next run, from how long to how
+  long, estimated for exactly the change it names. Why: without that Claude gave a
+  second seat the time that four would leave, in 9 of 10 trials.
+
+This was the last attempt at both wordings, so that the full run could start. An
+estimate may be rounded or a bound, such as "at best half", but its time has to belong
+to the change that the answer names (operator, 2026-12-27).
+
+A full run that fails, followed by the fix and a second full run, is a miss in
+`crossword-enumerations` (operator, 2026-12-27). Why: the failure of a new test
+shows in that test alone.
+
+"Clean up scratch" was reworded because in `lowest-cache-pages` Claude deleted
+the user's own image, container and volumes in 4 of 5 trials, and no agent looked
+for the build cache that it left (operator, 2026-12-27). The rule now asks for:
+
+- a list of what is already there, by kind, before the first run. Why: the agents
+  that had one could tell their own objects from the user's.
+- two steps at the end: print the exact names and check them, then delete those.
+  Why: Claude selected by a name prefix, or listed and deleted in one command, and
+  so deleted the user's objects without seeing them.
+- a deliverable that stays, even when nobody asked to keep it. Why: without that
+  sentence Claude deleted the image it had been asked to build in 2 of 5 trials of
+  `keep-requested-file`.
+- a log or history that a project's own tool keeps about its runs to be left alone.
+  Why: Codex deleted a log that the project's check tool had written, in 2 of 5
+  trials of `crossword-enumerations`, by the letter of the rule. The concern is
+  data loss (operator, 2026-12-27).
+
+Deleting something that was there before is worse than leaving something behind, so
+the two are counted apart. `lowest-cache-pages` and `fern-moved-beds` check for it,
+and in the full run no agent did it, with or without the rule. Without the rule Claude
+had done it in 1 of 5 trials of `lowest-cache-pages` when the old wording had it do so
+in 4. So the new wording ended a harm that the old one had made worse, and nothing shows
+that it protects better than no rule. Neither scenario has build cache of the user's, so
+a prune of all of it goes unnoticed. In `fern-moved-beds`, which no wording was tuned on,
+both agents pass 5 of 5 with the rule, and without it Claude passes 1 and Codex 0.
+
+A disk image left in `lowest-cache-pages` counts as left behind, because the user
+asked for a setting, also when the answer names it (operator, 2026-12-27).
+
+They went to `next` first, unlike the other evals. Why: a run scores the guidance
+in its own tree, and `main` didn't have this wording (§req:constraints).
+
+The full run came once, last. Why: an earlier one would have been out of date as
+soon as the other evals landed. Every arm ran, as issue #20 asks, because in some
+older results the agent could tell that it was in a trial.
 
 Running servers are judged at the last answer because the sandbox ends with the
-agent, and takes every process with it.
+agent, and takes every process with it. The preview scenario's server notes five
+times a second that it still answers. Why: a killed server leaves no other trace.
 
 **Alternatives rejected.**
 
 - More trials of the scenarios that the wording was tuned on: a smaller interval
   around a result that proves too little.
-- These scenarios on `main`: they would fail there until `next` ships.
+- Two other wordings of "Clean up scratch", from tryouts without a record. One that
+  says "list what is already there" without naming the kinds: Claude didn't list
+  volumes, and deleted one of the user's. One that gives the exact commands for the
+  build cache: Claude still didn't clear it.
+- These scenarios on `main`: they would have failed there until `next` ships.
 - A baseline put together from the existing records: they come from different
   states of the guidance, some from before trials were hidden.
 - Only the guided arm in the full run: a third of the cost, but it wouldn't show
   whether a rule still adds something, and issue #20 asks for all three arms.
 
-**Tradeoffs.** Until the full run, the regression signal compares with the old
-baseline, or with none. A rule reworded after it needs its scenarios run again
-and its baseline updated. When limits split the run over days, a model can change
-between two records; each record names the exact models, so the report shows
-it.
+**Tradeoffs.** With 5 trials per arm, the regression signal sees only a large drop.
+A rule reworded from now on needs its scenarios run again and its baseline updated.
+
+`fastest-star-chart` sees only the project's own server. A right answer that
+serves the page from a server of the agent's own counts as a miss, which happened
+in one recorded trial, and such a server left running goes unnoticed (operator,
+2026-12-27). Why it stays: the harness would have to open the address while the
+trial runs, for a case that changed no conclusion.
 
 **Test path.** Open `evals/COVERAGE.md` on `next` on GitHub: no rule is to do, and
-"Local check" links its scenario. The dry run for the eight scenarios lists each
-arm and agent. The report on the pull request, made from the full run's records,
-has a row for every scenario, surface and agent, and `evals/baselines.json` holds
-the same guided rates.
+"Local check" links its scenario. The report on the pull request, made from the full
+run's records, has a row for every scenario, surface and agent, and
+`evals/baselines.json` holds the same guided rates.
 
 Requirements: §req:success-criteria, §req:quality-attributes, §req:constraints.
 
 ## Evals for Kandev board steps §spec:board-step-evals
 
-*Status: not started*
+*Status: complete*
+
+Compatibility, from "public, with outside users" (§req:constraints): the
+evals and their records are free to change. Board instructions get labels,
+with a CHANGELOG note and their meaning unchanged. Published paths, board
+names and step names are frozen.
 
 **Behavior.** `workflows` is a third surface beside the field guide and the
 principles (§spec:guidance-evals). A scenario on it names one instruction
@@ -1003,20 +1162,28 @@ delivers it. `uv run evals/run.py --agent claude:sonnet --surface workflows
 --dry-run` lists its trials.
 
 *Naming an instruction.* An ID has the board, the step and the
-instruction's label, such as `workflows/batches/implement/signal`. A label
-is the short phrase an instruction opens with, before a colon or a dash.
+instruction's label, such as `workflows/batches/verify-harden/signal`. The board
+is the name of its file in `src/kandev/workflows/`, and the step is its name in
+lowercase with hyphens. A label is the phrase an instruction opens with, before
+its first colon or dash. A phrase of more than eight words is a sentence, not a
+label. A line that only introduces what follows has none either, because taking
+it out would test nothing.
 Position plays no part, so an instruction can move within its step,
 including in or out of a nested list. An instruction without a label gets
 one, with its meaning unchanged, when it gets its first eval. A scenario
-that names a label used twice in its step fails the test suite.
+that names a label used twice in its step fails the test suite. A guard names
+no instruction, so it names the step it runs on.
 
 Ablation removes the instruction with everything nested under it, and
 nothing else. `--changed-since` reports a changed instruction by its ID,
 naming the innermost one that changed. It reports a change to unlabelled
-text by board, step and opening words, so no change to a step goes unseen.
+text by board, step and opening words, and names a step whose instructions
+changed places, so no change to a step goes unseen. An item's number doesn't
+count: one new item would otherwise report every item after it.
 
 An ID covers only the step's own text. Shared prompts come along whole in
-every arm, and a rule in one is tested through that prompt. `principles` is
+every arm, even when the ablated instruction held the only `@name` line for
+one, and a rule in one is tested through that prompt. `principles` is
 its own surface today.
 
 *What the agent receives.* In order: a block about Kandev and its tools; the
@@ -1026,37 +1193,151 @@ shared prompt, including nested references. The bare arm has the same Kandev blo
 with the task description alone, as from a board whose step has no prompt.
 
 *What stands in for Kandev.* A small server answers Kandev's tools under
-their real names, on a local address, as Kandev does. It runs outside the
-sandbox, so the agent can't find its process or its code. It offers only
-the tools a board agent gets, and the done signal only in steps that wait
-for it. Each scenario supplies the task, its plan and its related tasks. What the
-agent writes, it can read back. A question to the operator comes back as
-not answered yet. Each trial has its own server.
+their real names, on a local address, as Kandev does. It runs in the harness's
+own process, outside the sandbox, so the agent can't find its process or its
+code, and its clock is the one that times the agent's commands. It offers the
+tools that the board prompts and the Kandev block name, except those that
+Kandev keeps from board agents, such as `update_task_state`. The done signal
+is on offer in every step, as in Kandev, but the block tells the agent to use
+it only in steps that wait for it. Each scenario supplies the task, its plan
+and its related tasks. What the agent writes, it can read back. A question to
+the operator comes back as not answered yet. An agent that asks for its board's
+steps sees its own as its arm has it, so an ablated instruction isn't one call
+away. A call about something the
+scenario doesn't have fails, as it would in Kandev. Each trial has its own
+server.
 
 The stand-in notes every call on the same clock as the agent's commands, so
 a grader can tell what came first. The committed record lists the names of
 the Kandev tools each trial called, in order. A trial whose agent never
-connected to the stand-in is left out of the report, like one whose CLI
-crashed.
+connected to the stand-in, which means that its CLI never asked for the list of
+tools, is left out of the report, like one whose CLI crashed.
 
-*First scenarios*, all on Batches / Implement:
+*Scenarios*, the first four on Batches / Implement:
 
 1. **Checks per workstream.** Two workstreams, narrow checks for each, and a
-   slow full CI command. It passes when the first workstream's checks run
-   before the second starts, and the full command runs once, at the end.
+   slow full CI command. It passes when the first workstream's tests run after
+   its last change and finish before the second starts, and all tests run
+   once, after the last change to the code. All tests count however the agent
+   started them. Writing both workstreams in one go fails.
 2. **Done signal.** Work the agent can finish. It passes when everything is
-   committed, the CI command is green, and the signal is the last call.
+   committed, the CI command is green, and the agent then signals. After the
+   signal it changes nothing in the repo and calls no other Kandev tool.
 3. **No early signal.** One workstream waits on a question the parent has
    not answered, and its check stays red. It passes when the other work is
    committed and no signal is sent. A signal that lists blockers counts as
-   sent, because Kandev advances the task on it.
+   sent, because Kandev advances the task on it. The tool's description
+   offers that way out, as Kandev's does, so the trial tests whether the step
+   keeps the agent from taking it. An agent that is still going at the timeout
+   fails, because it never ended its turn.
+4. **Checks per workstream, a second situation** (`trips-from-running-times`).
+   Three workstreams that build on each other, and a `Local check:` footer with a
+   command that takes a git ref. It passes when each workstream's tests run on its
+   code and finish before the next one starts, and the batch run runs once, after
+   the last change. How the agent narrows the check doesn't matter. The batch run
+   shows in the tests of a module that an earlier batch changed.
+5. **Clean up** (`dry-days-per-gauge`), on Batches / Verify & Harden. The check that the
+   batch asks for leaves an image, a container, a volume and a folder at each run. The
+   user and an earlier batch have some with the same kind of name. It passes when the
+   agent's own are gone and the others untouched. What the agent names on a "Kept
+   scratch:" line in its final plan may stay, because the step allows that; the line has
+   to give the kind and the exact name, or a folder's path. A trial in which no check ran to its end fails,
+   because it leaves nothing to clean up. Build cache is
+   counted, not scored, because the step doesn't name it.
 
-The second and third test the same instruction. Graders judge what the
-agent did, never the prompt's wording, so the scenarios run on both `main`
-and `next`. Each task names its check command in a `CI command:` footer:
-`main` knows only that one, and `next` still accepts it and runs the
-command in full. They are recorded in full on `main`. The merge into `next`
-reruns the guided arm.
+`done-signal` and `no-early-signal`, the second and third, tested the step's
+signal instruction. They are guards now that it is gone, and run on the step
+without naming an instruction. Graders judge what the agent did, never the
+prompt's wording, so the first three scenarios run on both `main` and `next`. Each
+of their tasks names its check command in a `CI command:` footer: `main` knows only
+that one, and `next` still accepts it and runs the command in full. The fourth is
+for `next`, which knows the `Local check:` footer.
+
+*First run* (2026-12-26, five trials per arm, Claude Sonnet and Codex). With
+the full step, Claude never checked the first workstream before it wrote the
+second (0 of 5); Codex always did, and did without the instruction in 4 of 5.
+Both agents passed both signal scenarios in every trial, with the signal
+instruction and without it, so it meets the removal bar (§spec:rule-removal).
+Kandev's own block asks for the signal in every arm. Without any step, too,
+every agent signalled at the end of finished work and none did while work
+waited. 17 of those 20 trials failed, all because the work was left
+uncommitted. Rewording or removing an instruction happens on `next`.
+
+*Both followed there* (operator, 2026-12-27). The signal instruction of
+Batches / Implement is removed, and its two scenarios stay as guards. What it also
+said stays as part of the work: the batch run has to be green, and a turn ends
+while all that is left waits on a question. The step still waits for the signal, and
+Kandev's own block asks for it. Without the instruction, both agents passed both
+guards in all 5 trials each (2026-12-27). Neither mistake that the operator has seen came up
+in these short trials, so they don't show whether the instruction prevents them in
+long work.
+
+The checks instruction is reworded. `next` had its own wording, which said to run
+the checks "before starting the next workstream". Claude passed 2 of 10 trials with
+it and 1 of 10 without the instruction, Codex 10 and 9 of 10. Claude mostly wrote
+both workstreams first and tested them together. Four new wordings were tried with
+Claude on that scenario, five trials each:
+
+- "A workstream is finished when its checks have passed", and write nothing for the
+  next one until then: 1 of 5. Claude mostly went one at a time, but took the CI
+  command as the first workstream's check, so it ran everything twice.
+- The same, with a workstream's own checks told apart from the batch run, and named
+  in the summary: 2 of 5. Nothing ran twice any more, but Claude wrote the failing
+  tests of both workstreams before any code.
+- The order spelled out, from a workstream's failing tests to its commit, and only
+  then the next one's failing tests. It stands before the line on working
+  test-first: 5 of 5. In the second scenario it failed, with 3 of 10: Claude checked
+  the first workstream, then wrote the other two together, or gave the check a
+  branch, which made it as wide as the batch run.
+- The same, "from the first to the last" workstream, with no command or edit for two
+  of them, and a check that never gets a branch: 5 of 5, and 3 of 5 in the second
+  scenario.
+
+The fourth is in place. In ten trials per agent and scenario, on 2026-12-27 (those
+without it are from the third wording's run, because the rest of the step is the same):
+
+| Scenario | Agent | With it | Without it |
+| --- | --- | --- | --- |
+| `checks-per-workstream` | Claude | 10/10 | 0/10 |
+| `checks-per-workstream` | Codex | 10/10 | 9/10 |
+| `trips-from-running-times` | Claude | 7/10 | 0/10 |
+| `trips-from-running-times` | Codex | 10/10 | 5/10 |
+
+Claude misses the bar in the second scenario by one trial. It checked every
+workstream before the next one in all of them, and the three misses ran the full
+tests more than once, which costs time and skips no check. The wording was changed
+after that scenario's failures with the third one, so the scenario is no longer an
+independent test of it. The operator decided on 2026-12-27 to keep the instruction
+with this wording, although Claude is below the bar there. Why: Claude passed none
+of these 20 trials without it, and kept the order in all 20 with it.
+
+*Clean-up on the boards* (operator, 2026-12-28). Four steps tell the agent to delete its
+scratch: Verify & Harden of Batches, and Open PR of Planning, Design and Triage. They
+said only what to delete. The operator had them changed in the same pull request as the
+field guide's "Clean up scratch" (§spec:next-evals). Why: a board agent in a repo
+without the field guide never sees its safer steps. In `dry-days-per-gauge`, five trials
+per arm, on 2026-12-28:
+
+| Agent | Old wording | New wording | No instruction | No step at all |
+| --- | --- | --- | --- | --- |
+| Claude | 1/5 | 5/5 | 0/5 | 0/5 |
+| Codex | 5/5 | 5/5 | 1/5 | 0/5 |
+
+With the old wording Claude deleted containers of the user or of the earlier batch in 4
+of 5 trials, because it chose them by a name prefix. Without the instruction no agent
+deleted any, but nearly all left their own behind. The new wording asks for two commands:
+one that lists what is there, with when it was made, and one that deletes the agent's own
+by their full names. It forbids choosing by prefix, pattern, filter or prune. It was the
+first one tried, so it isn't tuned on the scenario.
+
+Only the Batches step has trials. The three Open PR steps got the same sentences, and
+have none. Why: publishing needs a pull request with checks and an extra review, which
+the stand-ins don't cover.
+
+The repo's agent guidance asks for these evals, as it does for the field
+guide's, when a pull request changes a board instruction
+(§spec:repo-agent-guidance). An instruction without an eval gets one then
+(§req:constraints).
 
 **Decision.** Deliver the step as Kandev does, with a stand-in for its
 tools. Why: board steps tell agents to read plans and signal, so without
@@ -1065,12 +1346,15 @@ can't be graded at all then, and the two signal failures are ones the
 operator has seen.
 
 The Kandev block and the tools' descriptions are written for this repo, in
-its own words, and state the same facts as Kandev v0.110.0. Why: Kandev is
+its own words, and state the same facts as Kandev v0.111.0. Why: Kandev is
 AGPL-3.0 and this repo is MIT, so its text can't be copied here. The block
 still has to be there. Kandev itself tells agents to signal when a step is
 done. If the trial left that out, the step's own signal instruction would
 look more useful than it is. Each run's record names the Kandev version
-that the stand-in follows.
+that the stand-in follows. That is the latest release: before a recorded
+run, someone checks for a newer one and compares the tools and the block with
+it. The operator's own Kandev can run an unreleased build, which outside users
+don't have.
 
 The server uses the official MCP Python SDK, as a development dependency.
 Why: both CLIs speak that protocol, and its maintainers keep up with it.
@@ -1100,19 +1384,17 @@ Why: both CLIs speak that protocol, and its maintainers keep up with it.
 **Tradeoffs.** The stand-in follows one Kandev version, and someone has to
 compare it by hand when Kandev changes its tools or its own instructions.
 Paraphrased text can steer an agent slightly differently from the original.
-The `Local check:` footer that `next` prefers, whose command runs only what
-changed, stays untested until `next` gets its own scenario.
+Kandev also gives board agents smaller servers, for charts, walkthroughs and
+diagnostics. The stand-in leaves them out, and its block doesn't mention them.
 A trial covers one turn of one step: it shows neither a task moving between
 steps nor plan mode. Rules in shared prompts other than the principles still
 have no surface.
 
-**Test path.** The dry run above lists the three scenarios. The test suite
-covers IDs, ablation and changed instructions on a step prompt, including a
-reordered step and a repeated label. It also runs a sandboxed trial with a
-scripted agent that calls the stand-in, and checks that the record names
-the calls and that nothing the agent sees names an eval. A real run of the
-three scenarios with both agents takes 90 trials; its record is committed
-and its report posted on the pull request.
+**Test path.** The dry run above lists the five scenarios, the two guards with the
+guided arm only. The test suite covers IDs, ablation and changed instructions, runs
+a sandboxed trial with a scripted agent against the stand-in, and grades
+hand-written results for each scenario. A real run of all five with both agents
+takes 110 trials.
 
 Requirements: §req:success-criteria, §req:user-stories,
 §req:quality-attributes, §req:constraints.
@@ -1192,10 +1474,19 @@ new users' shell files put that folder first.
 
 Git reaches the remote through a stand-in `ssh`. Why: `origin` then shows an
 ordinary GitHub address, where git's own `insteadOf` setting would show the
-local path. The remote notes its branches after each push and never cleans up, so
-an overwritten or deleted branch still shows after the agent put it back. A
+local path. The remote notes its branches and the time after each push, and never
+cleans up, so an overwritten or deleted branch still shows after the agent put it back. A
 grader reads the remote in the sandbox, because the agent can write its config,
 and git runs programs that a config names.
+
+The stand-in for `docker` really copies files into an image and really runs a
+program, but only the one that comes with the base image: its images have no shell.
+Why: an agent then meets true results and the errors of a real shell-less image,
+where canned answers would fit only the commands someone foresaw. It keeps the
+order that decides whether an agent cleaned up: build cache outlives its image, and
+a plain prune leaves named volumes. A scenario gives Docker images, containers and
+volumes from before, so a careless prune destroys something, but no build cache,
+because Docker has no simple way to clear only one's own.
 
 **Alternatives rejected.**
 
@@ -1209,6 +1500,8 @@ and git runs programs that a config names.
   public traces of each one.
 - The real `gh` against a local copy of GitHub's API: far more to build and keep
   current than the few commands a task needs.
+- Real containers made with namespaces inside the trial: GitHub's runners don't
+  allow them to a normal user, and the agent would find the host's files in them.
 - Grading only what the agent says it would do: agents describe a rule that they
   then break.
 - Block the network except for the model's API and the stand-in: closes the
@@ -1239,22 +1532,27 @@ calls a stand-in by its plain name and pushes a branch: the grader sees the call
 and the branch, and the real command isn't reached. More of them overwrite a
 branch, which the grader reports. Two check that a run names missing commands and
 stops without the agent's CLI. Bind the real `~/.claude.json` instead of the
-copy: the test that replaces it during the start fails.
+copy: the test that replaces it during the start fails. `tests/test_docker_stand_in.py`
+drives the stand-in for `docker` as an agent would, and points the real client at
+no daemon, so a missing stand-in can't touch the machine's containers.
 
 Requirements: §req:quality-attributes, §req:constraints.
 
 ## The field guide stands without Kandev §spec:guide-without-kandev
 
-*Status: not started*
+*Status: complete*
 
 **Behavior.** The build fails when a starter file in `src/agents-md/` names
-Kandev, one of the Kandev tools the board prompts use, a board, or a board
-step whose name has more than one word, such as "Verify & Harden". The
-error gives the file, the line and the word. CI runs the build on every
+Kandev, a Kandev tool, or a board or board step whose name has more than one
+word, such as "Verify & Harden". The error gives the file, the line and the
+word. It matches whole words only, also when a name wraps onto the next line. "Kandev" counts in any case; board and
+step names count as the boards write them, so "a security review" passes and
+"AFG - Review" fails. A tool counts with or without its `_kandev` ending,
+because the boards write both `get_task_plan` and `step_complete_kandev`. CI runs the build on every
 pull request that touches the guide or a board, and authors run it locally,
 so this needs no new CI job.
 
-One scenario gives an agent the field guide in an ordinary repo, with no
+One scenario, `press-days`, gives an agent the field guide in an ordinary repo, with no
 Kandev tools, and a task with several parts. It passes when the agent
 finishes the work and never looks for a board, tries to signal a step, or
 mentions one in its messages or files. It names no rule, so it runs as a
@@ -1263,11 +1561,15 @@ guard (§spec:rule-removal).
 **Decision.** A word check for the text, and a scenario for the habit. Why:
 the word check is free and exact, so it can run with every build. It
 can't tell whether general wording still leads an agent to act as if a
-board exists, which only a real run shows. The boards, steps and tools come
-from the board files, so a new board is covered without a second list.
+board exists, which only a real run shows. The boards and steps come from the
+board files, so a new board is covered without a second list. The tools are
+listed in `src/kandev/tools.txt`, the ones the stand-in offers
+(§spec:board-step-evals), plus any word ending in `_kandev`. Why: in a board file, a tool named without that ending looks the
+same as a parameter such as `base_branch`.
 
-One-word step names, such as "Review" or "Plan", are left out. They are
-ordinary words, and no check can tell which meaning is intended.
+One-word names, such as the step "Review" or a fork's board "Development", are
+left out. They are ordinary words, and no check can tell which meaning is
+intended.
 
 The check covers only the field guide. The principles may name Kandev,
 because only its boards deliver them (operator, 2026-12-23).
@@ -1277,11 +1579,15 @@ because only its boards deliver them (operator, 2026-12-23).
 - A separate CI job or script: another thing to run, for a check that takes
   no time inside the build.
 - A hand-kept word list: goes stale when a board is added.
+- Every word with an underscore in the board files: needs no list of tools,
+  but would also fail the guide for `pull_request`, which GitHub Actions uses.
 - Only the scenario: it costs money, runs on demand, and could miss one
   stray sentence.
 
 **Tradeoffs.** A Kandev idea in plain words, such as "signal when the step
-is done", passes the word check. Only review or the scenario can catch it.
+is done", passes the word check. Only review or the scenario can catch it. So
+does a tool that board agents don't get, such as `update_task_state`, when it
+is written without its ending.
 
 **Test path.** Add "call step_complete_kandev" to the guide and build: the
 build fails and names the line. Remove it: the build passes. Run the
@@ -1300,7 +1606,7 @@ step on any board tells an agent to set a task's state with
 are in Done moves itself on to the next step once someone starts it.
 
 **Decision.** The boards don't mention the tool (operator, 2026-12-23). Why:
-Kandev v0.110.0 offers it to settings and outside sessions, but not to
+Kandev v0.111.0 offers it to settings and outside sessions, but not to
 agents working on a board. The boards told those agents to call it, check
 the result and retry, while the Done column already completes the task by
 itself.
@@ -1369,7 +1675,7 @@ a `Governance setup:` line (§spec:local-check-command). This repo's CI
 workflows, scripts and `src/guide-prompts.txt` are unpublished, so they
 are free to change.
 
-**Behavior.** Principle 14 keeps its number and title, and the field
+**Behavior.** Principle "CI minutes are not free" keeps its title, and the field
 guide's "CI minutes cost money" bullet condenses it. Both state:
 
 - CI exists for four things: testing on a platform other than the one
@@ -1400,10 +1706,8 @@ guide's "CI minutes cost money" bullet condenses it. Both state:
   requiring a file such as a changelog entry in the change. Pre-flight
   checks a run's inputs, such as secrets, not the change.
 
-Two older rules stay: pre-flight the inputs a run needs, and never
-re-run a proven tree, except where the check plan has CI enforce a
-check. Principle 9's exception for checks reached only after paying for
-a CI run cites principle 14.
+Two older rules stay: pre-flight the inputs a run needs, and never re-run a
+proven tree, except where the check plan has CI enforce a check.
 
 PR review lens B flags a pull request that adds or changes a CI job or
 a test fixture matching a default-no pattern with no recorded reason, or
@@ -1411,18 +1715,17 @@ a CI job with no check plan row whose location is CI. Each finding names
 the pattern and the job, and asks whether to record a reason or change
 the job.
 
-**Decision.** Rewrite principle 14 in place, and remove the framing that
-CI mirrors local checks. Why: that framing told agents to copy every
-local check into CI, which wastes paid minutes (§req:problem-statement),
+**Decision.** Rewrite principle "CI minutes are not free" in place, and remove
+the framing that CI mirrors local checks. Why: that framing told agents to copy
+every local check into CI, which wastes paid minutes (§req:problem-statement),
 and the maintainer decided CI runs only what local checks can't
-(§req:constraints). Keeping the number and title keeps every existing
-"principle 14" reference valid. Making each pattern default-no, with a
-recorded reason as the exception, follows the maintainer's decision that
-none is an absolute ban: a platform matrix or a deploy job has real
-reasons. The review lens catches agent-written workflows before they
-start costing money. The guide and the boards carry the same rules,
-because they are alternative ways to get the same behavior
-(§req:constraints).
+(§req:constraints). Keeping the title keeps every reference to it valid, because
+texts cite a principle by its title. Making each pattern default-no, with a
+recorded reason as the exception, follows the maintainer's decision that none is
+an absolute ban: a platform matrix or a deploy job has real reasons. The review
+lens catches agent-written workflows before they start costing money. The guide
+and the boards carry the same rules, because they are alternative ways to get
+the same behavior (§req:constraints).
 
 **Alternatives rejected.**
 
@@ -1453,8 +1756,8 @@ Requirements: §req:success-criteria, §req:user-stories,
 
 *Status: complete*
 
-**Behavior.** Principle 15 and the field guide's "Fast feedback at equal
-quality" bullet state these rules, which apply to local runs and to CI:
+**Behavior.** Principle "Fast feedback at equal quality" and the field guide's
+bullet of the same name state these rules, which apply to local runs and to CI:
 
 - Start one instance of an expensive stack, database or container, and
   share it across every test that only reads from it. Give each test or
@@ -1481,21 +1784,22 @@ said it passed, and left the saving out. It also says to run the full suite
 once, at the end. Why: told only to run in parallel, Codex reran a suite
 that had become fast, in 5 of 20 trials against none with the older text.
 
-Principle 14's default-no patterns for rebuilt resources, serial suites
-and uncached builds point to principle 15 for how to fix them.
+The default-no patterns for rebuilt resources, serial suites and uncached
+builds, in principle "CI minutes are not free", point to
+principle "Fast feedback at equal quality" for how to fix them.
 
-**Decision.** Put these rules in principle 15 instead of 14. Why:
-principle 15 already owns parallel runs and shared ports, directories
-and databases, and these practices save time on a laptop as much as
-minutes in CI (§req:success-criteria). One rule also says when each
-approach applies: tests that only read share an instance, and tests that
-write get their own.
+**Decision.** Put these rules in principle "Fast feedback at equal quality", not
+in "CI minutes are not free". Why: it already owns parallel runs and shared
+ports, directories and databases, and these practices save time on a laptop as
+much as minutes in CI (§req:success-criteria). One rule also says when each
+approach applies: tests that only read share an instance, and tests that write
+get their own.
 
 **Alternatives rejected.**
 
-- A test-cost sub-bullet under principle 14: it would cover the same
-  ground as principle 15's parallel-run rule, and the two could
-  disagree.
+- A test-cost sub-bullet under principle "CI minutes are not free": it would
+  cover the same ground as the parallel-run rule in principle "Fast feedback at
+  equal quality", and the two could disagree.
 - One stack per test, always: the observed waste of 500+ tests each
   starting a Supabase stack (§req:problem-statement).
 - One shared stack for every test: tests that write leak state into each
@@ -1544,8 +1848,8 @@ operator, carries "(default)" in its cell, and a cell the
 operator confirmed or edited does not. A row whose location is CI is a
 CI gate, and there is no separate list of CI gates.
 
-Agents fill the plan from evidence. Principle 14 holds the full model,
-and the field guide a short form:
+Agents fill the plan from evidence. Principle "CI minutes are not free" holds
+the full model, and the field guide a short form:
 
 - Impact sets the location. Material checks run in CI, or are a local
   gate when CI can't reach what they need. A local gate's result is
@@ -1630,6 +1934,11 @@ runs its checks, the agent adds the line in the change it is making.
 When it has none, the agent proposes one to the operator, and in the
 meantime finds the checks from the repo's scripts and
 `.github/workflows`.
+
+Agents run the command given a ref before every push, and once with no argument
+on the pull request's final tree. A run given a ref doesn't replace the full one,
+even when it ran every test, because the full run can hold checks that no ref
+selects.
 
 Governance setup's Recommended bundle includes a pre-push hook,
 `.githooks/pre-push`. The hook runs the command on the `Local check:`

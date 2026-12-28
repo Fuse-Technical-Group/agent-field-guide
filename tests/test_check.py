@@ -70,6 +70,7 @@ def lint_stub(repo, tmp_path, code: int) -> dict[str, str]:
     ("src/prompts/principles.md", {"markdown", "dist", "guide-lockstep", "tests"}),
     ("src/agents-md/field-guide.md", {"agents-md", "markdown", "dist", "guide-lockstep", "tests"}),
     ("src/kandev/workflows/triage.yml", {"dist", "tests"}),
+    ("src/kandev/tools.txt", {"dist", "tests"}),
     ("src/guide-map.yml", {"guide-lockstep", "tests"}),
     ("src/retired.txt", {"published-paths", "tests"}),
     ("dist/manifest.json", {"dist", "published-paths"}),

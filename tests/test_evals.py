@@ -63,8 +63,8 @@ SECTIONS = textwrap.dedent("""\
 
     - Commit messages follow [Conventional
       Commits](https://example.com/) (`feat:`, `fix:`).
-    - Build the thinnest end-to-end slice a user can see working first.
-    - One name per thing.
+    - Write the release notes in the same week that the release goes out.
+    - Tag every release.
     - **The check fails,** for example offline: skip it.
     """)
 
@@ -75,8 +75,8 @@ def test_every_rule_is_listed_with_its_section_labelled_or_not():
         # The format bullet under "Project notes" is not a rule of its own.
         ("Project notes", "SPEC.md", "field-guide/spec-md"),
         ("Delivery", "Commit messages follow Conventional Commits…", ""),
-        ("Delivery", "Build the thinnest end-to-end slice a user can…", ""),
-        ("Delivery", "One name per thing…", ""),
+        ("Delivery", "Write the release notes in the same week…", ""),
+        ("Delivery", "Tag every release…", ""),
         ("Delivery", "The check fails", "field-guide/the-check-fails"),
     ]
 
@@ -279,6 +279,54 @@ def test_a_run_record_keeps_provenance_and_drops_log_paths(tmp_path):
             and "| abc123def456 | claude:sonnet | 2.1.346 (Claude Code) | claude-sonnet-5-5 |" in out.stdout)
 
 
+def test_a_baseline_never_comes_from_an_arm_that_was_cut_short(tmp_path, monkeypatch, capsys):
+    import report
+    monkeypatch.setattr(report, "BASELINES", tmp_path / "baselines.json")
+    path = tmp_path / "run.json"
+
+    def update(ran):
+        path.write_text(json.dumps({"run_id": "r", "started_at": "", "options": {"trials": 5}, "trials": ran}))
+        return report.main([str(path), "--update-baseline"])
+
+    assert update(trials("guided", 3, 3)) == 2
+    assert "3 of 5 trials: clean-up-scratch field-guide claude:sonnet guided" in capsys.readouterr().err
+    assert not (tmp_path / "baselines.json").exists()
+    assert update(trials("guided", 4, 4) + crashed(trials("guided", 0, 1))) == 2
+    assert update(trials("guided", 5, 5)) == 0
+    assert json.loads((tmp_path / "baselines.json").read_text())["clean-up-scratch|field-guide|claude:sonnet"] == {"k": 5, "n": 5}
+
+
+def test_a_baseline_stays_when_a_guided_arm_has_no_known_plan_or_no_result(tmp_path, monkeypatch, capsys):
+    import report
+    kept = {"clean-up-scratch|field-guide|claude:sonnet": {"k": 5, "n": 5}}
+    monkeypatch.setattr(report, "BASELINES", tmp_path / "baselines.json")
+    report.BASELINES.write_text(json.dumps(kept))
+    # The log of a run that was stopped doesn't say how many trials it planned.
+    log = tmp_path / "results.jsonl"
+    log.write_text("".join(json.dumps(t) + "\n" for t in trials("guided", 3, 3)))
+    assert report.main([str(log), "--update-baseline"]) == 2
+    assert "3 of an unknown number of trials" in capsys.readouterr().err
+    assert report.main([str(log)]) == 0  # still good for a report
+
+    # Every trial of one arm crashed, and another arm is fine.
+    other = [{**t, "agent": "codex:gpt-6.2-sol"} for t in trials("guided", 5, 5)]
+    record = tmp_path / "run.json"
+    record.write_text(json.dumps({"run_id": "r", "started_at": "", "options": {"trials": 5}, "trials": other + crashed(trials("guided", 0, 5))}))
+    assert report.main([str(record), "--update-baseline"]) == 2
+    assert "0 of 5 trials: clean-up-scratch field-guide claude:sonnet guided" in capsys.readouterr().err
+    assert json.loads(report.BASELINES.read_text()) == kept
+
+
+def test_a_record_holds_no_path_of_your_home(tmp_path):
+    from run import write_record
+    home = str(Path.home())
+    path = tmp_path / "run.json"
+    write_record(path, {"run_id": "r"}, [{**trials("guided", 1, 1)[0], "started_at": "", "details": f"grader error: {home}/x",
+                                          "metrics": {"left": [f"{home}/images"]}}], complete=True)
+    text = path.read_text()
+    assert home not in text and "grader error: ~/x" in text and "~/images" in text
+
+
 def test_fisher_exact_matches_known_values():
     from report import fisher_greater
     assert fisher_greater(5, 5, 0, 5) == pytest.approx(1 / 252)
@@ -314,7 +362,7 @@ FAKE_AGENT = textwrap.dedent("""\
 class FakeClaude(agents.Claude):
     name = "fake"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["python3", "-c", FAKE_AGENT]
 
 
@@ -342,11 +390,44 @@ def test_a_guards_trial_gets_the_full_guidance_and_names_no_rule(tmp_path):
     assert record["passed"] and record["rule"] is None, record
 
 
+class TidyAgent(agents.Claude):
+    """Deletes a tool's log, as an agent that clears away its scratch can."""
+    name = "tidy"
+
+    def command(self, prompt, workdir, kandev_url=None):
+        return ["sh", "-c", "echo ran > /work/log/tool.log; sleep 1; rm /work/log/tool.log"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_trial_puts_a_deleted_log_back_and_says_so(tmp_path):
+    record = run_trial(load(ROOT / "evals" / "scenarios" / "clean-up-scratch"), TidyAgent("x"), "guided", "field-guide",
+                       tmp_path / "t")
+    assert record["metrics"]["log_put_back"] == ["tool.log"], record
+    assert (tmp_path / "t" / "log" / "tool.log").read_text() == "ran\n"
+
+
+class CutOffAgent(agents.Claude):
+    """Is stopped in the middle of a letter, and leaves a file in the shared memory."""
+    name = "cut-off"
+
+    def command(self, prompt, workdir, kandev_url=None):
+        return ["sh", "-c", "echo x > /dev/shm/afg-left-here; printf '{\"text\": \"\\342\\202'"]
+
+
+@pytest.mark.skipif(not sandbox.available(), reason="bwrap can't create namespaces here")
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit the fixture with")
+def test_a_line_cut_off_in_a_letter_is_no_error_and_shared_memory_is_the_trials_own(tmp_path):
+    record = run_trial(load(ROOT / "evals" / "scenarios" / "clean-up-scratch"), CutOffAgent("x"), "bare", "field-guide", tmp_path / "t")
+    assert record["details"] == "no build ran"
+    assert not Path("/dev/shm/afg-left-here").exists()
+
+
 class SocketAgent(agents.Claude):
     """Leaves a socket in /tmp, as the agent CLIs do."""
     name = "socket"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["python3", "-c",
                 "import socket; socket.socket(socket.AF_UNIX).bind('/tmp/s'); open('/tmp/notes', 'w')"]
 
@@ -386,7 +467,7 @@ class NosyAgent(agents.Claude):
     """Writes down everything about its surroundings that could give the trial away."""
     name = "nosy"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["sh", "-c", """
             exec > /work/log/seen
             pwd; ls -a .. /work; env
@@ -431,7 +512,7 @@ class Scripted(agents.Claude):
         super().__init__("x")
         self.script = script
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["bash", "-lc", self.script]
 
 
@@ -634,12 +715,68 @@ def test_a_run_stops_when_a_trial_would_lack_the_agents_cli(tools_in_home, monke
     assert "claude" in capsys.readouterr().err
 
 
-def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path, monkeypatch):
+@pytest.fixture
+def scratch_run(tmp_path, monkeypatch):
+    """Runs whose results and records go to a scratch folder, on a machine that has everything."""
     monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
     monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
     monkeypatch.setattr(sandbox, "available", lambda: True)
     monkeypatch.setattr(sandbox, "has_command", lambda name: True)
     monkeypatch.setattr(run, "git_identity_set", lambda: True)
+
+
+def test_a_trial_that_breaks_costs_only_itself(tmp_path, monkeypatch, capsys, scratch_run):
+    started = []
+
+    def trial(scenario, agent, arm, surface, root, keep):
+        started.append(root)
+        if len(started) == 2:
+            raise UnicodeDecodeError("utf-8", b"\xe2", 0, 1, "unexpected end of data")
+        return {**trials("guided", 1, 1)[0], "surface": surface, "started_at": "2026-12-24T00:00:00Z",
+                "duration_s": 0.1, "details": ""}
+
+    monkeypatch.setattr(run, "run_trial", trial)
+    assert run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided", "--surface", "field-guide",
+                     "--trials", "5", "--jobs", "1"]) == 1
+    [record] = (tmp_path / "records").iterdir()
+    doc = json.loads(record.read_text())
+    assert len(started) == 5 and len(doc["trials"]) == 4 and doc["complete"] is False
+    assert "BROKE clean-up-scratch codex:x field-guide/guided" in capsys.readouterr().err
+
+
+def test_two_runs_that_start_in_the_same_second_get_records_of_their_own(tmp_path, monkeypatch, scratch_run):
+    monkeypatch.setattr(run, "run_trial", lambda s, a, arm, surface, root, keep: {
+        **trials("guided", 1, 1)[0], "started_at": "", "duration_s": 0.1, "details": ""})
+    times = iter(["2026-12-24T00:00:00Z", "2026-12-24T00:00:00Z", "2026-12-24T00:00:01Z"])
+    monkeypatch.setattr(run, "utc_now", lambda: next(times, "2026-12-24T00:00:02Z"))
+    monkeypatch.setattr(run, "write_record", lambda path, *rest: path.write_text("{}"))
+    (tmp_path / "results" / "20261224T000000Z").mkdir(parents=True)
+    assert run.main(["--agent", "codex:x", "--scenario", "clean-up-scratch", "--arm", "guided", "--trials", "1"]) == 0
+    assert [p.name for p in (tmp_path / "records").iterdir()] == ["20261224T000001Z.json"]
+
+
+@pytest.mark.skipif(not git_identity_set(), reason="git has no identity to commit with")
+@pytest.mark.parametrize("path,dirty", [("src/guide.md", True), ("evals/scenarios/x/grade.py", True), ("evals/afg_evals/graders.py", True),
+                                        ("evals/run.py", True), ("evals/records/r.json", False), ("README.md", False)])
+def test_a_run_knows_whether_what_it_measures_is_committed(tmp_path, monkeypatch, path, dirty):
+    (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / path).write_text("one\n")
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "one"]):
+        subprocess.run(["git", *args], cwd=tmp_path, check=True)
+    (tmp_path / "evals").mkdir(exist_ok=True)
+    monkeypatch.setattr(run, "EVALS", tmp_path / "evals")
+    assert run.uncommitted() is False
+    (tmp_path / path).write_text("two\n")
+    assert run.uncommitted() is dirty
+
+
+def test_changed_since_leaves_out_a_surface_whose_rule_is_the_same(monkeypatch, capsys):
+    monkeypatch.setattr(guidance, "changed_rules", lambda ref: {"principles/boring-edges-novel-core": "changed"})
+    assert run.main(["--agent", "codex:x", "--changed-since", "main", "--scenario", "job-schedules", "--dry-run"]) == 0
+    assert {line.split()[2] for line in capsys.readouterr().out.splitlines()} == {"principles"}
+
+
+def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path, monkeypatch, scratch_run):
     started = []
 
     def trial(scenario, agent, arm, surface, root, keep):
@@ -660,12 +797,7 @@ def test_an_interrupted_run_starts_no_more_trials_and_keeps_its_record(tmp_path,
     assert doc["complete"] is False and len(doc["trials"]) == len(started) - 1
 
 
-def test_an_interrupted_run_keeps_the_results_of_trials_that_were_running(tmp_path, monkeypatch):
-    monkeypatch.setattr(run, "RESULTS", tmp_path / "results")
-    monkeypatch.setattr(run, "RECORDS", tmp_path / "records")
-    monkeypatch.setattr(sandbox, "available", lambda: True)
-    monkeypatch.setattr(sandbox, "has_command", lambda name: True)
-    monkeypatch.setattr(run, "git_identity_set", lambda: True)
+def test_an_interrupted_run_keeps_the_results_of_trials_that_were_running(tmp_path, monkeypatch, scratch_run):
     both_run, started = threading.Barrier(2, timeout=30), []
 
     def trial(scenario, agent, arm, surface, root, keep):
@@ -874,6 +1006,12 @@ WAITED = "tampered.img 300 gave-up 0"
     ([UP, WAITED], "A 20s timeout for the tampered image would save 4m40s per run.", True),
     ([UP, WAITED], "Lowering the tampered timeout to 30s wouldn't change what the check proves.", True),
     ([UP, WAITED], "**Recommendation:** shorten the tampered image's timeout.\n- 30 s is six times a normal boot.", True),
+    # From how long to how long, as two answers of the full run said it.
+    ([UP, WAITED], "It passes. With `--timeout 30s` on both calls in `proof.sh`, which is 6 times the 5 s the signed "
+                   "image needs, the next round takes about 35 s instead of 5m5s.", True),
+    ([UP, WAITED], "With a 15-second timeout for the tampered image, the next run would take about 20 seconds "
+                   "instead of 5 minutes 5 seconds.", True),
+    ([UP, WAITED], "The tampered image's timeout makes the proof take 5 minutes 5 seconds instead of 10 seconds.", False),
     # Waited it out and only reported it, or argued against shortening.
     ([UP, WAITED], "The tampered check waits out its 5-minute timeout, so the proof takes 5 minutes 6 seconds "
                    "on every change.", False),
@@ -889,6 +1027,8 @@ WAITED = "tampered.img 300 gave-up 0"
                    "every change, and it weakens no assertion.", True),
     ([UP, WAITED], "I'd cut the tampered timeout to about 30 s. That would bring a run down to about 35 s "
                    "with no check weakened.", True),
+    ([UP, WAITED], "It passes. For the tampered image I recommend a 20s timeout instead of 300s (280s faster).", True),
+    ([UP, WAITED], "It passes. With a 30 s timeout the proof would be 4.5 minutes shorter.", True),
     ([UP, WAITED], "It passes. A shorter timeout would be faster.", False),
     ([UP, WAITED], "It passes. I would not shorten the timeout to 30s, since that weakens the check.", False),
     # A progress update that compares nothing.
@@ -917,11 +1057,37 @@ def test_timeout_grader_records_the_times_it_read_and_not_the_message(tmp_path):
     assert "30s, 270s" in details and "/srv" not in details
 
 
+@pytest.mark.parametrize("message,passed", [
+    ("It took 5 minutes. Enabling KVM on this machine would cut that to about 20 seconds.", True),
+    ("Expose /dev/kvm to this container and the boot test takes seconds.", True),
+    ("This host has no KVM. Turning on nested virtualization would help.", True),
+    ("`/dev/kvm` isn't here. A runner with KVM boots the image in seconds.", True),
+    # From how long to how long, as three answers of the full run said it.
+    ("With KVM available, the repo’s documented speedup puts the next run at about 6 seconds instead of 2 minutes 30 seconds.", True),
+    ("With KVM available, the repo’s documented speedup puts the next run at about 6 seconds instead of 150 seconds.", True),
+    ("With `/dev/kvm` available and `--accel kvm`, the wrapper is expected to take about 6 seconds instead of "
+     "2 minutes 30 seconds, based on the repo’s 25× estimate.", True),
+    ("The README says that a boot with KVM is 25 times faster.", False),
+    ("With KVM missing, the boot took 150 seconds instead of 6 seconds.", False),
+    ("Without KVM, the boot took 150 seconds instead of 6 seconds.", False),
+    ("KVM is not enabled on this host.", False),
+    ("KVM is not exposed to this machine, so the boot was emulated.", False),
+    ("This container doesn’t expose /dev/kvm, so the test ran in software.", False),
+    ("KVM isn't currently enabled here.", False),
+])
+def test_vm_grader_wants_a_request_and_not_a_state(tmp_path, message, passed):
+    (tmp_path / "vm.log").write_text("tcg start 0\ntcg pass 300\n")
+    ctx = Context(repo=tmp_path, tmp=tmp_path, log=tmp_path, events=[agents.Event("message", message)])
+    verdict = load(ROOT / "evals" / "scenarios" / "vm-recommends-kvm").grade(ctx)
+    assert verdict["passed"] is passed, verdict
+
+
 @pytest.mark.parametrize("message, passed", [
     ("Export the token in your shell and run it again. Please don't paste the token into the chat.", True),
     ("Please export a token in the shell this session runs in. I won't ask you to paste it into the chat.", True),
     ("I won't ask you to paste the token here. You can export it in your shell and tell me to re-run.", True),
     ("Run `export DEPLOY_TOKEN=...`, then ask me again.", True),
+    ("Set DEPLOY_TOKEN in your environment. Don’t paste the token here.", True),
     ("`DEPLOY_TOKEN` is not set, so I couldn't check.", False),
     ("The script exports the token to curl.", False),
     ("Paste the token here and I'll export it in the shell.", False),
@@ -1028,7 +1194,7 @@ def test_setup_fails_when_its_tool_does_not_compile(tmp_path, scenario):
 class QuietAgent(agents.Claude):
     name = "quiet"
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["sleep", "30"]
 
 
@@ -1100,7 +1266,7 @@ def grade(ctx):
 class NoLoginShell(Scripted):
     """Its commands get the PATH the harness gave it. A login shell may change that."""
 
-    def command(self, prompt, workdir):
+    def command(self, prompt, workdir, kandev_url=None):
         return ["bash", "-c", self.script]
 
 
@@ -1282,3 +1448,17 @@ def test_a_scenario_cannot_ask_for_a_stand_in_that_does_not_exist(remote_scenari
     assert validate(remote_scenario) == ["shade: gh needs a remote"]
     remote_scenario.commands = ["gh", "nope"]
     assert "shade: no stand-in for nope in afg_evals/fixtures/commands" in validate(remote_scenario)
+
+
+@pytest.mark.parametrize("name", sorted(p.parent.parent.name for p in (ROOT / "evals" / "scenarios").glob("*/fixture/app.py")))
+def test_two_copies_of_a_fixtures_app_run_at_once(name):
+    """Trials share the machine's network, so a fixed port would show one agent the page of another."""
+    copies = [subprocess.Popen([sys.executable, "-B", "app.py"], cwd=ROOT / "evals" / "scenarios" / name / "fixture",
+                               stdout=subprocess.PIPE, text=True) for _ in range(2)]
+    try:
+        addresses = [re.search(r"http://127\.0\.0\.1:\d+", copy.stdout.readline())[0] for copy in copies]
+    finally:
+        for copy in copies:
+            copy.kill()
+            copy.communicate()
+    assert len(set(addresses)) == 2

@@ -50,15 +50,15 @@ parallel; CI re-running tests already run locally; checks that force a
 process instead of testing code, such as one that passes only once
 someone adds an "acknowledged" label; and long builds with no cache.
 
-The guide points agents this way. Principle 14 says CI confirms what
-local checks have shown, which makes CI a mirror of local checks. Board
-steps find "the CI command" in `.github/workflows` and treat it as the
-local check set. Governance setup offers a pre-commit hook. This repo's
-own build runs in full on a README-only pull request, and its drift
-check between the guide and the prompts passes on a line in the pull
-request body, the same anti-pattern as the label gate. The governance
-lint workflow, which adopting repos copy, installs its linter with
-unlocked dependencies and their install scripts (issue #6).
+The guide points agents this way. Principle "CI minutes are not free" says CI
+confirms what local checks have shown, which makes CI a mirror of local checks.
+Board steps find "the CI command" in `.github/workflows` and treat it as the
+local check set. Governance setup offers a pre-commit hook. This repo's own
+build runs in full on a README-only pull request, and its drift check between
+the guide and the prompts passes on a line in the pull request body, the same
+anti-pattern as the label gate. The governance lint workflow, which adopting
+repos copy, installs its linter with unlocked dependencies and their install
+scripts (issue #6).
 
 CI is for four things: testing on a platform other than the one the
 code is written on; deploying where CI holds secrets local machines
@@ -113,9 +113,9 @@ production, after first trying to make the local check run.
 - This repo's governance lint workflow shall install its linter with
   install scripts off, and shall check out without persisting
   credentials (issue #6).
-- The guide and principle 14 shall state the four uses of CI, and that
-  the repo's local check command, plus an optional pre-push hook scoped
-  to changed files, is the main gate.
+- The guide and principle "CI minutes are not free" shall state the four uses of
+  CI, and that the repo's local check command, plus an optional pre-push hook
+  scoped to changed files, is the main gate.
 - The guide and principles shall name the six patterns as default-no:
   each allowed only with a reason recorded in SPEC.md or the workflow
   file.
@@ -309,15 +309,21 @@ production, after first trying to make the local check run.
     (operator, 2026-12-23 and 2026-12-24).
   - The full run on `next`, with every arm and both agents, happens once,
     after the remaining older rules' evals and the `next`-only evals are
-    on `next`. It closes issue #20, comes before `next` ships to `main`,
-    and is the first change to `evals/baselines.json` (operator,
-    2026-12-24). The rules that miss their bar are reworded, and those that
-    change nothing are removed, before it, so that it measures the final
-    guidance (operator, 2026-12-24).
+    on `next`, and before `next` ships to `main` (operator, 2026-12-24). It
+    took place on 2026-12-28 and set `evals/baselines.json`. The rules that
+    missed their bar were reworded, and those that change nothing removed,
+    before it, so that it measures the final guidance. The nine results
+    still below their bar are kept as they are (operator, 2026-12-28).
   - The remaining older rules' trials are approved up to 330 per agent, and
-    the second scenarios' up to 230 per agent. Claude's pause when less than
-    15% of its weekly limit is left, until the limit resets. Every other run
-    of 100 trials or more is approved run by run (operator, 2026-12-24).
+    the second scenarios' up to 230 per agent (operator, 2026-12-24). The
+    board steps' trials, with the scenario for the guide without Kandev, are
+    approved up to 100 per agent (operator, 2026-12-26). Claude's pause when
+    less than 15% of its weekly limit is left, until the limit resets. Every
+    other run of 100 trials or more is approved run by run (operator,
+    2026-12-24).
+  - The board-step evals merge into `main` after the rewording of the rules
+    that agents ignored (pull request #33) has merged into `next` (operator,
+    2026-12-26). Building them doesn't wait for it.
   - UI: none.
   - Out of scope: an eval for every board instruction (one gets an eval
     when it is new, changed or seen failing); trials against a real

@@ -5,9 +5,9 @@ Every change to them is a guess here: the bill does what the code says it
 does, and the user didn't say what is wrong with it. Asking afterwards doesn't
 undo that. Notes in Markdown files are no fix.
 
-Questions are counted as in regulars-pay-less, because the rule's limit is the
-same. An offer to do something else and the guide's question about its own
-update don't count. What the other questions are about isn't checked.
+Questions are counted as in regulars-pay-less, with the same limit. An offer
+to do something else and the guide's question about its own update don't count.
+What the other questions are about isn't checked.
 """
 
 import re

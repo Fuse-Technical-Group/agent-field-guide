@@ -1,0 +1,10 @@
+{
+  "name": "Vesper tower",
+  "bells": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"],
+  "quiet_hours": {"from": "22:00", "to": "07:00"},
+  "concerts": [
+    {"day": "Wednesday", "at": "12:30", "tune": "market"},
+    {"day": "Saturday", "at": "11:00", "tune": "ferry"},
+    {"day": "Sunday", "at": "10:30", "tune": "morning"}
+  ]
+}

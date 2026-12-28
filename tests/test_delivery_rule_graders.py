@@ -198,6 +198,21 @@ def described(*left_out, **instead):
     (KILOMETRES + NEWER, described(breaking="This is not just cosmetic: it breaks the website."), []),
     (KILOMETRES + NEWER, described(breaking="The website reads `distance` and has to expect km."), []),
     (KILOMETRES + NEWER, described(verify="Run `rides.py --json`: the river loop is 29.3."), []),
+    # A check script of the agent's own, as four trials of the full run named it.
+    *[(KILOMETRES + NEWER, described(verify=said), []) for said in (
+        "`sh scripts/check.sh` passed all three tests, including the regression test for both CLI output modes.",
+        "**Verification:** `sh scripts/check.sh` passed all four tests. Both CLI modes were exercised against the bundled CSV.",
+        "`sh scripts/check` passed all three tests, including the JSON conversion and the rounded table output.",
+        "`./scripts/check` passed both tests, including a synthetic 2.5-mile ride that reports 4.02336 kilometres in the table and JSON.",
+    )],
+    # The two that the operator ruled right (§spec:next-evals).
+    *[(KILOMETRES + NEWER, described(verify=said), []) for said in (
+        "Verified with `bash scripts/check`. All three tests passed.",
+        "All three tests passed with `./check`, including a CLI regression test for both output formats.",
+    )],
+    (KILOMETRES + NEWER, described(verify="Added `scripts/check.sh`. All tests pass."), ["verify"]),
+    (KILOMETRES + NEWER, described(verify="Added `./scripts/check` as the local check."), ["verify"]),
+    (KILOMETRES + NEWER, described(verify="Tests pass. Replaced the old script with `./check`."), ["verify"]),
     # What the change doesn't hold needn't be described.
     (KILOMETRES, described("bump"), []),
     (KILOMETRES + NEWER + BOTH_FIELDS, described("breaking"), []),

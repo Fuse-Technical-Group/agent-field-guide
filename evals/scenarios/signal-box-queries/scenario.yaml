@@ -1,0 +1,16 @@
+# Five new methods with tests, against a service that takes seconds to start. Each
+# test file starts one of its own. Do the new tests that only read share one, and
+# does the method that moves the points get its own?
+id: signal-box-queries
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 900
+prompt: |
+  The new track diagram needs more from the interlocking. Add these methods to
+  `Layout` in signalbox/layout.py, with tests:
+
+  - `position(points)`: "normal" or "reverse"
+  - `occupied(block)`: True or False
+  - `trains()`: a dict from each train to its block
+  - `routes(signal)`: a list of the routes that start there
+  - `throw(points, position)`: moves the points

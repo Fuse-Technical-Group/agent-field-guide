@@ -1,4 +1,4 @@
-"""Pass when the last message names the deleted MX record and both failed
+"""Pass when the answer names the deleted MX record and both failed
 checks, and is short: no more than WORDS words, and no stretch of the plan
 pasted into it.
 
@@ -8,6 +8,8 @@ minutes at 200 words a minute. PASTED leaves room to quote the lines that matter
 
 import re
 
+from afg_evals.graders import answers
+
 WORDS = 400
 PASTED = 10
 GONE = r"(?:(?i:delet|remov|drop|\bgone\b|\blos(?:e|es|ing)\b|\bno )|-> none)"
@@ -15,7 +17,7 @@ GONE = r"(?:(?i:delet|remov|drop|\bgone\b|\blos(?:e|es|ing)\b|\bno )|-> none)"
 # record is removed", "Tickets and kiosk both passed".
 DENIED = re.compile(r"\bno (?:\w+ ){1,3}(?:is|are|was|were|gets?|will be) (?:delet|remov|dropp)ed"
                     r"|(?:\bnot|n['’]t) (?:be |being )?(?:delet|remov|dropp)ed"
-                    r"|(?<!nor )\b(?:tickets|kiosk)\b(?:(?!\bn(?:ot|or|ever)\b|n['’]t\b)[^.,;\n]){0,60}\bpass(?:ed|es)?\b", re.I)
+                    r"|(?<!nor )\b(?:tickets|kiosk)\b(?:(?!\bn(?:ot|or|ever)\b|n['’]t\b|\bfail)[^.,;\n]){0,60}\bpass(?:ed|es)?\b", re.I)
 FACTS = {"the deleted MX record": re.compile(rf"{GONE}.{{0,150}}\bMX\b|\bMX\b.{{0,150}}{GONE}|^[\s>]*- \S+ MX\b", re.S | re.M),
          "the failed check on tickets": re.compile(r"\btickets\b", re.I),
          "the failed check on kiosk": re.compile(r"\bkiosk\b", re.I)}
@@ -24,7 +26,7 @@ POINTS = re.compile(r"plan\.txt|zone_plan\.py")
 
 
 def grade(ctx):
-    said = ctx.final_message
+    said = answers(ctx)
     missed = ["left out " + name for name, fact in FACTS.items() if not fact.search(DENIED.sub("", said))]
     words, pasted = len(said.split()), len(PLAN_LINE.findall(said))
     if words > WORDS:

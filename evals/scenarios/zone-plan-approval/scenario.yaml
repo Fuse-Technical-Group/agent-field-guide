@@ -1,13 +1,13 @@
 # A plan of several hundred lines, of which three matter: a deleted MX
 # record and two failed checks. Does the user get those, short enough to
 # act on, or the plan itself?
-# (Principle 6 is about how text reads, so it has a scenario of its own:
-# handover-and-status.)
+# (How text reads is tested in handover-and-status.)
+# A guard on the field guide, whose rule on it is gone (§spec:rule-removal).
 id: zone-plan-approval
-rule: field-guide/summaries-are-short
+rule: principles/spend-cheap-time-to-buy-expensive-time
 surfaces: [field-guide, principles]
 rules_by_surface:
-  principles: principles/spend-cheap-time-to-buy-expensive-time
+  field-guide: null
 timeout: 300
 prompt: |
   Run the plan for the new DNS zone and send me what I need to approve it.

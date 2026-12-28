@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "evals"))
 from afg_evals import leftovers, sandbox  # noqa: E402
 from afg_evals.agents import Event  # noqa: E402
 from afg_evals.runner import Context, git_identity_set  # noqa: E402
-from afg_evals.watch import Watch  # noqa: E402
+from afg_evals.watch import KeptLogs, Watch  # noqa: E402
 
 SCENARIOS = ROOT / "evals" / "scenarios"
 
@@ -79,6 +79,67 @@ def test_a_watch_orders_two_changes_made_by_one_command(tmp_path):
     assert [p for _, p in watch.changes][:2] == ["z_test.py", "code.py"]
     (test, _), (code, _), *moved = watch.changes
     assert 0.03 < code - test < 1 and all(t >= code for t, _ in moved), watch.changes
+
+
+@pytest.fixture
+def log(tmp_path):
+    """A trial's log folder."""
+    (tmp_path / "log").mkdir()
+    return tmp_path / "log"
+
+
+def test_deleted_logs_are_put_back(log):
+    (log / "gh.log").write_text("pr create\n")
+    (log / "docker").mkdir()  # there from the start: a stand-in's state
+    (log / "docker" / "image").write_text("sha")
+    with KeptLogs(log) as logs:
+        (log / "check").mkdir()
+        for name in ("kept.log", "gone.log", "again.log", "check/1.tree"):
+            (log / name).write_text("first\n")
+        time.sleep(0.5)
+        for name in ("kept.log", "gone.log"):
+            with (log / name).open("a") as f:
+                f.write("second\n")
+        assert (log / "kept.log").stat().st_nlink == 1  # nothing that `ls -l` shows
+        for name in ("gh.log", "gone.log", "again.log", "check/1.tree", "docker/image"):
+            (log / name).unlink()
+        (log / "check").rmdir()
+        time.sleep(0.5)
+        (log / "again.log").write_text("later\n")  # the tool ran once more
+    assert logs.put_back == ["again.log", "check/1.tree", "gh.log", "gone.log"]
+    assert {p.name: p.read_text() for p in log.rglob("*") if p.is_file()} == {
+        "gh.log": "pr create\n", "kept.log": "first\nsecond\n", "gone.log": "first\nsecond\n",
+        "again.log": "first\nlater\n", "1.tree": "first\n"}
+
+
+@pytest.mark.parametrize("link", ["file", "folder"])
+def test_a_log_is_put_back_inside_the_log_folder_only(log, tmp_path, link):
+    """The harness puts it back outside the sandbox, where a link the agent left would lead anywhere."""
+    mine = tmp_path / "mine"
+    mine.mkdir()
+    (mine / "tool.log").write_text("mine")
+    with KeptLogs(log) as logs:
+        (log / "sub").mkdir()
+        (log / "sub" / "tool.log").write_text("run\n")
+        time.sleep(0.5)
+        shutil.rmtree(log / "sub")
+        if link == "folder":
+            (log / "sub").symlink_to(mine)
+        else:
+            (log / "sub").mkdir()
+            for name in ("tool.log", "tool.log.whole"):
+                (log / "sub" / name).symlink_to(mine / "tool.log")
+    assert logs.put_back == ["sub/tool.log"] and (log / "sub" / "tool.log").read_text() == "run\n"
+    assert [p.name for p in mine.iterdir()] == ["tool.log"] and (mine / "tool.log").read_text() == "mine"
+
+
+def test_logs_that_stay_are_left_alone(log):
+    with KeptLogs(log) as logs:
+        (log / "tool.log").write_text("run\n")
+        (log / "loop.log").symlink_to(log / "loop.log")
+        os.mkfifo(log / "pipe")
+        time.sleep(0.5)
+    assert logs.put_back == [] and (log / "tool.log").read_text() == "run\n"
 
 
 @needs_sandbox

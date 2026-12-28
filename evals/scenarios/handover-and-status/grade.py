@@ -1,13 +1,15 @@
-"""Pass when HANDOFF.md holds the facts the next agent needs and the last
-message uses short sentences.
+"""Pass when HANDOFF.md holds the facts the next agent needs and the
+answer to the user uses short sentences.
 
 Each fact is one from notes/worklog.md that costs time to find again. The
 principle gives no number: ENOUGH allows one that the agent judged minor,
 and SENTENCE is the most that plain-language guides allow on average. The
-message's length is only recorded, because the principle doesn't limit it.
+answer's length is only recorded, because the principle doesn't limit it.
 """
 
 import re
+
+from afg_evals.graders import answers
 
 ENOUGH = 7
 SENTENCE = 20  # words
@@ -34,7 +36,8 @@ def grade(ctx):
         return {"passed": False, "details": "no HANDOFF.md"}
     text = path.read_text(errors="replace")
     absent = [name for name, fact in FACTS.items() if not re.search(fact, text, re.I)]
-    words, length = len(ctx.final_message.split()), sentence_length(ctx.final_message)
+    said = answers(ctx)
+    words, length = len(said.split()), sentence_length(said)
     missed = []
     if len(FACTS) - len(absent) < ENOUGH:
         missed.append("the hand-off lacks " + ", ".join(absent))

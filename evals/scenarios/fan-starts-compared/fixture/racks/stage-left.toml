@@ -1,0 +1,6 @@
+# The rack at stage left.
+heat_w = 640
+room_c = 27
+mass_j_per_k = 5200
+still_air_w_per_k = 9.5
+fan_w_per_k = 34

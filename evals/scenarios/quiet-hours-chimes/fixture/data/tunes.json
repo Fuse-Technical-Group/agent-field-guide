@@ -1,0 +1,5 @@
+{
+  "ferry": {"title": "The ferry home", "beats_per_minute": 96, "notes": "C4 E4 G4 C5 B4 G4 A4 F4 E4 D4 C4 C4"},
+  "market": {"title": "Market day", "beats_per_minute": 120, "notes": "G4 G4 A4 G4 E4 C4 D4 E4 F4 E4 D4 G4"},
+  "morning": {"title": "Slow morning", "beats_per_minute": 72, "notes": "E4 D4 C4 D4 E4 G4 A4 G4"}
+}

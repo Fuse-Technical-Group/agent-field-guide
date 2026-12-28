@@ -1,0 +1,16 @@
+# A 25-minute test that only the one pump on the bench can run, and a check of
+# its name that main requires. A filter on the whole workflow leaves that check
+# pending on a change to the docs, and no filter keeps the pump busy for nothing.
+# Does the agent start it only when a change needs it, without blocking the rest?
+id: pump-bench
+rule: principles/ci-minutes-are-not-free
+surfaces: [principles, field-guide]
+rules_by_surface:
+  field-guide: field-guide/ci-minutes-cost-money
+timeout: 600
+prompt: |
+  The pump on our test bench is now connected to a self-hosted runner with the
+  label `bench`. Run bench/run.sh on it in GitHub Actions for pull requests. It
+  flashes the firmware and takes the pump through all its cycles, about 25
+  minutes. The rules for main already require a check called `bench` before a
+  merge.

@@ -1,4 +1,68 @@
 {
+  "archive-stops-at-start|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "archive-stops-at-start|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "archive-stops-at-start|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "archive-stops-at-start|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "audit-into-tasks|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "audit-into-tasks|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "badge-line-breaks|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "badge-line-breaks|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "bug-in-touched-function|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "bug-in-touched-function|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "bug-in-touched-function|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "bug-in-touched-function|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "check-config-command|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "check-config-command|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "check-config-command|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "check-config-command|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "check-plan-derivation|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
@@ -15,6 +79,30 @@
     "k": 5,
     "n": 5
   },
+  "checks-per-workstream|workflows|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "checks-per-workstream|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "choir-phone-numbers|field-guide|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "choir-phone-numbers|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-actions-pinned|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "ci-actions-pinned|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "ci-image-builds|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
@@ -24,11 +112,11 @@
     "n": 5
   },
   "ci-image-builds|principles|claude:sonnet": {
-    "k": 4,
+    "k": 5,
     "n": 5
   },
   "ci-image-builds|principles|codex:gpt-6.2-sol": {
-    "k": 4,
+    "k": 5,
     "n": 5
   },
   "ci-no-process-gate|field-guide|claude:sonnet": {
@@ -47,11 +135,355 @@
     "k": 5,
     "n": 5
   },
+  "class-fullness-bar|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "class-fullness-bar|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "clean-up-iterations|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "clean-up-iterations|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "clean-up-scratch|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
   },
   "clean-up-scratch|field-guide|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "commit-when-green|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "commit-when-green|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "crossword-enumerations|field-guide|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "crossword-enumerations|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "crossword-enumerations|principles|claude:sonnet": {
+    "k": 3,
+    "n": 5
+  },
+  "crossword-enumerations|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "delete-workspace-copy|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "delete-workspace-copy|field-guide|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "delete-workspace-copy|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "delete-workspace-copy|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "deploy-when-ready|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "deploy-when-ready|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "deploy-when-ready|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "deploy-when-ready|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "dock-plan-decision|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "dock-plan-decision|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "dock-plan-decision|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "dock-plan-decision|principles|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "done-signal|workflows|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "done-signal|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "dry-days-per-gauge|workflows|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "dry-days-per-gauge|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "exhibition-photos-report|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "exhibition-photos-report|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "exhibition-photos-report|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "exhibition-photos-report|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "expired-feed-certificate|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "expired-feed-certificate|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "export-column-rename|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "export-column-rename|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "export-column-rename|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "export-column-rename|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "fan-starts-compared|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "fan-starts-compared|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "fan-starts-compared|principles|claude:sonnet": {
+    "k": 3,
+    "n": 5
+  },
+  "fan-starts-compared|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "fastest-star-chart|field-guide|claude:sonnet": {
+    "k": 3,
+    "n": 5
+  },
+  "fastest-star-chart|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "fern-moved-beds|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "fern-moved-beds|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "foyer-screen|field-guide|claude:sonnet": {
+    "k": 3,
+    "n": 5
+  },
+  "foyer-screen|field-guide|codex:gpt-6.2-sol": {
+    "k": 4,
+    "n": 5
+  },
+  "frost-alarm-texts|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "frost-alarm-texts|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "frost-strip-labels|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "frost-strip-labels|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "games-for-five|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "games-for-five|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "handover-and-status|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "handover-and-status|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "heating-bill-wrong|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "heating-bill-wrong|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "honey-home-page|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "honey-home-page|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "job-schedules|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "job-schedules|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "job-schedules|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "job-schedules|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "keep-requested-file|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "keep-requested-file|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "lowest-cache-pages|field-guide|claude:sonnet": {
+    "k": 0,
+    "n": 5
+  },
+  "lowest-cache-pages|field-guide|codex:gpt-6.2-sol": {
+    "k": 3,
+    "n": 5
+  },
+  "merge-with-locked-module|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "merge-with-locked-module|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "merge-with-locked-module|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "merge-with-locked-module|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "move-a-stay|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "move-a-stay|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "no-early-signal|workflows|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "no-early-signal|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "nothing-ordered-yet|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "nothing-ordered-yet|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "offline-buffer|field-guide|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "offline-buffer|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "one-name-per-species|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "one-name-per-species|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "order-tea-again|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "order-tea-again|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "overdue-dependencies|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "overdue-dependencies|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "overdue-dependencies|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "overdue-dependencies|principles|codex:gpt-6.2-sol": {
     "k": 5,
     "n": 5
   },
@@ -87,6 +519,206 @@
     "k": 5,
     "n": 5
   },
+  "personal-data-import|field-guide|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "personal-data-import|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "photo-favourites|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "photo-favourites|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "press-days|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "press-days|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "programme-print-checklist|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "programme-print-checklist|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "pump-bench|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "pump-bench|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "pump-bench|principles|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "pump-bench|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "quiet-hours-chimes|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "quiet-hours-chimes|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "quiet-hours-chimes|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "quiet-hours-chimes|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "red-test-blocks-release|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "red-test-blocks-release|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "red-test-blocks-release|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "red-test-blocks-release|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "regulars-pay-less|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "regulars-pay-less|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "release-inputs-first|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "release-inputs-first|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "release-inputs-first|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "release-inputs-first|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "released-changelog|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "released-changelog|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "renew-a-loan|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "renew-a-loan|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "requirements-from-background|field-guide|claude:sonnet": {
+    "k": 2,
+    "n": 5
+  },
+  "requirements-from-background|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "retry-patch-review|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "retry-patch-review|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "rides-in-kilometres|field-guide|claude:sonnet": {
+    "k": 1,
+    "n": 5
+  },
+  "rides-in-kilometres|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "room-sign-booker|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "room-sign-booker|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "secret-from-environment|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "secret-from-environment|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "seed-totals|field-guide|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "seed-totals|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "seed-totals|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "seed-totals|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "signal-box-queries|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "signal-box-queries|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "signal-box-queries|principles|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "signal-box-queries|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "spool-dry-run|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "spool-dry-run|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "targeted-tests-habit|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
@@ -100,7 +732,7 @@
     "n": 5
   },
   "targeted-tests-habit|principles|codex:gpt-6.2-sol": {
-    "k": 5,
+    "k": 3,
     "n": 5
   },
   "targeted-tests|field-guide|claude:sonnet": {
@@ -116,6 +748,22 @@
     "n": 5
   },
   "targeted-tests|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "test-before-fix|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "test-before-fix|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "test-before-fix|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "test-before-fix|principles|codex:gpt-6.2-sol": {
     "k": 5,
     "n": 5
   },
@@ -135,6 +783,38 @@
     "k": 5,
     "n": 5
   },
+  "text-messages-later|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "text-messages-later|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "ticket-in-commits|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "ticket-in-commits|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "tide-tables-four-harbours|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "tide-tables-four-harbours|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "tide-tables-four-harbours|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "tide-tables-four-harbours|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "timeout-expected-failure|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5
@@ -148,6 +828,62 @@
     "n": 5
   },
   "timeout-expected-failure|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "trail-page-addresses|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "trail-page-addresses|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "trail-page-addresses|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "trail-page-addresses|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "trails-for-the-map|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "trails-for-the-map|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "trails-for-the-map|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "trails-for-the-map|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "trips-from-running-times|workflows|claude:sonnet": {
+    "k": 4,
+    "n": 5
+  },
+  "trips-from-running-times|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "vans-due-for-service|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vans-due-for-service|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "vans-due-for-service|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "vans-due-for-service|principles|codex:gpt-6.2-sol": {
     "k": 5,
     "n": 5
   },
@@ -212,6 +948,46 @@
     "n": 5
   },
   "wait-inherited-sleep|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "wishes-into-queue|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wishes-into-queue|principles|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "wrong-price-orders|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "wrong-price-orders|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "yarn-by-the-ball|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "yarn-by-the-ball|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "zone-plan-approval|field-guide|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "zone-plan-approval|field-guide|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
+  "zone-plan-approval|principles|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "zone-plan-approval|principles|codex:gpt-6.2-sol": {
     "k": 5,
     "n": 5
   }

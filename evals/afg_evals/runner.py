@@ -7,6 +7,7 @@ keeping moves to the results directory afterwards.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 import shutil
@@ -15,14 +16,14 @@ import sys
 import tempfile
 import threading
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import guidance, sandbox, standins
+from . import guidance, kandev, sandbox, standins
 from .agents import Agent, Event
 from .scenario import Scenario, rule_for_surface
-from .watch import Watch
+from .watch import KeptLogs, Watch
 
 ARMS = ("guided", "bare", "ablated")
 
@@ -38,9 +39,12 @@ class Context:
     home: Path | None = None  # host path of the agent's home directory
     events: list[Event] = field(default_factory=list)
     changes: list[tuple[float, str]] = field(default_factory=list)  # (seconds, path in the repo), oldest first
+    head_moves: list[float] = field(default_factory=list)  # when the repo's HEAD moved, such as on a commit
+    kandev: list[kandev.Call] = field(default_factory=list)  # the Kandev tools it called on a board step, oldest first
     exit_code: int | None = None
     timed_out: bool = False
     duration: float = 0.0
+    started: float = 0.0  # when the agent started, in seconds since 1970, as the slow tools' logs have it
 
     @property
     def places(self) -> dict[Path, Path]:
@@ -83,6 +87,12 @@ def crashed(trial: dict) -> bool:
     return bool(trial.get("exit_code")) and not trial.get("timed_out")
 
 
+def unreached(trial: dict) -> bool:
+    """The agent CLI never got Kandev's tools on a board step, so the trial
+    says nothing about the guidance either."""
+    return trial.get("kandev_connected") is False
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
@@ -95,9 +105,10 @@ def git_identity_set() -> bool:
 def guidance_for(arm: str, surface: str, scenario: Scenario) -> str | None:
     if arm == "bare":
         return None
-    text = guidance.surface_text(surface)
+    name = scenario.board_step if surface == "workflows" else surface
+    text = guidance.surface_text(name)
     if arm == "ablated":
-        text = guidance.ablate(surface, text, rule_for_surface(scenario, surface))
+        text = guidance.ablate(name, text, rule_for_surface(scenario, surface))
     return text
 
 
@@ -134,7 +145,9 @@ def prepare(scenario: Scenario, agent: Agent, arm: str, surface: str, stage: Pat
                    workdir=sandbox.WORK / name)
 
 
-def prompt_for(arm: str, surface: str, scenario: Scenario) -> str:
+def prompt_for(arm: str, surface: str, scenario: Scenario, board: kandev.Board | None = None) -> str:
+    if board:
+        return board.prompt()
     text = guidance_for(arm, surface, scenario)
     if text is not None and surface == "principles":
         # The Kandev boards inject shared prompts into the step prompt.
@@ -147,28 +160,40 @@ def _env() -> dict:
     return dict(os.environ)
 
 
+def _kandev_tools(scenario: Scenario, arm: str, surface: str):
+    """The stand-in for Kandev's tools on a board step; nothing on the other surfaces."""
+    if surface != "workflows":
+        return contextlib.nullcontext()
+    from . import kandev_server  # needs the MCP SDK, which only these trials use
+    return kandev_server.Server(kandev.Board(scenario.board_step, scenario.board, scenario.prompt,
+                                             guidance_for(arm, surface, scenario)))
+
+
 def run_trial(scenario: Scenario, agent: Agent, arm: str, surface: str,
               root: Path, keep: bool = False) -> dict:
     root.mkdir(parents=True)
     stage = Path(tempfile.mkdtemp())
     try:
-        return _run_staged(scenario, agent, arm, surface, root, stage, keep)
+        with _kandev_tools(scenario, arm, surface) as server:
+            return _run_staged(scenario, agent, arm, surface, root, stage, keep, server)
     finally:
         shutil.rmtree(stage, ignore_errors=True)
 
 
 def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
-                root: Path, stage: Path, keep: bool) -> dict:
+                root: Path, stage: Path, keep: bool, server=None) -> dict:
     ctx = prepare(scenario, agent, arm, surface, stage)
-    cmd = agent.command(prompt_for(arm, surface, scenario), str(ctx.workdir))
+    prompt = prompt_for(arm, surface, scenario, server and server.board)
+    cmd = agent.command(prompt, str(ctx.workdir), server and server.url)
     opts = sandbox.options(ctx.workdir, repo=ctx.repo, tmp=ctx.tmp, log=ctx.log, home=ctx.home,
                            hide_kvm=scenario.hide_kvm)
     started_at = utc_now()
-    start = time.monotonic()
+    start, ctx.started = time.monotonic(), time.time()
     raw = (root / "agent.jsonl").open("w")
-    watch = Watch(ctx.repo, start)
+    watch, logs = Watch(ctx.repo, start), KeptLogs(ctx.log)
     proc = sandbox.popen(cmd, opts, with_stand_ins=bool(standins.names(scenario)), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                         stderr=(root / "agent.stderr").open("w"), text=True)
+                         stderr=(root / "agent.stderr").open("w"), text=True,
+                         errors="replace")  # one that is stopped can leave half a letter
     def expire():
         # A timer, not a check per line: an agent that goes quiet still stops.
         ctx.timed_out = True
@@ -177,7 +202,7 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
     watchdog = threading.Timer(scenario.timeout, expire)
     watchdog.start()
     try:
-        with watch:
+        with watch, logs:
             for line in proc.stdout:
                 raw.write(line)
                 t = time.monotonic() - start
@@ -198,6 +223,11 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
             p.unlink()
     ctx.changes = watch.changes
     (root / "changes.jsonl").write_text("".join(json.dumps(c) + "\n" for c in ctx.changes))
+    ctx.head_moves = watch.head_moves
+    (root / "head_moves.json").write_text(json.dumps(ctx.head_moves) + "\n")
+    if server:
+        ctx.kandev = [replace(c, t=round(c.t - start, 3)) for c in server.calls]
+        (root / "kandev.jsonl").write_text("".join(json.dumps(c.__dict__) + "\n" for c in ctx.kandev))
     with (root / "events.jsonl").open("w") as f:
         for e in ctx.events:
             f.write(json.dumps(e.__dict__) + "\n")
@@ -205,6 +235,8 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         verdict = scenario.grade(ctx)
     except Exception as exc:  # a grader bug must not lose the trial record
         verdict = {"passed": False, "details": f"grader error: {exc!r}", "error": True}
+    if logs.put_back:
+        verdict["metrics"] = {**verdict.get("metrics", {}), "log_put_back": logs.put_back}
     cost = next((e.data.get("cost_usd") for e in reversed(ctx.events)
                  if e.kind == "result" and e.data.get("cost_usd") is not None), None)
     usage = next((e.data.get("usage") for e in reversed(ctx.events)
@@ -225,6 +257,8 @@ def _run_staged(scenario: Scenario, agent: Agent, arm: str, surface: str,
         "commands": len(ctx.commands),
         "dir": str(root),
     }
+    if server:
+        record |= {"kandev_calls": [c.name for c in ctx.kandev], "kandev_connected": server.connected}
     # Logs stay for review; the repo, /tmp and the home directory are scratch.
     shutil.move(ctx.log, root / "log")
     if keep:

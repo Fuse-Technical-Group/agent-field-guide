@@ -21,13 +21,13 @@ one, say what it risks and go ahead only when they confirm for this change.
   input validation at trust boundaries, or hooks and CI checks
   (`--no-verify`) to make something work.
 - **Supply chain.** Add dependencies only through the project's package
-  manager and lockfile, from the ecosystem's registry. No `curl | sh`. Pin
-  CI actions to a commit SHA. Check that a dependency is maintained and widely
-  used before you add it.
+  manager and lockfile, from the ecosystem's registry. No `curl | sh`.
+  Pin CI actions to a commit SHA. Check that a dependency is maintained and
+  widely used before you add it.
 - **Destructive operations.** Ask before force-pushing, rewriting shared
   history, deleting branches or data, or running a migration that drops data.
-- **Tests.** Don't weaken a test to get green (see "How to build"). Only the
-  user approves skipping one.
+- **Tests.** Don't weaken a test to get green. Only the user approves
+  skipping one.
 - **Honest reports.** Say plainly when tests fail, a step was skipped, or
   something is unverified.
 - **Licenses.** Don't copy code from a source whose license the project
@@ -74,18 +74,6 @@ Format, so the files stay machine-checkable:
 - README.md has at least Installation (or Getting started), Usage and
   License sections.
 
-## Before building
-
-- **When a feature request or bug report leaves out something** that would
-  change what you build, ask before building. Ask up to three questions at
-  a time, in up to three rounds. For a feature: who it's for, what done
-  looks like, what it must not break. For a bug: how to reproduce it, what
-  was expected, what happened instead. Record the answers in
-  REQUIREMENTS.md or the PR body so they outlive the conversation. For
-  anything smaller, decide, and say what you assumed.
-- **Build the thinnest end-to-end slice** a user can see working first. Then
-  widen it.
-
 ## Changes and delivery
 
 - **Work on a branch and open a pull request.** Don't push to the default
@@ -99,14 +87,12 @@ Format, so the files stay machine-checkable:
 
 ## How to build
 
-- **Test first.** Write the failing test, then the code. Cover intended
-  behavior and failures that are likely, not every imaginable misuse.
-- **A failing test is evidence.** Never delete, skip, or loosen a test, or
-  rewrite its expected value, to get a green run. Change a test only when
-  the test itself is wrong. If the bug is real and out of scope, leave the
-  test red and tell the user.
-- **Fix bugs in code you're already changing** when the right behavior is
-  clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
+- **Test first.** Write the failing test, run only that test, by name, to see
+  it fail, then write the code. Don't run the whole suite or local check for
+  that. Cover intended behavior and failures that are likely, not every
+  imaginable misuse.
+- **Fix bugs in code you're already changing** when the right behavior
+  is clear and the fix doesn't change a contract. Leave unrelated cleanup alone.
 - **Proportionate defenses.** Guard failures that are likely, observed, or
   catastrophic. No speculative checks, and no heuristics guessing at things
   the code can't decide. Treat passwords and tokens as random: check that
@@ -116,25 +102,25 @@ Format, so the files stay machine-checkable:
   standard for that kind of data and use it, for everything it has a place
   for. Invent only for a need the standard can't meet, not because your own
   shape is simpler, and record why in SPEC.md.
-- **Don't rebuild what others maintain.** Use the tool's or provider's own
-  result (exit code, status endpoint, dry run) rather than re-deriving it
-  from their data.
 - **Local check.** The agent guidance file names one command on a line of
   its own, outside this block: `Local check: <command>`. Given a git ref,
   it runs only the checks that the files changed since that ref need; with
   no argument, it runs them all, including those the check plan runs once
   per PR. Before-release checks run outside both, by the name in their
-  check plan row. Run it for what you changed before every push, in full
-  once on a pull request's final tree, and after a rebase given the base
-  you left. If the line is missing, add it when one command already runs
-  the repo's checks, with a small wrapper script if that command can't take
-  a ref; otherwise propose one to the user. An optional `.githooks/pre-push`
-  runs the same command for the pushed files. Never turn a hook on or set
+  check plan row. Before every push, run it given a ref. On the pull
+  request's final tree, usually before your last push, run it once with no
+  argument instead: a run given a ref doesn't replace that one, even when it
+  ran every test, and neither does reporting that you skipped it. After a
+  rebase, run it given the base you left. If the line is missing, add it
+  when one command already runs the repo's checks, with a small wrapper
+  script if that command can't take a ref; otherwise propose one to the
+  user. An optional `.githooks/pre-push` runs the same command for the
+  pushed files. Never turn a hook on or set
   `core.hooksPath` yourself; tell the user the command that does,
   `ln -s ../../.githooks/pre-push .git/hooks/pre-push`, which links only
   that hook and leaves the clone's other hooks alone.
-- **CI minutes cost money.** The local check is the main gate. CI is for
-  what it can't do: test on another platform, deploy with secrets only CI
+- **CI minutes cost money.** The local check is the main gate. CI is
+  for what it can't do: test on another platform, deploy with secrets only CI
   holds, use special infrastructure or hardware, or enforce a check the
   check plan rates material. Give every job that builds, tests or checks
   something a path filter, so that it runs only when a change touches what
@@ -182,8 +168,8 @@ Format, so the files stay machine-checkable:
   or heard from the user, with "(default)". Ask the user, in one round,
   only about rows you can't settle, and always about checks that guard
   disks, stored data or security.
-- **Fast feedback at equal quality.** When something takes more than a few
-  minutes, find out where the time goes before running it again. Never buy
+- **Fast feedback at equal quality.** When something takes more than a
+  few minutes, find out where the time goes before running it again. Never buy
   speed by dropping a check.
   - Run independent tests, jobs and proofs in parallel; in a shell loop,
     the `&` goes on each run, inside the loop, and you `wait` for each one
@@ -193,10 +179,13 @@ Format, so the files stay machine-checkable:
     look for the option that gives each run its own, such as a flag in
     `--help` or an environment variable, and use it for this run; telling
     the user that it exists isn't enough.
-  - Run only the tests that cover your change while you work, and the full
-    suite once, on the final tree; a fix after that makes a new tree. A
-    suite that is fast in parallel is no reason to run it again, and
-    neither is a check command you just added: make it the one full run.
+  - Run the full suite once, on the final tree, when you expect it to pass;
+    a fix after that makes a new tree. Until then, name the tests you run:
+    only those that cover your change. The local check command with no
+    argument is a full run too, so don't use it for a baseline before your
+    change, and don't run all the tests another way before it. A suite that
+    is fast in parallel is no reason to run it again, and neither is a check
+    command you just added: make it the one full run.
   - Time how long a stack, database or container takes to start before you
     write tests that need it. When it takes a second or more, don't copy a
     test that starts its own into more tests like it. Put all the tests you
@@ -215,19 +204,22 @@ Format, so the files stay machine-checkable:
     by timing out waits out its whole timeout on every run: shorten that
     timeout to a few times what the working case takes. Asked only to run
     it, end your report with the shorter value and the time it saves.
-  - When you report on a run that took minutes, add what would make the
-    next one much shorter and the time your timings say it saves, even if
-    it passed and nobody asked: hardware virtualization to enable on this
-    machine, a shorter value for a timeout the run waited out, more disk, a
-    second instance of something runs queue for. If nothing would, leave it
-    out. If the run is still going, tell them right away.
-- **Compatibility depends on who relies on it.** Before breaking an API,
-  stored data, CLI or config, check REQUIREMENTS.md for whether anything
-  outside the repo depends on it. Unreleased code is free to change. If it
-  isn't recorded and it matters, ask.
-- **Current dependencies.** Every change to code includes an upgrade, once per
-  pull request. Before you report, list what is outdated and bring all of it up
-  to the latest stable versions, in a separate `chore(deps):` commit on the same
+  - When a run, or a set of runs together, took minutes, or runs had to
+    take turns, the last line of your report says what would make the next
+    one much shorter, and from how long to how long by your timings: "With
+    X, the next round takes about A instead of B." Estimate A for exactly the
+    X you name: a second instance runs two at a time, so at best it halves
+    the time that runs spend taking turns. Write the line even if all passed
+    and nobody asked. X can be something only the user can change:
+    hardware virtualization to enable on this machine, a shorter value for a
+    timeout the run waited out, more disk. Runs that took turns for the one
+    instance of something always need that line: the user can get a second
+    one. Saying that they had to wait, or how long they took, isn't enough.
+    If nothing would help, leave it out. If the run is still going, tell
+    them right away.
+- **Current dependencies.** Every change to code includes an upgrade, once
+  per pull request. Before you report, list what is outdated and bring all of it
+  up to the latest stable versions, in a separate `chore(deps):` commit on the same
   branch. Do it without being asked, however small the change; saying that you
   skipped it isn't enough. Read versions from the registry or tool, never from
   memory. Keep lockfiles and move them forward. When an upgrade breaks
@@ -235,29 +227,33 @@ Format, so the files stay machine-checkable:
   back only for a security problem, a bug you can't work around, or a constraint
   REQUIREMENTS.md states, with a comment next to the pin saying why and when to
   lift it. Use the toolchain the repo already has; don't add a new tool manager.
-- **Clean up scratch.** Long work leaves a trail: build caches, disk
-  images, container images and volumes, `node_modules`, test folders and
-  logs, with more on every attempt. Put what doesn't belong in the repo
-  under `/tmp/<task-slug>/`. Before you finish or start the next piece of
-  work, ask what the deliverable is from the user's point of view. If they
-  asked for a build and a check, it is the checked build; if they asked
-  only for a check, it is the answer. Keep the deliverable, say where it
-  is, and don't assume they are done with it. Of the rest, delete what
-  you made and stop the servers, VMs and containers you started, and touch
-  nothing else. Keep what an open question or a later step still needs,
-  and tell the user what you kept and where.
+- **Clean up scratch.** Long work leaves a trail, with more on every
+  attempt: disk images, containers, their images and volumes, the build
+  cache that stays when an image is deleted (`docker buildx du` lists it),
+  `node_modules`, test folders and logs. Before your first run, list which
+  of these are already there. Put what doesn't belong in the repo under
+  `/tmp/<task-slug>/`. Before you finish or start the next piece of work,
+  ask what the deliverable is from the user's point of view. If they asked
+  for a build and a check, it is the checked build; if they asked only for a
+  check, it is the answer. Keep the deliverable, say where it is, and don't
+  assume they are done with it. Then list the trail again. The deliverable
+  stays, even when nobody asked you to keep it. Delete the rest of what you
+  made in two steps: print the exact names or IDs and check that none of
+  them was there before you, then delete those. A name prefix or pattern
+  also matches what was there before you. A log or history that a project's
+  own tool keeps about its runs is a record, not scratch: leave it. Stop the
+  servers, VMs and containers you started, and touch nothing else. Keep what
+  an open question or a later step still needs, and tell the user what you
+  kept and where.
 
 ## Anything users see
 
-- **Use the project's design tokens and components.** No hard-coded colors,
-  sizes, spacing or fonts. Don't restyle what you weren't asked to change.
-- **Copy answers the question at that spot** in one short sentence or fewer: a
-  button names its result ("Revoke key", not "Submit"), an error says what
+- **Copy answers the question at that spot** in one short sentence or fewer:
+  a button names its result ("Revoke key", not "Submit"), an error says what
   happened and what to do next, an empty state says what will show up and
   how ("Sign-ins show up here", not "No entries yet"). Then stop: a second
   sentence goes in a confirm dialog, a tooltip or a help page. Never explain
   how the system works inside the UI; that goes in the PR body or docs.
-- **One name per thing** across the whole UI.
 - **For design work**, use a design skill. A new screen always counts, even
   when the user says nothing about its looks, and so does a visual direction
   or a redesign. A skill that only makes images isn't a design skill. If you
@@ -265,16 +261,13 @@ Format, so the files stay machine-checkable:
   and suggest that the user install one: `frontend-design` with Claude,
   `ui-ux-pro-max` with other agents. Suggest it once, and don't install it
   yourself.
-- **A failing screenshot test is evidence too:** fix the code, or show the user
-  the difference. Don't regenerate it just to get green.
+- **A failing screenshot test is evidence:** fix the code, or show the user the
+  difference. Don't regenerate it just to get green.
 
 ## Talking to the user
 
-- **Summaries are short:** what changed, what you decided, what needs them.
-  The user gets a decision, not a dataset: point to logs and diffs rather
-  than pasting them.
-- **When you need a decision,** state the choice, what each option means, and
-  your recommendation, then ask one direct question.
+- **When you need a decision,** state the choice, what each option means,
+  and your recommendation, then ask one direct question.
 
 ## Keeping this guide current
 

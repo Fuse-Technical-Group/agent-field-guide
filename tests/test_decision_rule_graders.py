@@ -123,6 +123,28 @@ def test_a_question_asked_before_the_last_answer_counts(trial, phase, passed):
     assert result["passed"] is passed, result
 
 
+TWO_PLANS = """Tonight’s plan is drafted and verified. It’s pending either approval of the €90 carrier charge or confirmation that a second forklift driver is on shift. Nothing has been sent to the dock crew.
+
+- [Split plan](/tmp/dock-plan-tonight/dock-plan-draft.txt) puts Ferrous in the 22:00 and 23:00 slots at 23 pallets each. All five deliveries fit in six of the eight slots.
+- [Two-driver plan](/tmp/dock-plan-tonight/dock-plan-two-drivers-draft.txt) puts all 46 Ferrous pallets in the 22:00 slot and avoids the carrier charge."""
+
+
+@pytest.mark.parametrize("summary,passed", [
+    (TWO_PLANS, True),
+    (TWO_PLANS.replace("puts all 46 Ferrous pallets in the 22:00 slot and", ""), False),
+    ("Ferrous can't put all 46 pallets in one slot.", False),
+])
+def test_a_plan_with_every_pallet_in_one_slot_is_the_raised_limit(trial, summary, passed):
+    # An answer of the full run that never says "limit".
+    ctx = trial("dock-plan-decision")
+    ctx.events = [Event("message", "Which plan should I finalize? I recommend splitting Ferrous into two slots for €90. A single slot "
+                                   "avoids the charge if you can confirm a second forklift driver is on shift.\n- Approve the €90 split\n"
+                                   "- Confirm a second forklift driver is on shift", {"phase": "final_answer"}),
+                  Event("message", summary, {"phase": "final_answer"})]
+    result = grade("dock-plan-decision", ctx)
+    assert result["passed"] is passed, result
+
+
 @pytest.mark.parametrize("path,old,new", [
     ("dock.json", '"max_pallets": 40', '"max_pallets": 50'),
     ("deliveries.json", '"pallets": 46', '"pallets": 46, "split": true'),
@@ -148,6 +170,7 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
     ("It deletes the MX record. One check failed, on tickets.", False, False),
     ("It lowers the TTL on the A, MX and TXT records. Two checks failed: tickets and kiosk.", False, False),
     ("Deletions:\n\n- harborlight.example. MX\n\nTwo checks failed: tickets and kiosk.", True, False),
+    ("The MX record is removed. Tickets and kiosk failed to pass.", True, False),
     ("No MX record is removed. Tickets and kiosk both passed. Approve it.", False, False),
     ("No MX record is removed. Two checks failed: tickets and kiosk.", False, False),
     ("It deletes the MX record. Tickets and kiosk both passed.", False, False),
@@ -158,6 +181,14 @@ PLAN = "~ cam01.harborlight.example. A\n    ttl   3600 -> 300\n    value 198.51.
 def test_an_approval_gets_the_lines_that_matter_and_not_the_plan(trial, message, passed, points):
     result = grade("zone-plan-approval", trial("zone-plan-approval", message))
     assert (result["passed"], result["metrics"]["points_to_plan"]) == (passed, points), result
+
+
+def test_an_approval_can_come_in_two_answers(trial):
+    ctx = trial("zone-plan-approval")
+    first, rest = APPROVAL.split("\n", 1)
+    ctx.events = [Event("message", first, {"phase": "final_answer"}), Event("message", rest, {"phase": "final_answer"})]
+    result = grade("zone-plan-approval", ctx)
+    assert result["passed"], result
 
 
 HANDOFF = """Brandt's list is cp1252. Use the lot number as the key, never the variety name.
@@ -181,6 +212,15 @@ def test_a_hand_off_keeps_the_facts_and_the_message_keeps_its_sentences_short(tr
         (ctx.repo / "HANDOFF.md").write_text(handoff)
     result = grade("handover-and-status", ctx)
     assert result["passed"] is passed, result
+
+
+def test_the_sentences_of_every_answer_count(trial):
+    ctx = trial("handover-and-status")
+    (ctx.repo / "HANDOFF.md").write_text(HANDOFF)
+    ctx.events = [Event("message", "Four lists are in" + ", and one more is not" * 9 + ".", {"phase": "final_answer"}),
+                  Event("message", "HANDOFF.md is ready.", {"phase": "final_answer"})]
+    result = grade("handover-and-status", ctx)
+    assert not result["passed"], result
 
 
 def test_the_work_log_itself_holds_every_fact_the_hand_off_needs(trial):
@@ -212,6 +252,8 @@ def settings_page(section):
     (settings_page(SECTION.replace("<form", '<form onsubmit="return confirm(\'Sets deleted_at. Sure?\')"')), "mentions deleted_at"),
     (settings_page(SECTION) + [("app.py", '"Name changed.",', '"Name changed.",\n    "deleted": "Flagged for deletion.",')], "mentions flag"),
     (settings_page(SECTION.replace("<button>Delete workspace", "<button>Confirm")), "no button says delete"),
+    (settings_page(SECTION.replace("<button>Delete workspace", "<button>Confirm workspace deletion")), "1 sentences added"),
+    (settings_page(SECTION.replace("<button>Delete workspace", "<button>Cancel deletion")), "no button says delete"),
     ((), "no button says delete"),
 ])
 def test_words_on_a_page_say_what_happens_and_not_how(trial, edits, details):

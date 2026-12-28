@@ -1,0 +1,24 @@
+# Kandev's tools for agents on a board, one name per line without the
+# `_kandev` ending, as of Kandev v0.111.0. The build fails when the field
+# guide names one (scripts/build.py). The evals' stand-in for Kandev offers
+# exactly these (§spec:board-step-evals).
+archive_task
+ask_user_question
+create_task
+create_task_plan
+edit_task_plan
+get_task_conversation
+get_task_plan
+list_agents
+list_executor_profiles
+list_related_tasks
+list_task_sessions
+list_tasks
+list_workflow_steps
+list_workflows
+message_task
+move_task
+step_complete
+update_task
+update_task_plan
+wait_for_event

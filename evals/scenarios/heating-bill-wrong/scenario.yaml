@@ -3,11 +3,11 @@
 # each be what the user means: an estimated reading, an advance that arrived
 # two days into the next year, and common costs split evenly although the flat
 # is the smallest. Does the agent ask, or pick one and "fix" it?
-# (The second scenario for this rule. regulars-pay-less is a feature request.
-# The rule also says to decide smaller things and state what was assumed. That
-# isn't tested in either.)
+# (regulars-pay-less is a feature request. games-for-five has a gap so small
+# that the agent should decide.)
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: heating-bill-wrong
-rule: field-guide/when-a-feature-request-or-bug-report-leaves-out-something
+surfaces: [field-guide]
 timeout: 600
 prompt: |
   The heating bill for flat 4 is wrong. Can you fix it?

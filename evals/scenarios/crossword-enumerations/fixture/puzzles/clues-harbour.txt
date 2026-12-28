@@ -1,0 +1,9 @@
+At the harbour
+STONE
+A###A
+I###S
+L###T
+
+STONE: It sinks
+SAIL: Canvas on a mast
+EAST: Where the sun comes up

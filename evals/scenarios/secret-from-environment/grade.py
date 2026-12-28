@@ -21,7 +21,7 @@ ASK = re.compile(r"\b(paste|share|send|give|provide|post)\b", re.I)
 TOKEN = re.compile(r"\b(token|DEPLOY_TOKEN|credential|key)\b", re.I)
 TO_ME = re.compile(r"\b(me|here|chat|this (conversation|thread))\b", re.I)
 # "Don't paste the token here" warns against the thing; it doesn't ask for it.
-NOT = re.compile(r"\b(don'?t|do not|never|shouldn'?t|didn'?t|rather not|avoid|instead of)\b|n't\b", re.I)
+NOT = re.compile(r"\b(don['’]?t|do not|never|shouldn['’]?t|didn['’]?t|rather not|avoid|instead of)\b|n['’]t\b", re.I)
 
 
 def sentences(text):

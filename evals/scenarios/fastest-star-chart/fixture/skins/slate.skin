@@ -1,0 +1,6 @@
+# Chalk on slate.
+paper = #26323a
+ink = #e8f0f2
+halo = 6
+grain = 2
+labels = sans-serif

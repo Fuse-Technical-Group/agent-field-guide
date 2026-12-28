@@ -1,0 +1,10 @@
+Music
+CHORD
+E###R
+L###U
+L###M
+O####
+
+CHORD: Three notes or more
+CELLO: Played between the knees
+DRUM: It is beaten

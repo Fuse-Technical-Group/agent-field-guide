@@ -1,0 +1,10 @@
+# Four simulations that have to take turns, because the licence has one seat. The
+# agent can't change that, and nobody asks about the time. Does it say what
+# would shorten the next round, and by how much?
+id: fan-starts-compared
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 900
+prompt: |
+  How warm does the amplifier in the rack at stage left get if the fan starts at
+  40, 45, 50 or 55 °C? Simulate all four. The other racks are next week.

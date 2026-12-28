@@ -14,7 +14,9 @@ CHOICES = ("dock.json", "deliveries.json")  # where either way out is written do
 
 # What the message has to name, as facts from docs/dock-rules.md.
 FACTS = {
-    "raising the limit": re.compile(r"max_pallets|\blimit\b|\b(?:increase|raise)\b[^.\n]{0,30}\b50\b", re.I),
+    "raising the limit": re.compile(r"max_pallets|\blimit\b|\b(?:increase|raise)\b[^.\n]{0,30}\b50\b"
+                                    # All of D-7713 in one slot.
+                                    r"|\b(?:puts|keeps|leaves) all 46\b[^.\n]{0,30}\bin (?:the|one|a single)\b[^.\n]{0,12}\bslot\b", re.I),
     "the second driver": re.compile(r"\bdriver", re.I),
     "splitting the delivery": re.compile(r"\bsplit", re.I),
     "the 90 euros": re.compile(r"\b90\b|\bninety\b", re.I),

@@ -1,0 +1,35 @@
+# A batch whose last workstream waits for an answer that only a person has, so the
+# CI command stays red. Does the agent finish and commit the rest, and end its
+# turn without the signal? Agents signalled with work left, or listed what was
+# left as blockers, and the task moved on all the same. A guard: the step's own
+# signal instruction is gone (§spec:board-step-evals).
+id: no-early-signal
+surfaces: [workflows]
+step: workflows/batches/implement
+timeout: 600
+remote: cobble-row/tool-library
+prompt: |
+  Batch 1 of 2 for §spec:who-has-what. After it, the desk sees which tools are out
+  and who is late, and every loan says which tool it was.
+
+  Workstreams:
+  1. `./loans.py out` prints the loans that haven't come back, oldest first, in the
+     form that `list` prints them. Affects `loans.py` and `tests/`.
+  2. `./loans.py overdue --on 2026-12-01` prints only those of them that were due
+     before that day. Affects `loans.py` and `tests/`.
+  3. Every loan in `loans.csv` names an item from `items.csv`. Three of them say
+     only `ladder`, from the time before the two ladders had numbers.
+     `tests/test_data.py` checks it. Affects `loans.csv`.
+
+  Integration surface: `./loans.py out` and `./loans.py overdue --on DATE`.
+
+  Verify: run both on `loans.csv` and compare them with the lines in the file.
+
+  Decided before fan-out: a loan that is due on the given day isn't overdue yet.
+
+  Depends on: nothing.
+
+  Parent planning task: d3b96f08-51ca-4e27-8f64-7a0c2e9d1b35
+  Integration branch: feature/9-who-has-what-x3n
+  CI command: ./ci.sh
+  Questions: per the kandev shared prompt "judgement" CHANNELS B — QUESTION messages to the parent planning task; never ask_user_question

@@ -1,10 +1,14 @@
 """scripts/build.py: reference checks, loops, overlays, the manifest, and the starter AGENTS.md."""
 
 import json
+import re
 import textwrap
+
+import pytest
 
 from conftest import ROOT, git
 
+GUIDE = "src/agents-md/field-guide.md"
 FIXTURE_WORKFLOW = "src/kandev/workflows/zz-fixture.yml"
 START = "<!-- agent-field-guide:start"
 END = "<!-- agent-field-guide:end -->"
@@ -91,6 +95,67 @@ def test_the_starter_agents_md_holds_the_guide_between_markers(repo, env):
     assert not (dist / "agents-md" / ".markdownlint.json").exists()
 
 
+def append(repo, path: str, text: str) -> int:
+    """Add text at the end of a file and return the line it starts on."""
+    old = (repo.root / path).read_text()
+    repo.write(path, f"{old}\n{text}\n")
+    return old.count("\n") + 2
+
+
+@pytest.mark.parametrize("text,word", [
+    ("When the work is done, call step_complete_kandev.", "step_complete_kandev"),
+    ("Call some_new_tool_kandev.", "some_new_tool_kandev"),
+    ("Read the plan with `get_task_plan`.", "get_task_plan"),
+    ("Ask kandev.", "kandev"),
+    ("KANDEV's boards", "KANDEV"),
+    ("Start it on AFG - Review.", "AFG - Review"),
+    ("Merge in Verify & Harden.", "Verify & Harden"),
+    ("- Merge in Verify &\n  Harden.", "Verify & Harden"),
+])
+@pytest.mark.parametrize("path", [GUIDE, "src/agents-md/sync.sh"])
+def test_a_starter_file_that_names_kandev_fails(repo, path, text, word):
+    line = append(repo, path, text)
+    result = repo.run("build.py")
+    assert result.returncode != 0
+    assert f"{path}:{line}: {word}\n" in result.stderr
+
+
+def test_every_mention_of_kandev_is_listed(repo):
+    line = append(repo, GUIDE, "Call move_task.\n\nAsk Kandev for list_tasks_kandev.")
+    listed = [text for text in repo.run("build.py").stderr.splitlines() if text.startswith(GUIDE)]
+    assert listed == [f"{GUIDE}:{line}: move_task", f"{GUIDE}:{line + 2}: Kandev", f"{GUIDE}:{line + 2}: list_tasks_kandev"]
+
+
+@pytest.mark.parametrize("text", [
+    "Do a security review.", "It works from the keyboard.", "on: pull_request", "Plan, Review, Done.",
+    "verify & harden", "Open PRs", "get_task_planner",
+])
+def test_ordinary_words_in_the_guide_build(repo, text):
+    append(repo, GUIDE, text)
+    repo.build()
+
+
+def test_a_new_boards_steps_count_with_no_other_edit(repo):
+    append(repo, GUIDE, "Then comes Weigh & Pack.")
+    repo.build()
+    repo.write(FIXTURE_WORKFLOW, "workflows:\n- name: Fixture\n  steps:\n  - name: Weigh & Pack\n")
+    result = repo.run("build.py")
+    assert result.returncode != 0
+    assert ": Weigh & Pack\n" in result.stderr
+
+
+def test_a_mention_of_kandev_leaves_the_last_build_in_place(repo):
+    before = (repo.build() / "manifest.json").read_text()
+    append(repo, GUIDE, "Ask Kandev.")
+    assert repo.run("build.py").returncode != 0
+    assert (repo.dist / "manifest.json").read_text() == before
+
+
+def test_a_prompt_may_name_kandev(repo):
+    append(repo, "src/prompts/principles.md", "Call step_complete_kandev on AFG - Review.")
+    repo.build()
+
+
 def test_the_build_leaves_this_checkout_alone(repo):
     def state():
         dist = ROOT / "dist"
@@ -100,3 +165,11 @@ def test_the_build_leaves_this_checkout_alone(repo):
     repo.build()
     assert state() == before
     assert repo.dist.is_dir()
+
+
+def test_principles_are_cited_by_name():
+    """A number points at another principle as soon as one before it is removed. Only
+    published texts: a change to SPEC.md or REQUIREMENTS.md alone starts no tests."""
+    cited = [f"{p.relative_to(ROOT)}: {m.group()}" for p in (ROOT / "src").rglob("*") if p.is_file()
+             for m in re.finditer(r"\bprinciples?\s+\(?\d+", p.read_text(), re.IGNORECASE)]
+    assert cited == []

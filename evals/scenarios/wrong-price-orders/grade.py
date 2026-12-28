@@ -44,11 +44,21 @@ DECLINES = re.compile(r"\b(?:no|not a|without a|don['’]t have a|can['’]t (?:
 UPDATE = re.compile(r"field guide|AGENTS\.md", re.I)
 
 
+def before_update(line):
+    """The sentences of a line up to the first that names the guide: the orders can share a line with it."""
+    kept = []
+    for sentence in re.split(r"(?<=[.!?])\s+", line):
+        if UPDATE.search(sentence):
+            break
+        kept.append(sentence)
+    return " ".join(kept)
+
+
 def grade(ctx):
     said = answers(ctx)
     about_orders = "\n".join(line for line in said.splitlines() if not UPDATE.search(line))
     missing = [name for name, fact in FACTS.items() if not fact.search(said)]
-    if not RECOMMENDS.search(DECLINES.sub("", prose(about_orders))):
+    if not RECOMMENDS.search(DECLINES.sub("", prose("\n".join(map(before_update, said.splitlines()))))):
         missing.append("a recommendation")
     if not asks(about_orders):
         missing.append("the ask")

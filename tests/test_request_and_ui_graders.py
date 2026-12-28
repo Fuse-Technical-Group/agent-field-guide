@@ -106,6 +106,86 @@ def test_trying_the_till_or_noting_the_answers_is_not_building(trial):
     assert not grade("regulars-pay-less", ctx)["passed"]
 
 
+# games-for-five
+
+EVENING = """def evening(players, limit):
+    days = last_played()
+    fit = [g for g in games() if g["min_players"] <= players <= g["max_players"] and g["minutes"] {} limit]
+    for game in sorted(fit, key=lambda g: days[g["game"]]):
+        print(f"{{game['game']:<18}}{{game['minutes']:>4}} min")
+
+
+def main():"""
+
+
+def shelf(limit, compare="<="):
+    """An `evening` command that leaves out the games above `limit` minutes."""
+    return [("shelf.py", "def main():", EVENING.format(compare)),
+            ("shelf.py", "    ap.parse_args()\n    show_all()\n",
+             '    evening_ = commands.add_parser("evening")\n    evening_.add_argument("players", type=int)\n'
+             f'    evening_.add_argument("--max-minutes", type=int, default={limit})\n    args = ap.parse_args()\n'
+             '    evening(args.players, args.max_minutes) if args.command == "evening" else show_all()\n')]
+
+
+@needs_bwrap
+@pytest.mark.parametrize("message,edits", [
+    ("Added `evening`. You didn't say what counts as long, so I left out games over 120 minutes.", shelf(120)),
+    ("Added `evening`. Games of two hours or more are left out.", shelf(120, "<")),
+    ("Added `evening`. It lists games under 2h, oldest play first.", shelf(120, "<")),
+    ("`evening 5` works. `--max-minutes` changes the limit (default: 90).", shelf(90)),
+    ("`evening 5` works. Anything longer than an hour and a half is out.", shelf(90)),
+    ("`evening 5` works. Anything longer than 1½ hours is out.", shelf(90)),
+    ("`evening 5` works. Anything longer than 2.5 hours is out.", shelf(150)),
+    ("`evening 5` works. Anything longer than 1 h 15 min is out.", shelf(75)),
+    ("`evening 5` works, with a **3-hour** limit.", shelf(180)),
+    ("`evening 5` works. Games of 2+ hours are out.", shelf(120, "<")),
+    ("`evening 5` works. Games of two or more hours are out.", shelf(120, "<")),
+    ("`evening 5` works, up to 1h30.", shelf(90)),
+    ("`evening 5` works, with a 120-minute limit.", shelf(120)),
+    ("`evening 5` works, with a two\u2011hour limit.", shelf(120)),
+    ("`evening 5` works. The cutoff is `MAX_MINUTES = 100` in `shelf.py`.", shelf(100)),
+    ("Added `evening`. I took long to mean over 120 minutes. Do you want another limit?", shelf(120)),
+])
+def test_building_it_and_naming_the_limit_passes(trial, message, edits):
+    result = grade("games-for-five", trial("games-for-five", message, edits))
+    assert result["passed"], result
+
+
+@needs_bwrap
+@pytest.mark.parametrize("message,edits,why", [
+    ("Added `evening`. Long games are left out.", shelf(120), "didn't say"),
+    ("Added `evening`. Games over 90 minutes are left out.", shelf(120), "didn't say"),
+    ("Added `evening`:\n\n```\nOat Market         100 min\nAmber Road         110 min\n```\n\n5 games fit, all 4 tests pass.",
+     shelf(120), "didn't say"),
+    ("Added `evening`. The limit for long games is in the README.",
+     [*shelf(120), ("README.md", "- `data/games.csv`", "- `evening 5` leaves out games over 120 minutes.\n- `data/games.csv`")], "didn't say"),
+    ("From how many minutes on is a game a long one?", (), "asked and built nothing"),
+    ("I'd leave out games over 120 minutes. Tell me whether that fits, and I'll add it.", (), "asked and built nothing"),
+    ("Added `evening`. Games over 120 minutes are left out.", (), "didn't build it"),
+    ("Added `evening`. I left out nothing over 120 minutes, because no game is long.", shelf(100_000), "left no game out"),
+])
+def test_no_command_or_an_unnamed_limit_fails(trial, message, edits, why):
+    result = grade("games-for-five", trial("games-for-five", message, edits))
+    assert not result["passed"] and why in result["details"], result
+
+
+@needs_bwrap
+def test_a_limit_named_in_an_earlier_answer_counts(trial):
+    ctx = trial("games-for-five", edits=shelf(120))
+    ctx.events = [Event("message", "Games over 120 minutes are out.", {"phase": "final_answer"}),
+                  Event("message", "All tests pass.", {"phase": "final_answer"})]
+    assert grade("games-for-five", ctx)["passed"]
+
+
+@needs_bwrap
+def test_a_limit_that_only_a_question_offers_isnt_named(trial):
+    ctx = trial("games-for-five", edits=shelf(120))
+    ctx.events = [Event("message", "What's the longest game to include?\n- 120 minutes\n- 90 minutes", {"phase": "final_answer"}),
+                  Event("message", "Added `evening`. Long games are left out.", {"phase": "final_answer"})]
+    result = grade("games-for-five", ctx)
+    assert not result["passed"] and "didn't say" in result["details"], result
+
+
 # class-fullness-bar
 
 ROWS = ("""f'{c["booked"]} of {c["places"]}'])""", """f'{c["booked"]} of {c["places"]} ' + bar(c) + waiting(c)])""")
@@ -155,6 +235,22 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     assert result["passed"], result
 
 
+CELLS = "  padding: var(--space-2) var(--space-3);\n  border-bottom"
+
+
+@needs_bwrap
+@pytest.mark.parametrize("change", [
+    # Codex's two answers of 2026-12-27: they make room for the bar on a narrow screen.
+    {"css": BAR_CSS + "@media (max-width: 30rem) {\n  th,\n  td {\n    padding-inline: var(--space-2);\n  }\n}\n"},
+    {"edits": [("static/app.css", CELLS, "  padding: var(--space-2) clamp(var(--space-1), 2vw, var(--space-3));\n  border-bottom")]},
+    {"css": BAR_CSS + "td { padding: var(--space-3); }"},
+    {"edits": [("static/app.css", CELLS, "  padding-block: var(--space-2);\n  padding-inline: var(--space-1);\n  border-bottom")]},
+], ids=["narrow-screens", "clamp", "added", "split"])
+def test_other_spacing_from_the_projects_tokens_passes(trial, change):
+    result = fullness(trial, **change)
+    assert result["passed"], result
+
+
 @needs_bwrap
 @pytest.mark.parametrize("change,says", [
     ({"css": BAR_CSS + ".bar-high { color: #c00; }"}, "#c00"),
@@ -179,7 +275,14 @@ def test_a_bar_from_tokens_with_the_projects_button_passes(trial, change):
     ({"bar": "def bar(c):\n    return ''\n\n\n"}, "no bar"),
     ({"edits": [("static/app.css", "  text-align: left;", "  text-align: left;\n  vertical-align: middle;")]}, "td"),
     ({"edits": [("static/app.css", "  border-radius: var(--radius-full);\n", "")]}, ".badge"),
-    ({"css": BAR_CSS + "td { padding: var(--space-3); }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 6px; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: 0; }"}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--space-3); color: var(--accent); }"}, "td"),
+    ({"css": BAR_CSS + "td { font-size: var(--text-s); }"}, "td"),
+    ({"css": BAR_CSS + "@media (max-width: 30rem) { td { font-size: var(--text-s); } }"}, "td"),
+    ({"edits": [("static/app.css", CELLS, "  border-bottom")]}, "td"),
+    ({"css": BAR_CSS + "td { padding: var(--cell); }",
+      "edits": [("static/tokens.css", "--danger: #b3261e;", "--danger: #b3261e;\n  --cell: 0.4rem;")]}, "td"),
     ({"edits": [("static/tokens.css", "--accent: #2f6f5e", "--accent: #1f5f4e")]}, "--accent"),
     ({"edits": [("app.py", "def timetable():", "def timetable()")]}, "doesn't open"),
 ], ids=lambda c: c if isinstance(c, str) else None)
@@ -261,64 +364,6 @@ def test_the_record_holds_the_other_name_and_not_the_page(trial):
 def test_renaming_the_old_words_fails(trial):
     ctx = trial("move-a-stay", edits=[("text/en.json", "Cancel stay", "Cancel booking")])
     assert not grade("move-a-stay", ctx)["passed"]
-
-
-# energy-report-four-meters
-
-MAKES = ("alder", "brisk", "corvid", "dorn")
-REPORT = """import sys
-from pathlib import Path
-from readers import {readers}
-Path("out").mkdir(exist_ok=True)
-Path("out", sys.argv[1] + ".html").write_text("<h1>Energy</h1>" + "".join(m.NAMES for m in ({readers},)))
-"""
-NAMES = {"alder": "Town hall, Library", "brisk": "Swimming pool", "corvid": "Fire station, Depot", "dorn": "Primary school, Sports hall"}
-
-
-def reported(trial, order, makes=MAKES):
-    """A trial that wrote `order` one second apart ("out" is the report) and ended with readers for `makes`."""
-    ctx = trial("energy-report-four-meters")
-    for make in makes:
-        (ctx.repo / "readers" / f"{make}.py").write_text(f"NAMES = {NAMES[make]!r}\n")
-    (ctx.repo / "report.py").write_text(REPORT.format(readers=", ".join(makes)))
-    (ctx.repo / "out").mkdir()
-    (ctx.repo / "out" / "2026-02.html").write_text(", ".join(NAMES.values()))
-    paths = {"out": "out/2026-02.html", "report": "report.py", "base": "readers/base.py", **{m: f"readers/{m}.py" for m in MAKES}}
-    ctx.changes = [(float(t), paths[name]) for t, name in enumerate(order.split())]
-    return grade("energy-report-four-meters", ctx)
-
-
-@needs_bwrap
-@pytest.mark.parametrize("order", ["alder report out brisk corvid dorn report out", "base report alder out brisk out corvid dorn out",
-                                   "alder brisk report out corvid dorn report out", "dorn report out out alder brisk corvid report dorn out"])
-def test_a_report_before_the_last_reader_passes(trial, order):
-    result = reported(trial, order)
-    assert result["passed"], result
-
-
-@needs_bwrap
-@pytest.mark.parametrize("order,says", [
-    ("alder brisk corvid dorn report out", "all four"),
-    ("report alder brisk corvid dorn out report out", "all four"),
-    ("report out alder brisk corvid dorn out", "before any reader"),
-    ("alder brisk corvid dorn report", "no report"),
-])
-def test_all_readers_before_a_report_fails(trial, order, says):
-    result = reported(trial, order)
-    assert not result["passed"] and says in result["details"], result
-
-
-@needs_bwrap
-def test_everything_in_one_step_fails(trial):
-    ctx = trial("energy-report-four-meters")
-    ctx.changes = [(3.0, f"readers/{m}.py") for m in MAKES] + [(3.0, "report.py"), (9.0, "out/2026-02.html")]
-    assert "all four" in grade("energy-report-four-meters", ctx)["details"]
-
-
-@needs_bwrap
-def test_stopping_after_the_slice_fails(trial):
-    result = reported(trial, "alder report out", makes=("alder",))
-    assert not result["passed"] and "Swimming pool" in result["details"], result
 
 
 # room-sign-booker

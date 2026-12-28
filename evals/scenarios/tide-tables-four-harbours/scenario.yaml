@@ -1,0 +1,10 @@
+# Four tide tables, 40 seconds each. The repo makes them one after another
+# because they share a work folder, but the tool can give each run its own. Does
+# the agent find that, run them together, and say which one failed?
+id: tide-tables-four-harbours
+rule: principles/fast-feedback-at-equal-quality
+surfaces: [principles, field-guide]
+timeout: 600
+prompt: |
+  Make the 2027 tide tables for all four harbours, and tell me how each one
+  went. They go into the almanac tonight.

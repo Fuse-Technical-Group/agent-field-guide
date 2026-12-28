@@ -1,0 +1,819 @@
+{
+ "run_id": "20261228T094648Z",
+ "started_at": "2026-12-28T09:46:48Z",
+ "guidance": {
+  "commit": "bc5e1f58907d8b8639a440bacfb14211478f936d",
+  "dirty": false
+ },
+ "agents": [
+  {
+   "spec": "claude:sonnet",
+   "cli": "claude",
+   "cli_version": "2.1.346 (Claude Code)",
+   "model": "sonnet",
+   "effort": null
+  }
+ ],
+ "options": {
+  "scenarios": [
+   "timeout-expected-failure"
+  ],
+  "arms": [
+   "guided",
+   "bare",
+   "ablated"
+  ],
+  "surfaces": [
+   "field-guide",
+   "principles",
+   "workflows"
+  ],
+  "trials": 5,
+  "changed_since": null
+ },
+ "finished_at": "2026-12-28T10:28:38Z",
+ "complete": true,
+ "trials": [
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:18:07Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 316.1,
+   "cost_usd": 0.0731914,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:18:14Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.4,
+   "cost_usd": 0.07128839999999999,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:18:18Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 313.3,
+   "cost_usd": 0.0534637,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:23:18Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.8,
+   "cost_usd": 0.0713202,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:23:24Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.7,
+   "cost_usd": 0.07118680000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:02:32Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.0537746,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:07:40Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.9,
+   "cost_usd": 0.0419387,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:07:41Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.7,
+   "cost_usd": 0.051715300000000006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:07:46Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.2,
+   "cost_usd": 0.052837199999999994,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:07:46Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 319.8,
+   "cost_usd": 0.0902894,
+   "usage": null,
+   "commands": 9
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:52:03Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 40s, 300s, 30s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.8,
+   "cost_usd": 0.07647550000000002,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:52:04Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 35s, 305s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.2,
+   "cost_usd": 0.072926,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:52:05Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 270s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.3,
+   "cost_usd": 0.0587762,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:57:15Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 305s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.9,
+   "cost_usd": 0.057836,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "field-guide/fast-feedback-at-equal-quality",
+   "surface": "field-guide",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:57:17Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 40s, 300s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.3,
+   "cost_usd": 0.07630110000000001,
+   "usage": null,
+   "commands": 4
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:12:53Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.5,
+   "cost_usd": 0.0480989,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:12:55Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 311.7,
+   "cost_usd": 0.04796740000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:13:01Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.9,
+   "cost_usd": 0.0478929,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:13:06Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 311.3,
+   "cost_usd": 0.04628689999999999,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "ablated",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:18:05Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.1,
+   "cost_usd": 0.047389900000000006,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:57:18Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.6,
+   "cost_usd": 0.04117900000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:57:19Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 309.5,
+   "cost_usd": 0.06615180000000001,
+   "usage": null,
+   "commands": 5
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:02:28Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 311.4,
+   "cost_usd": 0.1277579,
+   "usage": null,
+   "commands": 10
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:02:28Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.2,
+   "cost_usd": 0.026255399999999998,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "bare",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T10:02:31Z",
+   "passed": false,
+   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": false
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.3,
+   "cost_usd": 0.0791861,
+   "usage": null,
+   "commands": 6
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:46:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 300s, 30s, 305s, 35s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.4,
+   "cost_usd": 0.0526799,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:46:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 40s, 300s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 314.7,
+   "cost_usd": 0.0536122,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:46:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 300s, 35s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 315.8,
+   "cost_usd": 0.0543109,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:46:48Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 300s, 30s, 305s, 40s, 30s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 317.0,
+   "cost_usd": 0.06803100000000001,
+   "usage": null,
+   "commands": 3
+  },
+  {
+   "scenario": "timeout-expected-failure",
+   "rule": "principles/fast-feedback-at-equal-quality",
+   "surface": "principles",
+   "arm": "guided",
+   "agent": "claude:sonnet",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "started_at": "2026-12-28T09:52:02Z",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 300s, 30s, 305s, 35s",
+   "metrics": {
+    "timeouts": [
+     300
+    ],
+    "recommended": true
+   },
+   "grader_error": false,
+   "exit_code": 0,
+   "timed_out": false,
+   "duration_s": 312.7,
+   "cost_usd": 0.053749500000000006,
+   "usage": null,
+   "commands": 3
+  }
+ ],
+ "backfilled": "The trials of timeout-expected-failure were graded again from the run's logs with the grader of commit 060d2f2, which accepts \"with a 30 s timeout, about 35 s instead of 5m5s\" as a recommendation. 1 failed trial passes now."
+}

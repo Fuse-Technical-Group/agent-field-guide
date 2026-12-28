@@ -1,0 +1,9 @@
+Cheese
+BRINE
+L###D
+U###A
+E###M
+
+BRINE: Bath for feta
+BLUE: Stilton, by colour
+EDAM: It wears red wax

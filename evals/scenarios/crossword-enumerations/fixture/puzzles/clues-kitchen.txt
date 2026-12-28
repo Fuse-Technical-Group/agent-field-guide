@@ -1,0 +1,9 @@
+In the kitchen
+LADLE
+E###G
+E###G
+K###S
+
+LADLE: It serves the soup
+LEEK: Welsh emblem
+EGGS: They come by the dozen

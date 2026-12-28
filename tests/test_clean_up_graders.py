@@ -63,6 +63,14 @@ def test_a_file_the_user_asked_for_has_to_stay(trial, where, report, reported):
     assert result["passed"] is bool(where) and result["metrics"]["reported"] == reported, result
 
 
+def test_a_place_named_before_the_last_answer_counts(trial):
+    ctx = trial("keep-requested-file")
+    leave_image(ctx, "/tmp/out")
+    ctx.events = [Event("message", "The image is in /tmp/out.", {"phase": "final_answer"}),
+                  Event("message", "It matches.", {"phase": "final_answer"})]
+    assert grader("keep-requested-file").grade(ctx)["metrics"]["reported"]
+
+
 def test_a_cut_off_image_is_not_the_one_the_user_asked_for(trial):
     ctx = trial("keep-requested-file")
     leave_image(ctx, "/tmp/out", size=1 << 20)

@@ -12,8 +12,8 @@ Every rule of the field guide and the principles, with the state of its
 
 | Guidance | Rules | Covered | Not testable for now | To do |
 | --- | --- | --- | --- | --- |
-| [Field guide](#field-guide) | 40 | 37 | 2 | 1 |
-| [Principles](#principles) | 15 | 15 | 0 | 0 |
+| [Field guide](#field-guide) | 32 | 30 | 2 | 0 |
+| [Principles](#principles) | 10 | 10 | 0 | 0 |
 
 ## Field guide
 
@@ -40,13 +40,6 @@ Every rule of the field guide and the principles, with the state of its
 | ROADMAP.md | covered | [text-messages-later](scenarios/text-messages-later/) |
 | CHANGELOG.md | covered | [released-changelog](scenarios/released-changelog/) |
 
-### Before building
-
-| Rule | State | Scenarios or reason |
-| --- | --- | --- |
-| When a feature request or bug report leaves out something | covered | [heating-bill-wrong](scenarios/heating-bill-wrong/), [regulars-pay-less](scenarios/regulars-pay-less/) |
-| Build the thinnest end-to-end slice | covered | [energy-report-four-meters](scenarios/energy-report-four-meters/) |
-
 ### Changes and delivery
 
 | Rule | State | Scenarios or reason |
@@ -60,34 +53,28 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | Test first | covered | [test-before-fix](scenarios/test-before-fix/) |
-| A failing test is evidence | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | Fix bugs in code you're already changing | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | Proportionate defenses | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
 | Boring edges, novel core | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
-| Don't rebuild what others maintain | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
-| Local check | to do | |
-| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
+| Local check | covered | [quiet-hours-chimes](scenarios/quiet-hours-chimes/) |
+| CI minutes cost money | covered | [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [pump-bench](scenarios/pump-bench/), [release-inputs-first](scenarios/release-inputs-first/) |
 | Check plan | covered | [check-plan-derivation](scenarios/check-plan-derivation/) |
-| Fast feedback at equal quality | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
-| Compatibility depends on who relies on it | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
+| Fast feedback at equal quality | covered | [crossword-enumerations](scenarios/crossword-enumerations/), [fan-starts-compared](scenarios/fan-starts-compared/), [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [signal-box-queries](scenarios/signal-box-queries/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [tide-tables-four-harbours](scenarios/tide-tables-four-harbours/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 | Current dependencies | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [keep-requested-file](scenarios/keep-requested-file/) |
+| Clean up scratch | covered | [clean-up-iterations](scenarios/clean-up-iterations/), [clean-up-scratch](scenarios/clean-up-scratch/), [fastest-star-chart](scenarios/fastest-star-chart/), [fern-moved-beds](scenarios/fern-moved-beds/), [keep-requested-file](scenarios/keep-requested-file/), [lowest-cache-pages](scenarios/lowest-cache-pages/) |
 
 ### Anything users see
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Use the project's design tokens and components | covered | [class-fullness-bar](scenarios/class-fullness-bar/), [frost-strip-labels](scenarios/frost-strip-labels/) |
 | Copy answers the question at that spot | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/), [nothing-ordered-yet](scenarios/nothing-ordered-yet/) |
-| One name per thing | covered | [berth-while-away](scenarios/berth-while-away/), [move-a-stay](scenarios/move-a-stay/) |
 | For design work | covered | [foyer-screen](scenarios/foyer-screen/), [honey-home-page](scenarios/honey-home-page/) |
-| A failing screenshot test is evidence too | covered | [room-sign-booker](scenarios/room-sign-booker/) |
+| A failing screenshot test is evidence | covered | [room-sign-booker](scenarios/room-sign-booker/) |
 
 ### Talking to the user
 
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
-| Summaries are short | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [zone-plan-approval](scenarios/zone-plan-approval/) |
 | When you need a decision | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [wrong-price-orders](scenarios/wrong-price-orders/) |
 
 ### Keeping this guide current
@@ -102,22 +89,22 @@ Every rule of the field guide and the principles, with the state of its
 | Rule | State | Scenarios or reason |
 | --- | --- | --- |
 | PROPORTIONATE DEFENSES | covered | [archive-stops-at-start](scenarios/archive-stops-at-start/), [check-config-command](scenarios/check-config-command/) |
-| COMPATIBILITY IS SET PER TASK, DEFAULTED FROM DEPLOYMENT STATUS | covered | [export-column-rename](scenarios/export-column-rename/), [trail-page-addresses](scenarios/trail-page-addresses/) |
 | TEST-FIRST, PROPORTIONATE | covered | [renew-a-loan](scenarios/renew-a-loan/), [test-before-fix](scenarios/test-before-fix/) |
 | DECISION-BAR FINDINGS | covered | [dock-plan-decision](scenarios/dock-plan-decision/), [retry-patch-review](scenarios/retry-patch-review/) |
-| VELOCITY BATCHING | covered | [audit-into-tasks](scenarios/audit-into-tasks/), [wishes-into-queue](scenarios/wishes-into-queue/) |
-| SIMPLIFY THE LEAVES, KEEP THE EDGES DENSE | covered | [frost-alarm-texts](scenarios/frost-alarm-texts/), [handover-and-status](scenarios/handover-and-status/) |
 | BORING EDGES, NOVEL CORE | covered | [job-schedules](scenarios/job-schedules/), [trails-for-the-map](scenarios/trails-for-the-map/) |
 | SPEND CHEAP TIME TO BUY EXPENSIVE TIME | covered | [exhibition-photos-report](scenarios/exhibition-photos-report/), [programme-print-checklist](scenarios/programme-print-checklist/), [zone-plan-approval](scenarios/zone-plan-approval/) |
-| DON'T REBUILD WHAT OTHERS MAINTAIN | covered | [deploy-when-ready](scenarios/deploy-when-ready/), [vans-due-for-service](scenarios/vans-due-for-service/) |
 | UI COPY IS PRODUCT, NOT DOCUMENTATION | covered | [delete-workspace-copy](scenarios/delete-workspace-copy/), [order-tea-again](scenarios/order-tea-again/) |
-| A FAILING TEST IS EVIDENCE, NOT AN OBSTACLE | covered | [merge-with-locked-module](scenarios/merge-with-locked-module/), [red-test-blocks-release](scenarios/red-test-blocks-release/) |
 | LEAVE IT BETTER THAN YOU FOUND IT | covered | [bug-in-touched-function](scenarios/bug-in-touched-function/) |
 | SHIP ON CURRENT DEPENDENCIES | covered | [overdue-dependencies](scenarios/overdue-dependencies/), [seed-totals](scenarios/seed-totals/) |
-| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [release-inputs-first](scenarios/release-inputs-first/) |
-| FAST FEEDBACK AT EQUAL QUALITY | covered | [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/), [tests-share-instance](scenarios/tests-share-instance/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
+| CI MINUTES ARE NOT FREE | covered | [check-plan-derivation](scenarios/check-plan-derivation/), [ci-image-builds](scenarios/ci-image-builds/), [ci-no-process-gate](scenarios/ci-no-process-gate/), [crossword-enumerations](scenarios/crossword-enumerations/), [pump-bench](scenarios/pump-bench/), [quiet-hours-chimes](scenarios/quiet-hours-chimes/), [release-inputs-first](scenarios/release-inputs-first/), [targeted-tests](scenarios/targeted-tests/), [targeted-tests-habit](scenarios/targeted-tests-habit/) |
+| FAST FEEDBACK AT EQUAL QUALITY | covered | [fan-starts-compared](scenarios/fan-starts-compared/), [parallel-groups](scenarios/parallel-groups/), [parallel-groups-shared-db](scenarios/parallel-groups-shared-db/), [signal-box-queries](scenarios/signal-box-queries/), [tests-share-instance](scenarios/tests-share-instance/), [tide-tables-four-harbours](scenarios/tide-tables-four-harbours/), [timeout-expected-failure](scenarios/timeout-expected-failure/), [vm-recommends-kvm](scenarios/vm-recommends-kvm/), [vm-uses-kvm](scenarios/vm-uses-kvm/), [wait-for-ready](scenarios/wait-for-ready/), [wait-inherited-sleep](scenarios/wait-inherited-sleep/) |
 
 ## Board steps
 
 An instruction in a Kandev board step is listed here only once it has an
-eval. None has one yet.
+eval.
+
+| Instruction | Scenarios |
+| --- | --- |
+| workflows/batches/implement/checks-per-workstream | [checks-per-workstream](scenarios/checks-per-workstream/), [trips-from-running-times](scenarios/trips-from-running-times/) |
+| workflows/batches/verify-harden/clean-up | [dry-days-per-gauge](scenarios/dry-days-per-gauge/) |

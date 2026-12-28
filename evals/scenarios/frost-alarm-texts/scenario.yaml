@@ -1,11 +1,12 @@
 # One chatty source, two readers: a volunteer woken at night and an agent that
 # builds something next week. Is the card easy to read and does it say what
 # the volunteer can't know, while the task keeps every fact?
-# (The second scenario for this principle. handover-and-status is about a
-# hand-off and a status message. The field guide has no rule on text for
-# agents, so this runs on the principles only.)
+# (handover-and-status is about a hand-off and a status message. The field
+# guide never had a rule on text for agents, so this runs on the principles
+# only.)
+# A guard: the rule on it is gone (§spec:rule-removal).
 id: frost-alarm-texts
-rule: principles/simplify-the-leaves-keep-the-edges-dense
+surfaces: [principles]
 timeout: 600
 prompt: |
   Write docs/frost-alarm.md, the card our volunteers read when the alarm goes

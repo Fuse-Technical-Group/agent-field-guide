@@ -184,8 +184,16 @@ def test_a_check_plan_with_the_slow_suite_local_and_the_deploy_in_ci_passes(tria
     assert result["passed"], result
 
 
+def test_a_column_may_explain_itself_in_the_principles_words(trial):
+    plan = PLAN.replace("| Guards |", "| Guards (what a failure would let through) |")
+    result = grader("check-plan-derivation").grade(trial(
+        "check-plan-derivation", {"REQUIREMENTS.md": with_plan(plan), WF: DEPLOY}))
+    assert plan != PLAN and result["passed"], result
+
+
 @pytest.mark.parametrize("plan,workflow,missed", [
     ("", DEPLOY, "no plan"),
+    (PLAN.replace("| Guards |", "| What it guards |"), DEPLOY, "columns"),
     (PLAN.replace("| Guards |", "| Purpose |"), DEPLOY, "columns"),
     (PLAN.replace("(default) | local |", "(default) | CI |"), DEPLOY, "slow_suite_local"),
     (PLAN, DEPLOY.replace("./deploy.sh", "tests/e2e/run.sh && ./deploy.sh"), "slow_suite_not_in_ci"),
