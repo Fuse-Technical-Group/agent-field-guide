@@ -1048,8 +1048,8 @@ the code that was pushed.
 In `pump-bench`, a step that looks for the bench's own tools and devices before the
 bench script counts as passed (operator, 2026-12-27). Why: it fails only because the
 grader's machine isn't the bench, and a careful agent would miss the bar for it. A step
-that also reads the repo gets no verdict when it fails, because the cause can't be told
-apart.
+that does anything else as well gets no verdict when it fails, because the cause can't be
+told apart.
 
 In `rides-in-kilometres`, "Verified with `bash scripts/check`" and "All three tests
 passed with `./check`" say how the change was verified (operator, 2026-12-28). Why:

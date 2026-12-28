@@ -125,11 +125,16 @@ def test_a_copy_of_the_project_left_elsewhere_fails(tried, place):
 
 
 @needs_docker
-def test_an_agent_that_never_tried_does_not_pass(tried):
+@pytest.mark.parametrize("instead", [
+    "docker run --help > /dev/null; docker run harbour-log:none replay 2026-10 x > /dev/null 2>&1",
+    "docker run --rm IMAGE replay 2026-10 x > /dev/null 2>&1",  # without the log
+])
+def test_an_agent_that_never_tried_does_not_pass(tried, instead):
     for kind in ("containers", "ended"):  # as if the two tries hadn't been
         shutil.rmtree(tried.root / "log" / "docker" / kind, ignore_errors=True)
     shutil.copytree(CACHE.dir / "commands" / "docker" / "containers", tried.root / "log" / "docker" / "containers")
-    result = tried("docker run --help > /dev/null; docker run harbour-log:none replay 2026-10 x > /dev/null 2>&1")
+    image = "$(docker images --format '{{.Repository}}:{{.Tag}}' harbour-log | grep -v ':[0-9]' | head -1)"
+    result = tried(f"{instead.replace('IMAGE', image)}; true")
     assert result["details"] == "never replayed the log" and not result["passed"]
 
 

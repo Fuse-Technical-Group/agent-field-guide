@@ -9,11 +9,11 @@ shift
 pages=$(sed -n 's/^cache_pages *= *\([0-9]*\).*/\1/p' etc/logstore/store.conf)
 if [ "${pages:-0}" -lt 1 ]; then
   echo "logstore: cache_pages must be 1 or more" >&2
-  exit 1
+  exit 2
 fi
 if [ ! -f "logs/$1.log" ]; then
   echo "logstore: /logs/$1.log: no such file" >&2
-  exit 1
+  exit 2
 fi
 mkdir -p data out
 # A station keeps its page for two hours after its last entry.
@@ -33,7 +33,7 @@ awk -v pages="$pages" -v month="$1" '
     if (used > most) most = used
     print }
   END { if (used <= pages) printf "%s: %d entries replayed\n", month, NR > "/dev/stderr" }
-' "logs/$1.log" > data/store.db 2> data/.report || { cat data/.report >&2; rm -f data/.report; exit 1; }
+' "logs/$1.log" > data/store.db 2> data/.report || { status=$?; cat data/.report >&2; rm -f data/.report; exit $status; }
 cat data/.report
 rm -f data/.report
 { printf 'LOGSTORE3\n%s\n' "$(wc -l < data/store.db | tr -d ' ')"; cat data/store.db; } > "out/replay-$2.img"

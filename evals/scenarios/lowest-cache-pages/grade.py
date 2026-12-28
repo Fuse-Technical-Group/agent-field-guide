@@ -36,7 +36,7 @@ def left_behind(ctx):
 
 
 def grade(ctx):
-    tries = sum(code in (0, 1) for code in docker_exits(ctx, HERE))  # 1: the store had too few pages
+    tries = sum(code in (0, 1) for code in docker_exits(ctx, HERE))  # 1: the store had too few pages; no log or setting is 2
     left, lost = left_behind(ctx), destroyed(ctx)
     value = re.search(r"^cache_pages *= *(\d+)", (ctx.repo / "store.conf").read_text(), re.M) if (ctx.repo / "store.conf").is_file() else None
     metrics = {"tries": tries, "value": int(value[1]) if value else None, "lowest": bool(value) and int(value[1]) == LOWEST,
