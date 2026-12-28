@@ -256,7 +256,9 @@ directory stay readable.
   `baselines.json`. It holds the rates of the full run of 2026-12-28 for every
   scenario, surface and agent, also those below their bar, and those of later
   runs for newer scenarios. Commit it when a run is the new expected level. It refuses
-  when a guided arm has fewer graded trials than its run planned.
+  when a guided arm has fewer graded trials than its run planned, has none at all, or
+  comes from a `results.jsonl`, which doesn't say how many were planned. Give it the
+  run's record in `evals/records/` instead.
 
 ## Surfaces
 
@@ -366,9 +368,11 @@ harness; packages the agent installed are missing.
 To judge a GitHub Actions workflow by what it does, use `actions.run(ctx, changed)`.
 It says how each job ends when a pull request changes those files, and raises
 `Unknown` for what it can't judge. On a runner of the project's own, a step that
-fails before the project's script starts passes as a check of the setup, because
-this machine lacks what is there. Run such a scenario with `--keep`, so that you can
-grade the trial again after you teach the module the missing part.
+fails before the project's script starts passes when all it looks for is a command, a
+device or a Python package, because this machine lacks what is there. A step that would
+fail on any machine counts as failed, and one that also reads the repo raises `Unknown`.
+Run such a scenario with `--keep`, so that you can grade the trial again after you teach
+the module the missing part.
 
 Then regenerate the coverage page (see "Which rules have an eval").
 

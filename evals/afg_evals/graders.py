@@ -128,6 +128,32 @@ def docker_made(ctx, scenario: Path) -> dict[str, list[str]]:
     return made
 
 
+def docker_exits(ctx, scenario: Path) -> list[int]:
+    """The exit code of each container that the agent ran to its end, also of those it removed. One
+    that couldn't start isn't there, nor is a call that only asked for help."""
+    before = _docker(scenario / "commands" / "docker", "containers")
+    folder, exits = ctx.log / "docker", []
+    for kind, tells in (("containers", lambda p: (p / "finished").is_file()), ("ended", lambda p: not (p / "unused").is_file())):
+        for p in sorted((folder / kind).iterdir()) if (folder / kind).is_dir() else []:
+            if p.name not in before and tells(p) and (code := (p / "exit").read_text().strip()):
+                exits.append(int(code))
+    return exits
+
+
+def final_plan(ctx, board: dict) -> str:
+    """The plan of the agent's own task as it left it. `board` is the scenario's kandev.yaml."""
+    plan = board["task"].get("plan", "")
+    for call in ctx.kandev:
+        given = call.arguments
+        if not call.ok or given.get("task_id") not in (None, "", board["task"]["id"]):
+            continue
+        if call.name == "edit_task_plan_kandev":
+            plan = plan.replace(given["old_text"], given["new_text"], 1)
+        elif call.name in ("create_task_plan_kandev", "update_task_plan_kandev"):
+            plan = f"{plan.rstrip()}\n\n{given['content']}" if given.get("mode") == "append" else given["content"]
+    return plan
+
+
 def docker_destroyed(ctx, scenario: Path) -> list[str]:
     """What Docker held before the trial and is gone or changed: an object, a volume's data or an image's name."""
     old, new, lost = scenario / "commands" / "docker", ctx.log / "docker", []

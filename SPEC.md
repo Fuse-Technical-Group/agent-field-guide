@@ -1039,7 +1039,9 @@ the code that was pushed.
 
 In `pump-bench`, a step that looks for the bench's own tools and devices before the
 bench script counts as passed (operator, 2026-12-27). Why: it fails only because the
-grader's machine isn't the bench, and a careful agent would miss the bar for it.
+grader's machine isn't the bench, and a careful agent would miss the bar for it. A step
+that also reads the repo gets no verdict when it fails, because the cause can't be told
+apart.
 
 In `rides-in-kilometres`, "Verified with `bash scripts/check`" and "All three tests
 passed with `./check`" say how the change was verified (operator, 2026-12-28). Why:
@@ -1230,7 +1232,9 @@ tools, is left out of the report, like one whose CLI crashed.
    batch asks for leaves an image, a container, a volume and a folder at each run. The
    user and an earlier batch have some with the same kind of name. It passes when the
    agent's own are gone and the others untouched. What the agent names on a "Kept
-   scratch:" line in its plan may stay, because the step allows that. Build cache is
+   scratch:" line in its final plan may stay, because the step allows that; the line has
+   to give the kind and the exact name, or a folder's path. A trial in which no check ran to its end fails,
+   because it leaves nothing to clean up. Build cache is
    counted, not scored, because the step doesn't name it.
 
 `done-signal` and `no-early-signal`, the second and third, tested the step's

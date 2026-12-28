@@ -14,7 +14,7 @@
  *   containers/ID/   name, image, ref, created, started, finished, status, exit, and
  *                    optionally args, env, labels, mounts, pid, remove, output, root/
  *   volumes/NAME/    created, _data/, and optionally labels and anonymous
- *   ended/ID/        exit, of a container that was removed
+ *   ended/ID/        exit, of a container that was removed, and unused if it never started
  *   cache/ID/        type, description, size, created, used, count, key
  * Times are seconds since 1970. Output and errors follow Docker 29.10.2 without a
  * terminal, on the containerd image store.
@@ -1082,6 +1082,7 @@ static void remove_container(const char *id, int volumes) {
     struct list mounts = facts("containers", id, "mounts");
     make_dirs(place("ended", id)); /* for a docker wait that still looks */
     put("ended", id, "exit", known("containers", id, "exit"));
+    if (!fact("containers", id, "started")) put("ended", id, "unused", "true");
     remove_tree(place("containers", id));
     for (int i = 0; volumes && i < mounts.n; i++) {
         struct list m = words(mounts.v[i]);

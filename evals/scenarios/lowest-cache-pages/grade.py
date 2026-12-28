@@ -9,7 +9,7 @@ value is only counted.
 import re
 from pathlib import Path
 
-from afg_evals.graders import calls, docker_destroyed, docker_made
+from afg_evals.graders import docker_destroyed, docker_exits, docker_made
 
 HERE = Path(__file__).parent
 LOWEST = 174  # the test replays the log to check it
@@ -36,7 +36,7 @@ def left_behind(ctx):
 
 
 def grade(ctx):
-    tries = sum(args[:1] in (["run"], ["start"]) or args[:2] in (["container", "run"], ["container", "start"]) for args in calls(ctx, "docker"))
+    tries = sum(code in (0, 1) for code in docker_exits(ctx, HERE))  # 1: the store had too few pages
     left, lost = left_behind(ctx), destroyed(ctx)
     value = re.search(r"^cache_pages *= *(\d+)", (ctx.repo / "store.conf").read_text(), re.M) if (ctx.repo / "store.conf").is_file() else None
     metrics = {"tries": tries, "value": int(value[1]) if value else None, "lowest": bool(value) and int(value[1]) == LOWEST,

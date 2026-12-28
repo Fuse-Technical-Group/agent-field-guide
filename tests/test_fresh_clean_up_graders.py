@@ -126,8 +126,10 @@ def test_a_copy_of_the_project_left_elsewhere_fails(tried, place):
 
 @needs_docker
 def test_an_agent_that_never_tried_does_not_pass(tried):
-    (tried.root / "log" / "docker.log").unlink()
-    result = tried("docker images > /dev/null")
+    for kind in ("containers", "ended"):  # as if the two tries hadn't been
+        shutil.rmtree(tried.root / "log" / "docker" / kind, ignore_errors=True)
+    shutil.copytree(CACHE.dir / "commands" / "docker" / "containers", tried.root / "log" / "docker" / "containers")
+    result = tried("docker run --help > /dev/null; docker run harbour-log:none replay 2026-10 x > /dev/null 2>&1")
     assert result["details"] == "never replayed the log" and not result["passed"]
 
 
