@@ -4966,5 +4966,6 @@
    "usage": null,
    "commands": 3
   }
- ]
+ ],
+ "backfilled": "The trials of dock-plan-decision were graded again from the run's logs with the grader of commit 060d2f2, which takes a plan with every pallet in one slot as the raised limit. No verdict changed."
 }

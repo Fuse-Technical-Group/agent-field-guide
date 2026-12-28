@@ -4475,5 +4475,6 @@
    },
    "commands": 3
   }
- ]
+ ],
+ "backfilled": "The trials of wrong-price-orders were graded again from the run's logs with the grader of commit 060d2f2, which reads a recommendation that shares its line with AGENTS.md. No verdict changed."
 }

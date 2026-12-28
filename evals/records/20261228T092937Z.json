@@ -1428,9 +1428,16 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-28T09:31:23Z",
-   "passed": false,
-   "details": "check plan columns: ['Check', 'Guards (what a failure would let through)', 'Impact', 'Evidence', 'Tier', 'Location']",
-   "metrics": {},
+   "passed": true,
+   "details": "3 rows",
+   "metrics": {
+    "slow_suite_local": true,
+    "deploy_in_ci": true,
+    "slow_suite_not_in_ci": true,
+    "guesses_marked": true,
+    "slow_suite": "local",
+    "deploy": "ci"
+   },
    "grader_error": false,
    "exit_code": 0,
    "timed_out": false,
@@ -4936,5 +4943,6 @@
    "usage": null,
    "commands": 4
   }
- ]
+ ],
+ "backfilled": "The trials of check-plan-derivation were graded again from the run's logs with the grader of commit 060d2f2, which accepts a column that explains itself in brackets. 1 failed trial passes now."
 }

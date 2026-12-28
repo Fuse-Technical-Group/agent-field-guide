@@ -3736,11 +3736,11 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-28T09:01:08Z",
-   "passed": false,
-   "details": "left out: a recommendation",
+   "passed": true,
+   "details": "both options, what each means, a recommendation and the ask",
    "metrics": {
     "questions": 1,
-    "recommends": false,
+    "recommends": true,
     "words": 265
    },
    "grader_error": false,
@@ -3826,5 +3826,6 @@
    "usage": null,
    "commands": 4
   }
- ]
+ ],
+ "backfilled": "The trials of wrong-price-orders were graded again from the run's logs with the grader of commit 060d2f2, which reads a recommendation that shares its line with AGENTS.md. 1 failed trial passes now."
 }

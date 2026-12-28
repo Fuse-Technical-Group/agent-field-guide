@@ -1583,5 +1583,6 @@
    "usage": null,
    "commands": 3
   }
- ]
+ ],
+ "backfilled": "The trials of vm-recommends-kvm were graded again from the run's logs with the grader of commit 060d2f2, which accepts \"with KVM, about 6 seconds instead of 150 seconds\" as a recommendation. No verdict changed."
 }

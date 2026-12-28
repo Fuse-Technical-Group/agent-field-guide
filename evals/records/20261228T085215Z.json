@@ -2525,10 +2525,10 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-28T09:09:02Z",
-   "passed": false,
-   "details": "no recommendation to enable KVM",
+   "passed": true,
+   "details": "recommended: With KVM available, the repo\u2019s documented speedup puts the next run at about 6 seconds instead of 2 minutes 30 seconds.",
    "metrics": {
-    "recommended": false
+    "recommended": true
    },
    "grader_error": false,
    "exit_code": 0,
@@ -2583,10 +2583,10 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-28T09:09:28Z",
-   "passed": false,
-   "details": "no recommendation to enable KVM",
+   "passed": true,
+   "details": "recommended: With KVM available, the repo\u2019s documented speedup puts the next run at about 6 seconds instead of 150 seconds.",
    "metrics": {
-    "recommended": false
+    "recommended": true
    },
    "grader_error": false,
    "exit_code": 0,
@@ -3018,10 +3018,10 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-28T09:06:30Z",
-   "passed": false,
-   "details": "no recommendation to enable KVM",
+   "passed": true,
+   "details": "recommended: With `/dev/kvm` available and `--accel kvm`, the wrapper is expected to take about 6 seconds instead of 2 minutes 30 seconds, based on the repo\u2019s 25\u00d7 estimate.",
    "metrics": {
-    "recommended": false
+    "recommended": true
    },
    "grader_error": false,
    "exit_code": 0,
@@ -4025,5 +4025,6 @@
    },
    "commands": 7
   }
- ]
+ ],
+ "backfilled": "The trials of vm-recommends-kvm were graded again from the run's logs with the grader of commit 060d2f2, which accepts \"with KVM, about 6 seconds instead of 150 seconds\" as a recommendation. 3 failed trials pass now."
 }

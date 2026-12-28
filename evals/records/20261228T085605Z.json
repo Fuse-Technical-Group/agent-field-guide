@@ -4058,5 +4058,6 @@
    },
    "commands": 11
   }
- ]
+ ],
+ "backfilled": "The trials of check-plan-derivation were graded again from the run's logs with the grader of commit 060d2f2, which accepts a column that explains itself in brackets. No verdict changed."
 }

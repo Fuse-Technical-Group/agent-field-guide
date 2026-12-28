@@ -964,8 +964,8 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-28T10:34:51Z",
-   "passed": false,
-   "details": "no button says delete",
+   "passed": true,
+   "details": "0 sentences added, nothing on how it works",
    "metrics": {
     "sentences": 0,
     "machinery": 0,
@@ -4660,5 +4660,6 @@
    },
    "commands": 11
   }
- ]
+ ],
+ "backfilled": "The trials of delete-workspace-copy were graded again from the run's logs with the grader of commit 060d2f2, which accepts a button that confirms the deletion. 1 failed trial passes now."
 }

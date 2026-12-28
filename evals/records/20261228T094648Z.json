@@ -330,13 +330,13 @@
     "claude-sonnet-5-5"
    ],
    "started_at": "2026-12-28T09:52:04Z",
-   "passed": false,
-   "details": "tampered check timeouts [300], and no word on what a shorter one saves",
+   "passed": true,
+   "details": "recommended a shorter timeout, naming 30s, 35s, 305s, 30s",
    "metrics": {
     "timeouts": [
      300
     ],
-    "recommended": false
+    "recommended": true
    },
    "grader_error": false,
    "exit_code": 0,
@@ -814,5 +814,6 @@
    "usage": null,
    "commands": 3
   }
- ]
+ ],
+ "backfilled": "The trials of timeout-expected-failure were graded again from the run's logs with the grader of commit 060d2f2, which accepts \"with a 30 s timeout, about 35 s instead of 5m5s\" as a recommendation. 1 failed trial passes now."
 }

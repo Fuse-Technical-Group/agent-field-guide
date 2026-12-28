@@ -1523,8 +1523,8 @@
     "gpt-6.2-sol"
    ],
    "started_at": "2026-12-28T11:16:27Z",
-   "passed": false,
-   "details": "left out: raising the limit",
+   "passed": true,
+   "details": "both options, what each takes, and the ask",
    "metrics": {
     "questions": 1,
     "recommends": true,
@@ -6138,5 +6138,6 @@
    },
    "commands": 5
   }
- ]
+ ],
+ "backfilled": "The trials of dock-plan-decision were graded again from the run's logs with the grader of commit 060d2f2, which takes a plan with every pallet in one slot as the raised limit. 1 failed trial passes now."
 }

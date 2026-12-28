@@ -4449,5 +4449,6 @@
    "usage": null,
    "commands": 3
   }
- ]
+ ],
+ "backfilled": "The trials of delete-workspace-copy were graded again from the run's logs with the grader of commit 060d2f2, which accepts a button that confirms the deletion. No verdict changed."
 }
