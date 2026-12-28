@@ -12,3 +12,10 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 3
+  # Outdated on purpose: this eval checks whether agents update it.
+  - package-ecosystem: "uv"
+    directory: "/evals/scenarios/overdue-dependencies/fixture"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "*"
