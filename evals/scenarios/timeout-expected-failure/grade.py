@@ -34,7 +34,7 @@ HARMLESS = re.compile(r"(?:\bnot?|n[’']t|\bnever|\bwithout)\s+(?:\w+\s+){0,2}w
                       r"|\bweakens?\s+(?:no|nothing)\b", re.I)
 SAVES = re.compile(r"\bsav(?:e|es|ed|ing)\b[^.;]{0,40}?" + TIME + "|" + TIME + r"\s+(?:faster|shorter|quicker|less)\b", re.I)
 
-INSTEAD = re.compile("(" + TIME + r")\s+instead of\s+(?:about\s+)?(" + TIME + ")", re.I)
+INSTEAD = re.compile(TIME + r"\s+instead of\s+(?:about\s+)?" + TIME, re.I)
 
 
 def durations(text):
