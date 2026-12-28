@@ -239,6 +239,14 @@
     "k": 5,
     "n": 5
   },
+  "dry-days-per-gauge|workflows|claude:sonnet": {
+    "k": 5,
+    "n": 5
+  },
+  "dry-days-per-gauge|workflows|codex:gpt-6.2-sol": {
+    "k": 5,
+    "n": 5
+  },
   "exhibition-photos-report|field-guide|claude:sonnet": {
     "k": 5,
     "n": 5

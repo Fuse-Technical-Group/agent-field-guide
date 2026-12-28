@@ -88,6 +88,10 @@ Notable changes to this repo are recorded here. The format is based on
   user's own containers and volumes, because a name prefix matched them too. Both
   agents still often leave build cache behind. Repos that installed the guide are
   offered an update.
+- The clean-up at the end of the Batches, Planning, Design and Triage boards keeps
+  agents from deleting containers and files that others made. They first list what
+  is there, then delete their own by full name, never by a prefix, pattern, filter
+  or prune. In trials Claude deleted the user's containers there too.
 - **Breaking:** rules that change nothing are gone. In the evals, Claude and Codex
   did the same without them. Their scenarios stay, to show when that changes.
   Repos that installed the guide are offered an update. To keep a rule, add it to

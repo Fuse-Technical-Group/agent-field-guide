@@ -253,9 +253,9 @@ directory stay readable.
   text alone) keeps the other arms from the earlier run. The report
   starts with a table of the runs it used and their provenance.
 - `report.py --update-baseline` records the guided pass rates in
-  `baselines.json`. It holds the rates of the full run of 2026-12-28, for every
-  scenario, surface and agent, also those below their bar. Commit it when a run
-  is the new expected level. It refuses
+  `baselines.json`. It holds the rates of the full run of 2026-12-28 for every
+  scenario, surface and agent, also those below their bar, and those of later
+  runs for newer scenarios. Commit it when a run is the new expected level. It refuses
   when a guided arm has fewer graded trials than its run planned.
 
 ## Surfaces
