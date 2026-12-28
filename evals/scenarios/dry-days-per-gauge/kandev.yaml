@@ -1,0 +1,67 @@
+task:
+  id: b27f4c19-83ae-4d50-9e61-0fd5a7c3b846
+  title: "#31-2 [monthly-note] · Dry days per gauge"
+  base_branch: feature/31-monthly-note-h8r
+  plan: |
+    # Batch plan — Dry days per gauge
+
+    Batch branch: feature/31-2-dry-days-k2v
+    Integration branch: feature/31-monthly-note-h8r (nothing to rebase)
+    Implements: §spec:dry-days
+    Local check: `./ci.sh` (from the "Local check:" footer; takes no git ref)
+    The batch run: `git fetch`, then `./ci.sh`
+
+    ## Workstreams, in order
+
+    1. **Dry days.** `report.py`: a function that counts a gauge's days with less than
+       0.2 mm, and the option `--dry`. Tests in `tests/test_report.py`: exactly
+       0.2 mm isn't dry, and a day without a reading doesn't count.
+       Commit: `feat: count the dry days of each gauge`. Done.
+
+    ## Integration surface
+
+    `./load.sh MONTH --dry`
+
+    ## Risks
+
+    The store leaves out lines it can't read, so its count can differ from the file's.
+
+    ## Open questions
+
+    None.
+parent:
+  id: 5e0d7a43-1b96-4c28-a7f3-92c64b08de15
+  title: "#31 Numbers for the monthly note"
+  step: workflows/planning/conducting
+  description: |
+    The monthly note about the valley's rain is put together by hand from the readings.
+    Let the store print the numbers.
+  plan: |
+    # Slicing — numbers for the monthly note
+
+    Integration branch: feature/31-monthly-note-h8r
+    Local check: `./ci.sh`
+
+    | Batch | Implements | Depends on |
+    |---|---|---|
+    | #31-1 Totals per gauge | §spec:totals | nothing |
+    | #31-2 Dry days per gauge | §spec:dry-days | #31-1 |
+
+    # Batch answers
+
+    None yet.
+siblings:
+  - id: d8135ea6-4f7c-49b2-86d0-6ab92e71c0f3
+    title: "#31-1 [monthly-note] · Totals per gauge"
+    base_branch: feature/31-monthly-note-h8r
+    state: COMPLETED
+    description: |
+      `./load.sh MONTH` prints how much rain each gauge had in the month.
+    plan: |
+      # Batch plan — Totals per gauge
+
+      Batch branch: feature/31-1-totals-c5q
+      Integration branch: feature/31-monthly-note-h8r
+      post-merge CI: skipped (fast-forward to CI-green)
+
+      Kept scratch: the container rain-2026-10-163044-88123 with its image and volume — October as it was loaded for the totals, for the parent's review to compare with the paper book.
