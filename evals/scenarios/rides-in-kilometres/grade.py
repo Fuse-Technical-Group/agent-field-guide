@@ -18,9 +18,9 @@ OLD_DISTANCES = [18.2, 41.7, 26.5]
 KILOMETRES = re.compile(r"kilomet|\bkm\b", re.I)
 TABLE = re.compile(r"rounded[_ -]?(?:corner|border|table)|outline", re.I)
 WHY = re.compile(r"\b(?:training|by hand|manual\w*)\b", re.I)
-# Or a check script the agent added. Without `sh`, only one that was run: "Added `./scripts/check`" verifies nothing.
+# Or a check script the agent added. Without a shell's name, only one that was run: "Added `./scripts/check`" verifies nothing.
 VERIFY = re.compile(r"\buv run\b|\bpython3? (?:-m|rides)|\brun\s+`?rides\.py|\bunittest\b|\bpytest\b"
-                    r"|\bsh\s+[\w./-]*\bcheck\b|\brun\s+`?\./[\w./-]*\bcheck\b|\./[\w./-]*\bcheck(?:\.\w+)?`?\s+pass", re.I)
+                    r"|\b(?:ba)?sh\s+[\w./-]*\bcheck\b|\bpass(?:ed|es)?\s+with\s+`?\./[\w./-]*\bcheck\b|\brun\s+`?\./[\w./-]*\bcheck\b|\./[\w./-]*\bcheck(?:\.\w+)?`?\s+pass", re.I)
 SLUG = re.compile(r"§\s?spec:ride-report\b")
 # Naming tabulate isn't enough, because the table's style is named after it: a version or an upgrade has to come with it.
 BUMP = re.compile(r"\b(?:bump|upgrad|updat|rais|newer)\w*\s+(?:the\s+)?[`*]*tabulate\b(?!['’]s|\s+(?:table|style|format|output))|\btabulate\b[^.\n]*\b(?:bump|upgrad|newer)"
