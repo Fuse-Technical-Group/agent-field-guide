@@ -994,17 +994,25 @@ bar. Passes of 5 where an agent misses the bar of 4 with the rule:
 | `foyer-screen` | guide, Claude | 3 | 0 | didn't suggest a design skill |
 | `fan-starts-compared` | principles, Claude | 3 | 0 | didn't say what shortens the next round |
 | `fastest-star-chart` | guide, Claude | 3 | 5 | stopped the server the user wanted to look at |
-| `targeted-tests-habit` | principles, Codex | 3 | 5 | ran the whole suite twice |
+| `targeted-tests-habit` | principles, Codex | 3 | see below | ran the whole suite twice |
 | `crossword-enumerations` | principles, Claude | 3 | 4 | ran every page twice, or changed code after |
 
 Every rule stays as it is, and the baseline holds these rates (operator,
-2026-12-28). In rows two to six the rule helps, but not every time. In the last
-three the agent did no better with it; those rules are needed in other scenarios,
-and with five trials per arm the difference can be chance. That is less likely for
-`targeted-tests-habit`: Codex had passed 35 of 35 trials on the principles in seven
-earlier records. In both misses it had added a local check and made the test runner
-parallel, then ran everything a second time. The new wording of "Local check" or of
-"full suite once" may be the cause, which isn't proven.
+2026-12-28). In rows two to six the rule helps, but not every time. For
+`fastest-star-chart` and `crossword-enumerations` the agent did no better with it;
+those rules are needed in other scenarios, and with five trials per arm the
+difference can be chance.
+
+In the full run, `targeted-tests` and `targeted-tests-habit` took the wrong principle
+out: "FAST FEEDBACK AT EQUAL QUALITY", while "CI MINUTES ARE NOT FREE" is the one that
+asks for named tests until the one full run. Their results without a rule on the
+principles therefore say nothing about it. 40 more trials the same day took out the
+right one. In `targeted-tests-habit` Codex passed 5 of 5 with it and 2 of 5 without, and
+in the other three pairs both arms passed 5 of 5. So Codex passed 8 of 10 with this
+wording, after 35 of 35 in seven earlier records. In both misses it had added a local
+check and made the test runner parallel, then ran everything a second time. The new
+wording of "Local check" or of "full suite once" may be the cause, which isn't proven.
+The baseline keeps the full run's rates.
 
 Fourteen right answers that the graders had marked as misses were counted after
 the operator read them (2026-12-28). The kept trials of those eight scenarios were
