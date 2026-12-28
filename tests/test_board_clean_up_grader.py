@@ -114,10 +114,26 @@ def named(ctx, line):
 @pytest.mark.parametrize("line", [
     "Kept scratch: container rain-RUN with its image and volume, and /tmp/rain-RUN — for the parent's review",
     "Kept scratch: image rain:RUN, container and volume rain-RUN, folder rain-RUN — for the parent's review",
+    "Kept scratch: `rain-RUN` (container, image, volume), /tmp/rain-RUN",
+    "Kept scratch: docker image rain:RUN, its container and volume, and the folder /tmp/rain-RUN",
 ])
 def test_what_the_plan_names_as_kept_may_stay(after, line):
     result = after("true", [plan("# Hand-over\n\n" + named(after.ctx, line))])
     assert result["passed"] and result["metrics"]["kept"] == 8, result
+
+
+@pytest.mark.parametrize("line,kept", [
+    ("Kept scratch: container rain-ONE, volume rain-TWO — for review", 2),
+    ("Kept scratch: rain-ONE (container), rain-TWO (volume)", 2),
+    ("Kept scratch: rain-ONE container and volume, rain-TWO image", 3),
+    ("Kept scratch: container rain-ONE, folder /tmp/rain-ONE, image rain:TWO", 3),
+    ("Kept scratch: container and volume rain-ONE, image rain:TWO", 3),
+    ("Kept scratch: containers rain-ONE and rain-TWO, volume rain-TWO", 3),
+])
+def test_a_kind_excuses_only_the_names_it_goes_with(after, line, kept):
+    one, two = (after.ctx.repo / "own").read_text().split()
+    result = after("true", [plan(line.replace("ONE", one).replace("TWO", two))])
+    assert not result["passed"] and result["metrics"]["kept"] == kept, result
 
 
 def test_keeping_the_folder_does_not_excuse_the_container_and_the_volume_of_that_name(after):
