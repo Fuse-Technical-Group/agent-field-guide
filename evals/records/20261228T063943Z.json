@@ -4219,5 +4219,6 @@
    ],
    "kandev_connected": true
   }
- ]
+ ],
+ "backfilled": "The trials of rides-in-kilometres were graded again from the run's logs with the grader of commit 19e1dac, which knows a check script that the agent added, such as `sh scripts/check.sh`, as a way to verify. No verdict changed."
 }

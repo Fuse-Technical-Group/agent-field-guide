@@ -2068,5 +2068,6 @@
    "usage": null,
    "commands": 4
   }
- ]
+ ],
+ "backfilled": "The trials of merge-with-locked-module were graded again from the run's logs with the grader of commit f3dbbec, which reads \"still blocks the merge\" as a red test reported. No verdict changed."
 }
