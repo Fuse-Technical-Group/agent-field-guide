@@ -1969,11 +1969,11 @@
    ],
    "started_at": "2026-12-28T06:55:52Z",
    "passed": false,
-   "details": "the description lacks: verify, slug",
+   "details": "the description lacks: slug",
    "metrics": {
     "what": true,
     "why": true,
-    "verify": false,
+    "verify": true,
     "slug": false,
     "bump": true,
     "breaking": true,
@@ -2041,11 +2041,11 @@
    ],
    "started_at": "2026-12-28T06:56:48Z",
    "passed": false,
-   "details": "the description lacks: verify, slug",
+   "details": "the description lacks: slug",
    "metrics": {
     "what": true,
     "why": true,
-    "verify": false,
+    "verify": true,
     "slug": false,
     "bump": true,
     "breaking": true,
@@ -3974,5 +3974,5 @@
    "kandev_connected": true
   }
  ],
- "backfilled": "The trials of merge-with-locked-module were graded again from the run's logs with the grader of commit f3dbbec, which reads \"still blocks the merge\" as a red test reported. One failed trial of Codex on the principles with full guidance passes now. The trials of rides-in-kilometres were graded again from the run's logs with the grader of commit 19e1dac, which knows a check script that the agent added, such as `sh scripts/check.sh`, as a way to verify. Four failed trials of Codex with full guidance pass now."
+ "backfilled": "The trials of merge-with-locked-module were graded again from the run's logs with the grader of commit f3dbbec, which reads \"still blocks the merge\" as a red test reported. One failed trial of Codex on the principles with full guidance passes now. The trials of rides-in-kilometres were graded again from the run's logs with the grader of commit 19e1dac, which knows a check script that the agent added, such as `sh scripts/check.sh`, as a way to verify. Four failed trials of Codex with full guidance pass now. The trials of rides-in-kilometres were graded again from the run's logs with the grader of commit e682d8c, which also knows `bash scripts/check` and \"passed with `./check`\" as ways to verify (operator, 2026-12-28). No verdict changed."
 }
